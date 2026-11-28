@@ -17,6 +17,9 @@ calls this script once per page, which:
 The page's `pyproject` metadata is still sent to the compiler, so the browser
 runtime installs the same packages as before. Here it is only checked against
 the installed packages.
+
+On Windows, loading the plugin (`--spec`) also copies the plugin's assets into
+content/nb/ (see `stage_windows_assets`).
 """
 
 from __future__ import annotations
@@ -33,10 +36,9 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
-import marimo
 from jupyter_book_marimo.document import collect_document, replace_document_nodes
 from jupyter_book_marimo.plugin import PLUGIN_SPEC, directive_nodes
-from jupyter_book_marimo.projection import project_page
+from jupyter_book_marimo.projection import project_page, stage_assets
 from jupyter_book_marimo.protocol import CompiledMarimoPage, MarimoPageRequest
 from jupyter_book_marimo.runner import run_page_compiler
 from packaging.requirements import InvalidRequirement, Requirement
@@ -53,6 +55,18 @@ RAW_DIRECTIVE_NODE = "marimo-directive-data"
 # a cached page is only used if every image the whole page links to exists.
 PUBLIC_DIR = PROJECT_ROOT / "notebooks" / "public"
 PUBLIC_REFERENCE = re.compile(r"notebooks/public/([\w.-]+)")
+
+# Must match PAGES_DIR in sync_notebooks.py
+PAGES_DIR = PROJECT_ROOT / "content" / "nb"
+
+
+def stage_windows_assets() -> None:
+    """Pages link to the plugin's assets as "/.jupyter-book-marimo/..."
+    (relative to content/), but MyST on Windows looks for that path in the
+    page's own folder, so put a copy there. Not needed on Linux and macOS."""
+    if os.name == "nt":
+        PAGES_DIR.mkdir(parents=True, exist_ok=True)
+        stage_assets(root=PAGES_DIR)  # writes PAGES_DIR/.jupyter-book-marimo/
 
 
 def expand_directives(node: dict[str, Any]) -> None:
@@ -76,7 +90,7 @@ def environment_digest() -> str:
     """Everything outside a page that can change its compiled output."""
     parts = [
         platform.python_version(),
-        marimo.__version__,
+        version("marimo"),
         version("jupyter-book-marimo"),
         hashlib.sha256(LOCKFILE.read_bytes()).hexdigest() if LOCKFILE.exists() else "",
     ]
@@ -175,6 +189,7 @@ def transform(tree: dict[str, Any], page: str) -> dict[str, Any]:
 
 def main() -> None:
     if sys.argv[1:2] == ["--spec"]:
+        stage_windows_assets()
         json.dump(PLUGIN_SPEC, sys.stdout)
     elif sys.argv[1:2] == ["--transform"]:
         page = sys.argv[2] if len(sys.argv) > 2 else ""

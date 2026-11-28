@@ -8,12 +8,8 @@ EVAL_FLAG = $(if $(NO_EVAL),--no-eval)
 # (scripts/marimo_plugin.py)
 export MARIMO_NO_CACHE = $(NO_CACHE)
 
-.PHONY: link-plugin sync-notebooks build-html start preview clean \
+.PHONY: sync-notebooks build-html start preview clean \
         book-build book-start book-dev check check-examples
-
-# Copy the jupyter-book-marimo assets where MyST looks for them on Windows
-link-plugin:
-	uv run python scripts/link_plugin.py
 
 # Export marimo notebooks from notebooks/ to .md files in content/nb/
 sync-notebooks:
@@ -33,13 +29,13 @@ preview:
 	uv run python scripts/preview.py
 
 # Full static build (used by CI)
-book-build: link-plugin sync-notebooks build-html
+book-build: sync-notebooks build-html
 
 # Export once, then start the dev server
-book-start: link-plugin sync-notebooks start
+book-start: sync-notebooks start
 
 # Export, watch notebooks, and start the dev server with live reload
-book-write: link-plugin
+book-write:
 	uv run python scripts/sync_notebooks.py --serve --port 3102 --server-port 4102 $(EVAL_FLAG)
 
 # Check the notebooks against the style guide's mechanical rules (fast)
