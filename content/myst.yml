@@ -66,8 +66,8 @@ project:
     ZFC: Zermelo–Fraenkel set theory with the Axiom of Choice
     ZUPT: zero-velocity update
   plugins:
-    - type: executable
-      path: ../.venv/bin/jupyter-book-marimo # on Windows, see scripts/link_plugin.py
+    # Runs jupyter-book-marimo once per page, with a page cache (see the script).
+    - ../scripts/marimo_plugin.mjs
   toc:
     - file: nb/index.md
     - file: nb/toc.md

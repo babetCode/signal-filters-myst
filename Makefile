@@ -4,10 +4,14 @@ export NODE_OPTIONS = --disable-warning=DEP0169
 # Set NO_EVAL=1 to skip evaluating marimo cells (faster)
 EVAL_FLAG = $(if $(NO_EVAL),--no-eval)
 
+# Set NO_CACHE=1 to recompile every page instead of using .marimo-cache/
+# (scripts/marimo_plugin.py)
+export MARIMO_NO_CACHE = $(NO_CACHE)
+
 .PHONY: link-plugin sync-notebooks build-html start preview clean \
         book-build book-start book-dev check check-examples
 
-# For jupyter-book-marimo plugin to work with Windows file paths
+# Copy the jupyter-book-marimo assets where MyST looks for them on Windows
 link-plugin:
 	uv run python scripts/link_plugin.py
 
@@ -15,7 +19,8 @@ link-plugin:
 sync-notebooks:
 	uv run python scripts/sync_notebooks.py $(EVAL_FLAG) && uv run python scripts/toc_generator.py
 
-# Build static HTML in content/_build/html/
+# Build static HTML in content/_build/html/; pages whose cells are unchanged
+# come from .marimo-cache/
 build-html:
 	cd content && uv run jupyter-book build --html --strict
 
@@ -47,4 +52,4 @@ check-examples:
 
 # Clean files
 clean:
-	uv run python -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ['content/_build', '_build', 'content/.jupyter-book-marimo', 'content/nb/.jupyter-book-marimo','.jupyter-book-marimo', 'content/.bin', '.bin', '.marimo-export']]"
+	uv run python -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ['content/_build', '_build', 'content/.jupyter-book-marimo', 'content/nb/.jupyter-book-marimo','.jupyter-book-marimo', 'content/.bin', '.bin', '.marimo-export', '.marimo-cache']]"

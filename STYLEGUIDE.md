@@ -62,6 +62,8 @@ flowchart LR
 | `make book-build` | Export and run a strict HTML build into `content/_build/html/` |
 | `make preview` | Serve the last build at `http://localhost:8000` |
 
+Builds run each notebook in the project environment and cache its output in `.marimo-cache/` (git-ignored), so a page is only re-run when its code cells change, its `# /// script` block changes, `uv.lock` changes, or a figure it links to is missing. Edits to static `mo.md` cells, which the export turns into plain markdown, never re-run it. `make book-build NO_CACHE=1` re-runs every page, and `make clean` empties the cache. Since builds no longer install each notebook's `# /// script` dependencies, a notebook that needs a new package must also have it added to `pyproject.toml` (`uv add --dev <package>`); the build warns when the two disagree.
+
 **Agent scope.** An agent assigned to a notebook may edit that `notebooks/*.py` file (its `notebooks/public/*.svg` figures are regenerated whenever it runs, and are git-ignored), and may add entries to `content/refs.bib` and to the `abbreviations` in `content/myst.yml` ([Frontmatter](#frontmatter)). Leave the rest of `content/myst.yml`, `scripts/`, other notebooks, and the rest of `content/` untouched unless asked.
 
 ---
