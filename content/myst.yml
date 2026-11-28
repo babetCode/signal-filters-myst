@@ -22,14 +22,17 @@ project:
     ADC: analog-to-digital converter
     AHRS: attitude and heading reference system
     BMR: basal metabolic rate
+    CBT: core body temperature
     CDF: cumulative distribution function
     CLT: central limit theorem
     DEI: daily energy intake
+    DFT: discrete Fourier transform
     diff: null
     Diff: null
     EKF: extended Kalman filter
     EMA: exponential moving average
     ENU: east-north-up
+    FFT: fast Fourier transform
     FLU: forward-left-up
     GLRT: generalized likelihood ratio test
     GPS: Global Positioning System
@@ -40,6 +43,7 @@ project:
     INS: inertial navigation system
     JPL: Jet Propulsion Laboratory
     KF: Kalman filter
+    LA: locomotor activity
     LOTUS: law of the unconscious statistician
     MAP: maximum a posteriori
     MEMS: micro-electro-mechanical systems
@@ -106,6 +110,9 @@ project:
       children:
         - file: nb/ch20_strapdown_inertial_navigation.md
         - file: nb/ch21_zero_velocity_updates.md
+    - title: "Part VII: Special Topics"
+      children:
+        - file: nb/ch22_wavelet_transforms.md
     - title: "Appendices"
       children:
         - file: nb/appendix_a_formal_logic.md
