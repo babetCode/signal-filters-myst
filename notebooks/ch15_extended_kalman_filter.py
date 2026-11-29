@@ -283,7 +283,7 @@ def _(
     | standard deviation of $y$ | {_mc_std:.4f} | {_lin_std:.4f} |
     """)
 
-    mo.vstack([mo.hstack([phi_dropdown, mu_slider, sigma_slider], justify="start", gap=2), graphic(_fig), _table])
+    mo.vstack([mo.hstack([phi_dropdown, mu_slider, sigma_slider], justify="start", wrap=True, gap=2), graphic(_fig), _table])
     return
 
 
@@ -397,7 +397,10 @@ def _(mo):
 
     $$\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R, \qquad \mathbf K_k = \mathbf P_k^-\mathbf H_k^\top\mathbf S_k^{-1},$$
 
-    $$\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k' - \mathbf H_k\hat{\mathbf x}_k^-\big) = \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k - h(\hat{\mathbf x}_k^-)\big), \qquad \mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H_k)\mathbf P_k^-.$$
+    $$\begin{aligned}
+    \hat{\mathbf x}_k &= \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k' - \mathbf H_k\hat{\mathbf x}_k^-\big) = \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k - h(\hat{\mathbf x}_k^-)\big),\\
+    \mathbf P_k &= (\mathbf I - \mathbf K_k\mathbf H_k)\mathbf P_k^-.
+    \end{aligned}$$
 
     So the {term}`innovation` is $\tilde{\mathbf y}_k := \mathbf z_k - h(\hat{\mathbf x}_k^-)$, the measurement minus the measurement predicted by the nonlinear $h$. The Jacobian enters only through the gain and the covariances.
 
@@ -477,7 +480,10 @@ def _(mo):
 
     Unlike the linear equations of [Chapter 10](#ch10-sec-continuous-time-models-and-discretization), this equation has no known closed-form solution, so we {term}`discretize <discretization>` it numerically. The classical fourth-order Runge–Kutta method (RK4) advances the state by one time step $\Delta t$ using four evaluations of $a$:
 
-    $$\mathbf k_1 = a(\mathbf x),\quad \mathbf k_2 = a\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_1\big),\quad \mathbf k_3 = a\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_2\big),\quad \mathbf k_4 = a\big(\mathbf x + \Delta t\,\mathbf k_3\big),$$
+    $$\begin{aligned}
+    \mathbf k_1 &= a(\mathbf x), & \mathbf k_2 &= a\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_1\big),\\
+    \mathbf k_3 &= a\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_2\big), & \mathbf k_4 &= a\big(\mathbf x + \Delta t\,\mathbf k_3\big),
+    \end{aligned}$$
 
     $$f(\mathbf x) := \mathbf x + \frac{\Delta t}6\big(\mathbf k_1 + 2\mathbf k_2 + 2\mathbf k_3 + \mathbf k_4\big).$$
 
@@ -505,7 +511,10 @@ def _(mo):
 
     **Measurements.** Every fifth step (20 Hz), the camera reports the bob's horizontal position,
 
-    $$z_k = h(\mathbf x_k) + v_k, \qquad h(\mathbf x) := L\sin\theta, \qquad v_k \sim \mathcal N(0, \sigma_z^2), \quad \sigma_z = 0.05\ \text{m},$$
+    $$\begin{aligned}
+    z_k &= h(\mathbf x_k) + v_k, \qquad h(\mathbf x) := L\sin\theta,\\
+    v_k &\sim \mathcal N(0, \sigma_z^2), \quad \sigma_z = 0.05\ \text{m},
+    \end{aligned}$$
 
     so $\mathbf R = [\sigma_z^2]$ is $1 \times 1$. On the other four steps the filter only predicts, as in the multi-rate filters of [Chapter 14](#ch14-sec-missing-measurements-and-multi-rate-data).
 
@@ -525,7 +534,12 @@ def _(mo):
     Let $a: \mathbb R^n \to \mathbb R^n$ have continuous first partial derivatives and Jacobian $\mathbf A(\mathbf x)$, and let $f$ be the RK4 step above. Then $f$ has continuous first partial derivatives and
     $$\mathbf J_f(\mathbf x) = \mathbf I + \frac{\Delta t}6\big(\mathbf K_1 + 2\mathbf K_2 + 2\mathbf K_3 + \mathbf K_4\big),$$
     where
-    $$\mathbf K_1 = \mathbf A(\mathbf x), \quad \mathbf K_2 = \mathbf A\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_1\big)\big(\mathbf I + \tfrac{\Delta t}2\mathbf K_1\big), \quad \mathbf K_3 = \mathbf A\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_2\big)\big(\mathbf I + \tfrac{\Delta t}2\mathbf K_2\big), \quad \mathbf K_4 = \mathbf A\big(\mathbf x + \Delta t\,\mathbf k_3\big)\big(\mathbf I + \Delta t\,\mathbf K_3\big).$$
+    $$\begin{aligned}
+    \mathbf K_1 &= \mathbf A(\mathbf x),\\
+    \mathbf K_2 &= \mathbf A\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_1\big)\big(\mathbf I + \tfrac{\Delta t}2\mathbf K_1\big),\\
+    \mathbf K_3 &= \mathbf A\big(\mathbf x + \tfrac{\Delta t}2\mathbf k_2\big)\big(\mathbf I + \tfrac{\Delta t}2\mathbf K_2\big),\\
+    \mathbf K_4 &= \mathbf A\big(\mathbf x + \Delta t\,\mathbf k_3\big)\big(\mathbf I + \Delta t\,\mathbf K_3\big).
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -868,12 +882,15 @@ def _(mo):
 
     def max_jacobian_error(fun, jac, states):
         "\"\"Largest entrywise |analytic - numerical| over the given states."\"\"
-        return max(np.abs(jac(s) - numerical_jacobian(fun, s)).max() for s in states)
+        return max(np.abs(jac(s) - numerical_jacobian(fun, s)).max()
+                   for s in states)
 
 
     _rng = np.random.default_rng(15)
-    test_states = np.column_stack([_rng.uniform(-np.pi, np.pi, 200),   # theta (rad)
-                                   _rng.uniform(-6.0, 6.0, 200)])     # omega (rad/s)
+    test_states = np.column_stack([
+        _rng.uniform(-np.pi, np.pi, 200),  # theta (rad)
+        _rng.uniform(-6.0, 6.0, 200),      # omega (rad/s)
+    ])
     jacobian_errors = {
         "F": max_jacobian_error(f_pendulum, F_pendulum, test_states),
         "H": max_jacobian_error(h_pendulum, H_pendulum, test_states),
@@ -899,12 +916,15 @@ def jacobian_check(F_pendulum, H_pendulum, f_pendulum, h_pendulum, np):
 
     def max_jacobian_error(fun, jac, states):
         """Largest entrywise |analytic - numerical| over the given states."""
-        return max(np.abs(jac(s) - numerical_jacobian(fun, s)).max() for s in states)
+        return max(np.abs(jac(s) - numerical_jacobian(fun, s)).max()
+                   for s in states)
 
 
     _rng = np.random.default_rng(15)
-    test_states = np.column_stack([_rng.uniform(-np.pi, np.pi, 200),   # theta (rad)
-                                   _rng.uniform(-6.0, 6.0, 200)])     # omega (rad/s)
+    test_states = np.column_stack([
+        _rng.uniform(-np.pi, np.pi, 200),  # theta (rad)
+        _rng.uniform(-6.0, 6.0, 200),      # omega (rad/s)
+    ])
     jacobian_errors = {
         "F": max_jacobian_error(f_pendulum, F_pendulum, test_states),
         "H": max_jacobian_error(h_pendulum, H_pendulum, test_states),
@@ -1124,7 +1144,7 @@ def _(
     _rmse = np.sqrt(np.mean(np.angle(np.exp(1j * (_xs_hat[_late, 0] - truth[_late, 0]))) ** 2))
     _verdict = "The filter converged." if _rmse < 0.2 else "The filter diverged: its estimate left the true trajectory and did not return."
     mo.vstack([
-        mo.hstack([init_error_slider, noise_slider], justify="start", gap=2),
+        mo.hstack([init_error_slider, noise_slider], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(rf"Initial estimate $\hat\theta_0 = {_x0_hat[0]:.2f}$ rad. Root-mean-square angle error (wrapped) over the last 5 s: {_rmse:.3f} rad. {_verdict}"),
     ])

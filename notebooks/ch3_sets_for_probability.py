@@ -165,7 +165,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     For $x \in \Omega$,
-    $$x \in (A \cup B)^c \iff \neg(x \in A \lor x \in B) \iff (x \notin A \land x \notin B) \iff x \in A^c \cap B^c.$$
+    $$\begin{aligned}
+    x \in (A \cup B)^c &\iff \neg(x \in A \lor x \in B)\\
+    &\iff (x \notin A \land x \notin B) \iff x \in A^c \cap B^c.
+    \end{aligned}$$
     The middle step is De Morgan's law of logic, $\neg(P \lor Q) \leftrightarrow (\neg P \land \neg Q)$ ([Chapter 1](#ch1-sec-the-laws-used-most)). The second law follows in the same way from $\neg(P \land Q) \leftrightarrow (\neg P \lor \neg Q)$. $\blacksquare$
     ///
 
@@ -252,7 +255,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Here $(A_i^c)_{i \in I}$ is the family $i \mapsto \Omega \setminus A_i$, which exists by Replacement. For $x \in \Omega$,
-    $$x \in \Big(\bigcup_{i \in I} A_i\Big)^c \iff \neg\existsin{i}{I} (x \in A_i) \iff \forallin{i}{I} (x \notin A_i) \iff \forallin{i}{I} (x \in A_i^c) \iff x \in \bigcap_{i \in I} A_i^c,$$
+    $$\begin{aligned}
+    x \in \Big(\bigcup_{i \in I} A_i\Big)^c &\iff \neg\existsin{i}{I} (x \in A_i) \iff \forallin{i}{I} (x \notin A_i)\\
+    &\iff \forallin{i}{I} (x \in A_i^c) \iff x \in \bigcap_{i \in I} A_i^c,
+    \end{aligned}$$
     using the rule for negating a quantifier ([Chapter 1](#ch1-sec-negating-quantified-statements)) and $x \in \Omega$ in the third step. For the second law, apply the first to the family $(A_i^c)_{i \in I}$ and use $(B^c)^c = B$:
     $$\Big(\bigcup_{i \in I} A_i^c\Big)^c = \bigcap_{i \in I} (A_i^c)^c = \bigcap_{i \in I} A_i.$$
     Taking complements of both sides gives $\bigcup_{i \in I} A_i^c = \big(\bigcap_{i \in I} A_i\big)^c$. $\blacksquare$
@@ -263,7 +269,10 @@ def _(mo):
     /// admonition | 📐 **Lemma (Distributive Laws)**
         attrs: {class: lemma, id: ch3-lem-distributive-laws}
     For a set $B$ and a family of sets $(A_i)_{i \in I}$,
-    $$B \cap \bigcup_{i \in I} A_i = \bigcup_{i \in I} (B \cap A_i), \qquad\text{and, if } I \neq \emptyset, \qquad B \cup \bigcap_{i \in I} A_i = \bigcap_{i \in I} (B \cup A_i).$$
+    $$\begin{aligned}
+    B \cap \bigcup_{i \in I} A_i &= \bigcup_{i \in I} (B \cap A_i), \quad\text{and, if } I \neq \emptyset,\\
+    B \cup \bigcap_{i \in I} A_i &= \bigcap_{i \in I} (B \cup A_i).
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -367,7 +376,10 @@ def _(mo):
     2. $c\Big(\sum_{k=1}^n a_k + a_{n+1}\Big) = c\sum_{k=1}^n a_k + c\, a_{n+1} = \sum_{k=1}^n c\, a_k + c\, a_{n+1}$.
     3. $\sum_{k=1}^n a_k + a_{n+1} \le \sum_{k=1}^n b_k + a_{n+1} \le \sum_{k=1}^n b_k + b_{n+1}$, applying the hypothesis on $\le$ twice (with commutativity) and transitivity.
     4. Induction on $m$. For $m = 0$, the left side is $0$ and the right side is a sum of zeros, which is $0$ (induction on $n$). For the step,
-    $$\sum_{j=1}^{m+1} \sum_{k=1}^n a_{jk} = \sum_{k=1}^n \sum_{j=1}^m a_{jk} + \sum_{k=1}^n a_{m+1, k} = \sum_{k=1}^n \Big(\sum_{j=1}^m a_{jk} + a_{m+1, k}\Big) = \sum_{k=1}^n \sum_{j=1}^{m+1} a_{jk},$$
+    $$\begin{aligned}
+    \sum_{j=1}^{m+1} \sum_{k=1}^n a_{jk} &= \sum_{k=1}^n \sum_{j=1}^m a_{jk} + \sum_{k=1}^n a_{m+1, k}\\
+    &= \sum_{k=1}^n \Big(\sum_{j=1}^m a_{jk} + a_{m+1, k}\Big) = \sum_{k=1}^n \sum_{j=1}^{m+1} a_{jk},
+    \end{aligned}$$
     by the induction hypothesis and part 1. $\blacksquare$
     ///
 
@@ -533,7 +545,7 @@ def _(graphic, mo, np, plt, preimage_b1, preimage_b2, preimage_op):
             else "It differs from the combined preimages (this should never happen)."
         )
     )
-    mo.vstack([mo.hstack([preimage_b1, preimage_b2, preimage_op], justify="start"), graphic(_fig), _summary])
+    mo.vstack([mo.hstack([preimage_b1, preimage_b2, preimage_op], justify="start", wrap=True), graphic(_fig), _summary])
     return
 
 
@@ -693,7 +705,10 @@ def _(mo):
         attrs: {class: proof}
     1. Induction on $n$. For $n = 0$ both sides are $\sum_{k=1}^m a_k$. For the step, $\sum_{k=1}^{m+n+1} a_k = \sum_{k=1}^m a_k + \sum_{k=1}^n a_{m+k} + a_{m+n+1} = \sum_{k=1}^m a_k + \sum_{k=1}^{n+1} a_{m+k}$.
     2. Induction on $n$; the case $n = 0$ is trivial. Let $\sigma$ be a bijection of $\{1, \ldots, n + 1\}$ and $j := \sigma^{-1}(n + 1)$. Splitting the sum before and after position $j$ (part 1) and moving the term $a_{\sigma(j)} = a_{n+1}$ to the end (commutativity),
-    $$\sum_{k=1}^{n+1} a_{\sigma(k)} = \sum_{k=1}^n a_{\tau(k)} + a_{n+1}, \qquad \tau(k) := \begin{cases} \sigma(k), & k < j, \\ \sigma(k + 1), & j \le k \le n. \end{cases}$$
+    $$\begin{aligned}
+    \sum_{k=1}^{n+1} a_{\sigma(k)} &= \sum_{k=1}^n a_{\tau(k)} + a_{n+1},\\
+    \tau(k) &:= \begin{cases} \sigma(k), & k < j, \\ \sigma(k + 1), & j \le k \le n. \end{cases}
+    \end{aligned}$$
     The function $\tau$ is a bijection from $\{1, \ldots, n\}$ onto $\{1, \ldots, n + 1\} \setminus \{n + 1\} = \{1, \ldots, n\}$, so by the induction hypothesis the right side equals $\sum_{k=1}^n a_k + a_{n+1} = \sum_{k=1}^{n+1} a_k$. $\blacksquare$
     ///
 

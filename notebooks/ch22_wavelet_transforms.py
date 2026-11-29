@@ -37,12 +37,27 @@ def imports():
     from functools import lru_cache
     from math import comb
     from urllib.request import urlopen
+    from matplotlib.colors import is_color_like, to_hex, to_rgba
 
-    return Path, StringIO, comb, combinations, dedent, lru_cache, mo, np, plt, urlopen
+    return (
+        Path,
+        StringIO,
+        comb,
+        combinations,
+        dedent,
+        is_color_like,
+        lru_cache,
+        mo,
+        np,
+        plt,
+        to_hex,
+        to_rgba,
+        urlopen,
+    )
 
 
 @app.cell
-def display_settings(Path, dedent, mo, plt):
+def display_settings(Path, dedent, is_color_like, mo, np, plt, to_hex, to_rgba):
     # jb: include=false
     plt.style.use("default")
     IMAGES_DIR = Path(__file__).parent.parent / "notebooks" / "public"
@@ -55,7 +70,38 @@ def display_settings(Path, dedent, mo, plt):
             </div>
             '''))
 
-    return IMAGES_DIR, graphic
+    # A figure whose colormap carries the data is drawn twice instead, once
+    # per theme (STYLEGUIDE.md, "Figures in Dark Mode").
+    def css_dark(color):
+        """Return the color that the dark-mode filter on `.graphic` turns `color` into."""
+        _hue_180 = np.array([[-0.574, 1.430, 0.144], [0.426, 0.430, 0.144], [0.426, 1.430, -0.856]])
+        _rgba = to_rgba(color)
+        return to_hex((*np.clip(_hue_180 @ (1 - np.array(_rgba[:3])), 0, 1), _rgba[3]), keep_alpha=True)
+
+    _cycle = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+    DARK_STYLE = {_k: css_dark(_v) for _k, _v in plt.rcParams.items()
+                  if _k.endswith("color") and is_color_like(_v) and to_rgba(_v)[3] > 0}
+    DARK_STYLE["axes.prop_cycle"] = plt.cycler(color=[css_dark(_c) for _c in _cycle])
+
+    def themed_graphic(draw):
+        """Show the figure `draw()` returns, drawn once per theme; the page's CSS shows one."""
+        _parts = []
+        for _theme, _style in [("light", {}), ("dark", DARK_STYLE)]:
+            with plt.style.context(_style):
+                _fig = draw()
+                _parts.append(f'<div class="{_theme}-only">{mo.as_html(_fig).text}</div>')
+            plt.close(_fig)
+        return mo.Html("".join(_parts))
+
+    def save_themed(draw, name):
+        """Save the figure `draw()` returns as public/<name>.svg and, drawn in DARK_STYLE, as public/<name>_dark.svg."""
+        for _suffix, _style in [("", {}), ("_dark", DARK_STYLE)]:
+            with plt.style.context(_style):
+                _fig = draw()
+                _fig.savefig(IMAGES_DIR / f"{name}{_suffix}.svg", dpi=150, bbox_inches="tight")
+            plt.close(_fig)
+
+    return IMAGES_DIR, graphic, save_themed, themed_graphic
 
 
 @app.cell
@@ -68,7 +114,8 @@ def plot_helpers(np):
     def shade_dark(ax, n_days):
         """Shade the dark phase (the first 12 h) of every day; the x-axis is in days."""
         for _d in range(int(np.ceil(n_days))):
-            ax.axvspan(_d, _d + 0.5, color="0.88", lw=0, zorder=0)
+            # Translucent mid-gray: 0.88 on a white figure and 0.12 on a black one.
+            ax.axvspan(_d, _d + 0.5, color="0.5", alpha=0.24, lw=0, zorder=0)
 
     def finish(ax):
         ax.grid(visible=True, alpha=0.9, linewidth=0.4)
@@ -131,7 +178,8 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    DATA_URL = "https://raw.githubusercontent.com/babetCode/signal-filters-myst/main/static/smarr/"
+    DATA_URL = ("https://raw.githubusercontent.com/"
+                "babetCode/signal-filters-myst/main/static/smarr/")
     FILES = {
         ("female", "CBT"): "micedata-FemTemp.csv",
         ("female", "LA"): "micedata-FemAct.csv",
@@ -143,17 +191,22 @@ def _(mo):
 
 
     def read_data_file(name):
-        "\"\"Return the text of a data file: the repository's copy, or else (in the browser) GitHub's."\"\"
+        "\"\"Return the text of a data file.
+
+        Reads the repository's copy, or else (in the browser) GitHub's.
+        "\"\"
         try:
-            return (Path(__file__).parent.parent / "static" / "smarr" / name).read_text()
+            path = Path(__file__).parent.parent / "static" / "smarr" / name
+            return path.read_text()
         except (TypeError, OSError):
             with urlopen(DATA_URL + name) as response:
                 return response.read().decode()
 
 
     def load_records(name):
-        "\"\"Return the records in a data file, one row per animal and one column per minute."\"\"
-        table = np.loadtxt(StringIO(read_data_file(name)), delimiter=",", skiprows=1)
+        "\"\"Return a file's records: one row per animal, one column per minute."\"\"
+        text = read_data_file(name)
+        table = np.loadtxt(StringIO(text), delimiter=",", skiprows=1)
         return table[:, 1:].T                   # drop the time column
 
 
@@ -166,7 +219,8 @@ def _(mo):
 @app.cell
 def data(Path, StringIO, np, urlopen):
     # jb: include=false
-    DATA_URL = "https://raw.githubusercontent.com/babetCode/signal-filters-myst/main/static/smarr/"
+    DATA_URL = ("https://raw.githubusercontent.com/"
+                "babetCode/signal-filters-myst/main/static/smarr/")
     FILES = {
         ("female", "CBT"): "micedata-FemTemp.csv",
         ("female", "LA"): "micedata-FemAct.csv",
@@ -178,17 +232,22 @@ def data(Path, StringIO, np, urlopen):
 
 
     def read_data_file(name):
-        """Return the text of a data file: the repository's copy, or else (in the browser) GitHub's."""
+        """Return the text of a data file.
+
+        Reads the repository's copy, or else (in the browser) GitHub's.
+        """
         try:
-            return (Path(__file__).parent.parent / "static" / "smarr" / name).read_text()
+            path = Path(__file__).parent.parent / "static" / "smarr" / name
+            return path.read_text()
         except (TypeError, OSError):
             with urlopen(DATA_URL + name) as response:
                 return response.read().decode()
 
 
     def load_records(name):
-        """Return the records in a data file, one row per animal and one column per minute."""
-        table = np.loadtxt(StringIO(read_data_file(name)), delimiter=",", skiprows=1)
+        """Return a file's records: one row per animal, one column per minute."""
+        text = read_data_file(name)
+        table = np.loadtxt(StringIO(text), delimiter=",", skiprows=1)
         return table[:, 1:].T                   # drop the time column
 
 
@@ -346,17 +405,18 @@ def _(mo):
     ```python
     @lru_cache
     def labelings(n, n_b):
-        "\"\"Return every choice of n_b of the indices 0, ..., n - 1, one choice per row."\"\"
+        "\"\"Return every choice of n_b of the indices 0, ..., n - 1, one per row."\"\"
         return np.array(list(combinations(range(n), n_b)))
 
 
     def rank_sum_p(a, b):
-        "\"\"Return the exact p-value of the rank-sum test for the values a and b of two groups."\"\"
+        "\"\"Return the exact p-value of the rank-sum test for groups a and b."\"\"
         values = np.concatenate([a, b])
         n, n_b = len(values), len(b)
         below = (values[None, :] < values[:, None]).sum(axis=1)
         tied = (values[None, :] == values[:, None]).sum(axis=1)
-        ranks = 1 + below + (tied - 1) / 2      # tied values share the mean of their ranks
+        # tied values share the mean of their ranks
+        ranks = 1 + below + (tied - 1) / 2
         c = n_b * (n + 1) / 2                   # the mean of R over all labelings
         R_all = ranks[labelings(n, n_b)].sum(axis=1)
         R = ranks[n - n_b:].sum()               # the rank sum of group b
@@ -377,17 +437,18 @@ def rank_tests(combinations, comb, lru_cache, np):
     # jb: include=false
     @lru_cache
     def labelings(n, n_b):
-        """Return every choice of n_b of the indices 0, ..., n - 1, one choice per row."""
+        """Return every choice of n_b of the indices 0, ..., n - 1, one per row."""
         return np.array(list(combinations(range(n), n_b)))
 
 
     def rank_sum_p(a, b):
-        """Return the exact p-value of the rank-sum test for the values a and b of two groups."""
+        """Return the exact p-value of the rank-sum test for groups a and b."""
         values = np.concatenate([a, b])
         n, n_b = len(values), len(b)
         below = (values[None, :] < values[:, None]).sum(axis=1)
         tied = (values[None, :] == values[:, None]).sum(axis=1)
-        ranks = 1 + below + (tied - 1) / 2      # tied values share the mean of their ranks
+        # tied values share the mean of their ranks
+        ranks = 1 + below + (tied - 1) / 2
         c = n_b * (n + 1) / 2                   # the mean of R over all labelings
         R_all = ranks[labelings(n, n_b)].sum(axis=1)
         R = ranks[n - n_b:].sum()               # the rank sum of group b
@@ -708,7 +769,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $l(k, j) := (k - j) \bmod N$. Since $k - j - l(k, j)$ is a multiple of $N$, part 3 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential) gives $e^{-2\pi i m(k-j)/N} = e^{-2\pi i m\,l(k, j)/N}$, and part 2 gives $e^{-2\pi i mk/N} = e^{-2\pi i mj/N}e^{-2\pi i m\,l(k, j)/N}$. So
-    $$\sum_k (h \circledast z)_k e^{-2\pi i mk/N} = \sum_j h_j e^{-2\pi i mj/N}\sum_k z_{l(k, j)}e^{-2\pi i m\,l(k, j)/N} = H_m Z_m,$$
+    $$\begin{aligned}
+    \sum_k (h \circledast z)_k e^{-2\pi i mk/N} &= \sum_j h_j e^{-2\pi i mj/N}\sum_k z_{l(k, j)}e^{-2\pi i m\,l(k, j)/N}\\
+    &= H_m Z_m,
+    \end{aligned}$$
     because for each fixed $j$, $l(k, j)$ runs through $0, \ldots, N-1$ exactly once as $k$ does. $\blacksquare$
     ///
 
@@ -750,7 +814,10 @@ def _(mo):
     <u>**Morse wavelet**</u>
 
     For parameters $\beta > 0$ and $\gamma > 0$, the generalized Morse wavelet is the function $\Psi_{\beta,\gamma} : \mathbb R \to [0, \infty)$ with
-    $$\Psi_{\beta,\gamma}(\omega) := \begin{cases} a_{\beta,\gamma}\,\omega^\beta e^{-\omega^\gamma} & \text{for } \omega > 0, \\ 0 & \text{for } \omega \le 0,\end{cases} \qquad a_{\beta,\gamma} := 2\Big(\frac{e\gamma}{\beta}\Big)^{\beta/\gamma}.$$
+    $$\begin{aligned}
+    \Psi_{\beta,\gamma}(\omega) &:= \begin{cases} a_{\beta,\gamma}\,\omega^\beta e^{-\omega^\gamma} & \text{for } \omega > 0, \\ 0 & \text{for } \omega \le 0,\end{cases}\\
+    a_{\beta,\gamma} &:= 2\Big(\frac{e\gamma}{\beta}\Big)^{\beta/\gamma}.
+    \end{aligned}$$
     ///
 
     The parameters $\beta$ and $\gamma$ are unrelated to the alpha–beta filter's gain $\beta$; in this chapter they always mean the Morse parameters, and we write $\Psi$ for $\Psi_{\beta,\gamma}$. The function $\Psi$ describes the wavelet in the frequency domain; the wavelet in time is the kernel it produces, which the interactive below draws. Because $\Psi$ vanishes for $\omega \le 0$, the wavelet is called *analytic*. The constant $a_{\beta,\gamma}$ fixes the peak value at $2$, a choice called *bandpass normalization* [@lilly2009], which the [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery) below explains.
@@ -842,7 +909,7 @@ def _(
         rf"The envelope stays above $e^{{-2}}$ of its peak within ${_halfwidth_h:.2f}$ h $= {_halfwidth_h / _P_h:.2f}P$ of the center; "
         rf"the gain is at least $\frac12$ for periods from ${_half.min():.3g}$ h to ${_half.max():.3g}$ h."
     )
-    _out = mo.vstack([mo.hstack([shape_beta, shape_gamma, shape_period], justify="start"), graphic(_fig), _txt])
+    _out = mo.vstack([mo.hstack([shape_beta, shape_gamma, shape_period], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
     return
@@ -865,8 +932,8 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Wavelet transform**</u>
 
-    Let $z_0, \ldots, z_{N-1}$ be a real record with DFT $Z$, let $\Psi$ be a Morse wavelet with peak $\omega_p$, and let $P > 0$ be a period in samples. The *wavelet coefficients* of $z$ at period $P$ are
-    $$W_P[k] := \frac1N\sum_{0 < m < N/2}\Psi\Big(\omega_p\frac{Pm}{N}\Big)Z_m\,e^{2\pi i mk/N}, \qquad k = 0, \ldots, N-1.$$
+    Let $z_0, \ldots, z_{N-1}$ be a real record with DFT $Z$, let $\Psi$ be a Morse wavelet with peak $\omega_p$, and let $P > 0$ be a period in samples. The *wavelet coefficients* of $z$ at period $P$ are, for $k = 0, \ldots, N-1$,
+    $$W_P[k] := \frac1N\sum_{0 < m < N/2}\Psi\Big(\omega_p\frac{Pm}{N}\Big)Z_m\,e^{2\pi i mk/N}.$$
     The wavelet transform of $z$ on a set of periods is the family of sequences $W_P$, one for each period $P$ in the set.
     ///
 
@@ -875,14 +942,21 @@ def _(mo):
     /// admonition | 📐 **Theorem (Wavelet Coefficients Are Band-Pass Filter Outputs)**
         attrs: {class: theorem, id: ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs}
     For every real record $z$ and every period $P > 0$, $\operatorname{Re} W_P = g \circledast z$ for a real kernel $g$ whose frequency response is real and symmetric, with
-    $$G_m = G_{N-m} = \tfrac12\Psi\Big(\omega_p\frac{P}{P_m}\Big) \text{ for } 0 < m < N/2, \qquad G_0 = 0, \qquad G_{N/2} = 0 \text{ (if } N \text{ is even)}.$$
+    $$\begin{aligned}
+    G_m = G_{N-m} &= \tfrac12\Psi\Big(\omega_p\frac{P}{P_m}\Big) \text{ for } 0 < m < N/2,\\
+    G_0 &= 0, \qquad G_{N/2} = 0 \text{ (if } N \text{ is even)}.
+    \end{aligned}$$
     The gain $G_m$ is at most $1$; it equals $1$ exactly when the period $P_m = N/m$ equals $P$; and it decreases strictly as $P_m$ moves away from $P$ in either direction.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $\Psi_m := \Psi(\omega_p Pm/N)$, which is real. By part 1 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential), the [Real Records lemma](#ch22-lem-real-records), and $e^{-2\pi i mk/N} = e^{2\pi i(N-m)k/N}$,
-    $$\overline{W_P[k]} = \frac1N\sum_{0<m<N/2}\Psi_m\overline{Z_m}\,e^{-2\pi i mk/N} = \frac1N\sum_{0 < m < N/2}\Psi_m Z_{N-m}\,e^{2\pi i(N-m)k/N} = \frac1N\sum_{N/2 < m' < N}\Psi_{N-m'}Z_{m'}e^{2\pi i m'k/N},$$
+    $$\begin{aligned}
+    \overline{W_P[k]} &= \frac1N\sum_{0<m<N/2}\Psi_m\overline{Z_m}\,e^{-2\pi i mk/N}\\
+    &= \frac1N\sum_{0 < m < N/2}\Psi_m Z_{N-m}\,e^{2\pi i(N-m)k/N}\\
+    &= \frac1N\sum_{N/2 < m' < N}\Psi_{N-m'}Z_{m'}e^{2\pi i m'k/N},
+    \end{aligned}$$
     with $m' := N - m$. Adding $W_P[k]$ and dividing by $2$ gives $\operatorname{Re} W_P[k] = \frac1N\sum_{m=0}^{N-1}G_m Z_m e^{2\pi i mk/N}$ with $G$ as stated. Let $g$ be the inverse DFT of $G$; by [DFT Inversion](#ch22-thm-dft-inversion) its DFT is $G$. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the DFT of $g \circledast z$ is $G_mZ_m$, so by DFT Inversion $g \circledast z = \operatorname{Re} W_P$. $G$ is real and symmetric, so $g$ is real by the [Real Records lemma](#ch22-lem-real-records). The statements about the gain follow from the [Peak lemma](#ch22-lem-peak-of-the-morse-wavelet): $\Psi \le 2$ with equality only at $\omega_p$, that is, only when $P/P_m = 1$. As $P_m$ grows beyond $P$, the argument $\omega_p P/P_m$ decreases from $\omega_p$, where $\Psi$ is increasing; as $P_m$ shrinks below $P$, the argument grows beyond $\omega_p$, where $\Psi$ is decreasing. $\blacksquare$
     ///
 
@@ -891,7 +965,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Amplitude Recovery)**
         attrs: {class: theorem, id: ch22-thm-amplitude-recovery}
     Let $z_k = c + A\cos(2\pi mk/N + \varphi)$ with a constant $c$, an amplitude $A > 0$, and an integer $m$ with $0 < m < N/2$. Then for every $P > 0$ and every $k$,
-    $$W_P[k] = \frac A2\Psi\Big(\omega_p\frac{Pm}{N}\Big)e^{i(2\pi mk/N + \varphi)}, \qquad\text{so}\qquad |W_P[k]| = \frac A2\Psi\Big(\omega_p\frac{P}{P_m}\Big).$$
+    $$\begin{aligned}
+    W_P[k] &= \frac A2\Psi\Big(\omega_p\frac{Pm}{N}\Big)e^{i(2\pi mk/N + \varphi)}, \qquad\text{so}\\
+    |W_P[k]| &= \frac A2\Psi\Big(\omega_p\frac{P}{P_m}\Big).
+    \end{aligned}$$
     In particular, at the matching period $P = P_m = N/m$, $|W_P[k]| = A$ and $\operatorname{Re} W_P[k] = A\cos(2\pi mk/N + \varphi)$ for every $k$.
     ///
 
@@ -915,27 +992,33 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    BETA, GAMMA = 5.0, 3.0                      # the Morse parameters of both papers
-    VOICES = 16                                 # grid periods per doubling of the period
-    PERIODS_H = 2.0 ** (np.arange(85) / VOICES) # the grid P_j = 2^(j/16) h, from 1 h to 38 h
+    BETA, GAMMA = 5.0, 3.0  # the Morse parameters of both papers
+    VOICES = 16  # grid periods per doubling of the period
+    # the grid P_j = 2^(j/16) h, from 1 h to 38 h
+    PERIODS_H = 2.0 ** (np.arange(85) / VOICES)
 
 
     def morse_response(omega, beta=BETA, gamma=GAMMA):
-        "\"\"Return Psi(omega), the generalized Morse wavelet in the frequency domain."\"\"
+        "\"\"Return the frequency-domain generalized Morse wavelet Psi(omega)."\"\"
         a = 2 * (np.e * gamma / beta) ** (beta / gamma)
         w = np.maximum(omega, 0.0)
         return np.where(omega > 0, a * w**beta * np.exp(-(w**gamma)), 0.0)
 
 
     def wavelet_transform(z, periods, beta=BETA, gamma=GAMMA):
-        "\"\"Return W[..., j, k], the coefficients W_P[k] of the records z at P = periods[j] samples."\"\"
+        "\"\"Return W[..., j, k], the coefficients W_P[k] of the records z.
+
+        Here P = periods[j], in samples.
+        "\"\"
         N = z.shape[-1]
         m = np.arange(N)
         inside = (m > 0) & (2 * m < N)          # the components 0 < m < N/2
         omega_p = (beta / gamma) ** (1 / gamma)
         Z = np.fft.fft(z, axis=-1)
-        W = [np.fft.ifft(np.where(inside, morse_response(omega_p * P * m / N, beta, gamma), 0.0) * Z)
-             for P in periods]
+        W = []
+        for P in periods:
+            Psi = morse_response(omega_p * P * m / N, beta, gamma)
+            W.append(np.fft.ifft(np.where(inside, Psi, 0.0) * Z))
         return np.stack(W, axis=-2)
     ```
     """)
@@ -945,27 +1028,33 @@ def _(mo):
 @app.cell
 def wavelets(np):
     # jb: include=false
-    BETA, GAMMA = 5.0, 3.0                      # the Morse parameters of both papers
-    VOICES = 16                                 # grid periods per doubling of the period
-    PERIODS_H = 2.0 ** (np.arange(85) / VOICES) # the grid P_j = 2^(j/16) h, from 1 h to 38 h
+    BETA, GAMMA = 5.0, 3.0  # the Morse parameters of both papers
+    VOICES = 16  # grid periods per doubling of the period
+    # the grid P_j = 2^(j/16) h, from 1 h to 38 h
+    PERIODS_H = 2.0 ** (np.arange(85) / VOICES)
 
 
     def morse_response(omega, beta=BETA, gamma=GAMMA):
-        """Return Psi(omega), the generalized Morse wavelet in the frequency domain."""
+        """Return the frequency-domain generalized Morse wavelet Psi(omega)."""
         a = 2 * (np.e * gamma / beta) ** (beta / gamma)
         w = np.maximum(omega, 0.0)
         return np.where(omega > 0, a * w**beta * np.exp(-(w**gamma)), 0.0)
 
 
     def wavelet_transform(z, periods, beta=BETA, gamma=GAMMA):
-        """Return W[..., j, k], the coefficients W_P[k] of the records z at P = periods[j] samples."""
+        """Return W[..., j, k], the coefficients W_P[k] of the records z.
+
+        Here P = periods[j], in samples.
+        """
         N = z.shape[-1]
         m = np.arange(N)
         inside = (m > 0) & (2 * m < N)          # the components 0 < m < N/2
         omega_p = (beta / gamma) ** (1 / gamma)
         Z = np.fft.fft(z, axis=-1)
-        W = [np.fft.ifft(np.where(inside, morse_response(omega_p * P * m / N, beta, gamma), 0.0) * Z)
-             for P in periods]
+        W = []
+        for P in periods:
+            Psi = morse_response(omega_p * P * m / N, beta, gamma)
+            W.append(np.fft.ifft(np.where(inside, Psi, 0.0) * Z))
         return np.stack(W, axis=-2)
 
     return BETA, GAMMA, PERIODS_H, VOICES, morse_response, wavelet_transform
@@ -1002,14 +1091,16 @@ def _(mo):
 @app.cell
 def _(mo, np, wavelet_transform):
     # jb: editor=true server-output=false
-    # Check the Amplitude Recovery theorem on a sinusoid with a whole number of cycles.
+    # Check the Amplitude Recovery theorem on a sinusoid with a whole number
+    # of cycles.
     N = 8 * 1440                            # eight days of minutes
     A, period_h, phase = 0.5, 2.0, 1.0      # amplitude, period (h), phase (rad)
     m = round(N / (60 * period_h))          # the nearest DFT component
     k = np.arange(N)
     z = 37.0 + A * np.cos(2 * np.pi * m * k / N + phase)
     W = wavelet_transform(z, [N / m])[0]    # the matching period P = N/m
-    mo.md(f"min |W| = {np.abs(W).min():.6f}, max |W| = {np.abs(W).max():.6f}, A = {A}")
+    mo.md(f"min |W| = {np.abs(W).min():.6f}, "
+          f"max |W| = {np.abs(W).max():.6f}, A = {A}")
     return
 
 
@@ -1059,7 +1150,8 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    <img src="public/ch22_test_scalograms.svg" class="graphic" alt="Two scalograms over eight days, period on a logarithmic axis from 1 to 38 hours. Left, for the test record whose 2-hour rhythm is on in every dark phase: a band at 2 hours appears in each dark phase and vanishes in each light phase. Right, for the record whose 2-hour rhythm is on during days 1 to 4 only: the band at 2 hours is present for the first four days and absent afterwards. Both show a strong band at 24 hours, and white shading near both ends that widens with the period." />
+    <img src="public/ch22_test_scalograms.svg" class="light-only" alt="Two scalograms over eight days, period on a logarithmic axis from 1 to 38 hours. Left, for the test record whose 2-hour rhythm is on in every dark phase: a band at 2 hours appears in each dark phase and vanishes in each light phase. Right, for the record whose 2-hour rhythm is on during days 1 to 4 only: the band at 2 hours is present for the first four days and absent afterwards. Both show a strong band at 24 hours, and white shading near both ends that widens with the period." />
+    <img src="public/ch22_test_scalograms_dark.svg" class="dark-only" alt="Two scalograms over eight days, period on a logarithmic axis from 1 to 38 hours. Left, for the test record whose 2-hour rhythm is on in every dark phase: a band at 2 hours appears in each dark phase and vanishes in each light phase. Right, for the record whose 2-hour rhythm is on during days 1 to 4 only: the band at 2 hours is present for the first four days and absent afterwards. Both show a strong band at 24 hours, and white shading near both ends that widens with the period." />
     """)
     return
 
@@ -1085,26 +1177,30 @@ def scalogram_drawing(COI_DAYS, PERIODS_H, np):
 
 @app.cell
 def make_test_scalogram_fig(
-    IMAGES_DIR,
     PERIODS_H,
     draw_scalogram,
     np,
     plt,
+    save_themed,
     test_record,
     wavelet_transform,
 ):
     # jb: include=false
-    _fig, _axes = plt.subplots(1, 2, figsize=(9.5, 3.8), sharey=True)
-    for _ax, _case in zip(_axes, ["every dark phase", "days 1 to 4 only"]):
-        _A = np.abs(wavelet_transform(test_record(_case), 60 * PERIODS_H))
-        _im = draw_scalogram(_ax, _A, 8, vmax=0.4)
-        _ax.set_title(f"2 h rhythm on during: {_case}", style="italic", fontsize=10)
-        _ax.set_xlabel("time (days)")
-    _axes[1].set_ylabel("")
-    _cb = _fig.colorbar(_im, ax=_axes, shrink=0.9, pad=0.02)
-    _cb.set_label(r"$|W_P[k]|$ ($^\circ$C)")
-    _fig.savefig(IMAGES_DIR / "ch22_test_scalograms.svg", dpi=150, bbox_inches="tight")
-    plt.close(_fig)
+    _cases = ["every dark phase", "days 1 to 4 only"]
+    _scalograms = [np.abs(wavelet_transform(test_record(_case), 60 * PERIODS_H)) for _case in _cases]
+
+    def _draw():
+        _fig, _axes = plt.subplots(1, 2, figsize=(9.5, 3.8), sharey=True)
+        for _ax, _case, _A in zip(_axes, _cases, _scalograms):
+            _im = draw_scalogram(_ax, _A, 8, vmax=0.4)
+            _ax.set_title(f"2 h rhythm on during: {_case}", style="italic", fontsize=10)
+            _ax.set_xlabel("time (days)")
+        _axes[1].set_ylabel("")
+        _cb = _fig.colorbar(_im, ax=_axes, shrink=0.9, pad=0.02)
+        _cb.set_label(r"$|W_P[k]|$ ($^\circ$C)")
+        return _fig
+
+    save_themed(_draw, "ch22_test_scalograms")
     return
 
 
@@ -1136,13 +1232,13 @@ def _(
     animal_record,
     draw_scalogram,
     finish,
-    graphic,
     mo,
     np,
     plt,
     scal_animal,
     scal_signal,
     shade_dark,
+    themed_graphic,
     wavelet_transform,
 ):
     _z = animal_record(scal_animal.value, scal_signal.value)
@@ -1150,23 +1246,24 @@ def _(
     _A = np.abs(wavelet_transform(_z, 60 * PERIODS_H))
     _vmax = np.percentile(_A, 99)
 
-    _fig, (_a1, _a2) = plt.subplots(2, 1, figsize=(9, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[1, 2]))
-    shade_dark(_a1, 8)
-    _a1.plot(np.arange(_z.size) / MINUTES_PER_DAY, _z, color=SEX_COLOR[scal_animal.value.split()[0]], lw=0.4)
-    _a1.set_ylabel(f"{scal_signal.value} ({_unit})")
-    _a1.set_title(scal_animal.value, style="italic")
-    finish(_a1)
-    _im = draw_scalogram(_a2, _A, 8, vmax=_vmax)
-    for _P in (1, 3, 23, 25):
-        _a2.axhline(np.log2(_P), color="white", lw=0.8, ls="--")
-    _a2.set_xlabel("time (days)")
-    _a2.set_xlim(0, 8)
-    _cb = _fig.colorbar(_im, ax=[_a1, _a2], shrink=0.6, pad=0.02, anchor=(0, 0))
-    _cb.set_label(rf"$|W_P[k]|$ ({_unit})")
+    def _draw():
+        _fig, (_a1, _a2) = plt.subplots(2, 1, figsize=(9, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[1, 2]))
+        shade_dark(_a1, 8)
+        _a1.plot(np.arange(_z.size) / MINUTES_PER_DAY, _z, color=SEX_COLOR[scal_animal.value.split()[0]], lw=0.4)
+        _a1.set_ylabel(f"{scal_signal.value} ({_unit})")
+        _a1.set_title(scal_animal.value, style="italic")
+        finish(_a1)
+        _im = draw_scalogram(_a2, _A, 8, vmax=_vmax)
+        for _P in (1, 3, 23, 25):
+            _a2.axhline(np.log2(_P), color="white", lw=0.8, ls="--")
+        _a2.set_xlabel("time (days)")
+        _a2.set_xlim(0, 8)
+        _cb = _fig.colorbar(_im, ax=[_a1, _a2], shrink=0.6, pad=0.02, anchor=(0, 0))
+        _cb.set_label(rf"$|W_P[k]|$ ({_unit})")
+        return _fig
+
     _txt = mo.md(f"Color scale: 0 to {_vmax:.3g} {_unit} (the 99th percentile of this scalogram).")
-    _out = mo.vstack([mo.hstack([scal_animal, scal_signal], justify="start"), graphic(_fig), _txt])
-    plt.close(_fig)
-    _out
+    mo.vstack([mo.hstack([scal_animal, scal_signal], justify="start", wrap=True), themed_graphic(_draw), _txt])
     return
 
 
@@ -1198,7 +1295,11 @@ def _(mo):
     Let $\mathcal J$ be a set of indices of grid periods, and let $\Delta := (\ln 2)/V$. For every real record $z$, the sequence
     $$y_k := \frac{2\Delta}{C_\Psi}\sum_{j \in \mathcal J}\operatorname{Re} W_{P_j}[k]$$
     is the output of a circular convolution filter whose frequency response is real and symmetric, with
-    $$G^{\mathcal J}_m = G^{\mathcal J}_{N-m} = \frac{\Delta}{C_\Psi}\sum_{j \in \mathcal J}\Psi\Big(\omega_p\frac{P_j}{P_m}\Big) \text{ for } 0 < m < N/2, \qquad G^{\mathcal J}_0 = 0, \qquad G^{\mathcal J}_{N/2} = 0 \text{ (if } N \text{ is even)}.$$
+    $$\begin{aligned}
+    G^{\mathcal J}_m = G^{\mathcal J}_{N-m} &= \frac{\Delta}{C_\Psi}\sum_{j \in \mathcal J}\Psi\Big(\omega_p\frac{P_j}{P_m}\Big)\\
+    &\qquad \text{for } 0 < m < N/2,\\
+    G^{\mathcal J}_0 &= 0, \qquad G^{\mathcal J}_{N/2} = 0 \text{ (if } N \text{ is even)}.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1216,18 +1317,22 @@ def _(mo):
     mo.md("""
     ```python
     def in_band(band_h):
-        "\"\"Return the indices j of the grid periods P_j inside the band (in hours)."\"\"
+        "\"\"Return the indices j of the grid periods P_j inside band_h (hours)."\"\"
         return np.flatnonzero((PERIODS_H >= band_h[0]) & (PERIODS_H <= band_h[1]))
 
 
     def scale_integral(beta=BETA, gamma=GAMMA, du=1e-4):
         "\"\"Return C_Psi, the integral of Psi(e^u) over u, by a Riemann sum."\"\"
-        u = np.arange(-15.0, 5.0, du)          # Psi(e^u) is negligible outside this range
+        # Psi(e^u) is negligible outside this range
+        u = np.arange(-15.0, 5.0, du)
         return np.sum(morse_response(np.exp(u), beta, gamma)) * du
 
 
     def band_filter(z, band_h):
-        "\"\"Return y, the record z passed through the wavelet band filter for band_h (in hours)."\"\"
+        "\"\"Return y, the record z passed through the wavelet band filter.
+
+        The band band_h is in hours.
+        "\"\"
         W = wavelet_transform(z, 60 * PERIODS_H[in_band(band_h)])
         delta = np.log(2) / VOICES
         return 2 * delta / scale_integral() * W.real.sum(axis=-2)
@@ -1240,18 +1345,22 @@ def _(mo):
 def band_filters(BETA, GAMMA, PERIODS_H, VOICES, morse_response, np, wavelet_transform):
     # jb: include=false
     def in_band(band_h):
-        """Return the indices j of the grid periods P_j inside the band (in hours)."""
+        """Return the indices j of the grid periods P_j inside band_h (hours)."""
         return np.flatnonzero((PERIODS_H >= band_h[0]) & (PERIODS_H <= band_h[1]))
 
 
     def scale_integral(beta=BETA, gamma=GAMMA, du=1e-4):
         """Return C_Psi, the integral of Psi(e^u) over u, by a Riemann sum."""
-        u = np.arange(-15.0, 5.0, du)          # Psi(e^u) is negligible outside this range
+        # Psi(e^u) is negligible outside this range
+        u = np.arange(-15.0, 5.0, du)
         return np.sum(morse_response(np.exp(u), beta, gamma)) * du
 
 
     def band_filter(z, band_h):
-        """Return y, the record z passed through the wavelet band filter for band_h (in hours)."""
+        """Return y, the record z passed through the wavelet band filter.
+
+        The band band_h is in hours.
+        """
         W = wavelet_transform(z, 60 * PERIODS_H[in_band(band_h)])
         delta = np.log(2) / VOICES
         return 2 * delta / scale_integral() * W.real.sum(axis=-2)
@@ -1343,7 +1452,7 @@ def _(
         f"Largest gain: {_G.max():.2f}. The output's variance is {100 * _share:.1f}% of the record's."
         if _j.size else "The band contains no grid period."
     )
-    _out = mo.vstack([mo.hstack([filt_animal, filt_signal], justify="start"), filt_band, graphic(_fig), _txt])
+    _out = mo.vstack([mo.hstack([filt_animal, filt_signal], justify="start", wrap=True), filt_band, graphic(_fig), _txt])
     plt.close(_fig)
     _out
     return
@@ -1360,8 +1469,8 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Band amplitude**</u>
 
-    The band amplitude of a record for a band $[P_{\text{lo}}, P_{\text{hi}}]$ of periods is the sequence
-    $$A_{\text{band}}[k] := \max\big\{|W_{P_j}[k]| : P_{\text{lo}} \le P_j \le P_{\text{hi}}\big\}, \qquad k = 0, \ldots, N-1,$$
+    The band amplitude of a record for a band $[P_{\text{lo}}, P_{\text{hi}}]$ of periods is the sequence defined, for $k = 0, \ldots, N-1$, by
+    $$A_{\text{band}}[k] := \max\big\{|W_{P_j}[k]| : P_{\text{lo}} \le P_j \le P_{\text{hi}}\big\},$$
     the largest scalogram value at time $k$ among the grid periods in the band.
     ///
 
@@ -1376,24 +1485,32 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    ULTRADIAN_H = (1.0, 3.0)                    # the bands of both papers, in hours
+    # the bands of both papers, in hours
+    ULTRADIAN_H = (1.0, 3.0)
     CIRCADIAN_H = (23.0, 25.0)
 
 
     def summarize(z):
-        "\"\"Return the mean scalogram, the time-averaged scalograms, and the band amplitudes of records z."\"\"
+        "\"\"Return summaries of the records z.
+
+        These are the mean scalogram, the time-averaged scalograms, and the
+        band amplitudes.
+        "\"\"
         n_animals, N = z.shape
         mean_scalogram = np.zeros((len(PERIODS_H), N))
         time_averaged = np.zeros((n_animals, len(PERIODS_H)))
-        bands = {"ultradian": np.zeros((n_animals, N)), "circadian": np.zeros((n_animals, N))}
+        bands = {"ultradian": np.zeros((n_animals, N)),
+                 "circadian": np.zeros((n_animals, N))}
+        band_limits = {"ultradian": ULTRADIAN_H, "circadian": CIRCADIAN_H}
         for j, P_h in enumerate(PERIODS_H):
             amplitude = np.abs(wavelet_transform(z, [60 * P_h])[:, 0, :])
             mean_scalogram[j] = amplitude.mean(axis=0)
             time_averaged[:, j] = amplitude.mean(axis=1)
-            for name, (lo, hi) in (("ultradian", ULTRADIAN_H), ("circadian", CIRCADIAN_H)):
+            for name, (lo, hi) in band_limits.items():
                 if lo <= P_h <= hi:
                     bands[name] = np.maximum(bands[name], amplitude)
-        return dict(mean_scalogram=mean_scalogram, time_averaged=time_averaged, **bands)
+        return dict(mean_scalogram=mean_scalogram, time_averaged=time_averaged,
+                    **bands)
 
 
     summaries = {key: summarize(z) for key, z in records.items()}
@@ -1405,24 +1522,32 @@ def _(mo):
 @app.cell
 def wavelet_summaries(PERIODS_H, np, records, wavelet_transform):
     # jb: include=false
-    ULTRADIAN_H = (1.0, 3.0)                    # the bands of both papers, in hours
+    # the bands of both papers, in hours
+    ULTRADIAN_H = (1.0, 3.0)
     CIRCADIAN_H = (23.0, 25.0)
 
 
     def summarize(z):
-        """Return the mean scalogram, the time-averaged scalograms, and the band amplitudes of records z."""
+        """Return summaries of the records z.
+
+        These are the mean scalogram, the time-averaged scalograms, and the
+        band amplitudes.
+        """
         n_animals, N = z.shape
         mean_scalogram = np.zeros((len(PERIODS_H), N))
         time_averaged = np.zeros((n_animals, len(PERIODS_H)))
-        bands = {"ultradian": np.zeros((n_animals, N)), "circadian": np.zeros((n_animals, N))}
+        bands = {"ultradian": np.zeros((n_animals, N)),
+                 "circadian": np.zeros((n_animals, N))}
+        band_limits = {"ultradian": ULTRADIAN_H, "circadian": CIRCADIAN_H}
         for j, P_h in enumerate(PERIODS_H):
             amplitude = np.abs(wavelet_transform(z, [60 * P_h])[:, 0, :])
             mean_scalogram[j] = amplitude.mean(axis=0)
             time_averaged[:, j] = amplitude.mean(axis=1)
-            for name, (lo, hi) in (("ultradian", ULTRADIAN_H), ("circadian", CIRCADIAN_H)):
+            for name, (lo, hi) in band_limits.items():
                 if lo <= P_h <= hi:
                     bands[name] = np.maximum(bands[name], amplitude)
-        return dict(mean_scalogram=mean_scalogram, time_averaged=time_averaged, **bands)
+        return dict(mean_scalogram=mean_scalogram, time_averaged=time_averaged,
+                    **bands)
 
 
     summaries = {key: summarize(z) for key, z in records.items()}
@@ -1443,29 +1568,32 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    <img src="public/ch22_mean_scalograms.svg" class="graphic" alt="Four scalograms over eight days, period from 1 to 38 hours on a logarithmic axis: female and male core body temperature in the top row, female and male locomotor activity in the bottom row. Each has a bright band at 24 hours. A fainter band between 1 and 3 hours appears in every day, brighter for the males than for the females; in the female temperature panel it fades on days 1 and 5. The cone of influence is shaded white at both ends." />
+    <img src="public/ch22_mean_scalograms.svg" class="light-only" alt="Four scalograms over eight days, period from 1 to 38 hours on a logarithmic axis: female and male core body temperature in the top row, female and male locomotor activity in the bottom row. Each has a bright band at 24 hours. A fainter band between 1 and 3 hours appears in every day, brighter for the males than for the females; in the female temperature panel it fades on days 1 and 5. The cone of influence is shaded white at both ends." />
+    <img src="public/ch22_mean_scalograms_dark.svg" class="dark-only" alt="Four scalograms over eight days, period from 1 to 38 hours on a logarithmic axis: female and male core body temperature in the top row, female and male locomotor activity in the bottom row. Each has a bright band at 24 hours. A fainter band between 1 and 3 hours appears in every day, brighter for the males than for the females; in the female temperature panel it fades on days 1 and 5. The cone of influence is shaded white at both ends." />
     """)
     return
 
 
 @app.cell
-def make_mean_scalogram_fig(IMAGES_DIR, UNIT, draw_scalogram, np, plt, summaries):
+def make_mean_scalogram_fig(UNIT, draw_scalogram, np, plt, save_themed, summaries):
     # jb: include=false
-    _fig, _axes = plt.subplots(2, 2, figsize=(10, 6.6), sharex=True, sharey=True)
-    for _row, _signal in enumerate(["CBT", "LA"]):
-        _vmax = max(np.percentile(summaries[_s, _signal]["mean_scalogram"], 99) for _s in ("female", "male"))
-        for _col, _sex in enumerate(["female", "male"]):
-            _ax = _axes[_row, _col]
-            _im = draw_scalogram(_ax, summaries[_sex, _signal]["mean_scalogram"], 8, vmax=_vmax)
-            _ax.set_title(f"{_sex}s, {_signal}", style="italic", fontsize=10)
-            if _col == 1:
-                _ax.set_ylabel("")
-        _cb = _fig.colorbar(_im, ax=list(_axes[_row]), shrink=0.9, pad=0.02)
-        _cb.set_label(rf"mean $|W_P[k]|$ ({UNIT[_signal]})")
-    for _ax in _axes[1]:
-        _ax.set_xlabel("time (days)")
-    _fig.savefig(IMAGES_DIR / "ch22_mean_scalograms.svg", dpi=150, bbox_inches="tight")
-    plt.close(_fig)
+    def _draw():
+        _fig, _axes = plt.subplots(2, 2, figsize=(10, 6.6), sharex=True, sharey=True)
+        for _row, _signal in enumerate(["CBT", "LA"]):
+            _vmax = max(np.percentile(summaries[_s, _signal]["mean_scalogram"], 99) for _s in ("female", "male"))
+            for _col, _sex in enumerate(["female", "male"]):
+                _ax = _axes[_row, _col]
+                _im = draw_scalogram(_ax, summaries[_sex, _signal]["mean_scalogram"], 8, vmax=_vmax)
+                _ax.set_title(f"{_sex}s, {_signal}", style="italic", fontsize=10)
+                if _col == 1:
+                    _ax.set_ylabel("")
+            _cb = _fig.colorbar(_im, ax=list(_axes[_row]), shrink=0.9, pad=0.02)
+            _cb.set_label(rf"mean $|W_P[k]|$ ({UNIT[_signal]})")
+        for _ax in _axes[1]:
+            _ax.set_xlabel("time (days)")
+        return _fig
+
+    save_themed(_draw, "ch22_mean_scalograms")
     return
 
 
@@ -1716,7 +1844,11 @@ def _(mo):
     /// admonition | 📐 **Corollary (Structured Variance)**
         attrs: {class: corollary, id: ch22-cor-structured-variance}
     For every real record $z$ of length $N = DL$,
-    $$\operatorname{var}(z) = \operatorname{var}(q) + \operatorname{var}(z - q), \qquad \operatorname{var}(q) = \frac1{N^2}\sum_{\substack{0 < m < N\\ D \mid m}}|Z_m|^2, \qquad \operatorname{var}(z - q) = \frac1{N^2}\sum_{\substack{0 < m < N\\ D \nmid m}}|Z_m|^2.$$
+    $$\begin{aligned}
+    \operatorname{var}(z) &= \operatorname{var}(q) + \operatorname{var}(z - q),\\
+    \operatorname{var}(q) &= \frac1{N^2}\sum_{\substack{0 < m < N\\ D \mid m}}|Z_m|^2,\\
+    \operatorname{var}(z - q) &= \frac1{N^2}\sum_{\substack{0 < m < N\\ D \nmid m}}|Z_m|^2.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1856,7 +1988,10 @@ def _(mo):
     mo.md("""
     ```python
     def circadian_modulation(ultradian):
-        "\"\"Return each animal's median circadian band amplitude of its ultradian band amplitude."\"\"
+        "\"\"Return the median circadian band amplitude of each ultradian row.
+
+        Each row of ultradian is one animal's ultradian band amplitude.
+        "\"\"
         W = wavelet_transform(ultradian, 60 * PERIODS_H[in_band(CIRCADIAN_H)])
         return np.median(np.abs(W).max(axis=-2), axis=-1)
     ```
@@ -1868,7 +2003,10 @@ def _(mo):
 def second_order(CIRCADIAN_H, PERIODS_H, in_band, np, wavelet_transform):
     # jb: include=false
     def circadian_modulation(ultradian):
-        """Return each animal's median circadian band amplitude of its ultradian band amplitude."""
+        """Return the median circadian band amplitude of each ultradian row.
+
+        Each row of ultradian is one animal's ultradian band amplitude.
+        """
         W = wavelet_transform(ultradian, 60 * PERIODS_H[in_band(CIRCADIAN_H)])
         return np.median(np.abs(W).max(axis=-2), axis=-1)
 

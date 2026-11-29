@@ -8,7 +8,38 @@ Notes I've taken while reading through the chapter and finding places that poten
 
 ### Introduction
 
+//LINK - notebooks/introduction.py:1189
+This equation is too wide for the page and should be formatted using the align environment, like:
+
+$$\begin{align*}
+e_k &= \hat x_k^- + \alpha(x_k - \hat x_k^-) - x_k \\
+&= (1-\alpha)(\hat x_k^- - x_k) \\
+&= (1-\alpha)(\hat x_{k-1} + \Delta x - x_{k-1} - c) \\
+&= (1-\alpha)(e_{k-1} + d). \\
+\end{align*}$$
+
+//LINK - notebooks/introduction.py:1255
+The docstring and the delta_x_hat comment are both too wide for the page, and should be broken into multiple lines to prevent horizontal scrolling
+
 ### Chapter 1
+
+//LINK - notebooks/ch1_language_of_logic.py:229
+Too wide for the page, causes horizontal scrolling
+
+//LINK - notebooks/ch1_language_of_logic.py:240
+Too wide for the page
+
+//LINK - notebooks/ch1_language_of_logic.py:251
+Too wide for the page
+
+//LINK - notebooks/ch1_language_of_logic.py:494
+Generated markdown does not adapt to darkmode and becomes impossible to read
+
+//LINK - notebooks/ch1_language_of_logic.py:593
+Too wide for the page
+
+//LINK - notebooks/ch1_language_of_logic.py:612
+Too wide for the page
 
 ### Chapter 2
 

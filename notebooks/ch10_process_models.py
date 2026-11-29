@@ -199,7 +199,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $y_0 := \alpha x_0 + \beta x_0'$ and $y_k := a_k y_{k-1} + b_k(\alpha u_k + \beta u_k')$ be the states produced by the combined initial state and inputs. We show $y_k = \alpha x_k + \beta x_k'$ by induction on $k$. For $k = 0$ it holds by definition. If it holds for $k - 1$, then
-    $$y_k = a_k(\alpha x_{k-1} + \beta x_{k-1}') + b_k(\alpha u_k + \beta u_k') = \alpha(a_k x_{k-1} + b_k u_k) + \beta(a_k x_{k-1}' + b_k u_k') = \alpha x_k + \beta x_k'. \;\blacksquare$$
+    $$\begin{aligned}
+    y_k &= a_k(\alpha x_{k-1} + \beta x_{k-1}') + b_k(\alpha u_k + \beta u_k')\\
+    &= \alpha(a_k x_{k-1} + b_k u_k) + \beta(a_k x_{k-1}' + b_k u_k') = \alpha x_k + \beta x_k'. \;\blacksquare
+    \end{aligned}$$
     ///
 
     When the coefficients do not change with $k$ we can also write the solution down explicitly.
@@ -213,7 +216,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     For $k = 0$ the sum is empty and the formula reads $x_0 = x_0$. If the formula holds for $k - 1$, then
-    $$x_k = a\Big(a^{k-1}x_0 + \sum_{j=1}^{k-1} a^{k-1-j}(b u_j + w_j)\Big) + b u_k + w_k = a^k x_0 + \sum_{j=1}^{k} a^{k-j}(b u_j + w_j),$$
+    $$\begin{aligned}
+    x_k &= a\Big(a^{k-1}x_0 + \sum_{j=1}^{k-1} a^{k-1-j}(b u_j + w_j)\Big) + b u_k + w_k\\
+    &= a^k x_0 + \sum_{j=1}^{k} a^{k-j}(b u_j + w_j),
+    \end{aligned}$$
     since the last term is the $j = k$ term of the sum ($a^0 = 1$). $\blacksquare$
     ///
 
@@ -254,7 +260,10 @@ def _(mo):
     1. Subtracting the process model from the prediction,
     $$e_k^- = a\,\hat x_{k-1} + b\,u_k - (a\,x_{k-1} + b\,u_k + w_k) = a\,e_{k-1} - w_k.$$
     By linearity of expectation, $\mathbb E[e_k^-] = a\cdot 0 - 0 = 0$. By the rule for the variance of a sum ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)),
-    $$\operatorname{Var}(e_k^-) = a^2\operatorname{Var}(e_{k-1}) + \operatorname{Var}(w_k) - 2a\operatorname{Cov}(e_{k-1}, w_k) = a^2 P_{k-1} + Q,$$
+    $$\begin{aligned}
+    \operatorname{Var}(e_k^-) &= a^2\operatorname{Var}(e_{k-1}) + \operatorname{Var}(w_k) - 2a\operatorname{Cov}(e_{k-1}, w_k)\\
+    &= a^2 P_{k-1} + Q,
+    \end{aligned}$$
     because the covariance is $0$ by (A3).
 
     2. Write $\hat x_{k-1} = x_{k-1} + e_{k-1}$. The error of $\theta_1\hat x_{k-1} + \theta_2 u_k + \theta_3$ is
@@ -315,7 +324,8 @@ def _(mo):
     $$
     \begin{aligned}
     \text{predict:}\quad & \hat x_k^- = a\,\hat x_{k-1} + b\,u_k, & P_k^- &= a^2 P_{k-1} + Q,\\
-    \text{update:}\quad & K_k = \frac{P_k^-}{P_k^- + R}, & \hat x_k &= \hat x_k^- + K_k\,(z_k - \hat x_k^-), \qquad P_k = (1 - K_k)\,P_k^-.
+    \text{update:}\quad & K_k = \frac{P_k^-}{P_k^- + R}, & \hat x_k &= \hat x_k^- + K_k\,(z_k - \hat x_k^-),\\
+    & & P_k &= (1 - K_k)\,P_k^-.
     \end{aligned}
     $$
 
@@ -329,12 +339,12 @@ def _(mo):
     mo.md("""
     ```python
     def kalman_filter_1d(z, u, a, b, Q, R, x0, P0, c=0.0):
-        "\"\"Scalar Kalman filter for x_k = a x_{k-1} + b u_k + c + w_k, z_k = x_k + v_k.
+        "\"\"Scalar Kalman filter for x_k = a x_{k-1} + b u_k + c + w_k.
 
-        z holds z_1..z_N along its last axis (several runs may be stacked as rows);
-        u holds u_1..u_N (or a single number used every step).
-        Returns estimates x_hat_k, error variances P_k, innovations, and
-        innovation variances S_k, for k = 1..N.
+        The measurements are z_k = x_k + v_k. z holds z_1..z_N along its last
+        axis (several runs may be stacked as rows); u holds u_1..u_N (or a
+        single number used every step). Returns estimates x_hat_k, error
+        variances P_k, innovations, and innovation variances S_k, for k = 1..N.
         "\"\"
         z = np.asarray(z, dtype=float)
         u = np.broadcast_to(np.asarray(u, dtype=float), z.shape)
@@ -365,12 +375,12 @@ def _(mo):
 def _(np):
     # jb: include=false
     def kalman_filter_1d(z, u, a, b, Q, R, x0, P0, c=0.0):
-        """Scalar Kalman filter for x_k = a x_{k-1} + b u_k + c + w_k, z_k = x_k + v_k.
+        """Scalar Kalman filter for x_k = a x_{k-1} + b u_k + c + w_k.
 
-        z holds z_1..z_N along its last axis (several runs may be stacked as rows);
-        u holds u_1..u_N (or a single number used every step).
-        Returns estimates x_hat_k, error variances P_k, innovations, and
-        innovation variances S_k, for k = 1..N.
+        The measurements are z_k = x_k + v_k. z holds z_1..z_N along its last
+        axis (several runs may be stacked as rows); u holds u_1..u_N (or a
+        single number used every step). Returns estimates x_hat_k, error
+        variances P_k, innovations, and innovation variances S_k, for k = 1..N.
         """
         z = np.asarray(z, dtype=float)
         u = np.broadcast_to(np.asarray(u, dtype=float), z.shape)
@@ -427,8 +437,11 @@ def _(mo):
     mo.md("""
     ```python
     def energy_balance_coefficients(age, height_cm, activity, kcal_per_kg=7700.0):
-        "\"\"Coefficients of x_k = a x_{k-1} + b u_k + c for a man (Mifflin-St Jeor
-        BMR times an activity multiplier); x in kg, u in kcal/day, one-day steps."\"\"
+        "\"\"Coefficients of x_k = a x_{k-1} + b u_k + c for a man.
+
+        Uses the Mifflin-St Jeor BMR times an activity multiplier; x is in kg,
+        u in kcal/day, and one step is one day.
+        "\"\"
         gamma = 10 * activity                                # kcal/day per kg
         delta = activity * (6.25 * height_cm - 5 * age + 5)  # kcal/day
         a = 1 - gamma / kcal_per_kg
@@ -448,8 +461,11 @@ def _(mo):
 def _():
     # jb: include=false
     def energy_balance_coefficients(age, height_cm, activity, kcal_per_kg=7700.0):
-        """Coefficients of x_k = a x_{k-1} + b u_k + c for a man (Mifflin-St Jeor
-        BMR times an activity multiplier); x in kg, u in kcal/day, one-day steps."""
+        """Coefficients of x_k = a x_{k-1} + b u_k + c for a man.
+
+        Uses the Mifflin-St Jeor BMR times an activity multiplier; x is in kg,
+        u in kcal/day, and one step is one day.
+        """
         gamma = 10 * activity                                # kcal/day per kg
         delta = activity * (6.25 * height_cm - 5 * age + 5)  # kcal/day
         a = 1 - gamma / kcal_per_kg
@@ -691,7 +707,7 @@ def _(
         f"random-walk filter (best $Q$): **{rmse_rw:.3f} kg**; raw weigh-ins: 0.5 kg. "
         f"(Shaded: the energy-balance filter's $\\pm 2\\sqrt{{P_k}}$ band.)"
     )
-    mo.vstack([mo.hstack([model_choice, sigma_u_slider], justify="start", gap=2), graphic(_fig), _summary])
+    mo.vstack([mo.hstack([model_choice, sigma_u_slider], justify="start", wrap=True, gap=2), graphic(_fig), _summary])
     return
 
 
@@ -714,7 +730,10 @@ def _(mo):
     ## Continuous-Time Models and Discretization
 
     The energy balance does not really happen once a day: the body burns energy continuously. Writing $x(t)$ for the weight at time $t$ (in days) and $u(t)$ for the rate of eating (kcal/day), the physics says that the rate of change of stored energy, $\rho\,\dot x(t)$, equals intake minus expenditure:
-    $$\rho\,\dot x(t) = u(t) - \gamma\,x(t) - \delta \quad\Longleftrightarrow\quad \dot x(t) = \lambda\,x(t) + g\,\tilde u(t), \qquad \lambda := -\frac{\gamma}{\rho}, \quad g := \frac{1}{\rho},$$
+    $$\begin{aligned}
+    &\rho\,\dot x(t) = u(t) - \gamma\,x(t) - \delta \quad\Longleftrightarrow\quad \dot x(t) = \lambda\,x(t) + g\,\tilde u(t),\\
+    &\lambda := -\frac{\gamma}{\rho}, \quad g := \frac{1}{\rho},
+    \end{aligned}$$
     with the effective input $\tilde u(t) = u(t) - \delta$. This is a linear {term}`differential equation` ([Appendix C: Linear Differential Equations](#appc-sec-linear-differential-equations)). Most physical laws come in this continuous-time form, while a filter runs in discrete steps. Converting one into the other has a name.
 
     /// note | 📖 **Definition**

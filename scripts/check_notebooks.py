@@ -15,6 +15,7 @@ The rules, and where the style guide states them:
 
 - fenced copies match their running cell                     (Code the Reader Sees)
 - every editable cell is introduced by the editable-code note (Code the Reader Sees)
+- code the reader sees has lines of at most 79 characters     (Page Width)
 - page anatomy: Prerequisites, Summary, What's Next           (Page Anatomy)
 - every `##`/`###` heading has a label                        (Labels)
 - glossary terms are unique across the book                   (Glossary Terms)
@@ -60,9 +61,13 @@ EDITABLE_NOTE = (
     "Edit the code and re-run the cell to see how the output changes."
 )
 PREREQUISITES_OPENING = "/// important | 🔗 **Prerequisites**"
+# Longest line of code, as the reader sees it, that fits the page's text column
+# without scrolling sideways (STYLEGUIDE.md, "Page Width").
+MAX_CODE_LINE = 79
 
 JB_LINE = re.compile(r"^[ \t]*#\s*jb:\s*(?P<options>.+?)\s*$", re.M)
 FENCED_COPY = re.compile(r"\A```python\n(?P<code>.*?)\n```\Z", re.S)
+FENCE_LINE = re.compile(r"^(?P<indent>[ \t]*)```")
 HEADING = re.compile(r"^(?P<hashes>#{2,3})[ \t]+(?P<text>.+?)[ \t]*$", re.M)
 LABEL_COMMENT = re.compile(r"^[ \t]*<!--[ \t]*label:[ \t]*(?P<label>\S+?)[ \t]*-->[ \t]*$")
 GLOSSARY_TERM = re.compile(r"^<u>\*\*(?P<term>[^\n]+?)\*\*</u>[ \t]*$", re.M)
@@ -132,6 +137,8 @@ class Cell:
     markdown_line: int = 0    # line where the markdown string starts
     jb: dict[str, str] = field(default_factory=dict)
     code_without_return: str = ""  # body without `# jb:` lines and the final return
+    # (line number, dedented text) of each line of code_without_return
+    code_lines: list[tuple[int, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -200,10 +207,14 @@ def parse_notebook(path: Path) -> Notebook:
         keep_until = (last.lineno - 1) if isinstance(last, ast.Return) else node.end_lineno
         code = textwrap.dedent("\n".join(lines[start + 1:keep_until]))
         code = "\n".join(l for l in code.splitlines() if not JB_LINE.match(l)).strip("\n")
+        source = lines[start + 1:keep_until]
+        indent = min((len(l) - len(l.lstrip()) for l in source if l.strip()), default=0)
+        code_lines = [(start + 2 + i, l[indent:]) for i, l in enumerate(source) if not JB_LINE.match(l)]
         markdown, md_line = static_markdown(node)
         cells.append(Cell(
             name=node.name, line=node.lineno, body=body, params=[a.arg for a in node.args.args],
             markdown=markdown, markdown_line=md_line, jb=jb, code_without_return=code,
+            code_lines=code_lines,
         ))
     return Notebook(path=path, text=text, lines=lines, cells=cells)
 
@@ -262,6 +273,27 @@ def check_editable_cells(nb: Notebook, report: Report) -> None:
             report.error(nb, cell.line, "an `editor=true` cell needs `server-output=false`")
         if before is None or before.markdown is None or before.markdown.strip() != EDITABLE_NOTE:
             report.error(nb, cell.line, "an `editor=true` cell must follow a prose cell with exactly the editable-code note")
+
+
+def check_code_width(nb: Notebook, report: Report) -> None:
+    """Lines of fenced code and of editor cells longer than MAX_CODE_LINE characters."""
+    def check(line_number: int, shown: str, where: str) -> None:
+        if len(shown.rstrip()) > MAX_CODE_LINE:
+            report.error(nb, line_number, f"{where} line is {len(shown.rstrip())} characters; "
+                                          f"at most {MAX_CODE_LINE} fit the page without scrolling")
+
+    for cell in nb.cells:
+        if cell.markdown is not None:
+            # The markdown starts on the line after the one holding the opening quotes.
+            fence_indent = None
+            for i, line in enumerate(cell.markdown.splitlines()):
+                if match := FENCE_LINE.match(line):
+                    fence_indent = len(match.group("indent")) if fence_indent is None else None
+                elif fence_indent is not None:
+                    check(cell.markdown_line + 1 + i, line[fence_indent:], "fenced code")
+        elif cell.jb.get("editor") == "true":
+            for line_number, shown in cell.code_lines:
+                check(line_number, shown, "editor")
 
 
 def check_echo(nb: Notebook, report: Report) -> None:
@@ -486,6 +518,7 @@ def main() -> None:
             continue
         check_fenced_copies(nb, report)
         check_editable_cells(nb, report)
+        check_code_width(nb, report)
         check_echo(nb, report)
         check_anatomy(nb, bool(needed_by.get(page_label(nb.stem))), report)
         check_heading_labels(nb, report)

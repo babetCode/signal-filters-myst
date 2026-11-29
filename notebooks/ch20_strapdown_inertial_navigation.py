@@ -187,7 +187,9 @@ def _(mo):
 
     def skew(a):
         "\"\"[a]_x, so that skew(a) @ b == np.cross(a, b)."\"\"
-        return np.array([[0.0, -a[2], a[1]], [a[2], 0.0, -a[0]], [-a[1], a[0], 0.0]])
+        return np.array([[0.0, -a[2], a[1]],
+                         [a[2], 0.0, -a[0]],
+                         [-a[1], a[0], 0.0]])
 
     def quat_mult(p, q):
         "\"\"Hamilton product of scalar-first quaternions p and q."\"\"
@@ -209,7 +211,8 @@ def _(mo):
         if angle < 1e-12:
             q = np.array([1.0, 0.5 * phi[0], 0.5 * phi[1], 0.5 * phi[2]])
             return q / np.linalg.norm(q)
-        return np.concatenate([[np.cos(angle / 2)], np.sin(angle / 2) * phi / angle])
+        vector = np.sin(angle / 2) * phi / angle
+        return np.concatenate([[np.cos(angle / 2)], vector])
 
     def quat_log(q):
         "\"\"Rotation vector of the unit quaternion q (angle in [0, pi])."\"\"
@@ -229,7 +232,10 @@ def _(mo):
         ])
 
     def rotmat_to_euler(R):
-        "\"\"ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll); R may be (..., 3, 3)."\"\"
+        "\"\"ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll).
+
+        R may be a stack of matrices, of shape (..., 3, 3).
+        "\"\"
         roll = np.arctan2(R[..., 2, 1], R[..., 2, 2])
         pitch = -np.arcsin(np.clip(R[..., 2, 0], -1.0, 1.0))
         yaw = np.arctan2(R[..., 1, 0], R[..., 0, 0])
@@ -247,7 +253,9 @@ def helpers(np):
 
     def skew(a):
         """[a]_x, so that skew(a) @ b == np.cross(a, b)."""
-        return np.array([[0.0, -a[2], a[1]], [a[2], 0.0, -a[0]], [-a[1], a[0], 0.0]])
+        return np.array([[0.0, -a[2], a[1]],
+                         [a[2], 0.0, -a[0]],
+                         [-a[1], a[0], 0.0]])
 
     def quat_mult(p, q):
         """Hamilton product of scalar-first quaternions p and q."""
@@ -269,7 +277,8 @@ def helpers(np):
         if angle < 1e-12:
             q = np.array([1.0, 0.5 * phi[0], 0.5 * phi[1], 0.5 * phi[2]])
             return q / np.linalg.norm(q)
-        return np.concatenate([[np.cos(angle / 2)], np.sin(angle / 2) * phi / angle])
+        vector = np.sin(angle / 2) * phi / angle
+        return np.concatenate([[np.cos(angle / 2)], vector])
 
     def quat_log(q):
         """Rotation vector of the unit quaternion q (angle in [0, pi])."""
@@ -289,7 +298,10 @@ def helpers(np):
         ])
 
     def rotmat_to_euler(R):
-        """ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll); R may be (..., 3, 3)."""
+        """ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll).
+
+        R may be a stack of matrices, of shape (..., 3, 3).
+        """
         roll = np.arctan2(R[..., 2, 1], R[..., 2, 2])
         pitch = -np.arcsin(np.clip(R[..., 2, 0], -1.0, 1.0))
         yaw = np.arctan2(R[..., 1, 0], R[..., 0, 0])
@@ -321,25 +333,29 @@ def _(mo):
     mo.md("""
     ```python
     def strapdown(omega_m, f_m, dt, q0, v0, p0):
-        "\"\"Integrate N x 3 arrays of IMU samples from the initial state (q0, v0, p0)."\"\"
+        "\"\"Integrate N x 3 arrays of IMU samples, starting at (q0, v0, p0)."\"\"
         N = len(omega_m)
         q, v, p = np.empty((N, 4)), np.empty((N, 3)), np.empty((N, 3))
         q[0], v[0], p[0] = q0, v0, p0
         a_prev = quat_to_rotmat(q0) @ f_m[0] + G_N
         for k in range(1, N):
-            q_k = quat_mult(q[k - 1], quat_exp(0.5 * (omega_m[k - 1] + omega_m[k]) * dt))
+            omega_mid = 0.5 * (omega_m[k - 1] + omega_m[k])
+            q_k = quat_mult(q[k - 1], quat_exp(omega_mid * dt))
             q[k] = q_k / np.linalg.norm(q_k)
-            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N      # navigation-frame acceleration
+            # navigation-frame acceleration
+            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N
             v[k] = v[k - 1] + 0.5 * (a_prev + a_k) * dt
             p[k] = p[k - 1] + 0.5 * (v[k - 1] + v[k]) * dt
             a_prev = a_k
         return q, v, p
 
     def align_level(f_m_still):
-        "\"\"Initial attitude from the mean specific force of a stationary IMU (yaw = 0)."\"\"
+        "\"\"Initial attitude (yaw = 0) from the mean specific force at rest."\"\"
         fx, fy, fz = f_m_still.mean(axis=0)
         roll, pitch = np.arctan2(fy, fz), np.arctan2(-fx, np.hypot(fy, fz))
-        return quat_mult(quat_exp(np.array([0.0, pitch, 0.0])), quat_exp(np.array([roll, 0.0, 0.0])))
+        q_pitch = quat_exp(np.array([0.0, pitch, 0.0]))
+        q_roll = quat_exp(np.array([roll, 0.0, 0.0]))
+        return quat_mult(q_pitch, q_roll)
     ```
     """)
     return
@@ -349,25 +365,29 @@ def _(mo):
 def strapdown_cell(G_N, np, quat_exp, quat_mult, quat_to_rotmat):
     # jb: include=false
     def strapdown(omega_m, f_m, dt, q0, v0, p0):
-        """Integrate N x 3 arrays of IMU samples from the initial state (q0, v0, p0)."""
+        """Integrate N x 3 arrays of IMU samples, starting at (q0, v0, p0)."""
         N = len(omega_m)
         q, v, p = np.empty((N, 4)), np.empty((N, 3)), np.empty((N, 3))
         q[0], v[0], p[0] = q0, v0, p0
         a_prev = quat_to_rotmat(q0) @ f_m[0] + G_N
         for k in range(1, N):
-            q_k = quat_mult(q[k - 1], quat_exp(0.5 * (omega_m[k - 1] + omega_m[k]) * dt))
+            omega_mid = 0.5 * (omega_m[k - 1] + omega_m[k])
+            q_k = quat_mult(q[k - 1], quat_exp(omega_mid * dt))
             q[k] = q_k / np.linalg.norm(q_k)
-            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N      # navigation-frame acceleration
+            # navigation-frame acceleration
+            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N
             v[k] = v[k - 1] + 0.5 * (a_prev + a_k) * dt
             p[k] = p[k - 1] + 0.5 * (v[k - 1] + v[k]) * dt
             a_prev = a_k
         return q, v, p
 
     def align_level(f_m_still):
-        """Initial attitude from the mean specific force of a stationary IMU (yaw = 0)."""
+        """Initial attitude (yaw = 0) from the mean specific force at rest."""
         fx, fy, fz = f_m_still.mean(axis=0)
         roll, pitch = np.arctan2(fy, fz), np.arctan2(-fx, np.hypot(fy, fz))
-        return quat_mult(quat_exp(np.array([0.0, pitch, 0.0])), quat_exp(np.array([roll, 0.0, 0.0])))
+        q_pitch = quat_exp(np.array([0.0, pitch, 0.0]))
+        q_roll = quat_exp(np.array([roll, 0.0, 0.0]))
+        return quat_mult(q_pitch, q_roll)
 
     return align_level, strapdown
 
@@ -676,10 +696,17 @@ def _(mo):
     The model describes the motion of the IMU, strapped to the top of the foot. Each stride has a stationary part (foot flat to heel off) and a **moving window** (heel off to the next foot flat) of duration $T_m$. Within a moving window we use the normalized time $\tau := (t - t_{\text{heel off}})/T_m \in [0, 1]$. All event times are rounded to whole samples.
 
     1. **Footprints.** During stance $i$ the IMU sits at position $\mathbf P_i$ with heading $\psi_i$, starting from $\mathbf P_0 = \mathbf 0$ and $\psi_0 = 0$ (facing East). Stride $i$ turns the foot by $\Delta\psi_i$ and raises it by $h_i$ (zero on level ground):
-    $$\psi_{i+1} = \psi_i + \Delta\psi_i, \qquad \mathbf P_{i+1} = \mathbf P_i + \mathbf d_i, \qquad \mathbf d_i = [L\cos\chi_i,\ L\sin\chi_i,\ h_i]^\top, \qquad \chi_i = \psi_i + \tfrac12\Delta\psi_i,$$
+    $$\begin{aligned}
+    \psi_{i+1} &= \psi_i + \Delta\psi_i, & \mathbf P_{i+1} &= \mathbf P_i + \mathbf d_i,\\
+    \mathbf d_i &= [L\cos\chi_i,\ L\sin\chi_i,\ h_i]^\top, & \chi_i &= \psi_i + \tfrac12\Delta\psi_i,
+    \end{aligned}$$
     so the foot travels a horizontal distance $L$ along the average of its two headings.
     2. **Minimum-jerk profile.** Every transition uses
-    $$s(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5, \qquad s'(\tau) = 30\tau^2(1-\tau)^2, \qquad s''(\tau) = 60\tau(1-\tau)(1-2\tau).$$
+    $$\begin{aligned}
+    s(\tau) &= 10\tau^3 - 15\tau^4 + 6\tau^5,\\
+    s'(\tau) &= 30\tau^2(1-\tau)^2,\\
+    s''(\tau) &= 60\tau(1-\tau)(1-2\tau).
+    \end{aligned}$$
     It rises from $s(0) = 0$ to $s(1) = 1$, and its velocity and acceleration vanish at both ends, so the foot starts and stops smoothly. It is the unique polynomial of degree at most 5 with these six boundary values, and among all motions between two rest positions it minimizes the integrated squared jerk (the third derivative), as @flash1985 showed for reaching movements.
     3. **Position.** $\ \mathbf p(\tau) = \mathbf P_i + s(\tau)\,\mathbf d_i + h_c\,c(\tau)\,\mathbf e_z$, where $c(\tau) = 256\,\tau^4(1-\tau)^4$ is a clearance bump of height $1$ at $\tau = \tfrac12$ and $h_c$ is the peak clearance.[^bump]
     4. **Heading and pitch.** $\ \psi(\tau) = \psi_i + s(\tau)\,\Delta\psi_i$. The pitch must be toe-down ($\theta > 0$) around toe off and toe-up around heel strike. We use
@@ -719,24 +746,29 @@ def _(mo):
     mo.md("""
     ```python
     def min_jerk(x):
-        "\"\"Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5 and its first two derivatives."\"\"
+        "\"\"Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5, s'(x), and s''(x)."\"\"
         return (10 * x**3 - 15 * x**4 + 6 * x**5, 30 * x**2 * (1 - x) ** 2,
                 60 * x * (1 - x) * (1 - 2 * x))
 
     def simulate_gait(
-        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6, flat_frac=0.3,
-        clearance=0.12, pitch_toe_off=0.5, pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0,
-        still_start=2.0, still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
+        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6,
+        flat_frac=0.3, clearance=0.12, pitch_toe_off=0.5,
+        pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0, still_start=2.0,
+        still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
         accel_noise=0.05, accel_bias=0.05, seed=0,
     ):
-        "\"\"Foot-mounted IMU during walking. Angles in rad, lengths in m, times in s.
-        turn_angles and rise are per stride (scalars are broadcast)."\"\"
+        "\"\"Foot-mounted IMU during walking.
+
+        Angles are in rad, lengths in m, and times in s. turn_angles and rise
+        are per stride (scalars are broadcast).
+        "\"\"
         dt = 1.0 / fs
         # Event timing in whole samples; each moving window starts at heel off
         nT = round(stride_time * fs)
         n_move = round((1.0 - flat_frac) * stride_time * fs)
-        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)   # heel off -> toe off
-        n_swing = round((1.0 - stance_frac) * stride_time * fs)              # toe off -> heel strike
+        # heel off -> toe off, and toe off -> heel strike
+        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)
+        n_swing = round((1.0 - stance_frac) * stride_time * fs)
         n0 = round(still_start * fs)
         N = n0 + (n_strides - 1) * nT + n_move + round(still_end * fs) + 1
         turns = np.broadcast_to(np.asarray(turn_angles, float), (n_strides,))
@@ -745,10 +777,12 @@ def _(mo):
         # Footprints (IMU position during foot flat) and stance headings
         psi_fp = np.concatenate([[0.0], np.cumsum(turns)])
         chi = psi_fp[:-1] + 0.5 * turns
-        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi), rises], axis=1)
+        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi),
+                      rises], axis=1)
         P_fp = np.vstack([np.zeros(3), np.cumsum(d, axis=0)])
 
-        # Stride index i, sample within stride u, normalized time tau of the moving window
+        # Stride index i, sample u within the stride, and normalized time tau
+        # of the moving window
         k = np.arange(N)
         i = np.clip((k - n0) // nT, 0, n_strides - 1)
         u = k - n0 - i * nT
@@ -769,24 +803,29 @@ def _(mo):
         a = (m * s2 / Tm**2)[:, None] * d[i]
         a[:, 2] += m * clearance * c2 / Tm**2
 
-        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3 through the keyframes
+        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3
+        # through the keyframes
         psi = psi_fp[i] + (m * s + after) * turns[i]
         psi_dot = m * s1 / Tm * turns[i]
         tau_to, tau_hs = n_push / n_move, (n_push + n_swing) / n_move
         basis = lambda x: np.array([x**3 * (1 - x) ** 4, x**4 * (1 - x) ** 3])
-        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]), [pitch_toe_off, pitch_heel_strike])
+        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]),
+                               [pitch_toe_off, pitch_heel_strike])
         theta = m * (A * tau**3 * (1 - tau) ** 4 + B * tau**4 * (1 - tau) ** 3)
         theta_dot = m * (A * tau**2 * (1 - tau) ** 3 * (3 - 7 * tau)
                          + B * tau**3 * (1 - tau) ** 2 * (4 - 7 * tau)) / Tm
 
-        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), specific force
+        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), and
+        # specific force
         cps, sps, cth, sth = np.cos(psi), np.sin(psi), np.cos(theta), np.sin(theta)
         R = np.zeros((N, 3, 3))
         R[:, 0, 0], R[:, 0, 1], R[:, 0, 2] = cps * cth, -sps, cps * sth
         R[:, 1, 0], R[:, 1, 1], R[:, 1, 2] = sps * cth, cps, sps * sth
         R[:, 2, 0], R[:, 2, 2] = -sth, cth
-        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2), -np.sin(psi / 2) * np.sin(theta / 2),
-                      np.cos(psi / 2) * np.sin(theta / 2), np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
+        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2),
+                      -np.sin(psi / 2) * np.sin(theta / 2),
+                      np.cos(psi / 2) * np.sin(theta / 2),
+                      np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
         omega = np.stack([-psi_dot * sth, theta_dot, psi_dot * cth], axis=1)
         f = np.einsum("nji,nj->ni", R, a - G_N)
 
@@ -799,12 +838,15 @@ def _(mo):
 
         t_ho = (n0 + np.arange(n_strides) * nT) * dt
         events = dict(heel_off=t_ho, toe_off=t_ho + n_push * dt,
-                      heel_strike=t_ho + (n_push + n_swing) * dt, foot_flat=t_ho + Tm)
+                      heel_strike=t_ho + (n_push + n_swing) * dt,
+                      foot_flat=t_ho + Tm)
         return dict(
-            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R, roll=0 * psi, pitch=theta, yaw=psi,
-            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a, still=~moving,
-            events=events, footprints=P_fp, headings=psi_fp,
-            stride_length=np.linalg.norm(d[:, :2], axis=1), stride_time=np.full(n_strides, nT * dt),
+            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R,
+            roll=0 * psi, pitch=theta, yaw=psi,
+            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a,
+            still=~moving, events=events, footprints=P_fp, headings=psi_fp,
+            stride_length=np.linalg.norm(d[:, :2], axis=1),
+            stride_time=np.full(n_strides, nT * dt),
             clearance=np.full(n_strides, clearance), turn=np.array(turns),
         )
     ```
@@ -816,24 +858,29 @@ def _(mo):
 def simulator(G_N, np):
     # jb: include=false
     def min_jerk(x):
-        """Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5 and its first two derivatives."""
+        """Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5, s'(x), and s''(x)."""
         return (10 * x**3 - 15 * x**4 + 6 * x**5, 30 * x**2 * (1 - x) ** 2,
                 60 * x * (1 - x) * (1 - 2 * x))
 
     def simulate_gait(
-        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6, flat_frac=0.3,
-        clearance=0.12, pitch_toe_off=0.5, pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0,
-        still_start=2.0, still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
+        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6,
+        flat_frac=0.3, clearance=0.12, pitch_toe_off=0.5,
+        pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0, still_start=2.0,
+        still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
         accel_noise=0.05, accel_bias=0.05, seed=0,
     ):
-        """Foot-mounted IMU during walking. Angles in rad, lengths in m, times in s.
-        turn_angles and rise are per stride (scalars are broadcast)."""
+        """Foot-mounted IMU during walking.
+
+        Angles are in rad, lengths in m, and times in s. turn_angles and rise
+        are per stride (scalars are broadcast).
+        """
         dt = 1.0 / fs
         # Event timing in whole samples; each moving window starts at heel off
         nT = round(stride_time * fs)
         n_move = round((1.0 - flat_frac) * stride_time * fs)
-        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)   # heel off -> toe off
-        n_swing = round((1.0 - stance_frac) * stride_time * fs)              # toe off -> heel strike
+        # heel off -> toe off, and toe off -> heel strike
+        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)
+        n_swing = round((1.0 - stance_frac) * stride_time * fs)
         n0 = round(still_start * fs)
         N = n0 + (n_strides - 1) * nT + n_move + round(still_end * fs) + 1
         turns = np.broadcast_to(np.asarray(turn_angles, float), (n_strides,))
@@ -842,10 +889,12 @@ def simulator(G_N, np):
         # Footprints (IMU position during foot flat) and stance headings
         psi_fp = np.concatenate([[0.0], np.cumsum(turns)])
         chi = psi_fp[:-1] + 0.5 * turns
-        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi), rises], axis=1)
+        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi),
+                      rises], axis=1)
         P_fp = np.vstack([np.zeros(3), np.cumsum(d, axis=0)])
 
-        # Stride index i, sample within stride u, normalized time tau of the moving window
+        # Stride index i, sample u within the stride, and normalized time tau
+        # of the moving window
         k = np.arange(N)
         i = np.clip((k - n0) // nT, 0, n_strides - 1)
         u = k - n0 - i * nT
@@ -866,24 +915,29 @@ def simulator(G_N, np):
         a = (m * s2 / Tm**2)[:, None] * d[i]
         a[:, 2] += m * clearance * c2 / Tm**2
 
-        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3 through the keyframes
+        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3
+        # through the keyframes
         psi = psi_fp[i] + (m * s + after) * turns[i]
         psi_dot = m * s1 / Tm * turns[i]
         tau_to, tau_hs = n_push / n_move, (n_push + n_swing) / n_move
         basis = lambda x: np.array([x**3 * (1 - x) ** 4, x**4 * (1 - x) ** 3])
-        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]), [pitch_toe_off, pitch_heel_strike])
+        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]),
+                               [pitch_toe_off, pitch_heel_strike])
         theta = m * (A * tau**3 * (1 - tau) ** 4 + B * tau**4 * (1 - tau) ** 3)
         theta_dot = m * (A * tau**2 * (1 - tau) ** 3 * (3 - 7 * tau)
                          + B * tau**3 * (1 - tau) ** 2 * (4 - 7 * tau)) / Tm
 
-        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), specific force
+        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), and
+        # specific force
         cps, sps, cth, sth = np.cos(psi), np.sin(psi), np.cos(theta), np.sin(theta)
         R = np.zeros((N, 3, 3))
         R[:, 0, 0], R[:, 0, 1], R[:, 0, 2] = cps * cth, -sps, cps * sth
         R[:, 1, 0], R[:, 1, 1], R[:, 1, 2] = sps * cth, cps, sps * sth
         R[:, 2, 0], R[:, 2, 2] = -sth, cth
-        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2), -np.sin(psi / 2) * np.sin(theta / 2),
-                      np.cos(psi / 2) * np.sin(theta / 2), np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
+        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2),
+                      -np.sin(psi / 2) * np.sin(theta / 2),
+                      np.cos(psi / 2) * np.sin(theta / 2),
+                      np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
         omega = np.stack([-psi_dot * sth, theta_dot, psi_dot * cth], axis=1)
         f = np.einsum("nji,nj->ni", R, a - G_N)
 
@@ -896,12 +950,15 @@ def simulator(G_N, np):
 
         t_ho = (n0 + np.arange(n_strides) * nT) * dt
         events = dict(heel_off=t_ho, toe_off=t_ho + n_push * dt,
-                      heel_strike=t_ho + (n_push + n_swing) * dt, foot_flat=t_ho + Tm)
+                      heel_strike=t_ho + (n_push + n_swing) * dt,
+                      foot_flat=t_ho + Tm)
         return dict(
-            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R, roll=0 * psi, pitch=theta, yaw=psi,
-            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a, still=~moving,
-            events=events, footprints=P_fp, headings=psi_fp,
-            stride_length=np.linalg.norm(d[:, :2], axis=1), stride_time=np.full(n_strides, nT * dt),
+            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R,
+            roll=0 * psi, pitch=theta, yaw=psi,
+            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a,
+            still=~moving, events=events, footprints=P_fp, headings=psi_fp,
+            stride_length=np.linalg.norm(d[:, :2], axis=1),
+            stride_time=np.full(n_strides, nT * dt),
             clearance=np.full(n_strides, clearance), turn=np.array(turns),
         )
 
@@ -1110,7 +1167,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     A measurement $\mathbf y \sim \mathcal N(\boldsymbol\mu, \sigma^2\mathbf I)$ in $\mathbb R^3$ has density $(2\pi\sigma^2)^{-3/2}\exp\big(-\lVert\mathbf y - \boldsymbol\mu\rVert^2/(2\sigma^2)\big)$: the multivariate normal density of [Chapter 12](#ch12-sec-the-multivariate-normal-distribution) with determinant $\sigma^6$ and inverse covariance $\sigma^{-2}\mathbf I$. By independence, $\ell$ is the product of $2W$ such densities, so
-    $$\ell = C\exp\Big(-\frac12\sum_{j\in\Omega_k}\Big(\frac{\lVert\mathbf f_{m,j} - \boldsymbol\mu_j\rVert^2}{\sigma_a^2} + \frac{\lVert\boldsymbol\omega_{m,j} - \boldsymbol\nu_j\rVert^2}{\sigma_g^2}\Big)\Big), \qquad C := (2\pi\sigma_a^2)^{-3W/2}(2\pi\sigma_g^2)^{-3W/2}.$$
+    $$\begin{aligned}
+    \ell &= C\exp\Big(-\frac12\sum_{j\in\Omega_k}\Big(\frac{\lVert\mathbf f_{m,j} - \boldsymbol\mu_j\rVert^2}{\sigma_a^2} + \frac{\lVert\boldsymbol\omega_{m,j} - \boldsymbol\nu_j\rVert^2}{\sigma_g^2}\Big)\Big),\\
+    C &:= (2\pi\sigma_a^2)^{-3W/2}(2\pi\sigma_g^2)^{-3W/2}.
+    \end{aligned}$$
     Under $H_1$, choosing $\boldsymbol\mu_j = \mathbf f_{m,j}$ and $\boldsymbol\nu_j = \boldsymbol\omega_{m,j}$ makes the exponent zero, its largest possible value, so $\sup_{H_1}\ell = C$. Under $H_0$, we must minimize $\sum_j\lVert\mathbf f_{m,j} - g\mathbf u\rVert^2$ over unit vectors $\mathbf u$. Expanding with $\lVert\mathbf u\rVert = 1$,
     $$\sum_{j}\lVert\mathbf f_{m,j} - g\mathbf u\rVert^2 = \sum_j\lVert\mathbf f_{m,j}\rVert^2 - 2gW\,\mathbf u\cdot\bar{\mathbf f}_k + Wg^2,$$
     which is smallest when $\mathbf u\cdot\bar{\mathbf f}_k$ is largest. By the Cauchy–Schwarz inequality ([Appendix D: Vectors](#appd-sec-vectors)), $\mathbf u\cdot\bar{\mathbf f}_k \le \lVert\bar{\mathbf f}_k\rVert$, with equality exactly for $\mathbf u = \bar{\mathbf f}_k/\lVert\bar{\mathbf f}_k\rVert$. Substituting this $\mathbf u$ gives $\sup_{H_0}\ell = C\exp\big(-\tfrac{W}{2}T_{\text{SHOE}}(k)\big)$, and dividing, $\ln L_k = \tfrac W2 T_{\text{SHOE}}(k)$. $\blacksquare$
@@ -1128,14 +1188,20 @@ def _(mo):
     mo.md("""
     ```python
     def imu_windows(x, W):
-        "\"\"Windows of W samples centered on each sample (edges padded): shape (N, W, 3)."\"\"
+        "\"\"Windows of W samples centered on each sample: shape (N, W, 3).
+
+        The edges are padded by repeating the first and last samples.
+        "\"\"
         h = W // 2
-        xp = np.concatenate([np.repeat(x[:1], h, axis=0), x, np.repeat(x[-1:], W - 1 - h, axis=0)])
+        start = np.repeat(x[:1], h, axis=0)
+        end = np.repeat(x[-1:], W - 1 - h, axis=0)
+        xp = np.concatenate([start, x, end])
         return np.stack([xp[j:j + len(x)] for j in range(W)], axis=1)
 
     def stat_mag(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         "\"\"Acceleration-magnitude statistic."\"\"
-        return ((np.linalg.norm(imu_windows(f_m, W), axis=2) - G) ** 2).mean(axis=1) / sigma_a**2
+        norms = np.linalg.norm(imu_windows(f_m, W), axis=2)
+        return ((norms - G) ** 2).mean(axis=1) / sigma_a**2
 
     def stat_are(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         "\"\"Angular-rate-energy statistic."\"\"
@@ -1158,14 +1224,20 @@ def _(mo):
 def detectors(G, np):
     # jb: include=false
     def imu_windows(x, W):
-        """Windows of W samples centered on each sample (edges padded): shape (N, W, 3)."""
+        """Windows of W samples centered on each sample: shape (N, W, 3).
+
+        The edges are padded by repeating the first and last samples.
+        """
         h = W // 2
-        xp = np.concatenate([np.repeat(x[:1], h, axis=0), x, np.repeat(x[-1:], W - 1 - h, axis=0)])
+        start = np.repeat(x[:1], h, axis=0)
+        end = np.repeat(x[-1:], W - 1 - h, axis=0)
+        xp = np.concatenate([start, x, end])
         return np.stack([xp[j:j + len(x)] for j in range(W)], axis=1)
 
     def stat_mag(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         """Acceleration-magnitude statistic."""
-        return ((np.linalg.norm(imu_windows(f_m, W), axis=2) - G) ** 2).mean(axis=1) / sigma_a**2
+        norms = np.linalg.norm(imu_windows(f_m, W), axis=2)
+        return ((norms - G) ** 2).mean(axis=1) / sigma_a**2
 
     def stat_are(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         """Angular-rate-energy statistic."""
@@ -1292,7 +1364,7 @@ def _(
     _a1.set_xlabel("time (s)")
     _a1.legend(fontsize=7.5, loc="upper right")
     _fig.tight_layout()
-    mo.vstack([mo.hstack([det_choice, det_log_gamma], justify="start"), graphic(_fig)])
+    mo.vstack([mo.hstack([det_choice, det_log_gamma], justify="start", wrap=True), graphic(_fig)])
     return
 
 
@@ -1338,7 +1410,7 @@ def _(mo):
     mo.md("""
     ```python
     def strapdown_with_reset(omega_m, f_m, dt, q0, stationary):
-        "\"\"Strapdown mechanization that sets the velocity to zero at every stationary sample."\"\"
+        "\"\"Strapdown mechanization that sets v = 0 at every stationary sample."\"\"
         N = len(omega_m)
         q, v, p = q0.copy(), np.zeros(3), np.zeros(3)
         positions = np.zeros((N, 3))
@@ -1362,7 +1434,7 @@ def _(mo):
 def _(G_N, np, quat_exp, quat_mult, quat_to_rotmat):
     # jb: include=false
     def strapdown_with_reset(omega_m, f_m, dt, q0, stationary):
-        """Strapdown mechanization that sets the velocity to zero at every stationary sample."""
+        """Strapdown mechanization that sets v = 0 at every stationary sample."""
         N = len(omega_m)
         q, v, p = q0.copy(), np.zeros(3), np.zeros(3)
         positions = np.zeros((N, 3))

@@ -1,3 +1,30 @@
 .dark .graphic {
-    filter: invert(1) hue-rotate(180deg); 
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Figures drawn once per theme (STYLEGUIDE.md, "Figures in Dark Mode").
+   The filter above inverts lightness, which reverses a colormap, so a
+   figure whose colors carry data has a light and a dark copy, and only
+   the copy for the current theme is shown. The site puts `.dark` on
+   <html>, the marimo editor on <body>; the light-theme rule needs both
+   to lack it. */
+.dark .light-only,
+html:not(.dark) > body:not(.dark) .dark-only {
+    display: none;
+}
+
+/* Tables printed by computed cells (marimo islands). marimo shades every
+   other row, and the hovered row, with light colors that ignore the site's
+   dark mode. Draw the plain rows of static MyST tables instead, in both
+   themes (STYLEGUIDE.md, "Tables"). `:nth-child(n)` outranks marimo's
+   `:nth-child(odd)` and `:hover` rules. */
+html .marimo .markdown table thead tr,
+html .marimo .markdown table tbody tr:nth-child(n) {
+    background: transparent;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+html.dark .marimo .markdown table thead tr,
+html.dark .marimo .markdown table tbody tr:nth-child(n) {
+    border-bottom-color: #4b5563;
 }

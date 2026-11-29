@@ -108,15 +108,25 @@ def _(mo):
 
     Let $x \sim \mathcal N(\mu, \sigma^2)$ and fix any $s > 0$. The three points and weights
 
-    $$\chi_0 = \mu, \quad \chi_1 = \mu + s\sigma, \quad \chi_2 = \mu - s\sigma, \qquad W_0 = 1 - \frac1{s^2}, \quad W_1 = W_2 = \frac1{2s^2}$$
+    $$\begin{aligned}
+    \chi_0 &= \mu, & \chi_1 &= \mu + s\sigma, & \chi_2 &= \mu - s\sigma,\\
+    W_0 &= 1 - \frac1{s^2}, & W_1 &= W_2 = \frac1{2s^2}
+    \end{aligned}$$
 
     have the same mean and variance as $x$:
 
-    $$\sum_{i=0}^2 W_i = 1, \qquad \sum_{i=0}^2 W_i\chi_i = \mu + \frac{s\sigma - s\sigma}{2s^2} = \mu, \qquad \sum_{i=0}^2 W_i(\chi_i - \mu)^2 = 2\cdot\frac{s^2\sigma^2}{2s^2} = \sigma^2.$$
+    $$\begin{aligned}
+    \sum_{i=0}^2 W_i &= 1,\\
+    \sum_{i=0}^2 W_i\chi_i &= \mu + \frac{s\sigma - s\sigma}{2s^2} = \mu,\\
+    \sum_{i=0}^2 W_i(\chi_i - \mu)^2 &= 2\cdot\frac{s^2\sigma^2}{2s^2} = \sigma^2.
+    \end{aligned}$$
 
     Now push them through $\phi(x) = x^2$ and take the weighted mean:
 
-    $$\sum_{i=0}^2 W_i\chi_i^2 = \Big(1 - \frac1{s^2}\Big)\mu^2 + \frac{(\mu + s\sigma)^2 + (\mu - s\sigma)^2}{2s^2} = \Big(1 - \frac1{s^2}\Big)\mu^2 + \frac{\mu^2 + s^2\sigma^2}{s^2} = \mu^2 + \sigma^2.$$
+    $$\begin{aligned}
+    \sum_{i=0}^2 W_i\chi_i^2 &= \Big(1 - \frac1{s^2}\Big)\mu^2 + \frac{(\mu + s\sigma)^2 + (\mu - s\sigma)^2}{2s^2}\\
+    &= \Big(1 - \frac1{s^2}\Big)\mu^2 + \frac{\mu^2 + s^2\sigma^2}{s^2} = \mu^2 + \sigma^2.
+    \end{aligned}$$
 
     That is exactly $\mathbb E[x^2] = \mu^2 + \sigma^2$, for every $s$. The tangent line of Chapter 15 gives $\mu^2$ and misses the $\sigma^2$ entirely. Three function evaluations captured the curvature that a derivative at one point cannot see.
 
@@ -151,7 +161,11 @@ def _(mo):
     <u>**Sigma points**</u>
 
     For a vector $\boldsymbol\mu \in \mathbb R^n$ and a {term}`covariance matrix` $\boldsymbol\Sigma \in \mathbb R^{n \times n}$, a finite list of points $\boldsymbol\chi_0, \ldots, \boldsymbol\chi_{N-1} \in \mathbb R^n$ together with *mean weights* $W_0^{(m)}, \ldots, W_{N-1}^{(m)}$ and *covariance weights* $W_0^{(c)}, \ldots, W_{N-1}^{(c)}$ such that
-    $$\sum_{i} W_i^{(m)} = 1, \qquad \sum_{i} W_i^{(m)}\boldsymbol\chi_i = \boldsymbol\mu, \qquad \sum_{i} W_i^{(c)}(\boldsymbol\chi_i - \boldsymbol\mu)(\boldsymbol\chi_i - \boldsymbol\mu)^\top = \boldsymbol\Sigma.$$
+    $$\begin{aligned}
+    \sum_{i} W_i^{(m)} &= 1,\\
+    \sum_{i} W_i^{(m)}\boldsymbol\chi_i &= \boldsymbol\mu,\\
+    \sum_{i} W_i^{(c)}(\boldsymbol\chi_i - \boldsymbol\mu)(\boldsymbol\chi_i - \boldsymbol\mu)^\top &= \boldsymbol\Sigma.
+    \end{aligned}$$
     ///
 
     The weights need not be positive, and the points are chosen deterministically, not sampled. (We write $W$ for weights because $\mathbf w_k$ is the process noise.) The standard construction is the *scaled* sigma points of @julier2002, in the parametrization of @wan2000. It has three parameters, $\alpha_{\text{UT}} > 0$, $\beta_{\text{UT}}$, and $\kappa$ with $n + \kappa > 0$, and defines
@@ -160,9 +174,17 @@ def _(mo):
 
     With $\mathbf a_1, \ldots, \mathbf a_n$ the columns of the Cholesky factor of $\boldsymbol\Sigma$, the $2n + 1$ points and their weights are
 
-    $$\boldsymbol\chi_0 = \boldsymbol\mu, \qquad \boldsymbol\chi_j = \boldsymbol\mu + \sqrt{n + \lambda}\,\mathbf a_j, \qquad \boldsymbol\chi_{n+j} = \boldsymbol\mu - \sqrt{n + \lambda}\,\mathbf a_j \qquad (j = 1, \ldots, n),$$
+    $$\begin{aligned}
+    \boldsymbol\chi_0 &= \boldsymbol\mu,\\
+    \boldsymbol\chi_j &= \boldsymbol\mu + \sqrt{n + \lambda}\,\mathbf a_j,\\
+    \boldsymbol\chi_{n+j} &= \boldsymbol\mu - \sqrt{n + \lambda}\,\mathbf a_j \qquad (j = 1, \ldots, n),
+    \end{aligned}$$
 
-    $$W_0^{(m)} = \frac{\lambda}{n + \lambda}, \qquad W_0^{(c)} = \frac{\lambda}{n + \lambda} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}}, \qquad W_i^{(m)} = W_i^{(c)} = \frac{1}{2(n + \lambda)} \quad (i = 1, \ldots, 2n).$$
+    $$\begin{aligned}
+    W_0^{(m)} &= \frac{\lambda}{n + \lambda},\\
+    W_0^{(c)} &= \frac{\lambda}{n + \lambda} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}},\\
+    W_i^{(m)} = W_i^{(c)} &= \frac{1}{2(n + \lambda)} \quad (i = 1, \ldots, 2n).
+    \end{aligned}$$
 
     For $n = 1$ these are the scalar example with $s = \sqrt{1 + \lambda}$. The subscript UT keeps $\alpha_{\text{UT}}$ and $\beta_{\text{UT}}$ apart from the gains $\alpha$ and $\beta$ of the alpha-beta filter.
 
@@ -253,7 +275,11 @@ def _(mo):
     <u>**Unscented transform**</u>
 
     Given a random vector $\mathbf x$ with mean $\boldsymbol\mu$ and covariance $\boldsymbol\Sigma$, a function $\phi: \mathbb R^n \to \mathbb R^m$, and {term}`sigma points` $(\boldsymbol\chi_i, W_i^{(m)}, W_i^{(c)})$ for $\boldsymbol\mu$ and $\boldsymbol\Sigma$, the unscented transform approximates the mean of $\phi(\mathbf x)$, the covariance of $\phi(\mathbf x)$, and the cross-covariance $\operatorname{Cov}(\mathbf x, \phi(\mathbf x))$ by
-    $$\bar{\mathbf y} := \sum_i W_i^{(m)}\mathbf y_i, \qquad \mathbf P_{yy} := \sum_i W_i^{(c)}(\mathbf y_i - \bar{\mathbf y})(\mathbf y_i - \bar{\mathbf y})^\top, \qquad \mathbf P_{xy} := \sum_i W_i^{(c)}(\boldsymbol\chi_i - \boldsymbol\mu)(\mathbf y_i - \bar{\mathbf y})^\top,$$
+    $$\begin{aligned}
+    \bar{\mathbf y} &:= \sum_i W_i^{(m)}\mathbf y_i,\\
+    \mathbf P_{yy} &:= \sum_i W_i^{(c)}(\mathbf y_i - \bar{\mathbf y})(\mathbf y_i - \bar{\mathbf y})^\top,\\
+    \mathbf P_{xy} &:= \sum_i W_i^{(c)}(\boldsymbol\chi_i - \boldsymbol\mu)(\mathbf y_i - \bar{\mathbf y})^\top,
+    \end{aligned}$$
     where $\mathbf y_i := \phi(\boldsymbol\chi_i)$.
     ///
 
@@ -365,7 +391,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     The mean follows from Part 2 of the theorem. Let $c^2 := 1 + \lambda = \alpha_{\text{UT}}^2(1 + \kappa)$. The points are $\mu$ and $\mu \pm c\sigma$, so $y_0 - \bar y = -\sigma^2$ and $y_\pm - \bar y = \pm 2\mu c\sigma + (c^2 - 1)\sigma^2$. Hence
-    $$P_{yy} = W_0^{(c)}\sigma^4 + \frac{1}{2c^2}\Big[\big(2\mu c\sigma + (c^2-1)\sigma^2\big)^2 + \big({-2\mu c\sigma} + (c^2-1)\sigma^2\big)^2\Big] = W_0^{(c)}\sigma^4 + 4\mu^2\sigma^2 + \frac{(c^2-1)^2}{c^2}\sigma^4.$$
+    $$\begin{aligned}
+    P_{yy} &= W_0^{(c)}\sigma^4 + \frac{1}{2c^2}\Big[\big(2\mu c\sigma + (c^2-1)\sigma^2\big)^2\\
+    &\qquad + \big({-2\mu c\sigma} + (c^2-1)\sigma^2\big)^2\Big]\\
+    &= W_0^{(c)}\sigma^4 + 4\mu^2\sigma^2 + \frac{(c^2-1)^2}{c^2}\sigma^4.
+    \end{aligned}$$
     With $W_0^{(c)} = \frac{c^2 - 1}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}}$, the coefficient of $\sigma^4$ is $\frac{(c^2-1)(1 + c^2 - 1)}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = c^2 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = \alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}}$. For the true variance, the normal moments $\mathbb E[x^2] = \mu^2 + \sigma^2$ and $\mathbb E[x^4] = \mu^4 + 6\mu^2\sigma^2 + 3\sigma^4$ (same reference) give $\operatorname{Var}(x^2) = \mathbb E[x^4] - (\mathbb E[x^2])^2 = 4\mu^2\sigma^2 + 2\sigma^4$. $\blacksquare$
     ///
 
@@ -595,7 +625,7 @@ def _(mo):
     - **Pendulum after 1 s:** the pendulum state $[\theta, \omega]$ moved through 100 steps of Chapter 15's $f$. The input has mean $[1, 0]^\top$ and standard deviations $(0.3, 0.3)$.
     - **Parabola:** $(x, y) \mapsto (x,\ y + x^2)$, a quadratic, so Part 2 of the theorem applies. The input has mean $(0.5, 0)$ and standard deviations $(0.5, 0.2)$.
 
-    The *spread* multiplies both standard deviations. The default parameters are this chapter's choice, $\alpha_{\text{UT}} = 1$, $\beta_{\text{UT}} = 0$, $\kappa = 3 - n = 1$.
+    The *spread* multiplies both standard deviations. The default parameters are this chapter's choice, $\alpha_{\text{UT}} = 1$, $\beta_{\text{UT}} = 0$, $\kappa = 3 - n = 1$. The table below the plot compares each approximation with Monte Carlo: its mean error is measured in Monte Carlo standard deviations, and its covariance size is given relative to the Monte Carlo covariance, as two ratios that are both 1 when the covariance is exact.
     """)
     return
 
@@ -727,7 +757,7 @@ def _(
     _n = _mu.size
     _lam = ut_alpha_slider.value**2 * (_n + ut_kappa_slider.value) - _n
     _table = mo.md(rf"""
-    | | mean error (Monte Carlo standard deviations) | covariance size relative to Monte Carlo (1 = exact) |
+    | | mean error | covariance size |
     |:---|:---:|:---:|
     | linearization | {_lin_d:.3f} | {_lin_r[0]:.2f}, {_lin_r[1]:.2f} |
     | unscented transform | {_ut_d:.3f} | {_ut_r[0]:.2f}, {_ut_r[1]:.2f} |
@@ -736,8 +766,8 @@ def _(
     """)
 
     mo.vstack([
-        mo.hstack([ut_function_dropdown, ut_spread_slider], justify="start", gap=2),
-        mo.hstack([ut_alpha_slider, ut_beta_slider, ut_kappa_slider], justify="start", gap=2),
+        mo.hstack([ut_function_dropdown, ut_spread_slider], justify="start", wrap=True, gap=2),
+        mo.hstack([ut_alpha_slider, ut_beta_slider, ut_kappa_slider], justify="start", wrap=True, gap=2),
         graphic(_fig),
         _table,
     ])
@@ -780,15 +810,26 @@ def _(mo):
 
     **Predict.** Suppose that, given $\mathbf z_1, \ldots, \mathbf z_{k-1}$, the state $\mathbf x_{k-1}$ has mean $\hat{\mathbf x}_{k-1}$ and covariance $\mathbf P_{k-1}$. Form sigma points $\boldsymbol\chi_i$ for $\hat{\mathbf x}_{k-1}$ and $\mathbf P_{k-1}$, and apply the unscented transform with $\phi = f(\cdot, \mathbf u_k)$. Since $\mathbf w_k$ is independent of $\mathbf x_{k-1}$, the Covariance Rules of Chapter 13 add $\mathbf Q$ to the covariance:
 
-    $$\hat{\mathbf x}_k^- := \sum_i W_i^{(m)} f(\boldsymbol\chi_i, \mathbf u_k), \qquad \mathbf P_k^- := \sum_i W_i^{(c)}\big(f(\boldsymbol\chi_i, \mathbf u_k) - \hat{\mathbf x}_k^-\big)\big(f(\boldsymbol\chi_i, \mathbf u_k) - \hat{\mathbf x}_k^-\big)^\top + \mathbf Q.$$
+    $$\begin{aligned}
+    \hat{\mathbf x}_k^- &:= \sum_i W_i^{(m)} f(\boldsymbol\chi_i, \mathbf u_k),\\
+    \mathbf P_k^- &:= \sum_i W_i^{(c)}\big(f(\boldsymbol\chi_i, \mathbf u_k) - \hat{\mathbf x}_k^-\big)\big(f(\boldsymbol\chi_i, \mathbf u_k) - \hat{\mathbf x}_k^-\big)^\top + \mathbf Q.
+    \end{aligned}$$
 
     **Update.** Chapter 13 showed that the Kalman update is Gaussian conditioning: if $\mathbf x$ and $\mathbf z$ are jointly normal, then given $\mathbf z = \boldsymbol\zeta$, $\mathbf x$ has mean $\boldsymbol\mu_x + \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}(\boldsymbol\zeta - \boldsymbol\mu_z)$ and covariance $\boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{xz}^\top$. The UKF applies this formula with the joint moments of $(\mathbf x_k, \mathbf z_k)$ estimated by the unscented transform. Form new sigma points $\boldsymbol\chi_i$ for $\hat{\mathbf x}_k^-$ and $\mathbf P_k^-$, apply the transform with $\phi = h$, and set
 
-    $$\hat{\mathbf z}_k := \sum_i W_i^{(m)} h(\boldsymbol\chi_i), \qquad \mathbf S_k := \sum_i W_i^{(c)}\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)^\top + \mathbf R, \qquad \mathbf P_{xz,k} := \sum_i W_i^{(c)}\big(\boldsymbol\chi_i - \hat{\mathbf x}_k^-\big)\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)^\top.$$
+    $$\begin{aligned}
+    \hat{\mathbf z}_k &:= \sum_i W_i^{(m)} h(\boldsymbol\chi_i),\\
+    \mathbf S_k &:= \sum_i W_i^{(c)}\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)^\top + \mathbf R,\\
+    \mathbf P_{xz,k} &:= \sum_i W_i^{(c)}\big(\boldsymbol\chi_i - \hat{\mathbf x}_k^-\big)\big(h(\boldsymbol\chi_i) - \hat{\mathbf z}_k\big)^\top.
+    \end{aligned}$$
 
     These approximate $\mathbb E[\mathbf z_k]$, $\operatorname{Cov}(\mathbf z_k) = \operatorname{Cov}(h(\mathbf x_k)) + \mathbf R$, and $\operatorname{Cov}(\mathbf x_k, \mathbf z_k) = \operatorname{Cov}(\mathbf x_k, h(\mathbf x_k))$; the last two equalities hold because $\mathbf v_k$ is independent of $\mathbf x_k$. The conditioning formula then gives
 
-    $$\mathbf K_k := \mathbf P_{xz,k}\mathbf S_k^{-1}, \qquad \hat{\mathbf x}_k := \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k - \hat{\mathbf z}_k\big), \qquad \mathbf P_k := \mathbf P_k^- - \mathbf K_k\mathbf S_k\mathbf K_k^\top,$$
+    $$\begin{aligned}
+    \mathbf K_k &:= \mathbf P_{xz,k}\mathbf S_k^{-1},\\
+    \hat{\mathbf x}_k &:= \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k - \hat{\mathbf z}_k\big),\\
+    \mathbf P_k &:= \mathbf P_k^- - \mathbf K_k\mathbf S_k\mathbf K_k^\top,
+    \end{aligned}$$
 
     where $\mathbf K_k\mathbf S_k\mathbf K_k^\top = \mathbf P_{xz,k}\mathbf S_k^{-1}\mathbf P_{xz,k}^\top$ is the conditioning formula's correction term. The innovation is $\tilde{\mathbf y}_k := \mathbf z_k - \hat{\mathbf z}_k$, the measurement minus a predicted measurement that, unlike the EKF's $h(\hat{\mathbf x}_k^-)$, includes the curvature term. Drawing fresh sigma points for the update, rather than reusing the propagated ones, makes them account for $\mathbf Q$.
 
@@ -825,7 +866,7 @@ def _(mo):
 
 
     def ukf_update(x_pred, P_pred, z, h, R, alpha=1.0, beta=0.0, kappa=None):
-        "\"\"Update: Gaussian conditioning with moments from the unscented transform of h."\"\"
+        "\"\"Update: Gaussian conditioning with unscented-transform moments of h."\"\"
         chi, Wm, Wc = merwe_sigma_points(x_pred, P_pred, alpha, beta, kappa)
         z_pred, P_zz, P_xz = unscented_transform(chi, Wm, Wc, h)
         S = P_zz + R                                # innovation covariance
@@ -836,13 +877,17 @@ def _(mo):
 
 
     def run_ukf(zs, x0_hat, P0, Q, R, alpha=1.0, beta=0.0, kappa=None):
-        "\"\"Run the UKF on the pendulum. zs[k] is the measurement at step k, or NaN."\"\"
+        "\"\"Run the UKF on the pendulum.
+
+        zs[k] is the measurement at step k, or NaN if there is none.
+        "\"\"
         x, P = np.asarray(x0_hat, float), np.asarray(P0, float)
         xs_hat, Ps = [x], [P]
         for k in range(1, len(zs)):
             x, P = ukf_predict(x, P, f_pendulum, Q, alpha, beta, kappa)
             if not np.isnan(zs[k]):
-                x, P = ukf_update(x, P, np.array([zs[k]]), h_pendulum, R, alpha, beta, kappa)
+                x, P = ukf_update(x, P, np.array([zs[k]]), h_pendulum, R,
+                                  alpha, beta, kappa)
             xs_hat.append(x)
             Ps.append(P)
         return np.array(xs_hat), np.array(Ps)
@@ -862,7 +907,7 @@ def ukf_impl(f_pendulum, h_pendulum, merwe_sigma_points, np, unscented_transform
 
 
     def ukf_update(x_pred, P_pred, z, h, R, alpha=1.0, beta=0.0, kappa=None):
-        """Update: Gaussian conditioning with moments from the unscented transform of h."""
+        """Update: Gaussian conditioning with unscented-transform moments of h."""
         chi, Wm, Wc = merwe_sigma_points(x_pred, P_pred, alpha, beta, kappa)
         z_pred, P_zz, P_xz = unscented_transform(chi, Wm, Wc, h)
         S = P_zz + R                                # innovation covariance
@@ -873,13 +918,17 @@ def ukf_impl(f_pendulum, h_pendulum, merwe_sigma_points, np, unscented_transform
 
 
     def run_ukf(zs, x0_hat, P0, Q, R, alpha=1.0, beta=0.0, kappa=None):
-        """Run the UKF on the pendulum. zs[k] is the measurement at step k, or NaN."""
+        """Run the UKF on the pendulum.
+
+        zs[k] is the measurement at step k, or NaN if there is none.
+        """
         x, P = np.asarray(x0_hat, float), np.asarray(P0, float)
         xs_hat, Ps = [x], [P]
         for k in range(1, len(zs)):
             x, P = ukf_predict(x, P, f_pendulum, Q, alpha, beta, kappa)
             if not np.isnan(zs[k]):
-                x, P = ukf_update(x, P, np.array([zs[k]]), h_pendulum, R, alpha, beta, kappa)
+                x, P = ukf_update(x, P, np.array([zs[k]]), h_pendulum, R,
+                                  alpha, beta, kappa)
             xs_hat.append(x)
             Ps.append(P)
         return np.array(xs_hat), np.array(Ps)
@@ -1164,7 +1213,8 @@ def _(mo):
         {step: (particles, weights)} for every keep_every-th step.
         "\"\"
         chol_Q = np.linalg.cholesky(Q)
-        X = np.asarray(x0_mean, float)[:, None] + np.linalg.cholesky(P0) @ rng.standard_normal((2, n_particles))
+        noise = np.linalg.cholesky(P0) @ rng.standard_normal((2, n_particles))
+        X = np.asarray(x0_mean, float)[:, None] + noise
         log_W = np.full(n_particles, -np.log(n_particles))
         means, clouds = [X.mean(axis=1)], {0: (X, np.exp(log_W))}
         for k in range(1, len(zs)):
@@ -1175,13 +1225,17 @@ def _(mo):
                 innovation = zs[k] - h_pendulum(X)[0]
                 log_W = log_W - 0.5 * innovation**2 / R[0, 0]
                 m = log_W.max()
-                log_W -= m + np.log(np.sum(np.exp(log_W - m)))      # weights sum to 1
-                # Resample (systematic) when the effective sample size drops below N/2.
+                # normalize so that the weights sum to 1
+                log_W -= m + np.log(np.sum(np.exp(log_W - m)))
+                # Resample (systematic) when the effective sample size < N/2.
                 W = np.exp(log_W)
                 if 1.0 / np.sum(W**2) < n_particles / 2:
-                    positions = (rng.random() + np.arange(n_particles)) / n_particles
-                    idx = np.minimum(np.searchsorted(np.cumsum(W), positions), n_particles - 1)
-                    X, log_W = X[:, idx], np.full(n_particles, -np.log(n_particles))
+                    u = rng.random() + np.arange(n_particles)
+                    positions = u / n_particles
+                    idx = np.searchsorted(np.cumsum(W), positions)
+                    idx = np.minimum(idx, n_particles - 1)
+                    X = X[:, idx]
+                    log_W = np.full(n_particles, -np.log(n_particles))
             W = np.exp(log_W)
             means.append(X @ W)
             if k % keep_every == 0:
@@ -1202,7 +1256,8 @@ def particle_filter_impl(f_pendulum, h_pendulum, np):
         {step: (particles, weights)} for every keep_every-th step.
         """
         chol_Q = np.linalg.cholesky(Q)
-        X = np.asarray(x0_mean, float)[:, None] + np.linalg.cholesky(P0) @ rng.standard_normal((2, n_particles))
+        noise = np.linalg.cholesky(P0) @ rng.standard_normal((2, n_particles))
+        X = np.asarray(x0_mean, float)[:, None] + noise
         log_W = np.full(n_particles, -np.log(n_particles))
         means, clouds = [X.mean(axis=1)], {0: (X, np.exp(log_W))}
         for k in range(1, len(zs)):
@@ -1213,13 +1268,17 @@ def particle_filter_impl(f_pendulum, h_pendulum, np):
                 innovation = zs[k] - h_pendulum(X)[0]
                 log_W = log_W - 0.5 * innovation**2 / R[0, 0]
                 m = log_W.max()
-                log_W -= m + np.log(np.sum(np.exp(log_W - m)))      # weights sum to 1
-                # Resample (systematic) when the effective sample size drops below N/2.
+                # normalize so that the weights sum to 1
+                log_W -= m + np.log(np.sum(np.exp(log_W - m)))
+                # Resample (systematic) when the effective sample size < N/2.
                 W = np.exp(log_W)
                 if 1.0 / np.sum(W**2) < n_particles / 2:
-                    positions = (rng.random() + np.arange(n_particles)) / n_particles
-                    idx = np.minimum(np.searchsorted(np.cumsum(W), positions), n_particles - 1)
-                    X, log_W = X[:, idx], np.full(n_particles, -np.log(n_particles))
+                    u = rng.random() + np.arange(n_particles)
+                    positions = u / n_particles
+                    idx = np.searchsorted(np.cumsum(W), positions)
+                    idx = np.minimum(idx, n_particles - 1)
+                    X = X[:, idx]
+                    log_W = np.full(n_particles, -np.log(n_particles))
             W = np.exp(log_W)
             means.append(X @ W)
             if k % keep_every == 0:

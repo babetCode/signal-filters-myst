@@ -184,7 +184,11 @@ def _(mo):
     2. $\mathbf I^\top\mathbf I = \mathbf I$ and $\det\mathbf I = 1$. Also $(\mathbf R_1\mathbf R_2)^\top\mathbf R_1\mathbf R_2 = \mathbf R_2^\top(\mathbf R_1^\top\mathbf R_1)\mathbf R_2 = \mathbf I$ and $\det(\mathbf R_1\mathbf R_2) = \det\mathbf R_1\det\mathbf R_2 = 1$.
     3. $(\mathbf R\mathbf u)\cdot(\mathbf R\mathbf v) = \mathbf u^\top\mathbf R^\top\mathbf R\mathbf v = \mathbf u^\top\mathbf v$. Take $\mathbf u = \mathbf v$ for the norm.
     4. For every $\mathbf c \in \mathbb R^3$, using the determinant formula above twice and item 3,
-    $$\big((\mathbf R\mathbf u)\times(\mathbf R\mathbf v)\big)\cdot(\mathbf R\mathbf c) = \det\big(\mathbf R\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix}\big) = \det\mathbf R\,\det\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix} = (\mathbf u\times\mathbf v)\cdot\mathbf c = \big(\mathbf R(\mathbf u\times\mathbf v)\big)\cdot(\mathbf R\mathbf c).$$
+    $$\begin{aligned}
+    \big((\mathbf R\mathbf u)\times(\mathbf R\mathbf v)\big)\cdot(\mathbf R\mathbf c) &= \det\big(\mathbf R\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix}\big)\\
+    &= \det\mathbf R\,\det\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix} = (\mathbf u\times\mathbf v)\cdot\mathbf c\\
+    &= \big(\mathbf R(\mathbf u\times\mathbf v)\big)\cdot(\mathbf R\mathbf c).
+    \end{aligned}$$
     So $\mathbf d := (\mathbf R\mathbf u)\times(\mathbf R\mathbf v) - \mathbf R(\mathbf u\times\mathbf v)$ satisfies $\mathbf d\cdot\mathbf R\mathbf c = 0$ for every $\mathbf c$. Choosing $\mathbf c = \mathbf R^\top\mathbf d$ gives $\|\mathbf d\|^2 = 0$.
     5. For every $\mathbf b$, items 4 and 1 give $\mathbf R[\mathbf a]_\times\mathbf R^\top\mathbf b = \mathbf R(\mathbf a\times\mathbf R^\top\mathbf b) = (\mathbf R\mathbf a)\times(\mathbf R\mathbf R^\top\mathbf b) = [\mathbf R\mathbf a]_\times\mathbf b$. Matrices that agree on every vector are equal. $\blacksquare$
     ///
@@ -226,9 +230,11 @@ def _(mo):
 
     The simplest rotations turn about a single navigation axis. Rotating the navigation frame about its $z$ axis by an angle $\psi$, counterclockwise when seen from above, moves the $x$ axis to $[\cos\psi, \sin\psi, 0]^\top$ and the $y$ axis to $[-\sin\psi, \cos\psi, 0]^\top$, and leaves $z$ alone. Putting these as columns, and doing the same for the other two axes (the cyclic order is $x\to y\to z\to x$, so a rotation about $y$ turns $z$ toward $x$):
 
-    $$\mathbf R_x(\phi) = \begin{bmatrix}1 & 0 & 0\\ 0 & \cos\phi & -\sin\phi\\ 0 & \sin\phi & \cos\phi\end{bmatrix},\quad
-    \mathbf R_y(\theta) = \begin{bmatrix}\cos\theta & 0 & \sin\theta\\ 0 & 1 & 0\\ -\sin\theta & 0 & \cos\theta\end{bmatrix},\quad
-    \mathbf R_z(\psi) = \begin{bmatrix}\cos\psi & -\sin\psi & 0\\ \sin\psi & \cos\psi & 0\\ 0 & 0 & 1\end{bmatrix}.$$
+    $$\begin{aligned}
+    \mathbf R_x(\phi) &= \begin{bmatrix}1 & 0 & 0\\ 0 & \cos\phi & -\sin\phi\\ 0 & \sin\phi & \cos\phi\end{bmatrix},\\
+    \mathbf R_y(\theta) &= \begin{bmatrix}\cos\theta & 0 & \sin\theta\\ 0 & 1 & 0\\ -\sin\theta & 0 & \cos\theta\end{bmatrix},\\
+    \mathbf R_z(\psi) &= \begin{bmatrix}\cos\psi & -\sin\psi & 0\\ \sin\psi & \cos\psi & 0\\ 0 & 0 & 1\end{bmatrix}.
+    \end{aligned}$$
 
     Each is in $SO(3)$ (check $\mathbf R^\top\mathbf R = \mathbf I$ and $\det = \cos^2 + \sin^2 = 1$). They are **active and right-handed**: a positive angle turns counterclockwise when viewed from the positive end of the axis, looking toward the origin. Equivalently, with your right thumb along the axis, your fingers curl in the positive direction.
 
@@ -304,7 +310,11 @@ def _(mo):
 
     1. $\mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$ has third row $[-s_\theta,\ c_\theta s_\phi,\ c_\theta c_\phi]$ and first column $[c_\psi c_\theta,\ s_\psi c_\theta,\ -s_\theta]^\top$.
     2. If $|r_{31}| < 1$, then
-    $$\theta = -\arcsin r_{31},\qquad \phi = \operatorname{atan2}(r_{32}, r_{33}),\qquad \psi = \operatorname{atan2}(r_{21}, r_{11})$$
+    $$\begin{aligned}
+    \theta &= -\arcsin r_{31},\\
+    \phi &= \operatorname{atan2}(r_{32}, r_{33}),\\
+    \psi &= \operatorname{atan2}(r_{21}, r_{11})
+    \end{aligned}$$
     satisfy $\mathbf R = \mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$, and this is the only triple with $\theta \in (-\tfrac\pi2, \tfrac\pi2)$ and $\phi, \psi \in (-\pi, \pi]$.
     3. If $r_{31} = -1$ then $\theta = \tfrac\pi2$, and $\mathbf R_z(\psi)\mathbf R_y(\tfrac\pi2)\mathbf R_x(\phi)$ depends only on $\psi - \phi$, which equals $\operatorname{atan2}(r_{23}, r_{22})$. If $r_{31} = +1$ then $\theta = -\tfrac\pi2$, and the product depends only on $\psi + \phi = \operatorname{atan2}(-r_{23}, r_{22})$.
     ///
@@ -359,7 +369,10 @@ def _(mo):
 
     def R_to_euler(R):
         "\"\"R^n_b -> principal ZYX Euler angles (roll, pitch, yaw).
-        At gimbal lock (|r31| = 1) only psi -/+ phi is determined; we set phi = 0."\"\"
+
+        At gimbal lock (|r31| = 1) only psi -/+ phi is determined, so we set
+        phi = 0.
+        "\"\"
         r31 = np.clip(R[2, 0], -1.0, 1.0)
         theta = -np.arcsin(r31)
         if abs(r31) < 1.0 - 1e-12:
@@ -422,7 +435,10 @@ def rotation_helpers(np):
 
     def R_to_euler(R):
         """R^n_b -> principal ZYX Euler angles (roll, pitch, yaw).
-        At gimbal lock (|r31| = 1) only psi -/+ phi is determined; we set phi = 0."""
+
+        At gimbal lock (|r31| = 1) only psi -/+ phi is determined, so we set
+        phi = 0.
+        """
         r31 = np.clip(R[2, 0], -1.0, 1.0)
         theta = -np.arcsin(r31)
         if abs(r31) < 1.0 - 1e-12:
@@ -582,7 +598,11 @@ def _(mo):
     /// admonition | 📐 **Theorem (Euler-Angle Kinematics)**
         attrs: {class: theorem, id: ch17-thm-euler-angle-kinematics}
     If $\mathbf R^n_b(t) = \mathbf R_z(\psi(t))\mathbf R_y(\theta(t))\mathbf R_x(\phi(t))$ with differentiable angles, then
-    $$\boldsymbol\omega^b = \mathbf W(\phi, \theta)\,\dot{\boldsymbol\Theta},\qquad \mathbf W(\phi, \theta) = \begin{bmatrix}1 & 0 & -\sin\theta\\ 0 & \cos\phi & \sin\phi\cos\theta\\ 0 & -\sin\phi & \cos\phi\cos\theta\end{bmatrix},\qquad \det\mathbf W = \cos\theta.$$
+    $$\begin{aligned}
+    \boldsymbol\omega^b &= \mathbf W(\phi, \theta)\,\dot{\boldsymbol\Theta},\\
+    \mathbf W(\phi, \theta) &= \begin{bmatrix}1 & 0 & -\sin\theta\\ 0 & \cos\phi & \sin\phi\cos\theta\\ 0 & -\sin\phi & \cos\phi\cos\theta\end{bmatrix},\\
+    \det\mathbf W &= \cos\theta.
+    \end{aligned}$$
     Whenever $\cos\theta \ne 0$, the Euler-angle rates are $\dot{\boldsymbol\Theta} = \mathbf E(\phi, \theta)\,\boldsymbol\omega^b$ with
     $$\mathbf E(\phi, \theta) := \mathbf W(\phi, \theta)^{-1} = \begin{bmatrix}1 & \sin\phi\tan\theta & \cos\phi\tan\theta\\ 0 & \cos\phi & -\sin\phi\\ 0 & \sin\phi/\cos\theta & \cos\phi/\cos\theta\end{bmatrix}.$$
     ///
@@ -634,8 +654,9 @@ def _(euler_to_R, np):
     _A = euler_to_R(np.radians(10), np.radians(90), np.radians(40))
     _B = euler_to_R(np.radians(30), np.radians(90), np.radians(60))
     lock_example = (
-        r"$$\mathbf R_z(40^\circ)\mathbf R_y(90^\circ)\mathbf R_x(10^\circ) = " + _bmat(_A)
-        + r" = \mathbf R_z(60^\circ)\mathbf R_y(90^\circ)\mathbf R_x(30^\circ).$$"
+        r"$$\begin{aligned}\mathbf R_z(40^\circ)\mathbf R_y(90^\circ)\mathbf R_x(10^\circ) &= "
+        + _bmat(_A)
+        + r"\\ &= \mathbf R_z(60^\circ)\mathbf R_y(90^\circ)\mathbf R_x(30^\circ).\end{aligned}$$"
         + "\n\n"
         + rf"(The largest entry difference is below $10^{{{int(np.floor(np.log10(np.abs(_A - _B).max() + 1e-300))) + 1}}}$: rounding error.)"
     )
@@ -761,8 +782,8 @@ def _(
         + _rates_md
     )
     _out = mo.vstack([
-        mo.hstack([yaw_slider, pitch_slider, roll_slider], justify="start"),
-        mo.hstack([graphic(_fig), _panel], align="center"),
+        mo.hstack([yaw_slider, pitch_slider, roll_slider], justify="start", wrap=True),
+        mo.hstack([graphic(_fig), _panel], align="center", wrap=True),
     ])
     plt.close(_fig)
     _out
@@ -787,7 +808,10 @@ def _(mo):
     <u>**Axis-angle representation**</u>
 
     An axis–angle representation of a rotation matrix $\mathbf R$ is a pair $(\mathbf u, \vartheta)$ of a unit vector $\mathbf u \in \mathbb R^3$ and an angle $\vartheta \in \mathbb R$ such that, for every $\mathbf v \in \mathbb R^3$,
-    $$\mathbf R\mathbf v = \mathbf v_\parallel + \cos\vartheta\,\mathbf v_\perp + \sin\vartheta\,\mathbf u\times\mathbf v_\perp,\qquad \mathbf v_\parallel := (\mathbf u\cdot\mathbf v)\mathbf u,\quad \mathbf v_\perp := \mathbf v - \mathbf v_\parallel.$$
+    $$\begin{aligned}
+    \mathbf R\mathbf v &= \mathbf v_\parallel + \cos\vartheta\,\mathbf v_\perp + \sin\vartheta\,\mathbf u\times\mathbf v_\perp,\\
+    \mathbf v_\parallel &:= (\mathbf u\cdot\mathbf v)\mathbf u, \quad \mathbf v_\perp := \mathbf v - \mathbf v_\parallel.
+    \end{aligned}$$
     We write $\mathbf R(\mathbf u, \vartheta)$ for this matrix: the right-handed rotation by $\vartheta$ about $\mathbf u$.
     ///
 
@@ -911,7 +935,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     For $\boldsymbol\theta = \mathbf 0$ both sides are $\mathbf I$. Otherwise write $\boldsymbol\theta = \vartheta\mathbf u$ with $\|\mathbf u\| = 1$. From the proof of Rodrigues' formula, $[\mathbf u]_\times^2 = \mathbf u\mathbf u^\top - \mathbf I$, and $[\mathbf u]_\times\mathbf u = \mathbf u\times\mathbf u = \mathbf 0$, so $[\mathbf u]_\times^3 = [\mathbf u]_\times(\mathbf u\mathbf u^\top - \mathbf I) = -[\mathbf u]_\times$. By induction, for $m \ge 0$, $[\mathbf u]_\times^{2m+1} = (-1)^m[\mathbf u]_\times$, and for $m \ge 1$, $[\mathbf u]_\times^{2m} = (-1)^{m-1}[\mathbf u]_\times^2$. The exponential series converges absolutely ([Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential)), so we may group its odd and even terms:
-    $$\exp(\vartheta[\mathbf u]_\times) = \mathbf I + \Big(\sum_{m\ge 0}\frac{(-1)^m\vartheta^{2m+1}}{(2m+1)!}\Big)[\mathbf u]_\times + \Big(\sum_{m\ge 1}\frac{(-1)^{m-1}\vartheta^{2m}}{(2m)!}\Big)[\mathbf u]_\times^2 = \mathbf I + \sin\vartheta\,[\mathbf u]_\times + (1 - \cos\vartheta)[\mathbf u]_\times^2,$$
+    $$\begin{aligned}
+    \exp(\vartheta[\mathbf u]_\times) &= \mathbf I + \Big(\sum_{m\ge 0}\frac{(-1)^m\vartheta^{2m+1}}{(2m+1)!}\Big)[\mathbf u]_\times\\
+    &\quad + \Big(\sum_{m\ge 1}\frac{(-1)^{m-1}\vartheta^{2m}}{(2m)!}\Big)[\mathbf u]_\times^2\\
+    &= \mathbf I + \sin\vartheta\,[\mathbf u]_\times + (1 - \cos\vartheta)[\mathbf u]_\times^2,
+    \end{aligned}$$
     using the power series of $\sin$ and $\cos$ ([Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)). By Rodrigues' formula this is $\mathbf R(\mathbf u, \vartheta) = \operatorname{Exp}(\boldsymbol\theta)$. $\blacksquare$
     ///
 
@@ -967,7 +995,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\mathbf X(t) := \mathbf R(t)\exp\big(-(t - t_0)[\boldsymbol\omega]_\times\big)$. By the product rule and $\tfrac{d}{dt}\exp(t\mathbf A) = \exp(t\mathbf A)\mathbf A$,
-    $$\dot{\mathbf X} = \mathbf R[\boldsymbol\omega]_\times\exp\big(-(t-t_0)[\boldsymbol\omega]_\times\big) - \mathbf R\,\exp\big(-(t-t_0)[\boldsymbol\omega]_\times\big)[\boldsymbol\omega]_\times = \mathbf 0,$$
+    $$\begin{aligned}
+    \dot{\mathbf X} &= \mathbf R[\boldsymbol\omega]_\times\exp\big(-(t-t_0)[\boldsymbol\omega]_\times\big)\\
+    &\quad - \mathbf R\,\exp\big(-(t-t_0)[\boldsymbol\omega]_\times\big)[\boldsymbol\omega]_\times = \mathbf 0,
+    \end{aligned}$$
     because $[\boldsymbol\omega]_\times$ commutes with every power of itself and hence with its exponential. So $\mathbf X(t) = \mathbf X(t_0) = \mathbf R(t_0)$; multiply on the right by $\exp((t - t_0)[\boldsymbol\omega]_\times)$, the inverse of $\exp(-(t - t_0)[\boldsymbol\omega]_\times)$. $\blacksquare$
     ///
 

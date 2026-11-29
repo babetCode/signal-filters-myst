@@ -170,7 +170,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $y_i - \bar y = (y_i - \mu) - (\bar y - \mu)$ and expand the square:
-    $$\sum_{i=1}^n (y_i - \bar y)^2 = \sum_{i=1}^n (y_i - \mu)^2 - 2(\bar y - \mu)\sum_{i=1}^n (y_i - \mu) + n(\bar y - \mu)^2 = \sum_{i=1}^n (y_i - \mu)^2 - n(\bar y - \mu)^2,$$
+    $$\begin{aligned}
+    \sum_{i=1}^n (y_i - \bar y)^2 &= \sum_{i=1}^n (y_i - \mu)^2 - 2(\bar y - \mu)\sum_{i=1}^n (y_i - \mu)\\
+    &\quad + n(\bar y - \mu)^2\\
+    &= \sum_{i=1}^n (y_i - \mu)^2 - n(\bar y - \mu)^2,
+    \end{aligned}$$
     because $\sum_i (y_i - \mu) = n(\bar y - \mu)$. Take expectations. Each $\mathbb E[(y_i - \mu)^2] = \sigma^2$, and $\mathbb E[(\bar y - \mu)^2] = \operatorname{Var}\bar y = \sigma^2/n$, since the variance of a sum of pairwise uncorrelated random variables is the sum of their variances (Chapter 6). So $\mathbb E\big[\sum_i (y_i - \bar y)^2\big] = n\sigma^2 - \sigma^2 = (n-1)\sigma^2$. Dividing by $n - 1$ gives $\sigma^2$; dividing by $n$ gives $\frac{n-1}{n}\sigma^2$. $\blacksquare$
     ///
 
@@ -280,7 +284,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     This is the uniform case of Chapter 6's theorem on the variances of common distributions, with $a = -\Delta/2$ and $b = \Delta/2$. Directly: the density of $u$ is $1/\Delta$ on the interval, the integrand of $\mathbb E u = \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u\,du$ is odd, so $\mathbb E u = 0$, and
-    $$\operatorname{Var} u = \mathbb E[u^2] = \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u^2\,du = \frac1\Delta\cdot\frac{u^3}{3}\bigg|_{-\Delta/2}^{\Delta/2} = \frac1\Delta\cdot\frac{2}{3}\cdot\frac{\Delta^3}{8} = \frac{\Delta^2}{12}. \qquad \blacksquare$$
+    $$\begin{aligned}
+    \operatorname{Var} u = \mathbb E[u^2] &= \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u^2\,du = \frac1\Delta\cdot\frac{u^3}{3}\bigg|_{-\Delta/2}^{\Delta/2}\\
+    &= \frac1\Delta\cdot\frac{2}{3}\cdot\frac{\Delta^3}{8} = \frac{\Delta^2}{12}. \qquad \blacksquare
+    \end{aligned}$$
     ///
 
     When the quantity being rounded already carries noise with a standard deviation of about $\Delta$ or more, Chapter 5's theorem says the error is nearly uniform, and the rounding adds approximately independent noise: the total measurement noise variance is approximately $R + \Delta^2/12$. A scale that displays to $0.1$ kg adds only $0.01/12 \approx 0.0008\ \text{kg}^2$, negligible next to $R = 0.25\ \text{kg}^2$; the HX711's 24-bit steps are far smaller still. When the noise is much smaller than $\Delta$, the uniform model fails: every reading rounds to the same grid point, the error is essentially a constant, and a constant error is a bias, not noise, which no amount of averaging removes. The table repeats Chapter 5's experiment (a true value of $70.03$ kg, normal noise with standard deviation $\sigma$, step $\Delta = 0.1$ kg, $100{,}000$ simulated readings) and reports the mean and variance of the quantization error. (For more on when the uniform model holds, see [Wikipedia: Quantization (signal processing)](https://en.wikipedia.org/wiki/Quantization_(signal_processing)).)
@@ -397,7 +404,8 @@ def _(mo):
 
     $$\begin{aligned}
     &\textbf{Predict:} && \hat x_k^- = \hat x_{k-1} + \Delta x_k, && P_k^- = P_{k-1} + Q,\\
-    &\textbf{Update:} && K_k = \frac{P_k^-}{P_k^- + R}, \quad \hat x_k = \hat x_k^- + K_k\,(z_k - \hat x_k^-), && P_k = (1 - K_k)\,P_k^-.
+    &\textbf{Update:} && K_k = \frac{P_k^-}{P_k^- + R}, && \hat x_k = \hat x_k^- + K_k\,(z_k - \hat x_k^-),\\
+    & && && P_k = (1 - K_k)\,P_k^-.
     \end{aligned}$$
 
     /// note | 📖 **Definition**
@@ -418,8 +426,8 @@ def _(mo):
     def kalman_filter_1d(z, x0, P0, Q, R, dx=0.0):
         "\"\"Scalar Kalman filter for x_k = x_{k-1} + dx_k + w_k and z_k = x_k + v_k.
 
-        z      -- measurements z_1, ..., z_n (shape (n,), or (runs, n) for many runs)
-        x0, P0 -- initial estimate (a number, or one per run) and its error variance
+        z      -- measurements z_1, ..., z_n: shape (n,), or (runs, n) for runs
+        x0, P0 -- initial estimate (a number, or one per run), its error variance
         Q, R   -- process noise and measurement noise variances
         dx     -- expected change per step (a number, or one value per step)
         Returns a dict of arrays; entry k-1 belongs to step k.
@@ -427,8 +435,8 @@ def _(mo):
         z = np.asarray(z, dtype=float)
         n = z.shape[-1]
         dx = np.broadcast_to(np.asarray(dx, dtype=float), (n,))
-        x_pred, x_est, innov = np.empty(z.shape), np.empty(z.shape), np.empty(z.shape)
-        P_pred, P_est, K, S = np.empty(n), np.empty(n), np.empty(n), np.empty(n)
+        x_pred, x_est, innov = (np.empty(z.shape) for _ in range(3))
+        P_pred, P_est, K, S = (np.empty(n) for _ in range(4))
         x, P = x0, P0
         for k in range(n):
             # Predict: propagate the estimate and its error variance
@@ -441,7 +449,8 @@ def _(mo):
             x = x_pred[..., k] + K[k] * innov[..., k]
             P = (1 - K[k]) * P_pred[k]
             x_est[..., k], P_est[k] = x, P
-        return dict(x_pred=x_pred, P_pred=P_pred, S=S, K=K, innov=innov, x=x_est, P=P_est)
+        return dict(x_pred=x_pred, P_pred=P_pred, S=S, K=K, innov=innov,
+                    x=x_est, P=P_est)
     ```
     """)
     return
@@ -453,8 +462,8 @@ def _(np):
     def kalman_filter_1d(z, x0, P0, Q, R, dx=0.0):
         """Scalar Kalman filter for x_k = x_{k-1} + dx_k + w_k and z_k = x_k + v_k.
 
-        z      -- measurements z_1, ..., z_n (shape (n,), or (runs, n) for many runs)
-        x0, P0 -- initial estimate (a number, or one per run) and its error variance
+        z      -- measurements z_1, ..., z_n: shape (n,), or (runs, n) for runs
+        x0, P0 -- initial estimate (a number, or one per run), its error variance
         Q, R   -- process noise and measurement noise variances
         dx     -- expected change per step (a number, or one value per step)
         Returns a dict of arrays; entry k-1 belongs to step k.
@@ -462,8 +471,8 @@ def _(np):
         z = np.asarray(z, dtype=float)
         n = z.shape[-1]
         dx = np.broadcast_to(np.asarray(dx, dtype=float), (n,))
-        x_pred, x_est, innov = np.empty(z.shape), np.empty(z.shape), np.empty(z.shape)
-        P_pred, P_est, K, S = np.empty(n), np.empty(n), np.empty(n), np.empty(n)
+        x_pred, x_est, innov = (np.empty(z.shape) for _ in range(3))
+        P_pred, P_est, K, S = (np.empty(n) for _ in range(4))
         x, P = x0, P0
         for k in range(n):
             # Predict: propagate the estimate and its error variance
@@ -476,7 +485,8 @@ def _(np):
             x = x_pred[..., k] + K[k] * innov[..., k]
             P = (1 - K[k]) * P_pred[k]
             x_est[..., k], P_est[k] = x, P
-        return dict(x_pred=x_pred, P_pred=P_pred, S=S, K=K, innov=innov, x=x_est, P=P_est)
+        return dict(x_pred=x_pred, P_pred=P_pred, S=S, K=K, innov=innov,
+                    x=x_est, P=P_est)
 
     return (kalman_filter_1d,)
 
@@ -515,7 +525,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     With $Q = 0$, $P_k^- = P_{k-1}$, and item 4 of the Optimal Gain theorem gives $1/P_k = 1/P_{k-1} + 1/R$; induction on $k$ gives the first formula. Item 3 of the same theorem gives $P_k = K_k R$, so $K_k = P_k/R = 1/(R/P_0 + k)$. For the estimate, use induction again: the case $k = 0$ is trivial, and if the formula holds for $k - 1$, then with $K_k = 1/(n_0 + k)$,
-    $$\hat x_k = \Big(1 - \frac{1}{n_0 + k}\Big)\hat x_{k-1} + \frac{z_k}{n_0 + k} = \frac{(n_0 + k - 1)\,\hat x_{k-1} + z_k}{n_0 + k} = \frac{n_0\,\hat x_0 + \sum_{i=1}^{k} z_i}{n_0 + k}. \qquad \blacksquare$$
+    $$\begin{aligned}
+    \hat x_k &= \Big(1 - \frac{1}{n_0 + k}\Big)\hat x_{k-1} + \frac{z_k}{n_0 + k} = \frac{(n_0 + k - 1)\,\hat x_{k-1} + z_k}{n_0 + k}\\
+    &= \frac{n_0\,\hat x_0 + \sum_{i=1}^{k} z_i}{n_0 + k}. \qquad \blacksquare
+    \end{aligned}$$
     ///
 
     The initial estimate counts as $n_0 = R/P_0$ "virtual measurements". A vague start (large $P_0$) makes $n_0$ tiny and the gains nearly $1, \tfrac12, \tfrac13, \ldots$: the Kalman filter with $Q = 0$ is Chapter 7's cumulative average, and first-measurement initialization ($K_1 = 1$, $P_1 = R$) is the limiting case of knowing nothing beforehand.
@@ -605,7 +618,7 @@ def _(
     _ax2.legend(fontsize=8, loc="upper right")
     _fig.tight_layout()
     _out = mo.vstack([
-        mo.hstack([kf_Q, kf_R, kf_cat], justify="start", gap=2),
+        mo.hstack([kf_Q, kf_R, kf_cat], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"Over the last 10 seconds: actual RMS error ${np.sqrt(np.mean(_err[50:] ** 2)):.3f}$ kg; "
@@ -887,7 +900,10 @@ def _(mo):
     Let $\phi(u) := e^{-u^2/2}/\sqrt{2\pi}$. For $t > 0$, by symmetry of $\phi$,
     $$F(t) := \mathbb P(g^2 \le t) = \mathbb P(-\sqrt t \le g \le \sqrt t) = 2\int_0^{\sqrt t}\phi(u)\,du,$$
     and $F(t) = 0$ for $t \le 0$. By the fundamental theorem of calculus and the chain rule, $F'(t) = 2\phi(\sqrt t)\cdot\frac{1}{2\sqrt t} = f(t)$ for $t > 0$, and since $F(t) \to 0$ as $t \to 0^+$, $F(t) = \int_0^t f(s)\,ds$ (an improper integral at $0$): $f$ is a density of $g^2$. Its mean is $\mathbb E[g^2] = \operatorname{Var} g = 1$. For the variance we need $\mathbb E[g^4]$. Since $\phi'(u) = -u\phi(u)$, integration by parts gives
-    $$\int_{-\infty}^{\infty} u^4\phi(u)\,du = \Big[-u^3\phi(u)\Big]_{-\infty}^{\infty} + 3\int_{-\infty}^{\infty} u^2\phi(u)\,du = 0 + 3 \cdot 1 = 3,$$
+    $$\begin{aligned}
+    \int_{-\infty}^{\infty} u^4\phi(u)\,du &= \Big[-u^3\phi(u)\Big]_{-\infty}^{\infty} + 3\int_{-\infty}^{\infty} u^2\phi(u)\,du\\
+    &= 0 + 3 \cdot 1 = 3,
+    \end{aligned}$$
     because $u^3\phi(u) \to 0$ as $u \to \pm\infty$. So $\operatorname{Var}(g^2) = \mathbb E[g^4] - (\mathbb E[g^2])^2 = 2$. For $\chi^2_n$, add $n$ independent copies: means and variances add (Chapter 6). $\blacksquare$
     ///
 
@@ -994,7 +1010,7 @@ def _(
 
     _verdict = "inside" if _lo <= _nis.mean() <= _hi else ("above" if _nis.mean() > _hi else "below")
     _out = mo.vstack([
-        mo.hstack([kf_Q, kf_R, kf_cat], justify="start", gap=2),
+        mo.hstack([kf_Q, kf_R, kf_cat], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"This run: average NIS $\bar\epsilon = {_nis.mean():.2f}$ over $N = {shift_t.size}$ steps, "
@@ -1152,7 +1168,7 @@ def _(
         _ss = r"With $Q = 0$ the gain keeps shrinking like $1/k$; there is no steady state."
     _verdict = "inside" if _lo <= _nis.mean() <= _hi else ("above" if _nis.mean() > _hi else "below")
     _out = mo.vstack([
-        mo.hstack([bulk_dx, bulk_Q, bulk_R], justify="start", gap=2),
+        mo.hstack([bulk_dx, bulk_Q, bulk_R], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"Average NIS ${_nis.mean():.2f}$, {_verdict} the 95% interval $[{_lo:.2f}, {_hi:.2f}]$ for $N = 28$; "

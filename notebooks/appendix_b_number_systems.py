@@ -94,7 +94,10 @@ def _(mo):
 
     Chapter 2 defined, for all $m, n \in \mathbb N$,
 
-    $$m + 0 = m, \qquad m + (n + 1) = (m + n) + 1, \qquad m \cdot 0 = 0, \qquad m \cdot (n + 1) = m \cdot n + m,$$
+    $$\begin{aligned}
+    m + 0 &= m, & m + (n + 1) &= (m + n) + 1,\\
+    m \cdot 0 &= 0, & m \cdot (n + 1) &= m \cdot n + m,
+    \end{aligned}$$
 
     where $n + 1 = \operatorname{succ}(n)$, together with $m < n :\Longleftrightarrow m \in n$ and $m \le n :\Longleftrightarrow (m < n \lor m = n)$. This section proves the Theorem (Arithmetic and Order on $\mathbb N$) stated there. Every proof is an induction on the variable that the recursion runs over. We write $mn$ for $m \cdot n$, and we use two facts from Chapter 2: the successor is injective on $\mathbb N$ (Peano axiom 4), and every natural number is $0$ or $n + 1$ for some $n \in \mathbb N$ (Zero or Successor).
 
@@ -282,7 +285,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Reflexivity ($a + b = b + a$) and symmetry follow from commutativity. For transitivity, suppose $a + d = b + c$ and $c + f = d + e$. Then, rearranging with the associative and commutative laws,
-    $$(a + f) + (c + d) = (a + d) + (c + f) = (b + c) + (d + e) = (b + e) + (c + d),$$
+    $$\begin{aligned}
+    (a + f) + (c + d) &= (a + d) + (c + f) = (b + c) + (d + e)\\
+    &= (b + e) + (c + d),
+    \end{aligned}$$
     and cancellation gives $a + f = b + e$, that is, $(a, b) \sim (e, f)$. $\blacksquare$
     ///
 
@@ -290,13 +296,17 @@ def _(mo):
     <u>**Integers**</u>
 
     The set of integers is the quotient set
-    $$\mathbb Z := (\mathbb N \times \mathbb N)/{\sim}, \qquad\text{where } (a, b) \sim (c, d) :\Longleftrightarrow a + d = b + c.$$
+    $$\mathbb Z := (\mathbb N \times \mathbb N)/{\sim}, \quad\text{where } (a, b) \sim (c, d) :\Longleftrightarrow a + d = b + c.$$
     Its elements are called integers; the class $[(a, b)]$ represents $a - b$.
     ///
 
     Guided by $(a - b) + (c - d) = (a + c) - (b + d)$, $(a - b)(c - d) = (ac + bd) - (ad + bc)$, and $-(a - b) = b - a$, define on representatives
 
-    $$(a, b) \oplus (c, d) := (a + c,\ b + d), \qquad (a, b) \odot (c, d) := (ac + bd,\ ad + bc), \qquad \ominus(a, b) := (b, a),$$
+    $$\begin{aligned}
+    (a, b) \oplus (c, d) &:= (a + c,\ b + d),\\
+    (a, b) \odot (c, d) &:= (ac + bd,\ ad + bc),\\
+    \ominus(a, b) &:= (b, a),
+    \end{aligned}$$
 
     $$(a, b) \prec (c, d) \;:\Longleftrightarrow\; a + d < b + c.$$
 
@@ -311,7 +321,12 @@ def _(mo):
 
     - $\oplus$: $(a + c) + (b' + d) = (a + b') + (c + d) = (b + a') + (c + d) = (b + d) + (a' + c)$, which says $(a + c, b + d) \sim (a' + c, b' + d)$.
     - $\odot$: let $s := a + b' = b + a'$. Then
-      $$(ac + bd) + (a'd + b'c) = c(a + b') + d(b + a') = cs + ds = d(a + b') + c(b + a') = (ad + bc) + (a'c + b'd),$$
+      $$\begin{aligned}
+      (ac + bd) + (a'd + b'c) &= c(a + b') + d(b + a')\\
+      &= cs + ds\\
+      &= d(a + b') + c(b + a')\\
+      &= (ad + bc) + (a'c + b'd),
+      \end{aligned}$$
       which says $(ac + bd,\ ad + bc) \sim (a'c + b'd,\ a'd + b'c)$.
     - $\ominus$: $b + a' = a + b'$ says $(b, a) \sim (b', a')$.
     - $\prec$: suppose also $(c, d) \sim (c', d')$, that is, $c + d' = d + c'$, and $a + d < b + c$. Adding $b' + d'$ to both sides (Order on $\mathbb N$, part 5) and substituting gives $(b + d) + (a' + d') < (b + d) + (b' + c')$, and cancelling $b + d$ (part 5 again) gives $a' + d' < b' + c'$. $\blacksquare$
@@ -319,7 +334,11 @@ def _(mo):
 
     By the Well-Definedness Lemma we obtain operations $+$, $\cdot$, $-$ and a relation $<$ on $\mathbb Z$ with
 
-    $$[(a, b)] + [(c, d)] = [(a + c,\ b + d)], \quad [(a, b)] \cdot [(c, d)] = [(ac + bd,\ ad + bc)], \quad -[(a, b)] = [(b, a)],$$
+    $$\begin{aligned}
+    [(a, b)] + [(c, d)] &= [(a + c,\ b + d)],\\
+    [(a, b)] \cdot [(c, d)] &= [(ac + bd,\ ad + bc)],\\
+    -[(a, b)] &= [(b, a)],
+    \end{aligned}$$
 
     and $[(a, b)] < [(c, d)] \leftrightarrow a + d < b + c$. Let $0 := [(0, 0)]$ and $1 := [(1, 0)]$, write $x - y := x + (-y)$ and $x \le y :\Longleftrightarrow (x < y \lor x = y)$, and define $\iota : \mathbb N \to \mathbb Z$ by $\iota(n) := [(n, 0)]$.
 
@@ -422,13 +441,19 @@ def _(mo):
     <u>**Rational numbers**</u>
 
     The set of rational numbers is the quotient set
-    $$\mathbb Q := (\mathbb Z \times \mathbb Z^*)/{\approx}, \qquad\text{where } \mathbb Z^* := \mathbb Z \setminus \{0\} \text{ and } (a, b) \approx (c, d) :\Longleftrightarrow ad = bc.$$
+    $$\begin{aligned}
+    \mathbb Q &:= (\mathbb Z \times \mathbb Z^*)/{\approx}, \quad\text{where } \mathbb Z^* := \mathbb Z \setminus \{0\} \text{ and}\\
+    (a, b) \approx (c, d) &:\Longleftrightarrow ad = bc.
+    \end{aligned}$$
     Its elements are called rational numbers, and we write $a/b := [(a, b)]$, so that $a/b = c/d \leftrightarrow ad = bc$.
     ///
 
     Define on representatives (the denominators $bd$ are nonzero because $\mathbb Z$ has no zero divisors)
 
-    $$\frac ab + \frac cd := \frac{ad + bc}{bd}, \qquad \frac ab \cdot \frac cd := \frac{ac}{bd}, \qquad -\frac ab := \frac{-a}{b}, \qquad \Big(\frac ab\Big)^{-1} := \frac ba \quad (a \neq 0).$$
+    $$\begin{aligned}
+    \frac ab + \frac cd &:= \frac{ad + bc}{bd}, & \frac ab \cdot \frac cd &:= \frac{ac}{bd},\\
+    -\frac ab &:= \frac{-a}{b}, & \Big(\frac ab\Big)^{-1} &:= \frac ba \quad (a \neq 0).
+    \end{aligned}$$
 
     Each is compatible with $\approx$; as before, it suffices to vary the first argument. Suppose $ab' = a'b$. For addition, $(ad + bc)\,b'd = (ab')d^2 + bb'cd = (a'b)d^2 + bb'cd = bd\,(a'd + b'c)$. For multiplication, $(ac)(b'd) = (ab')(cd) = (a'b)(cd) = (bd)(a'c)$. For the negative, $(-a)b' = -(a'b) = b(-a')$. For the inverse, $a/b = 0/1$ iff $a = 0$, so we apply the Well-Definedness Lemma on $\mathbb Z^* \times \mathbb Z^*$: if $a, a' \neq 0$ and $ab' = a'b$, then $ba' = ab'$, which says $b/a = b'/a'$.
 
@@ -480,13 +505,20 @@ def _(mo):
     Suppose $q^2 = 2$ and write $q = a/b$ with $b > 0$. Then $a \neq 0$ (since $0^2 \neq 2$), and replacing $q$ by $-q$ if necessary, $a > 0$. Now $a^2/b^2 = 2/1$ means $a^2 = 2b^2$ in $\mathbb Z$. So the set
     $$B := \{b \in \mathbb N : b > 0 \land \existsin{a}{\mathbb N}\,(a > 0 \land a^2 = 2b^2)\}$$
     is nonempty, and by well-ordering it has a least element $b$; fix $a > 0$ with $a^2 = 2b^2$. Since $b^2 > 0$, we have $b^2 < 2b^2 = a^2 < 4b^2 = (2b)^2$, so $b < a < 2b$ by Inequality Rules, part 5. Let $a' := 2b - a$ and $b' := a - b$. Both are positive, and $b' < b$ because $a < 2b$. Using $a^2 = 2b^2$ twice,
-    $$a'^2 = 4b^2 - 4ab + a^2 = 3a^2 - 4ab, \qquad 2b'^2 = 2a^2 - 4ab + 2b^2 = 3a^2 - 4ab.$$
+    $$\begin{aligned}
+    a'^2 &= 4b^2 - 4ab + a^2 = 3a^2 - 4ab,\\
+    2b'^2 &= 2a^2 - 4ab + 2b^2 = 3a^2 - 4ab.
+    \end{aligned}$$
     So $a'^2 = 2b'^2$ with $0 < b' < b$, that is, $b' \in B$, contradicting the minimality of $b$. $\blacksquare$
     ///
 
     The proof of the [Incompleteness of $\mathbb Q$ theorem](#appb-thm-incompleteness-of-q) below uses one explicit map. For a rational $p > 0$, let
 
-    $$\varphi(p) := \frac{2p + 2}{p + 2}, \qquad\text{so that}\qquad \varphi(p) - p = \frac{2 - p^2}{p + 2} \quad\text{and}\quad \varphi(p)^2 - 2 = \frac{2(p^2 - 2)}{(p + 2)^2}.$$
+    $$\begin{aligned}
+    \varphi(p) &:= \frac{2p + 2}{p + 2}, \qquad\text{so that}\\
+    \varphi(p) - p &= \frac{2 - p^2}{p + 2} \quad\text{and}\\
+    \varphi(p)^2 - 2 &= \frac{2(p^2 - 2)}{(p + 2)^2}.
+    \end{aligned}$$
 
     Both identities are direct computations. Since $p + 2 > 0$, they show: if $p^2 < 2$, then $\varphi(p) > p$ and $\varphi(p)^2 < 2$; if $p^2 > 2$, then $0 < \varphi(p) < p$ and $\varphi(p)^2 > 2$. In words, $\varphi$ moves any positive rational strictly closer to the hole while staying on the same side of it.
 
@@ -666,7 +698,10 @@ def _(mo):
 
     **Arithmetic.** For cuts $\alpha$ and $\beta$, define
 
-    $$\alpha + \beta := \{p + q : (p, q) \in \alpha \times \beta\}, \qquad -\alpha := \{p \in \mathbb Q : \existsin{r}{\mathbb Q}\,(0 < r \land -p - r \notin \alpha)\}.$$
+    $$\begin{aligned}
+    \alpha + \beta &:= \{p + q : (p, q) \in \alpha \times \beta\},\\
+    -\alpha &:= \{p \in \mathbb Q : \existsin{r}{\mathbb Q}\,(0 < r \land -p - r \notin \alpha)\}.
+    \end{aligned}$$
 
     The definition of $-\alpha$ says that $-p - r \notin \alpha$ for some $r > 0$, so $-p$ exceeds every element of $\alpha$ by more than $r$. The margin $r$ prevents $-\alpha$ from having a greatest element when $\alpha = s^*$ for a rational $s$.
 
@@ -722,7 +757,11 @@ def _(mo):
     /// admonition | 📐 **Theorem (Uniqueness of the Real Numbers)**
         attrs: {class: theorem, id: appb-thm-uniqueness-of-the-real-numbers}
     Let $F$ be any complete ordered field. There is exactly one {term}`bijective` function $\phi : \mathbb R \to F$ such that, for all $x, y \in \mathbb R$,
-    $$\phi(x + y) = \phi(x) + \phi(y), \qquad \phi(xy) = \phi(x)\,\phi(y), \qquad x < y \leftrightarrow \phi(x) < \phi(y).$$
+    $$\begin{aligned}
+    \phi(x + y) &= \phi(x) + \phi(y),\\
+    \phi(xy) &= \phi(x)\,\phi(y),\\
+    x < y &\leftrightarrow \phi(x) < \phi(y).
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**

@@ -527,7 +527,7 @@ def _(ck_preset, ck_relation, ck_report, ck_size, mo):
         mo.hstack([ck_relation[i * _n + j] for j in range(_n)], justify="start", gap=1.5)
         for i in range(_n)
     ])
-    mo.vstack([mo.hstack([ck_preset, ck_size], justify="start"), _grid, mo.md(ck_report(_member, _n))])
+    mo.vstack([mo.hstack([ck_preset, ck_size], justify="start", wrap=True), _grid, mo.md(ck_report(_member, _n))])
     return
 
 

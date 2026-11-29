@@ -164,7 +164,10 @@ def _(mo):
 
     **Notation.** For $B \subseteq \mathbb R$ we write
 
-    $$\{X \in B\} := X^{-1}[B] = \{\omega \in \Omega : X(\omega) \in B\}, \qquad \mathbb P(X \in B) := \mathbb P(\{X \in B\}),$$
+    $$\begin{aligned}
+    \{X \in B\} &:= X^{-1}[B] = \{\omega \in \Omega : X(\omega) \in B\},\\
+    \mathbb P(X \in B) &:= \mathbb P(\{X \in B\}),
+    \end{aligned}$$
 
     and similarly $\{X \le b\} := X^{-1}\big[(-\infty, b]\big]$, $\{X = b\}$, $\{a < X \le b\}$, and so on. A comma inside braces means intersection: $\{X \in A, Y \in B\} := \{X \in A\} \cap \{Y \in B\}$. Random variables are written in uppercase and the numbers they take in lowercase, so "$x$ is a possible value of $X$." In particular, the Introduction's $z_k$ is the number the scale actually displayed. From now on $Z_k$ denotes the random variable "the $k$-th reading," and $z_k = Z_k(\omega)$ is its value on the outcome that occurred.
 
@@ -260,7 +263,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     $\mathbb P_X(B) = \mathbb P(X^{-1}[B]) \ge 0$ for every Borel $B$, and $\mathbb P_X(\mathbb R) = \mathbb P(\Omega) = 1$. Let $B_1, B_2, \ldots$ be pairwise disjoint Borel sets. Their preimages are pairwise disjoint: if $\omega \in X^{-1}[B_i] \cap X^{-1}[B_j]$ with $i \ne j$, then $X(\omega) \in B_i \cap B_j = \emptyset$, which is impossible. Since preimages preserve unions, countable additivity of $\mathbb P$ gives
-    $$\mathbb P_X\Big(\bigcup_n B_n\Big) = \mathbb P\Big(\bigcup_n X^{-1}[B_n]\Big) = \sum_n \mathbb P(X^{-1}[B_n]) = \sum_n \mathbb P_X(B_n). \qquad \blacksquare$$
+    $$\begin{aligned}
+    \mathbb P_X\Big(\bigcup_n B_n\Big) &= \mathbb P\Big(\bigcup_n X^{-1}[B_n]\Big) = \sum_n \mathbb P(X^{-1}[B_n])\\
+    &= \sum_n \mathbb P_X(B_n). \qquad \blacksquare
+    \end{aligned}$$
     ///
 
     The distribution is also called the *law* of $X$, or the *push-forward* of $\mathbb P$ by $X$: the function $X$ carries ("pushes") the probability on $\Omega$ forward onto the real line.
@@ -567,7 +573,10 @@ def _(mo):
     $$F_Y(y) = \int_{-\infty}^{t_y} f_X(t)\,dt = \int_{-\infty}^{y} f_X\!\Big(\frac{s - b}{a}\Big) \frac{1}{a}\,ds.$$
 
     *Case $a < 0$.* Multiplying by a negative number reverses inequalities, so $\{Y \le y\} = \{X \ge t_y\}$. Since $\mathbb P(X = t_y) = 0$,
-    $$F_Y(y) = 1 - F_X(t_y) = \int_{t_y}^{\infty} f_X(t)\,dt = \int_{y}^{-\infty} f_X\!\Big(\frac{s-b}{a}\Big)\frac{1}{a}\,ds = \int_{-\infty}^{y} f_X\!\Big(\frac{s-b}{a}\Big)\frac{1}{|a|}\,ds,$$
+    $$\begin{aligned}
+    F_Y(y) &= 1 - F_X(t_y) = \int_{t_y}^{\infty} f_X(t)\,dt\\
+    &= \int_{y}^{-\infty} f_X\!\Big(\frac{s-b}{a}\Big)\frac{1}{a}\,ds = \int_{-\infty}^{y} f_X\!\Big(\frac{s-b}{a}\Big)\frac{1}{|a|}\,ds,
+    \end{aligned}$$
     because as $t$ runs from $t_y$ up to $\infty$, $s = at + b$ runs from $y$ down to $-\infty$.
 
     In both cases $F_Y(y) = \int_{-\infty}^y f_Y$ for every $y$. Finally $f_Y \ge 0$, and $\int_{-\infty}^\infty f_Y = \lim_{y \to \infty} F_Y(y) = 1$ by property 3 of CDFs, so $f_Y$ is a PDF. $\blacksquare$
@@ -585,7 +594,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. By the theorem,
-    $$f_{aX+b}(y) = \frac{1}{|a|} \cdot \frac{1}{\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(\frac{y-b}{a} - \mu\big)^2}{2\sigma^2}\Big) = \frac{1}{|a|\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(y - (a\mu + b)\big)^2}{2a^2\sigma^2}\Big),$$
+    $$\begin{aligned}
+    f_{aX+b}(y) &= \frac{1}{|a|} \cdot \frac{1}{\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(\frac{y-b}{a} - \mu\big)^2}{2\sigma^2}\Big)\\
+    &= \frac{1}{|a|\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(y - (a\mu + b)\big)^2}{2a^2\sigma^2}\Big),
+    \end{aligned}$$
     which is $\varphi_{a\mu + b,\, |a|\sigma}(y)$.
     2. Take $a = \frac1\sigma$, $b = -\frac\mu\sigma$ in part 1. For the second statement, apply part 1 to $Z \sim \mathcal N(0, 1)$ with $a = \sigma$, $b = \mu$.
     3. By the theorem with $a = d - c$, $b = c$, the density of $c + (d-c)U$ at $y$ is $\frac{1}{d-c}$ if $0 \le \frac{y-c}{d-c} \le 1$, that is, if $c \le y \le d$, and $0$ otherwise. $\blacksquare$
@@ -637,7 +649,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\ell := e_2 - e_1$. On the event $\{X \in C_j\}$ we have $E = j\Delta - X$, so
-    $$\{e_1 < E \le e_2\} \cap \{X \in C_j\} = \{X \in I_j\}, \qquad I_j := [\,j\Delta - e_2,\ j\Delta - e_1),$$
+    $$\begin{aligned}
+    \{e_1 < E \le e_2\} \cap \{X \in C_j\} &= \{X \in I_j\},\\
+    I_j &:= [\,j\Delta - e_2,\ j\Delta - e_1),
+    \end{aligned}$$
     an interval of length $\ell$ contained in $C_j$ (because $-\tfrac\Delta2 \le e_1 < e_2 \le \tfrac\Delta2$). The cells partition $\mathbb R$, so countable additivity gives
     $$\mathbb P(e_1 < E \le e_2) = \sum_{j \in \mathbb Z} \int_{I_j} f, \qquad \frac{\ell}{\Delta} = \frac{\ell}{\Delta}\,\mathbb P(X \in \mathbb R) = \sum_{j \in \mathbb Z} \frac{\ell}{\Delta}\int_{C_j} f.$$
     Let $s_j$ and $i_j$ be the supremum and infimum of $f$ on $C_j$. Bounding each integral by its integrand's extremes, both $\int_{I_j} f$ and $\frac{\ell}{\Delta}\int_{C_j} f$ lie in the interval $[\ell\, i_j, \ell\, s_j]$, so they differ by at most $\ell\,(s_j - i_j)$. Both series converge, so the difference of their sums is the sum of the differences, and
@@ -760,8 +775,11 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Joint density**</u>
 
-    A function $f : \mathbb R^n \to [0, \infty)$ is a joint density of {term}`random variables <random variable>` $X_1, \ldots, X_n$ iff
-    $$F_{X_1, \ldots, X_n}(x_1, \ldots, x_n) = \int_{-\infty}^{x_1} \cdots \int_{-\infty}^{x_n} f(t_1, \ldots, t_n)\,dt_n \cdots dt_1 \quad \text{for every } (x_1, \ldots, x_n) \in \mathbb R^n.$$
+    A function $f : \mathbb R^n \to [0, \infty)$ is a joint density of {term}`random variables <random variable>` $X_1, \ldots, X_n$ iff, for every $(x_1, \ldots, x_n) \in \mathbb R^n$,
+    $$\begin{aligned}
+    &F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)\\
+    &\quad= \int_{-\infty}^{x_1} \cdots \int_{-\infty}^{x_n} f(t_1, \ldots, t_n)\,dt_n \cdots dt_1.
+    \end{aligned}$$
     ///
 
     As in one dimension, these are (possibly improper) Riemann integrals. We assume, as holds for every joint density in this book, that $f$ is regular enough for Fubini's theorem ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)), so that iterated integrals of $f$ over boxes and quadrants exist and may be computed in any order.
@@ -775,7 +793,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $G := F_{X,Y}$. For any $y$, the event $\{X \le b_1, Y \le y\}$ is the disjoint union of $\{X \le a_1, Y \le y\}$ and $\{a_1 < X \le b_1, Y \le y\}$, so $\mathbb P(a_1 < X \le b_1, Y \le y) = G(b_1, y) - G(a_1, y)$. Splitting the same way in $Y$,
-    $$\mathbb P(a_1 < X \le b_1,\ a_2 < Y \le b_2) = \big[G(b_1, b_2) - G(a_1, b_2)\big] - \big[G(b_1, a_2) - G(a_1, a_2)\big].$$
+    $$\begin{aligned}
+    &\mathbb P(a_1 < X \le b_1,\ a_2 < Y \le b_2)\\
+    &\quad= \big[G(b_1, b_2) - G(a_1, b_2)\big] - \big[G(b_1, a_2) - G(a_1, a_2)\big].
+    \end{aligned}$$
     Substitute the integral formula for each $G$ term. By additivity over adjacent intervals, $\int_{-\infty}^{b_1} - \int_{-\infty}^{a_1} = \int_{a_1}^{b_1}$ in $s$, and likewise in $t$, which leaves $\int_{a_1}^{b_1}\int_{a_2}^{b_2} f\,dt\,ds$. $\blacksquare$
     ///
 
@@ -796,7 +817,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     The events $\{X \le x, Y \le n\}$ increase with $n$, and their union is $\{X \le x\}$ because every real number $Y(\omega)$ is at most some integer $n$. Continuity from below and Fubini's theorem give
-    $$F_X(x) = \lim_{n \to \infty} \int_{-\infty}^{x}\int_{-\infty}^{n} f(s, t)\,dt\,ds = \lim_{n \to \infty} \int_{-\infty}^{n}\int_{-\infty}^{x} f(s, t)\,ds\,dt = \int_{-\infty}^{\infty}\int_{-\infty}^{x} f(s, t)\,ds\,dt.$$
+    $$\begin{aligned}
+    F_X(x) &= \lim_{n \to \infty} \int_{-\infty}^{x}\int_{-\infty}^{n} f(s, t)\,dt\,ds\\
+    &= \lim_{n \to \infty} \int_{-\infty}^{n}\int_{-\infty}^{x} f(s, t)\,ds\,dt\\
+    &= \int_{-\infty}^{\infty}\int_{-\infty}^{x} f(s, t)\,ds\,dt.
+    \end{aligned}$$
     The last step is the definition of an improper integral in $t$. Exchanging the order once more, $F_X(x) = \int_{-\infty}^x \int_{-\infty}^\infty f(s,t)\,dt\,ds = \int_{-\infty}^x f_X(s)\,ds$. Taking $x \to \infty$ shows $\int f_X = 1$, so $f_X$ is a PDF and a density of $X$. For $n$ variables, integrate out one variable at a time. $\blacksquare$
     ///
 
@@ -816,8 +841,8 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Independent random variables**</u>
 
-    {term}`Random variables <random variable>` $X_1, \ldots, X_n$ on the same probability space are independent iff
-    $$\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n) = \prod_{i=1}^{n} \mathbb P(X_i \in B_i) \quad \text{for all Borel sets } B_1, \ldots, B_n \subseteq \mathbb R.$$
+    {term}`Random variables <random variable>` $X_1, \ldots, X_n$ on the same probability space are independent iff, for all Borel sets $B_1, \ldots, B_n \subseteq \mathbb R$,
+    $$\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n) = \prod_{i=1}^{n} \mathbb P(X_i \in B_i).$$
     An arbitrary {term}`indexed family` of random variables on the same probability space is independent iff every finite subfamily is.
     ///
 
@@ -836,7 +861,11 @@ def _(mo):
         attrs: {class: proof}
     1. ($\Rightarrow$) Take $B_i = (-\infty, x_i]$. ($\Leftarrow$) Not given here: it follows from Dynkin's $\pi$-$\lambda$ theorem, applied one coordinate at a time ([Wikipedia: Independence (probability theory)](https://en.wikipedia.org/wiki/Independence_(probability_theory)), [Wikipedia: Dynkin system](https://en.wikipedia.org/wiki/Dynkin_system)).
     2. ($\Rightarrow$) Take $B_i = \{x_i\}$. ($\Leftarrow$) Let $\mathbb P(X_i \in C_i) = 1$ with $C_i$ countable, and let $B_1, \ldots, B_n$ be Borel. The event $\{X_1 \in B_1, \ldots, X_n \in B_n\}$ differs from the disjoint union of the events $\{X_1 = x_1, \ldots, X_n = x_n\}$ over $(x_1, \ldots, x_n) \in (B_1 \cap C_1) \times \cdots \times (B_n \cap C_n)$ only by a subset of $\bigcup_i \{X_i \notin C_i\}$, which has probability $0$ by the union bound. That index set is countable ([Chapter 3](#ch3-sec-countable-and-uncountable-sets)), so countable additivity and the hypothesis give
-    $$\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n) = \sum_{x_1 \in B_1 \cap C_1} \cdots \sum_{x_n \in B_n \cap C_n} \prod_{i=1}^n p_{X_i}(x_i) = \prod_{i=1}^n \sum_{x_i \in B_i \cap C_i} p_{X_i}(x_i) = \prod_{i=1}^n \mathbb P(X_i \in B_i),$$
+    $$\begin{aligned}
+    &\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n)\\
+    &\quad= \sum_{x_1 \in B_1 \cap C_1} \cdots \sum_{x_n \in B_n \cap C_n} \prod_{i=1}^n p_{X_i}(x_i)\\
+    &\quad= \prod_{i=1}^n \sum_{x_i \in B_i \cap C_i} p_{X_i}(x_i) = \prod_{i=1}^n \mathbb P(X_i \in B_i),
+    \end{aligned}$$
     where the middle step factors a sum of nonnegative products ([Appendix C: Series](#appc-sec-series)) and the last step is the theorem on PMFs.
     3. An iterated integral of a product of functions of separate variables is the product of the one-dimensional integrals (pull each factor that does not depend on the current integration variable out of that integral). So for every $(x_1, \ldots, x_n)$,
     $$\int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_n} \prod_{i=1}^n f_{X_i}(t_i)\,dt_n\cdots dt_1 = \prod_{i=1}^n \int_{-\infty}^{x_i} f_{X_i} = \prod_{i=1}^n F_{X_i}(x_i).$$
@@ -847,7 +876,10 @@ def _(mo):
 
     - If $X, Y \sim \mathcal N(0, 1)$ are independent, their joint density is $\varphi(x)\varphi(y) = \frac{1}{2\pi} e^{-(x^2 + y^2)/2}$. It depends only on the distance from the origin, a symmetry Chapter 12 exploits.
     - The pair with joint density $x + y$ on $[0,1]^2$ is *not* independent. Directly from the definition,
-    $$\mathbb P\big(X \le \tfrac12, Y \le \tfrac12\big) = \int_0^{1/2}\!\!\int_0^{1/2} (s + t)\,dt\,ds = \tfrac18, \quad \text{but} \quad \mathbb P\big(X \le \tfrac12\big)\,\mathbb P\big(Y \le \tfrac12\big) = \Big(\int_0^{1/2} \big(s + \tfrac12\big)\,ds\Big)^2 = \tfrac{9}{64}.$$
+    $$\begin{aligned}
+    \mathbb P\big(X \le \tfrac12, Y \le \tfrac12\big) &= \int_0^{1/2}\!\!\int_0^{1/2} (s + t)\,dt\,ds = \tfrac18, \quad \text{but}\\
+    \mathbb P\big(X \le \tfrac12\big)\,\mathbb P\big(Y \le \tfrac12\big) &= \Big(\int_0^{1/2} \big(s + \tfrac12\big)\,ds\Big)^2 = \tfrac{9}{64}.
+    \end{aligned}$$
 
     /// admonition | 📐 **Theorem (Functions of Independent Random Variables)**
         attrs: {class: theorem, id: ch5-thm-functions-of-independent-random-variables}
@@ -939,9 +971,15 @@ def _(mo):
     First let $\mu_1 = \mu_2 = 0$, and write $a := \sigma_1$, $b := \sigma_2$, $c := \sqrt{a^2 + b^2}$. By the convolution theorem, $X + Y$ has density
     $$h(s) = \int_{-\infty}^{\infty} \frac{1}{2\pi a b} \exp\!\Big(-\frac{x^2}{2a^2} - \frac{(s - x)^2}{2b^2}\Big)\,dx.$$
     Complete the square in $x$. Over the common denominator $2a^2b^2$, the numerator of the exponent's negative is
-    $$b^2x^2 + a^2(s - x)^2 = c^2x^2 - 2a^2 s x + a^2 s^2 = c^2\Big(x - \frac{a^2 s}{c^2}\Big)^2 + \frac{a^2 b^2 s^2}{c^2},$$
+    $$\begin{aligned}
+    b^2x^2 + a^2(s - x)^2 &= c^2x^2 - 2a^2 s x + a^2 s^2\\
+    &= c^2\Big(x - \frac{a^2 s}{c^2}\Big)^2 + \frac{a^2 b^2 s^2}{c^2},
+    \end{aligned}$$
     where the last step uses $a^2 s^2 - \frac{a^4 s^2}{c^2} = \frac{a^2 s^2 (c^2 - a^2)}{c^2} = \frac{a^2b^2s^2}{c^2}$. Hence, with $m := a^2 s / c^2$ and $\tau := ab/c$,
-    $$h(s) = \frac{1}{2\pi ab}\, e^{-s^2/(2c^2)} \int_{-\infty}^{\infty} \exp\!\Big(-\frac{(x - m)^2}{2\tau^2}\Big)\,dx = \frac{1}{2\pi ab}\, e^{-s^2/(2c^2)}\, \tau\sqrt{2\pi} = \frac{1}{c\sqrt{2\pi}}\, e^{-s^2/(2c^2)},$$
+    $$\begin{aligned}
+    h(s) &= \frac{1}{2\pi ab}\, e^{-s^2/(2c^2)} \int_{-\infty}^{\infty} \exp\!\Big(-\frac{(x - m)^2}{2\tau^2}\Big)\,dx\\
+    &= \frac{1}{2\pi ab}\, e^{-s^2/(2c^2)}\, \tau\sqrt{2\pi} = \frac{1}{c\sqrt{2\pi}}\, e^{-s^2/(2c^2)},
+    \end{aligned}$$
     because $\varphi_{m, \tau}$ integrates to $1$. So $X + Y \sim \mathcal N(0, c^2)$.
 
     In general, $X - \mu_1 \sim \mathcal N(0, \sigma_1^2)$ and $Y - \mu_2 \sim \mathcal N(0, \sigma_2^2)$ by the affine corollary, and they are independent by the theorem on functions of independent random variables. By the first case their sum is $\mathcal N(0, \sigma_1^2 + \sigma_2^2)$, and adding the constant $\mu_1 + \mu_2$ gives the claim by the affine corollary again. $\blacksquare$

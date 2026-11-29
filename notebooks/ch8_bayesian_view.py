@@ -161,7 +161,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Bayes' Theorem for Densities)**
         attrs: {class: theorem, id: ch8-thm-bayes-theorem-for-densities}
     Let $x$ and $z$ have a joint density, assume $f_x(\xi) > 0$ for every $\xi \in \mathbb R$, and let $f_z(\zeta) > 0$. Then for every $\xi$
-    $$f_{x\mid z}(\xi \mid \zeta) = \frac{f_{z\mid x}(\zeta \mid \xi)\,f_x(\xi)}{f_z(\zeta)}, \qquad\text{where}\qquad f_z(\zeta) = \int_{-\infty}^{\infty} f_{z\mid x}(\zeta \mid \xi')\,f_x(\xi')\,d\xi'.$$
+    $$\begin{aligned}
+    f_{x\mid z}(\xi \mid \zeta) &= \frac{f_{z\mid x}(\zeta \mid \xi)\,f_x(\xi)}{f_z(\zeta)}, \qquad\text{where}\\
+    f_z(\zeta) &= \int_{-\infty}^{\infty} f_{z\mid x}(\zeta \mid \xi')\,f_x(\xi')\,d\xi'.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -189,7 +192,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By independence, $(x, v)$ has the joint density $f_x(\xi)\,f_v(\eta)$ (Chapter 5's factorization criteria). For numbers $a$ and $b$, the event $\{x \le a, z \le b\}$ is the event that $(x, v)$ lies in the region $B := \{(\xi, \eta) : \xi \le a,\ \eta \le b - \xi\}$. Its probability is the integral of the joint density over $B$ (Chapter 5 notes that this holds for every Borel set once the Lebesgue integral is available; $B$ is not a box), and by Fubini's theorem ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals))
-    $$\mathbb P(x \le a,\ z \le b) = \int_{-\infty}^{a} f_x(\xi)\left(\int_{-\infty}^{b - \xi} f_v(\eta)\,d\eta\right) d\xi = \int_{-\infty}^{a} \int_{-\infty}^{b} f_x(\xi)\,f_v(\zeta - \xi)\,d\zeta\,d\xi,$$
+    $$\begin{aligned}
+    \mathbb P(x \le a,\ z \le b) &= \int_{-\infty}^{a} f_x(\xi)\left(\int_{-\infty}^{b - \xi} f_v(\eta)\,d\eta\right) d\xi\\
+    &= \int_{-\infty}^{a} \int_{-\infty}^{b} f_x(\xi)\,f_v(\zeta - \xi)\,d\zeta\,d\xi,
+    \end{aligned}$$
     where the inner integral was rewritten with the shift $\eta = \zeta - \xi$. This expresses the joint CDF of $(x, z)$ as a double integral of $f_x(\xi)\,f_v(\zeta - \xi)$, so that function is a joint density of $(x, z)$ (Chapter 5). Dividing by $f_x(\xi)$ gives the conditional density. $\blacksquare$
     ///
     """)
@@ -275,11 +281,17 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By the Additive Noise lemma, the joint density is
-    $$f_x(\xi)\,f_v(\zeta - \xi) = \frac{1}{2\pi\sqrt{P^- R}}\exp\!\Big(-\tfrac12 q(\xi)\Big), \qquad q(\xi) := \frac{(\xi - m)^2}{P^-} + \frac{(\zeta - \xi)^2}{R}.$$
+    $$\begin{aligned}
+    f_x(\xi)\,f_v(\zeta - \xi) &= \frac{1}{2\pi\sqrt{P^- R}}\exp\!\Big(-\tfrac12 q(\xi)\Big),\\
+    q(\xi) &:= \frac{(\xi - m)^2}{P^-} + \frac{(\zeta - \xi)^2}{R}.
+    \end{aligned}$$
     Let $P := P^-R/(P^- + R)$, so that $1/P = 1/P^- + 1/R$, and let $\mu := P\,(m/P^- + \zeta/R)$. Expanding $q$ and completing the square in $\xi$,
     $$q(\xi) = \frac{\xi^2}{P} - \frac{2\xi\mu}{P} + \frac{m^2}{P^-} + \frac{\zeta^2}{R} = \frac{(\xi - \mu)^2}{P} + \Big(\frac{m^2}{P^-} + \frac{\zeta^2}{R} - \frac{\mu^2}{P}\Big).$$
     Using $\mu^2/P = P\,(m/P^- + \zeta/R)^2 = (mR + \zeta P^-)^2/\big(P^-R(P^- + R)\big)$, the bracket is
-    $$\frac{(m^2R + \zeta^2P^-)(P^- + R) - (mR + \zeta P^-)^2}{P^-R\,(P^- + R)} = \frac{P^-R\,(\zeta - m)^2}{P^-R\,(P^- + R)} = \frac{(\zeta - m)^2}{P^- + R}.$$
+    $$\begin{aligned}
+    \frac{(m^2R + \zeta^2P^-)(P^- + R) - (mR + \zeta P^-)^2}{P^-R\,(P^- + R)} &= \frac{P^-R\,(\zeta - m)^2}{P^-R\,(P^- + R)}\\
+    &= \frac{(\zeta - m)^2}{P^- + R}.
+    \end{aligned}$$
     So the joint density equals $\frac{1}{2\pi\sqrt{P^-R}}\exp\!\big(-\frac{(\zeta - m)^2}{2(P^- + R)}\big)\exp\!\big(-\frac{(\xi - \mu)^2}{2P}\big)$.
 
     1. Integrating over $\xi$, with $\int e^{-(\xi-\mu)^2/(2P)}\,d\xi = \sqrt{2\pi P}$ (Chapter 5's integral after the substitution $u = (\xi - \mu)/\sqrt P$) and $P/(P^-R) = 1/(P^- + R)$:
@@ -355,7 +367,7 @@ def _(gps_noise_sd, gps_prior_sd, gps_reading, graphic, mo, normal_pdf, np, plt)
     _ax.legend(fontsize=8, loc="upper left")
     _fig.tight_layout()
     _out = mo.vstack([
-        mo.hstack([gps_prior_sd, gps_noise_sd, gps_reading], justify="start", gap=2),
+        mo.hstack([gps_prior_sd, gps_noise_sd, gps_reading], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"$K = {_K:.3f}$; posterior mean ${_mu:.1f}$ m; posterior standard deviation ${np.sqrt(_P):.1f}$ m "
@@ -411,7 +423,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By LOTUS for joint densities (Chapter 6), and then by Fubini's theorem with $f_{x,z}(\xi,\zeta) = f_{x\mid z}(\xi\mid\zeta)\,f_z(\zeta)$ (values $\zeta$ with $f_z(\zeta) = 0$ contribute nothing),
-    $$\mathbb E\big[(x - g(z))^2\big] = \iint (\xi - g(\zeta))^2 f_{x,z}(\xi,\zeta)\,d\xi\,d\zeta = \int f_z(\zeta)\left(\int (\xi - g(\zeta))^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi\right)d\zeta.$$
+    $$\begin{aligned}
+    \mathbb E\big[(x - g(z))^2\big] &= \iint (\xi - g(\zeta))^2 f_{x,z}(\xi,\zeta)\,d\xi\,d\zeta\\
+    &= \int f_z(\zeta)\left(\int (\xi - g(\zeta))^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi\right)d\zeta.
+    \end{aligned}$$
     Fix $\zeta$ and write $c := g(\zeta)$ and $\mu := m(\zeta)$. Expanding $(\xi - c)^2 = (\xi - \mu)^2 + 2(\xi - \mu)(\mu - c) + (\mu - c)^2$ and using $\int f_{x\mid z}(\xi\mid\zeta)\,d\xi = 1$ and $\int (\xi - \mu)\,f_{x\mid z}(\xi\mid\zeta)\,d\xi = \mu - \mu = 0$,
     $$\int (\xi - c)^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi = \int (\xi - \mu)^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi + (\mu - c)^2.$$
     This is Chapter 6's "MSE = variance + bias$^2$" applied to the posterior. Integrating against $f_z(\zeta)$ gives the identity; the assumption $\mathbb E[x^2] < \infty$ (with $\mathbb E[g(z)^2] < \infty$) makes every integral finite, apart from values $\zeta$ of probability zero, which do not affect the integrals. Both terms on the right are nonnegative, and only the second depends on $g$, so the sum is smallest when $g = m$. $\blacksquare$
@@ -481,7 +496,10 @@ def _(mo):
 
     **The best estimator.** Bayes' theorem gives the posterior $\propto \mathcal N(\xi;\, m, P^-)\,f_v(\zeta - \xi)$. The proof of the Normal Update theorem showed that $\mathcal N(\xi;\, m, P^-)\,\mathcal N(\zeta - \xi;\, 0, \sigma^2) = \mathcal N(\zeta;\, m, P^- + \sigma^2)\,\mathcal N(\xi;\, \mu, P)$ with $\mu = m + \frac{P^-}{P^- + \sigma^2}(\zeta - m)$ and $P = \frac{P^-\sigma^2}{P^- + \sigma^2}$. Applying this to each part of the mixture, the posterior is itself a mixture of two normal densities,
 
-    $$f_{x\mid z}(\xi\mid\zeta) = w_1(\zeta)\,\mathcal N(\xi;\, \mu_1, P_1) + w_2(\zeta)\,\mathcal N(\xi;\, \mu_2, P_2), \qquad w_i(\zeta) = \frac{\pi_i\,\mathcal N(\zeta;\, m, P^- + \sigma_i^2)}{\sum_j \pi_j\,\mathcal N(\zeta;\, m, P^- + \sigma_j^2)},$$
+    $$\begin{aligned}
+    f_{x\mid z}(\xi\mid\zeta) &= w_1(\zeta)\,\mathcal N(\xi;\, \mu_1, P_1) + w_2(\zeta)\,\mathcal N(\xi;\, \mu_2, P_2),\\
+    w_i(\zeta) &= \frac{\pi_i\,\mathcal N(\zeta;\, m, P^- + \sigma_i^2)}{\sum_j \pi_j\,\mathcal N(\zeta;\, m, P^- + \sigma_j^2)},
+    \end{aligned}$$
 
     where $\pi_1 = 1 - \varepsilon$, $\pi_2 = \varepsilon$, $K_i = P^-/(P^- + \sigma_i^2)$, $\mu_i = m + K_i(\zeta - m)$, and $P_i = (1 - K_i)P^-$. The weight $w_2(\zeta)$ is the posterior probability that the reading was an outlier. The MMSE estimator is the posterior mean
 
@@ -579,7 +597,7 @@ def _(graphic, mixture_pdf, mo, normal_pdf, np, out_eps, out_mc, out_sd, out_zet
     _fig.tight_layout()
 
     _out = mo.vstack([
-        mo.hstack([out_eps, out_sd, out_zeta], justify="start", gap=2),
+        mo.hstack([out_eps, out_sd, out_zeta], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"Noise variance $R = {_R:.3f}\ \text{{kg}}^2$. Posterior probability that this reading is an outlier: "
@@ -678,7 +696,7 @@ def _(clt_dist, clt_n, clt_samples, graphic, math, mo, normal_pdf, np, plt):
     _Phi1 = 0.5 * (1 + math.erf(1 / math.sqrt(2)))
     _tail3 = 1 - math.erf(3 / math.sqrt(2))
     _out = mo.vstack([
-        mo.hstack([clt_dist, clt_n], justify="start", gap=2),
+        mo.hstack([clt_dist, clt_n], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"Simulated $\mathbb P(s_n \le 1) = {np.mean(_s <= 1):.3f}$ versus $\Phi(1) = {_Phi1:.3f}$; "
@@ -738,11 +756,17 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     *Step 1: the joint density.* The function
-    $$J_k(\xi_0, \ldots, \xi_k, \zeta_1, \ldots, \zeta_k) := p_0(\xi_0)\prod_{j=1}^{k} f_w(\xi_j - \xi_{j-1} - \Delta x_j)\,f_v(\zeta_j - \xi_j)$$
+    $$\begin{aligned}
+    &J_k(\xi_0, \ldots, \xi_k, \zeta_1, \ldots, \zeta_k)\\
+    &\quad:= p_0(\xi_0)\prod_{j=1}^{k} f_w(\xi_j - \xi_{j-1} - \Delta x_j)\,f_v(\zeta_j - \xi_j)
+    \end{aligned}$$
     is a joint density of $(x_0, \ldots, x_k, z_1, \ldots, z_k)$. Indeed, add the variables in the order $x_1, z_1, x_2, z_2, \ldots$. Each new variable is an earlier one plus a known number plus a fresh noise term ($w_j$ or $v_j$) that is independent of all variables added so far, because those are functions of $x_0$ and earlier noise terms (B3). The proof of the Additive Noise lemma (Fubini's theorem and a shift in the innermost integral) then shows that adding the variable multiplies the joint density by $f_w(\xi_j - \xi_{j-1} - \Delta x_j)$ or $f_v(\zeta_j - \xi_j)$.
 
     *Step 2: two marginals.* Let $a_k(\xi)$ be the joint density of $(x_k, z_1, \ldots, z_k)$ at $(\xi, \zeta_1, \ldots, \zeta_k)$, and $b_k(\xi)$ that of $(x_k, z_1, \ldots, z_{k-1})$ at $(\xi, \zeta_1, \ldots, \zeta_{k-1})$, with $a_0 := p_0$. Marginal densities are obtained by integrating out the other variables (Chapter 5). Integrating $J_k$ over $\xi_0, \ldots, \xi_{k-1}$ by Fubini's theorem, and noting that only the factor $f_w(\xi_k - \xi_{k-1} - \Delta x_k)$ links $\xi_k$ to the earlier variables, gives
-    $$a_k(\xi) = f_v(\zeta_k - \xi)\,b_k(\xi), \qquad b_k(\xi) = \int f_w(\xi - \xi' - \Delta x_k)\,a_{k-1}(\xi')\,d\xi'.$$
+    $$\begin{aligned}
+    a_k(\xi) &= f_v(\zeta_k - \xi)\,b_k(\xi),\\
+    b_k(\xi) &= \int f_w(\xi - \xi' - \Delta x_k)\,a_{k-1}(\xi')\,d\xi'.
+    \end{aligned}$$
     (For $b_k$, also integrate over $\zeta_k$, using $\int f_v(\zeta_k - \xi_k)\,d\zeta_k = 1$.)
 
     *Step 3: normalize.* Let $c_k := \int a_k(\xi)\,d\xi$, the joint density of $(z_1, \ldots, z_k)$ at the observed values, with $c_0 := 1$. By the definition of conditional density, $p_k = a_k/c_k$ and $p_k^- = b_k/c_{k-1}$. Dividing the formula for $b_k$ by $c_{k-1}$ gives the predict step. Dividing $a_k = f_v(\zeta_k - \cdot)\,b_k$ by $c_k$ gives $p_k(\xi) = f_v(\zeta_k - \xi)\,p_k^-(\xi)\,c_{k-1}/c_k$, and integrating both sides over $\xi$ shows $c_k/c_{k-1} = \int f_v(\zeta_k - \xi')\,p_k^-(\xi')\,d\xi'$, which gives the update step. $\blacksquare$
@@ -769,7 +793,11 @@ def _(mo):
     /// admonition | 📐 **Corollary (The Normal Bayes Filter)**
         attrs: {class: corollary, id: ch8-cor-the-normal-bayes-filter}
     Assume (B1)–(B3) with $p_0 = \mathcal N(\hat x_0, P_0)$, $f_w = \mathcal N(0, Q)$, and $f_v = \mathcal N(0, R)$, where $P_0, Q, R > 0$ (or $w_k = 0$, in which case set $Q := 0$). Then for every $k \ge 1$, $p_k^- = \mathcal N(\hat x_k^-, P_k^-)$ and $p_k = \mathcal N(\hat x_k, P_k)$, where
-    $$\hat x_k^- = \hat x_{k-1} + \Delta x_k, \quad P_k^- = P_{k-1} + Q, \quad K_k = \frac{P_k^-}{P_k^- + R}, \quad \hat x_k = \hat x_k^- + K_k(\zeta_k - \hat x_k^-), \quad P_k = (1 - K_k)P_k^-.$$
+    $$\begin{aligned}
+    \hat x_k^- &= \hat x_{k-1} + \Delta x_k, & P_k^- &= P_{k-1} + Q,\\
+    K_k &= \frac{P_k^-}{P_k^- + R},\\
+    \hat x_k &= \hat x_k^- + K_k(\zeta_k - \hat x_k^-), & P_k &= (1 - K_k)P_k^-.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -804,7 +832,9 @@ def _(mo):
     mo.md("""
     ```python
     def grid_bayes_filter(z, grid, prior, likelihood, Q=0.0, dx=0.0):
-        "\"\"Grid (histogram) Bayes filter for x_k = x_{k-1} + dx + w_k, z_k = x_k + v_k.
+        "\"\"Grid (histogram) Bayes filter.
+
+        Model: x_k = x_{k-1} + dx + w_k and z_k = x_k + v_k.
 
         z          -- measurements z_1, ..., z_n
         grid       -- evenly spaced possible values of x
@@ -841,7 +871,9 @@ def _(mo):
 def _(np):
     # jb: include=false
     def grid_bayes_filter(z, grid, prior, likelihood, Q=0.0, dx=0.0):
-        """Grid (histogram) Bayes filter for x_k = x_{k-1} + dx + w_k, z_k = x_k + v_k.
+        """Grid (histogram) Bayes filter.
+
+        Model: x_k = x_{k-1} + dx + w_k and z_k = x_k + v_k.
 
         z          -- measurements z_1, ..., z_n
         grid       -- evenly spaced possible values of x
@@ -974,8 +1006,8 @@ def _(
     _fig.tight_layout()
 
     _out = mo.vstack([
-        mo.hstack([grid_data, grid_lik], justify="start", gap=2),
-        mo.hstack([grid_sw, grid_k], justify="start", gap=2),
+        mo.hstack([grid_data, grid_lik], justify="start", wrap=True, gap=2),
+        mo.hstack([grid_sw, grid_k], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"At step $k = {_k}$: grid posterior mean ${_gmean[_k - 1]:.4f}$ kg, variance ${_gvar[_k - 1]:.6f}\ \text{{kg}}^2$; "

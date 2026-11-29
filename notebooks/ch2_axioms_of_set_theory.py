@@ -406,17 +406,26 @@ def _(mo):
 
     In practice, $\varphi(x, y)$ almost always says $y = t(x)$, where $t(x)$ is an expression built from $x$ with notation already defined, such as $\{x\}$ or $x \cup \{x\}$. Such an expression names exactly one set for each $x$, so the hypothesis holds automatically, and we write
 
-    $$\{t(x) : x \in A\} := \big\{y : \existsin{x}{A}\,\big(y = t(x)\big)\big\}, \qquad\text{so}\qquad y \in \{t(x) : x \in A\} \leftrightarrow \existsin{x}{A}\,\big(y = t(x)\big).$$
+    $$\begin{aligned}
+    \{t(x) : x \in A\} &:= \big\{y : \existsin{x}{A}\,\big(y = t(x)\big)\big\}, \qquad\text{so}\\
+    y \in \{t(x) : x \in A\} &\leftrightarrow \existsin{x}{A}\,\big(y = t(x)\big).
+    \end{aligned}$$
 
     To transform only the elements that satisfy a predicate $\psi$, first separate, then replace:
 
-    $$\{t(x) : x \in A \land \psi(x)\} := \{t(x) : x \in A'\}, \qquad\text{where } A' := \{x \in A : \psi(x)\}.$$
+    $$\begin{aligned}
+    \{t(x) : x \in A \land \psi(x)\} &:= \{t(x) : x \in A'\}, \quad\text{where}\\
+    A' &:= \{x \in A : \psi(x)\}.
+    \end{aligned}$$
 
     Then $y$ is an element iff $y = t(x)$ for some $x \in A$ with $\psi(x)$. Taking $t(x) := x$ gives back Separation's $\{x \in A : \psi(x)\}$.
 
     For example, if $A = \{\emptyset, \{\emptyset\}\}$, then
 
-    $$\{\{x\} : x \in A\} = \{\{\emptyset\}, \{\{\emptyset\}\}\} \qquad\text{and}\qquad \{\{x\} : x \in A \land x \neq \emptyset\} = \{\{\{\emptyset\}\}\}.$$
+    $$\begin{aligned}
+    \{\{x\} : x \in A\} &= \{\{\emptyset\}, \{\{\emptyset\}\}\} \quad\text{and}\\
+    \{\{x\} : x \in A \land x \neq \emptyset\} &= \{\{\{\emptyset\}\}\}.
+    \end{aligned}$$
 
     The outputs need not be elements of $A$, and different inputs may give the same output; the set collects each output once.
 
@@ -444,7 +453,11 @@ def _(mo):
 
     Starting from $\emptyset$ and taking successors repeatedly gives
 
-    $$\operatorname{succ}(\emptyset) = \{\emptyset\}, \quad \operatorname{succ}(\{\emptyset\}) = \{\emptyset, \{\emptyset\}\}, \quad \operatorname{succ}(\{\emptyset, \{\emptyset\}\}) = \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}, \quad \ldots$$
+    $$\begin{aligned}
+    \operatorname{succ}(\emptyset) &= \{\emptyset\},\\
+    \operatorname{succ}(\{\emptyset\}) &= \{\emptyset, \{\emptyset\}\},\\
+    \operatorname{succ}(\{\emptyset, \{\emptyset\}\}) &= \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}, \quad \ldots
+    \end{aligned}$$
 
     These will be the natural numbers $1, 2, 3, \ldots$, with $0 := \emptyset$. Each step is justified by the axioms so far, but none of them provides a single set containing all of these sets. The Axiom of Infinity does.
 
@@ -509,7 +522,10 @@ def _(mo):
 
     **In symbols.**
 
-    $$\forall F\,\Big[\Big(\forallin{A}{F}\,(A \neq \emptyset) \land \forallin{A}{F}\,\forallin{B}{F}\,\big(A \neq B \rightarrow A \cap B = \emptyset\big)\Big) \rightarrow \exists C\,\forallin{A}{F}\,\exists! x\,(x \in A \cap C)\Big].$$
+    $$\begin{aligned}
+    \forall F\,\Big[&\Big(\forallin{A}{F}\,(A \neq \emptyset) \land \forallin{A}{F}\,\forallin{B}{F}\,\big(A \neq B \rightarrow A \cap B = \emptyset\big)\Big)\\
+    &\rightarrow \exists C\,\forallin{A}{F}\,\exists! x\,(x \in A \cap C)\Big].
+    \end{aligned}$$
 
     Such a set $C$ is called a *choice set* for $F$. Unlike the other set-building axioms, Choice does not determine its set: it asserts that a selection exists without giving a rule for making it, and a choice set is generally not unique, so Choice introduces no notation.
 
@@ -604,7 +620,10 @@ def _(mo):
 
     A relation is identified with the collection of pairs it relates. We often build one by Separation from a Cartesian product, using the shorthand
 
-    $$\{(x, y) \in X \times Y : \varphi(x, y)\} := \big\{p \in X \times Y : \exists x\,\exists y\,\big(p = (x, y) \land \varphi(x, y)\big)\big\}.$$
+    $$\begin{aligned}
+    &\{(x, y) \in X \times Y : \varphi(x, y)\}\\
+    &\quad:= \big\{p \in X \times Y : \exists x\,\exists y\,\big(p = (x, y) \land \varphi(x, y)\big)\big\}.
+    \end{aligned}$$
 
     For example, on $A := \{\emptyset, \{\emptyset\}\}$ the membership relation $\{(x, y) \in A \times A : x \in y\}$ equals $\{(\emptyset, \{\emptyset\})\}$. The order $<$ on the natural numbers below is a relation, and so are the equivalence relations of [Appendix B](#appb-sec-equivalence-relations-and-quotients).
 
@@ -661,7 +680,10 @@ def _(mo):
     <u>**Codomain**</u>
 
     A set $Y$ is a codomain of a function $f$ iff $\operatorname{ran} f \subseteq Y$. We write
-    $$f : X \to Y \;:\Longleftrightarrow\; f \text{ is a function} \land \operatorname{dom} f = X \land \operatorname{ran} f \subseteq Y,$$
+    $$\begin{aligned}
+    f : X \to Y \;:\Longleftrightarrow\;{} & f \text{ is a function} \land \operatorname{dom} f = X\\
+    & \land \operatorname{ran} f \subseteq Y,
+    \end{aligned}$$
     read "$f$ is a function from $X$ to $Y$," and in that context call $Y$ *the* codomain of $f$.
     ///
 
@@ -750,7 +772,12 @@ def _(mo):
 
     We name the first few natural numbers:
 
-    $$0 := \emptyset, \qquad 1 := \operatorname{succ}(0) = \{0\}, \qquad 2 := \operatorname{succ}(1) = \{0, 1\}, \qquad 3 := \operatorname{succ}(2) = \{0, 1, 2\}, \qquad \ldots$$
+    $$\begin{aligned}
+    0 &:= \emptyset,\\
+    1 &:= \operatorname{succ}(0) = \{0\},\\
+    2 &:= \operatorname{succ}(1) = \{0, 1\},\\
+    3 &:= \operatorname{succ}(2) = \{0, 1, 2\}, \quad \ldots
+    \end{aligned}$$
 
     Each natural number is the set of the natural numbers before it (proved under Arithmetic and Order below). These are the [von Neumann numerals](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers). As in the rest of the book, $\mathbb N = \{0, 1, 2, \ldots\}$ starts at $0$; the time index $k = 0$ is the initial condition, and measurements start at $k = 1$.
 
@@ -1045,7 +1072,7 @@ def _(gain_choice, graphic, mo, np, plt, scale_z, steps_slider):
         rf"Last step: $\hat x_{{{_K}}} = \hat x_{{{_K - 1}}} + \alpha_{{{_K}}}\,(z_{{{_K}}} - \hat x_{{{_K - 1}}})"
         rf" = {_xhat[_K - 1]:.2f} + {_a:.3f}\,({scale_z[_K - 1]:.2f} - {_xhat[_K - 1]:.2f}) = {_xhat[_K]:.2f}$ kg."
     )
-    mo.vstack([mo.hstack([steps_slider, gain_choice], justify="start", gap=2), _plot, _step_text])
+    mo.vstack([mo.hstack([steps_slider, gain_choice], justify="start", wrap=True, gap=2), _plot, _step_text])
     return
 
 

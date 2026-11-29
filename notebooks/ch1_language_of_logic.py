@@ -224,48 +224,84 @@ def _(mo):
     6. **Distributive laws:** $P \land (Q \lor R) \equiv (P \land Q) \lor (P \land R)$ and $P \lor (Q \land R) \equiv (P \lor Q) \land (P \lor R)$.
     7. **Excluded middle:** $P \lor \lnot P$ is a tautology.
 
-    Each law is proved by a truth table. For double negation: if $P$ is $\text{T}$, then $\lnot P$ is $\text{F}$ and $\lnot\lnot P$ is $\text{T}$; if $P$ is $\text{F}$, then $\lnot P$ is $\text{T}$ and $\lnot\lnot P$ is $\text{F}$. For excluded middle: exactly one of $P$ and $\lnot P$ is true, so their disjunction is true. For De Morgan's laws, compare the last two columns of each group:
+    Each law is proved by a truth table. For double negation: if $P$ is $\text{T}$, then $\lnot P$ is $\text{F}$ and $\lnot\lnot P$ is $\text{T}$; if $P$ is $\text{F}$, then $\lnot P$ is $\text{T}$ and $\lnot\lnot P$ is $\text{F}$. For excluded middle: exactly one of $P$ and $\lnot P$ is true, so their disjunction is true. For De Morgan's laws, compare the last two columns of each table:
 
-    $$\begin{array}{cc|ccc|ccc}
-    P & Q & P \land Q & \lnot(P \land Q) & \lnot P \lor \lnot Q & P \lor Q & \lnot(P \lor Q) & \lnot P \land \lnot Q \\
+    $$\begin{array}{cc|ccc}
+    P & Q & P \land Q & \lnot(P \land Q) & \lnot P \lor \lnot Q \\
     \hline
-    \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{F} \\
-    \text{T} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
-    \text{F} & \text{T} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
-    \text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
+    \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \text{T} & \text{F} & \text{F} & \text{T} & \text{T} \\
+    \text{F} & \text{T} & \text{F} & \text{T} & \text{T} \\
+    \text{F} & \text{F} & \text{F} & \text{T} & \text{T} \\
     \end{array}$$
 
-    Laws 3–5 are checked on one table. The columns $P \rightarrow Q$, $\lnot Q \rightarrow \lnot P$, and $\lnot P \lor Q$ agree; so do $\lnot(P \rightarrow Q)$ and $P \land \lnot Q$; and so do the last two:
-
-    $$\begin{array}{cc|ccc|cc|c|cc}
-    P & Q & P \rightarrow Q & \lnot Q \rightarrow \lnot P & \lnot P \lor Q & \lnot(P \rightarrow Q) & P \land \lnot Q & Q \rightarrow P & (P \rightarrow Q) \land (Q \rightarrow P) & P \leftrightarrow Q \\
+    $$\begin{array}{cc|ccc}
+    P & Q & P \lor Q & \lnot(P \lor Q) & \lnot P \land \lnot Q \\
     \hline
-    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} \\
-    \text{T} & \text{F} & \text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
-    \text{F} & \text{T} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
-    \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} \\
+    \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \text{T} & \text{F} & \text{T} & \text{F} & \text{F} \\
+    \text{F} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{F} & \text{T} & \text{T} \\
     \end{array}$$
 
-    For the first distributive law, compare the fifth and last columns:
+    Laws 3 and 4 are checked on one table. The columns $P \rightarrow Q$, $\lnot Q \rightarrow \lnot P$, and $\lnot P \lor Q$ agree, and so do the last two:
 
-    $$\begin{array}{ccc|ccccc}
-    P & Q & R & Q \lor R & P \land (Q \lor R) & P \land Q & P \land R & (P \land Q) \lor (P \land R) \\
+    $$\begin{array}{cc|ccc|cc}
+    P & Q & P \rightarrow Q & \lnot Q \rightarrow \lnot P & \lnot P \lor Q & \lnot(P \rightarrow Q) & P \land \lnot Q \\
     \hline
-    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{T} \\
-    \text{T} & \text{T} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{T} \\
-    \text{T} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
-    \text{T} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
-    \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
-    \text{F} & \text{T} & \text{F} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
-    \text{F} & \text{F} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
-    \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \text{T} & \text{F} & \text{F} & \text{F} & \text{F} & \text{T} & \text{T} \\
+    \text{F} & \text{T} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{F} & \text{F} \\
+    \end{array}$$
+
+    For law 5, compare the last two columns:
+
+    $$\begin{array}{cc|cc|cc}
+    P & Q & P \rightarrow Q & Q \rightarrow P & (P \rightarrow Q) \land (Q \rightarrow P) & P \leftrightarrow Q \\
+    \hline
+    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{T} \\
+    \text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{F} \\
+    \text{F} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T} \\
+    \end{array}$$
+
+    For the first distributive law, compare the last columns of the two tables, whose rows list the same eight cases in the same order:
+
+    $$\begin{array}{ccc|cc}
+    P & Q & R & Q \lor R & P \land (Q \lor R) \\
+    \hline
+    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} \\
+    \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
+    \text{T} & \text{F} & \text{T} & \text{T} & \text{T} \\
+    \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{T} & \text{T} & \text{T} & \text{F} \\
+    \text{F} & \text{T} & \text{F} & \text{T} & \text{F} \\
+    \text{F} & \text{F} & \text{T} & \text{T} & \text{F} \\
+    \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \end{array}$$
+
+    $$\begin{array}{ccc|ccc}
+    P & Q & R & P \land Q & P \land R & (P \land Q) \lor (P \land R) \\
+    \hline
+    \text{T} & \text{T} & \text{T} & \text{T} & \text{T} & \text{T} \\
+    \text{T} & \text{T} & \text{F} & \text{T} & \text{F} & \text{T} \\
+    \text{T} & \text{F} & \text{T} & \text{F} & \text{T} & \text{T} \\
+    \text{T} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{T} & \text{F} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{F} & \text{F} & \text{F} & \text{F} \\
     \end{array}$$
 
     The second distributive law follows from the first without a new table. Apply double negation, then De Morgan's laws, then the first distributive law (with $\lnot P, \lnot Q, \lnot R$ in place of $P, Q, R$), then De Morgan's laws and double negation again:
 
     $$\begin{aligned}
-    P \lor (Q \land R) &\equiv \lnot\big(\lnot P \land \lnot(Q \land R)\big) \equiv \lnot\big(\lnot P \land (\lnot Q \lor \lnot R)\big) \equiv \lnot\big((\lnot P \land \lnot Q) \lor (\lnot P \land \lnot R)\big) \\
-    &\equiv \lnot(\lnot P \land \lnot Q) \land \lnot(\lnot P \land \lnot R) \equiv (P \lor Q) \land (P \lor R).
+    P \lor (Q \land R) &\equiv \lnot\big(\lnot P \land \lnot(Q \land R)\big) \\
+    &\equiv \lnot\big(\lnot P \land (\lnot Q \lor \lnot R)\big) \\
+    &\equiv \lnot\big((\lnot P \land \lnot Q) \lor (\lnot P \land \lnot R)\big) \\
+    &\equiv \lnot(\lnot P \land \lnot Q) \land \lnot(\lnot P \land \lnot R) \\
+    &\equiv (P \lor Q) \land (P \lor R).
     \end{aligned}$$
     """)
     return
@@ -594,7 +630,10 @@ def _(mo):
 
     where $\equiv$ now means "has the same truth value for every domain of discourse and every predicate $P$" (made precise in [Appendix A: Formal Semantics](#appa-sec-formal-semantics)). Pushing $\lnot$ past a quantifier flips the quantifier. Applied repeatedly, this negates any statement mechanically:
 
-    $$\lnot \forall n\, \exists m\, (m > n) \equiv \exists n\, \lnot \exists m\, (m > n) \equiv \exists n\, \forall m\, \lnot(m > n) \equiv \exists n\, \forall m\, (m \le n).$$
+    $$\begin{aligned}
+    \lnot \forall n\, \exists m\, (m > n) &\equiv \exists n\, \lnot \exists m\, (m > n) \\
+    &\equiv \exists n\, \forall m\, \lnot(m > n) \equiv \exists n\, \forall m\, (m \le n).
+    \end{aligned}$$
 
     The last step uses a fact about the order of numbers, not logic: $\lnot(m > n)$ iff $m \le n$.
     """)
@@ -609,7 +648,10 @@ def _(mo):
 
     Most quantifiers in mathematics range over part of the domain of discourse: "every element of the set $A$"[^informal-sets], or "every $\varepsilon > 0$". These are abbreviations:
 
-    $$\forallin{x}{A} P(x) := \forall x\, (x \in A \rightarrow P(x)), \qquad \existsin{x}{A} P(x) := \exists x\, (x \in A \land P(x)),$$
+    $$\begin{aligned}
+    \forallin{x}{A} P(x) &:= \forall x\, (x \in A \rightarrow P(x)), \\
+    \existsin{x}{A} P(x) &:= \exists x\, (x \in A \land P(x)),
+    \end{aligned}$$
 
     read "for all $x$ in $A$, $P(x)$" and "there exists $x$ in $A$ such that $P(x)$". (The symbol $:=$ is explained in Definitions below.) The universal form uses $\rightarrow$ and the existential form uses $\land$, and swapping them gives the wrong meaning. $\forall x\,(x \in A \land P(x))$ would claim that *every* object is in $A$. $\exists x\,(x \in A \rightarrow P(x))$ is true as soon as any object lies outside $A$ (by vacuous truth), whatever $P$ is. Bounds written with an inequality work the same way: $\forall \varepsilon > 0\; P(\varepsilon)$ abbreviates $\forall \varepsilon\,(\varepsilon > 0 \rightarrow P(\varepsilon))$, and $\exists k \ge K\; P(k)$ abbreviates $\exists k\,(k \ge K \land P(k))$. Once {term}`subsets <subset>` are defined in [Chapter 2](#ch2-sec-sets-and-membership), $\forallsubseteq{x}{A} P(x)$ and $\existssubseteq{x}{A} P(x)$ abbreviate $\forall x\,(x \subseteq A \rightarrow P(x))$ and $\exists x\,(x \subseteq A \land P(x))$.
 

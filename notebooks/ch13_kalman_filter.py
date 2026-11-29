@@ -111,7 +111,10 @@ def _(mo):
 
     From here on, bold lowercase letters are column vectors and bold uppercase letters are matrices; $\mathbf a^\top$ is the transpose. As in [Chapter 12](#ch12-lem-rules-for-cross-covariances), for random vectors $\mathbf a$ and $\mathbf b$ with finite second moments,
 
-    $$\operatorname{Cov}(\mathbf a) := \mathbb E\big[(\mathbf a - \mathbb E\mathbf a)(\mathbf a - \mathbb E\mathbf a)^\top\big], \qquad \operatorname{Cov}(\mathbf a, \mathbf b) := \mathbb E\big[(\mathbf a - \mathbb E\mathbf a)(\mathbf b - \mathbb E\mathbf b)^\top\big],$$
+    $$\begin{aligned}
+    \operatorname{Cov}(\mathbf a) &:= \mathbb E\big[(\mathbf a - \mathbb E\mathbf a)(\mathbf a - \mathbb E\mathbf a)^\top\big],\\
+    \operatorname{Cov}(\mathbf a, \mathbf b) &:= \mathbb E\big[(\mathbf a - \mathbb E\mathbf a)(\mathbf b - \mathbb E\mathbf b)^\top\big],
+    \end{aligned}$$
 
     where the expectation of a matrix is taken entry by entry.
 
@@ -206,7 +209,10 @@ def _(mo):
         attrs: {class: proof}
     Each entry of $\mathbf A\mathbf X\mathbf C^\top$ is a fixed linear combination of the entries of $\mathbf X$, so linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) gives $\mathbb E[\mathbf A\mathbf X\mathbf C^\top] = \mathbf A\,\mathbb E[\mathbf X]\,\mathbf C^\top$ for a random matrix $\mathbf X$ and, in the same way, $\mathbb E[\sum_i\mathbf A_i\mathbf a_i + \mathbf c] = \sum_i\mathbf A_i\bar{\mathbf a}_i + \mathbf c$ with $\bar{\mathbf a}_i := \mathbb E\mathbf a_i$. Hence the centered first argument is $\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)$, and likewise the centered second argument is $\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)$. Multiplying out,
 
-    $$\mathbb E\Big[\Big(\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)\Big)\Big(\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)\Big)^\top\Big] = \sum_i\sum_j\mathbf A_i\,\mathbb E\big[(\mathbf a_i - \bar{\mathbf a}_i)(\mathbf b_j - \bar{\mathbf b}_j)^\top\big]\,\mathbf C_j^\top,$$
+    $$\begin{aligned}
+    &\mathbb E\Big[\Big(\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)\Big)\Big(\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)\Big)^\top\Big]\\
+    &\quad= \sum_i\sum_j\mathbf A_i\,\mathbb E\big[(\mathbf a_i - \bar{\mathbf a}_i)(\mathbf b_j - \bar{\mathbf b}_j)^\top\big]\,\mathbf C_j^\top,
+    \end{aligned}$$
 
     which is part 1. For part 2, transposing $(\mathbf b - \bar{\mathbf b})(\mathbf a - \bar{\mathbf a})^\top$ gives $(\mathbf a - \bar{\mathbf a})(\mathbf b - \bar{\mathbf b})^\top$, and transposition commutes with taking expectations entrywise; the formula for $\operatorname{Cov}(\mathbf a + \mathbf b)$ is part 1 with both arguments equal to $\mathbf a + \mathbf b$. The final statement is part 1 with the two cross terms equal to $\mathbf 0$. $\blacksquare$
     ///
@@ -354,7 +360,10 @@ def _(mo):
     This is $\mathbf 0$ exactly when $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1} = \mathbf K^*$ ($\mathbf S$ is invertible by the Innovation Covariance theorem). So $\mathbf K^*$ is the only candidate.
 
     *Step 3 (it is the minimum: complete the square).* The inverse of a symmetric matrix is symmetric, so $\mathbf K^{*\top} = \mathbf S^{-1}\mathbf H\mathbf P^-$. Hence $\mathbf K\mathbf S\mathbf K^{*\top} = \mathbf K\mathbf H\mathbf P^-$ and $\mathbf K^*\mathbf S\mathbf K^\top = (\mathbf K\mathbf S\mathbf K^{*\top})^\top = \mathbf P^-\mathbf H^\top\mathbf K^\top$, and therefore
-    $$(\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top = \mathbf K\mathbf S\mathbf K^\top - \mathbf K\mathbf H\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf K^\top + \mathbf K^*\mathbf S\mathbf K^{*\top}.$$
+    $$\begin{aligned}
+    &(\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top\\
+    &\quad= \mathbf K\mathbf S\mathbf K^\top - \mathbf K\mathbf H\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf K^\top + \mathbf K^*\mathbf S\mathbf K^{*\top}.
+    \end{aligned}$$
     Comparing with Step 1, $\mathbf P(\mathbf K) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top} + (\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top$. Setting $\mathbf K = \mathbf K^*$ shows $\mathbf P(\mathbf K^*) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top}$, which proves the displayed identity. For any $\mathbf a$, with $\mathbf b := (\mathbf K - \mathbf K^*)^\top\mathbf a$, the extra term contributes $\mathbf b^\top\mathbf S\mathbf b \ge 0$. Summing over the standard basis vectors $\mathbf a = \mathbf e_1, \ldots, \mathbf e_n$, the extra trace is $\sum_i\mathbf b_i^\top\mathbf S\mathbf b_i$, where $\mathbf b_i^\top$ is the $i$-th row of $\mathbf K - \mathbf K^*$. Since $\mathbf S$ is positive definite, this is $> 0$ unless every row is zero, that is, unless $\mathbf K = \mathbf K^*$. $\blacksquare$
     ///
 
@@ -552,7 +561,10 @@ def _(mo):
 
     **Update**
     $$\tilde{\mathbf y}_k = \mathbf z_k - \mathbf H\hat{\mathbf x}_k^-, \qquad \mathbf S_k = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R, \qquad \mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1},$$
-    $$\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k, \qquad \mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-(\mathbf I - \mathbf K_k\mathbf H)^\top + \mathbf K_k\mathbf R\mathbf K_k^\top.$$
+    $$\begin{aligned}
+    \hat{\mathbf x}_k &= \hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k,\\
+    \mathbf P_k &= (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-(\mathbf I - \mathbf K_k\mathbf H)^\top + \mathbf K_k\mathbf R\mathbf K_k^\top.
+    \end{aligned}$$
     ///
 
     The implementation below follows the box line by line. Two choices deserve a comment. It never forms $\mathbf S_k^{-1}$: since $\mathbf S_k$ and $\mathbf P_k^-$ are symmetric, $\mathbf K_k^\top = \mathbf S_k^{-1}\mathbf H\mathbf P_k^-$, which is the solution $\mathbf X$ of the linear system $\mathbf S_k\mathbf X = \mathbf H\mathbf P_k^-$, and solving a system is cheaper and more accurate than inverting a matrix. And it uses the Joseph form, for the reasons given above.
@@ -583,7 +595,7 @@ def _(mo):
 
 
     def kalman_filter(zs, F, H, Q, R, x0, P0, B=None, us=None):
-        "\"\"Run the filter on measurements zs[0], zs[1], ... (that is, z_1, z_2, ...).
+        "\"\"Run the filter on the measurements zs[0], zs[1], ... (z_1, z_2, ...).
 
         Returns a dict of arrays: estimates "x", covariances "P", predictions
         "x_pred", "P_pred", gains "K", innovations "y", innovation covariances "S".
@@ -624,7 +636,7 @@ def kalman_filter_impl(np):
 
 
     def kalman_filter(zs, F, H, Q, R, x0, P0, B=None, us=None):
-        """Run the filter on measurements zs[0], zs[1], ... (that is, z_1, z_2, ...).
+        """Run the filter on the measurements zs[0], zs[1], ... (z_1, z_2, ...).
 
         Returns a dict of arrays: estimates "x", covariances "P", predictions
         "x_pred", "P_pred", gains "K", innovations "y", innovation covariances "S".
@@ -755,7 +767,7 @@ def bulk_interactive(
     for _ax in (_ax1, _ax2):
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
-    mo.vstack([mo.hstack([sigma_a_slider, r_slider], justify="start", gap=2), graphic(_fig)])
+    mo.vstack([mo.hstack([sigma_a_slider, r_slider], justify="start", wrap=True, gap=2), graphic(_fig)])
     return (bulk_result,)
 
 
@@ -810,7 +822,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     The inclusions hold because each $\mathcal N_{j+1}$ imposes one more condition than $\mathcal N_j$. Next, $\mathbf x \in \mathcal N_{j+1}$ if and only if $\mathbf H\mathbf x = \mathbf 0$ and $\mathbf F\mathbf x \in \mathcal N_j$, because $\mathbf H\mathbf F^i\mathbf x = \mathbf 0$ for $1 \le i \le j$ says exactly $\mathbf H\mathbf F^{i'}(\mathbf F\mathbf x) = \mathbf 0$ for $0 \le i' < j$. So if $\mathcal N_{j+1} = \mathcal N_j$ for some $j$, then
-    $$\mathcal N_{j+2} = \{\mathbf x : \mathbf H\mathbf x = \mathbf 0,\ \mathbf F\mathbf x \in \mathcal N_{j+1}\} = \{\mathbf x : \mathbf H\mathbf x = \mathbf 0,\ \mathbf F\mathbf x \in \mathcal N_j\} = \mathcal N_{j+1},$$
+    $$\begin{aligned}
+    \mathcal N_{j+2} &= \{\mathbf x : \mathbf H\mathbf x = \mathbf 0,\ \mathbf F\mathbf x \in \mathcal N_{j+1}\}\\
+    &= \{\mathbf x : \mathbf H\mathbf x = \mathbf 0,\ \mathbf F\mathbf x \in \mathcal N_j\} = \mathcal N_{j+1},
+    \end{aligned}$$
     and by induction the chain is constant from $j$ on. It remains to find such a $j \le n$. A subspace properly contained in another has strictly smaller dimension ([Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), and $\dim\mathcal N_0 = n$. If all of the first $n$ inclusions were proper, then $\dim\mathcal N_n \le 0$, so $\mathcal N_n = \{\mathbf 0\}$ and $\mathcal N_{n+1} = \mathcal N_n$ anyway. Either way some $j \le n$ has $\mathcal N_{j+1} = \mathcal N_j$, and then $\mathcal N_i = \mathcal N_n$ for all $i \ge n$. $\blacksquare$
     ///
 
@@ -948,7 +963,10 @@ def _(mo):
     <u>**Alpha-beta filter**</u>
 
     A filter for a scalar quantity that keeps an estimate $\hat x_k$ and an estimated change per step $\widehat{\Delta x}_{k+1}$ and, for constants $\alpha$ and $\beta$, computes for each step $k$
-    $$\hat x_k^- := \hat x_{k-1} + \widehat{\Delta x}_k, \qquad \tilde y_k := z_k - \hat x_k^-, \qquad \hat x_k := \hat x_k^- + \alpha\,\tilde y_k, \qquad \widehat{\Delta x}_{k+1} := \widehat{\Delta x}_k + \beta\,\tilde y_k.$$
+    $$\begin{aligned}
+    \hat x_k^- &:= \hat x_{k-1} + \widehat{\Delta x}_k, & \tilde y_k &:= z_k - \hat x_k^-,\\
+    \hat x_k &:= \hat x_k^- + \alpha\,\tilde y_k, & \widehat{\Delta x}_{k+1} &:= \widehat{\Delta x}_k + \beta\,\tilde y_k.
+    \end{aligned}$$
     ///
 
     /// admonition | 📐 **Theorem (The Alpha-Beta Filter Is a Constant-Gain Kalman Filter)**
@@ -995,7 +1013,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $T := \Delta t$, $r := \sigma_v^2$, $q := \sigma_a^2$, and let $\mathbf M = \begin{bmatrix}m_{11} & m_{12} \\ m_{12} & m_{22}\end{bmatrix}$ be the steady-state predicted covariance, $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$ the steady-state updated covariance, and $\mathbf K = [k_1, k_2]^\top$. Since $\mathbf S = m_{11} + r$, the gain is $k_1 = m_{11}/(m_{11} + r)$, $k_2 = m_{12}/(m_{11} + r)$, so $1 - k_1 = r/(m_{11} + r)$ and $m_{11} + r = r/(1 - k_1)$. Multiplying out $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$:
-    $$P_{11} = (1 - k_1)m_{11} = k_1r, \qquad P_{12} = (1 - k_1)m_{12} = k_2r, \qquad P_{22} = m_{22} - k_2m_{12}.$$
+    $$\begin{aligned}
+    P_{11} &= (1 - k_1)m_{11} = k_1r,\\
+    P_{12} &= (1 - k_1)m_{12} = k_2r,\\
+    P_{22} &= m_{22} - k_2m_{12}.
+    \end{aligned}$$
     The steady state also satisfies $\mathbf M = \mathbf F\mathbf P\mathbf F^\top + \mathbf Q$, which entry by entry reads
 
     - (a) $m_{22} = P_{22} + qT^2$,
@@ -1135,7 +1157,7 @@ def alpha_beta_interactive(
     for _ax in (_ax1, _ax2):
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
-    mo.vstack([mo.hstack([sigma_a_slider, r_slider], justify="start", gap=2), graphic(_fig)])
+    mo.vstack([mo.hstack([sigma_a_slider, r_slider], justify="start", wrap=True, gap=2), graphic(_fig)])
     return ab_alpha_k, ab_alpha_riccati, ab_beta_k, ab_beta_riccati, ab_lambda
 
 

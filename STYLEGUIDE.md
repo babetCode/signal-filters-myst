@@ -15,10 +15,11 @@ If a question comes up that this guide does not settle, ask the author rather th
 7. [Labels, Links, Terms, and Citations](#labels-links-terms-and-citations)
 8. [Figures and Interactive Elements](#figures-and-interactive-elements)
 9. [Code the Reader Sees](#code-the-reader-sees)
-10. [Notebook Files](#notebook-files)
-11. [Running Examples](#running-examples)
-12. [Checking a Notebook](#checking-a-notebook)
-13. [Decisions](#decisions)
+10. [Page Width](#page-width)
+11. [Notebook Files](#notebook-files)
+12. [Running Examples](#running-examples)
+13. [Checking a Notebook](#checking-a-notebook)
+14. [Decisions](#decisions)
 
 ---
 
@@ -312,10 +313,12 @@ Results and proofs are not numbered (`:enumerated: false`; without it, MyST labe
 - Every table's separator row has explicit alignment colons. Left-align columns of text (`:---`); center columns of short entries such as symbols, numbers, or yes/no (`:---:`).
 - Keep cells short. When a cell has prose followed by a formula longer than a short expression, put `<br>` before the formula so that it starts on its own line and does not wrap mid-formula. MyST renders `<br>` in table cells as a line break.
 - Every table is introduced by a sentence saying what it compares.
+- **Tables printed by computed cells.** A table whose entries come from code is a markdown table in an `mo.md` call, like a static one. On the site, marimo rather than MyST styles it, and marimo shades every other row (and the row under the pointer) in light colors that ignore the site's dark mode, which makes light text on those rows unreadable. A rule in `content/styles.css` replaces that shading with the plain rows of a static table in both themes, so the notebook needs no workaround: do not imitate a table with a LaTeX `array` or hand-written HTML. The rule covers only markdown tables, so do not show data with `mo.ui.table` or by displaying a DataFrame. Keep header cells short ([Page Width](#page-width)).
 
 ### Math
 
 - Inline math `$...$`; display math `$$...$$`. A display equation is part of the sentence around it and carries its punctuation.
+- A display equation fits the text column; split one that does not with `aligned` ([Page Width](#page-width)).
 - Never use Unicode math characters (α, σ, Δ, ≤, ∈, ±, ×, μ, ...) anywhere in a notebook or in `content/myst.yml`. Write every mathematical symbol in LaTeX: in prose, headings, admonition titles, table cells, figure labels (matplotlib mathtext, `r"$\alpha$"`), and widget labels.
 - Where LaTeX cannot render, spell the symbol's name in words. That covers `app_title` (also shown in the browser tab), the `description`, `content/myst.yml`, `{term}` link text, code ([Code the Reader Sees](#code-the-reader-sees)), and image `alt` text. For example: "The Optimal Alpha", `{term}`sigma-algebra``, `alpha`. Options of `mo.ui.dropdown` and `mo.ui.radio` are also plain text; write them in words or in ASCII notation, e.g. `"x^2 on [0, 1]"` or `"EMA, alpha_k = 0.2"`.
 - Never put math inside `{term}` link text, because MyST renders it as raw source. Write the term's name in words: "a {term}`sigma-algebra` $\mathcal F$ on $\Omega$". Outside links, the symbol form ($\sigma$-algebra) is fine.
@@ -412,6 +415,7 @@ Use an inline markdown link for web resources that are not published works (Wiki
 - **Static figures and diagrams:**
   - An `include=false` cell saves an SVG to `Path(__file__).parent / "public" / "<page>_<name>.svg"`, e.g. `ch7_gain_curve.svg`. The page prefix keeps one notebook from overwriting another's figure.
   - A separate prose cell shows it with `<img src="public/ch7_gain_curve.svg" class="graphic" alt="..." />`. The `alt` text describes what the figure shows.
+- **Colormaps:** a figure whose colors carry data is drawn once per theme instead ([Figures in Dark Mode](#figures-in-dark-mode)).
 - **No captions.** Figures have no caption: the sentence before a figure says what it shows, as for tables, and the `alt` text describes it for readers who cannot see it.
 - **Plot style:** default matplotlib style; axis labels with SI units ([Units and Numbers](#units-and-numbers)); `ax.grid(visible=True, alpha=0.9, linewidth=0.4)`; italic titles (`style='italic'`). Labels and legends use the same symbols as the text.
 - **Color roles:**
@@ -421,6 +425,40 @@ Use an inline markdown link for web resources that are not published works (Wiki
   - predictions: red dotted line
   - ±2σ bands: C1 shading with `alpha=0.2`
 
+### Figures in Dark Mode
+
+Figures are drawn once, on white. In dark mode, `content/styles.css` gives every `.graphic` the filter `invert(1) hue-rotate(180deg)`. `invert` turns white into black and black into white, and flips each color's hue as well; `hue-rotate` turns the hue back. Lines, markers, and shading therefore keep their hues (C0 stays blue, C1 orange) and swap light for dark, which is what a dark page needs.
+
+The filter also swaps light and dark *within* a colormap. Most colormaps encode value by lightness, so the filter reverses them: viridis's dark purple for low values becomes pale lilac, and its yellow for high values becomes dark brown. The colorbar goes through the same filter, so the figure still agrees with it, but the brightest parts of the figure are now the weakest values.
+
+**When.** Draw a figure once per theme when any part of it shows data by color along a colormap: an image (`imshow`, `pcolormesh`), a heatmap or scalogram, a filled contour plot, or points colored by value. Keep `graphic` and `class="graphic"` for everything else, including figures whose colors only tell series apart.
+
+**How.** Copy `css_dark`, `DARK_STYLE`, `themed_graphic`, and `save_themed` from the `display_settings` cell of `ch22_wavelet_transforms.py` into the notebook's `display_settings` cell, with their imports from `matplotlib.colors`. `DARK_STYLE` is a matplotlib style that maps every color setting (background, text, axes, grid, and the C0, C1, ... cycle) through the same formula as the CSS filter. So the dark copy looks exactly like what the filter makes of the figures around it, except that the colormap keeps its colors. Put the drawing in a function that takes no arguments and returns the figure. The helpers call it once in the default style and once in `DARK_STYLE`, and the page's CSS shows the copy for the current theme (`.light-only` and `.dark-only`).
+
+- **Interactive figure:** output `themed_graphic(draw)` in place of `graphic(fig)`. It closes both figures itself.
+
+  ```python
+  def _draw():
+      _fig, _ax = plt.subplots(figsize=(9, 4))
+      _ax.imshow(_A, cmap="viridis")
+      ...
+      return _fig
+
+  mo.vstack([slider, themed_graphic(_draw)])
+  ```
+- **Static figure:** call `save_themed(_draw, "<page>_<name>")` in place of `fig.savefig(...)`. It writes `public/<page>_<name>.svg` and `public/<page>_<name>_dark.svg`. Show both, one after the other in the same prose cell, with the same `alt` text, and without `class="graphic"`:
+
+  ```html
+  <img src="public/ch22_test_scalograms.svg" class="light-only" alt="..." />
+  <img src="public/ch22_test_scalograms_dark.svg" class="dark-only" alt="..." />
+  ```
+
+Only the colors that come from the style follow the theme. Colors written into the drawing code are the same in both copies, so in a figure drawn this way:
+
+- Use cycle colors (`"C0"`, `"C1"`, ...) for lines and markers; they are resolved when an artist is created, so each copy gets its own.
+- Draw shading behind data in translucent mid-gray, e.g. `color="0.5", alpha=0.24`, which is light gray on white and dark gray on black. Do not write `"black"`, `"white"`, or a light gray for anything drawn on the figure's background.
+- Marks drawn *on* the colormap image, such as the white cone of influence and the white dashed lines over a scalogram, stay as they are: the image under them is the same in both copies.
+
 ### Interactive Elements
 
 Every page has at least one interactive element that teaches something the static text cannot. Each interactive element:
@@ -429,6 +467,7 @@ Every page has at least one interactive element that teaches something the stati
 - shows only quantities defined in the text, labeled with the text's symbols.
 - discloses anything random or arbitrary in it (for example "the intervals are chosen at random" or "the first 20 rationals in the enumeration above"), and how each displayed object relates to the others.
 - is followed, where it helps, by a sentence stating the conclusion the reader should have reached.
+- fits the text column: rows of controls wrap, and tables it prints have short headers ([Page Width](#page-width)).
 
 If a reader cannot say what an interactive demonstrates after reading its introduction, rewrite the introduction or replace the interactive.
 
@@ -486,6 +525,52 @@ Code the reader sees:
 - uses names that match the text's symbols: `x_hat` for $\hat x_k$, `x_pred` for $\hat x_k^-$, `P_pred` for $P_k^-$, `K` for $K_k$, `y_tilde` for $\tilde y_k$.
 - has a one-line docstring saying what the function returns, in terms of the text's quantities.
 - is short. Each comment explains *why* a line exists or which equation it implements, not what Python does.
+- has lines of at most 79 characters ([Page Width](#page-width)).
+
+---
+
+## Page Width
+
+On a desktop screen, the site's text column is 606 px wide in a browser window 768–1279 px wide, and 634 px in a wider window. Admonitions take about 36 px of that for their border and padding, and a list inside an admonition takes more. An element wider than its column gets its own horizontal scroll bar, and the reader has to scroll sideways to read it. Avoid this wherever a reasonable rewrite makes the element fit 606 px. On a phone the column is much narrower, and some scrolling there is unavoidable.
+
+**Display math.** No rule counts the width of rendered math, so check every display by eye ([Checking a Notebook](#checking-a-notebook)). Leave a margin: math renders a few pixels wider in some browsers than in others, so a display that fills its column edge to edge should be split too. When one is too wide, split it with an `aligned` environment inside `$$...$$`. Use `aligned` for every multi-line display, not `align*` or `gathered`, so that the book has one form; it renders in both MyST and marimo.
+
+- **Several equations on one line**, joined by `\qquad` or commas: put each on its own line, aligned at the relation symbol. Two short equations that belong together, such as a base case and a step, may share a line as two column pairs: `a &= b, & c &= d \\`.
+
+  ```
+  $$\begin{aligned}
+  \hat x_k &= \hat x_k^- + \alpha\,\tilde y_k, \\
+  \widehat{\Delta x}_{k+1} &= \widehat{\Delta x}_k + \beta\,\tilde y_k.
+  \end{aligned}$$
+  ```
+- **A chain of equalities** (or of $\le$, $\equiv$, $\Longleftrightarrow$): break it before a relation symbol, and start each continuation line with that symbol. One step per line is clearest when the steps are long.
+
+  ```
+  $$\begin{aligned}
+  e_k &= \hat x_k^- + \alpha(x_k - \hat x_k^-) - x_k \\
+  &= (1-\alpha)(\hat x_k^- - x_k) \\
+  &= (1-\alpha)(e_{k-1} + d).
+  \end{aligned}$$
+  ```
+- **One long expression**, such as a long sum: break it before a $+$ or $-$, and indent the continuation with `\quad`: `&= a + b \\ &\quad + c`.
+- **A long left-hand side**: give it a line of its own, starting with `&`, and start each following line with `&\quad=`.
+- **Words inside the display**, such as `\text{where } ...` or `\qquad\text{so}\qquad`: break the line after them, or end the display there and continue the sentence in prose, which can then introduce a second display.
+- **A wide matrix or array**: name its blocks or long entries and define them in the text, or split a wide table (such as a truth table) into narrower ones.
+
+A split display still follows the [Math](#math) rules: the sentence's comma or period goes at the end of the last line.
+
+**Code.** Every line of code the reader sees (a fenced copy, a block of code that is not run, or an editor cell) has at most 79 characters, counted as on the page, that is, without the cell's 4-space indentation. This is PEP 8's limit; the code font takes about 7.2 px per character, so 79 characters fit 606 px. `make check` reports every longer line. To shorten one:
+
+- break a docstring after its one-line summary;
+- move a trailing comment onto its own line above the code it explains;
+- break a long expression inside its brackets, with the continuation aligned under the opening bracket or indented 4 spaces;
+- give a long subexpression a name.
+
+Change the running cell of a fenced copy in the same way ([Code the Reader Sees](#code-the-reader-sees)).
+
+**Tables.** A static table wraps its cells to fit the column, so it overflows only when a cell holds something that cannot wrap, such as a long formula ([Tables](#tables)). A table printed by a computed cell is laid out by marimo, which puts a table wider than the column in a box that scrolls sideways: keep its header and row labels short (a symbol and its unit, such as `$\sigma$ (kg)`), and put explanations in the sentence that introduces the table.
+
+**Controls.** Lay out a row of controls with `mo.hstack([...], justify="start", wrap=True)`. Without `wrap=True`, a row wider than the column scrolls sideways instead of continuing on a second line.
 
 ---
 
@@ -608,7 +693,7 @@ Every notebook has these named cells, in this order, at the top:
 |:---|:---|:---:|
 | `frontmatter` | The `jb-frontmatter` comment | none |
 | `imports` | Every import in the notebook, and nothing else | `include=false` |
-| `display_settings` | `plt.style.use`, the `graphic` helper, and any other display-only setup (for example the LaTeX-macro cell, [Math](#math)) | `include=false` |
+| `display_settings` | `plt.style.use`, the `graphic` helper, the per-theme figure helpers if the page needs them ([Figures in Dark Mode](#figures-in-dark-mode)), and any other display-only setup (for example the LaTeX-macro cell, [Math](#math)) | `include=false` |
 
 Hidden setup that later cells depend on (generated data, constants, helper functions the reader does not need to read) goes in `include=false` cells with descriptive names such as `data`, `simulator`, or `plot_helpers`. Prefer one `data` cell for a page's generated data.
 
@@ -691,6 +776,7 @@ make book-build                                     # exports all notebooks and 
 |:---|:---|
 | Every fenced copy matches its running cell | [Code the Reader Sees](#code-the-reader-sees) |
 | Every `editor=true` cell has `server-output=false` and follows the editable-code note | [Code the Reader Sees](#code-the-reader-sees) |
+| Lines of fenced code and of editor cells have at most 79 characters | [Page Width](#page-width) |
 | No `echo=true` | [Cell Options](#cell-options) |
 | Prerequisites first; Summary last, or Summary then What's Next; What's Next on every page another page needs | [Page Anatomy](#page-anatomy) |
 | Every `##` and `###` heading has a label | [Labels](#labels) |
@@ -705,12 +791,15 @@ make book-build                                     # exports all notebooks and 
 
 On Windows, set `PYTHONUTF8=1` first (the Makefile sets it for `make` targets), because the notebooks contain non-ASCII characters. The strict build fails on unresolved `{term}` references, cross-reference labels, and citations. Running a notebook rewrites its SVGs in `notebooks/public/`; that is expected.
 
-Then read the rendered page (`make preview`) and check, by eye:
+Then read the rendered page (`make preview`) in a browser window about 1200 px wide, and check, by eye:
 
 - every admonition rendered as a box, not as raw `///` text
 - every link and `{term}` reference goes to the right place
-- tables, math, and figures display without wrapping or overflow
+- nothing has a horizontal scroll bar: no display equation, code block, editor, table, or row of controls is wider than the text column ([Page Width](#page-width))
+- tables, math, and figures display without wrapping mid-formula
 - every interactive element works and matches its introduction
+- in dark mode (the theme button at the top of the page), every table, including those printed by computed cells, is readable
+- in dark mode, every colormap looks as it does in light mode (bright where the colorbar is bright), and each figure drawn once per theme appears exactly once in each theme ([Figures in Dark Mode](#figures-in-dark-mode))
 
 ---
 
@@ -733,3 +822,6 @@ A record of settled questions, so they are not reopened by accident.
 - **What's Next is required exactly when another page needs this one**, as its Prerequisites boxes show ([Page Anatomy](#page-anatomy)).
 - **This guide keeps no copies of what the notebooks already say.** Page titles and subtitles live in the notebooks (the generated `toc.md` lists them), glossary terms are found with a grep or in `toc.md`, and the running examples' numbers live in `scripts/running_examples.toml`. Tables of these in the guide had to be kept in sync by hand, and nothing checked them.
 - **Headings in this guide are unnumbered** and linked by name, so that adding a section does not change every link after it.
+- **Nothing should scroll sideways at 606 px**, the narrowest desktop text column. Code lines are at most 79 characters (PEP 8's limit, which also fits that column), wide displays are split with `aligned`, and rows of controls wrap ([Page Width](#page-width)).
+- **Figures with a colormap are drawn once per theme**, and CSS shows one copy ([Figures in Dark Mode](#figures-in-dark-mode)). The dark-mode filter reverses any colormap that encodes value by lightness, and no single filter can darken a white background without doing so. The dark copy maps its non-colormap colors through the filter's own formula, so it matches the filtered figures around it. Other figures keep the filter, because one drawing per figure is simpler and the filter suits them.
+- **Tables printed by computed cells are fixed in `content/styles.css`**, not in the notebooks. marimo's row shading ignores the site's dark mode; one CSS rule gives these tables the plain rows of static tables in both themes, where rewriting about thirty tables as arrays or HTML would have cost readability and duplicated code ([Tables](#tables)).

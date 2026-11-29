@@ -535,12 +535,14 @@ def _(mo):
     mo.md("""
     ```python
     def cumulative_average(measurements):
-        "\"\"Return the estimates x_hat[1], ..., x_hat[k] (recursive averages) of the measurements z[1], ..., z[k]."\"\"
-        x_hat = 0.0  # x_hat[0]: any value works, because the first step gives x_hat[1] = z[1]
+        "\"\"Return the recursive averages x_hat[1], ..., x_hat[k]."\"\"
+        # x_hat[0]: any value works, because the first step gives x_hat[1] = z[1]
+        x_hat = 0.0
         estimates = []
         for k, z in enumerate(measurements, start=1):
             x_pred = x_hat  # prediction: the weight is assumed constant
-            x_hat = x_pred + (1 / k) * (z - x_pred)  # prediction + weight * innovation
+            # prediction + weight * innovation
+            x_hat = x_pred + (1 / k) * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
     ```
@@ -552,12 +554,14 @@ def _(mo):
 def _(np):
     # jb: include=false
     def cumulative_average(measurements):
-        """Return the estimates x_hat[1], ..., x_hat[k] (recursive averages) of the measurements z[1], ..., z[k]."""
-        x_hat = 0.0  # x_hat[0]: any value works, because the first step gives x_hat[1] = z[1]
+        """Return the recursive averages x_hat[1], ..., x_hat[k]."""
+        # x_hat[0]: any value works, because the first step gives x_hat[1] = z[1]
+        x_hat = 0.0
         estimates = []
         for k, z in enumerate(measurements, start=1):
             x_pred = x_hat  # prediction: the weight is assumed constant
-            x_hat = x_pred + (1 / k) * (z - x_pred)  # prediction + weight * innovation
+            # prediction + weight * innovation
+            x_hat = x_pred + (1 / k) * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
 
@@ -723,12 +727,16 @@ def _(mo):
     mo.md("""
     ```python
     def ema(measurements, alpha):
-        "\"\"Return the EMA estimates x_hat[1], ..., x_hat[k], with first-measurement initialization."\"\"
+        "\"\"Return the EMA estimates x_hat[1], ..., x_hat[k].
+
+        Uses first-measurement initialization.
+        "\"\"
         x_hat = measurements[0]  # x_hat[0] = z[1], so that x_hat[1] = z[1]
         estimates = []
         for z in measurements:
             x_pred = x_hat  # prediction: the weight is assumed constant
-            x_hat = x_pred + alpha * (z - x_pred)  # prediction + alpha * innovation
+            # prediction + alpha * innovation
+            x_hat = x_pred + alpha * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
     ```
@@ -740,12 +748,16 @@ def _(mo):
 def _(np):
     # jb: include=false
     def ema(measurements, alpha):
-        """Return the EMA estimates x_hat[1], ..., x_hat[k], with first-measurement initialization."""
+        """Return the EMA estimates x_hat[1], ..., x_hat[k].
+
+        Uses first-measurement initialization.
+        """
         x_hat = measurements[0]  # x_hat[0] = z[1], so that x_hat[1] = z[1]
         estimates = []
         for z in measurements:
             x_pred = x_hat  # prediction: the weight is assumed constant
-            x_hat = x_pred + alpha * (z - x_pred)  # prediction + alpha * innovation
+            # prediction + alpha * innovation
+            x_hat = x_pred + alpha * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
 
@@ -817,7 +829,7 @@ def ema_fig_interactive(
     _out = graphic(_fig)
     plt.close(_fig)
 
-    mo.vstack([mo.hstack([ema_alpha, ema_cat], justify="start", gap=2), _out])
+    mo.vstack([mo.hstack([ema_alpha, ema_cat], justify="start", wrap=True, gap=2), _out])
     return ema_averages, ema_estimates, ema_truth
 
 
@@ -969,7 +981,10 @@ def _(mo):
 
     [^delta-prediction]: For our example person, a moderately active 23-year-old man who is 175 cm tall and weighs 70 kg, a realistic weight gain rate can be obtained with the following strategy:
         - Use the Mifflin–St Jeor estimate for BMR:
-          $$\text{BMR} \approx 10(\text{weight in kg}) + 6.25(\text{height in cm}) - 5(\text{age in years}) + 5 \approx 1{,}684\text{ kcal/day}.$$
+          $$\begin{aligned}
+          \text{BMR} &\approx 10(\text{weight in kg}) + 6.25(\text{height in cm}) - 5(\text{age in years}) + 5\\
+          &\approx 1{,}684\text{ kcal/day}.
+          \end{aligned}$$
           (For women, the final $+5$ is replaced by $-161$.)
         - TDEE is commonly estimated by multiplying BMR by some activity multiplier. For moderate activity, 1.5 is used:
           $$\text{TDEE} \approx 1.5\,\text{BMR} \approx 2{,}526\text{ kcal/day}.$$
@@ -1063,9 +1078,10 @@ def _(mo):
     mo.md("""
     ```python
     def alpha_filter(measurements, alpha, delta_x):
-        "\"\"Alpha filter with first-measurement initialization and a constant expected change.
+        "\"\"Alpha filter with a constant expected change delta_x.
 
-        Returns arrays of the predictions x_pred[k] and the estimates x_hat[k], one entry per
+        Uses first-measurement initialization. Returns arrays of the
+        predictions x_pred[k] and the estimates x_hat[k], one entry per
         measurement (there is no prediction for k = 1, so that entry is NaN).
         "\"\"
         x_hat = measurements[0]  # x_hat[1] = z[1]
@@ -1087,9 +1103,10 @@ def _(mo):
 def _(np):
     # jb: include=false
     def alpha_filter(measurements, alpha, delta_x):
-        """Alpha filter with first-measurement initialization and a constant expected change.
+        """Alpha filter with a constant expected change delta_x.
 
-        Returns arrays of the predictions x_pred[k] and the estimates x_hat[k], one entry per
+        Uses first-measurement initialization. Returns arrays of the
+        predictions x_pred[k] and the estimates x_hat[k], one entry per
         measurement (there is no prediction for k = 1, so that entry is NaN).
         """
         x_hat = measurements[0]  # x_hat[1] = z[1]
@@ -1165,7 +1182,7 @@ def alpha_filter_fig_interactive(
     _out = graphic(_fig)
     plt.close(_fig)
 
-    mo.vstack([mo.hstack([af_alpha, af_dx], justify="start", gap=2), _out])
+    mo.vstack([mo.hstack([af_alpha, af_dx], justify="start", wrap=True, gap=2), _out])
     return (af_estimates,)
 
 
@@ -1186,7 +1203,12 @@ def _(mo):
 
     We can compute this offset. Suppose there is no noise, the true weight changes by the same amount $c$ every step, and our constant expected change $\Delta x$ is wrong by $d = \Delta x - c$. Write $e_k = \hat x_k - x_k$ for the error at step $k$. Since $z_k = x_k$,
 
-    $$e_k = \hat x_k^- + \alpha(x_k - \hat x_k^-) - x_k = (1-\alpha)(\hat x_k^- - x_k) = (1-\alpha)(\hat x_{k-1} + \Delta x - x_{k-1} - c) = (1-\alpha)(e_{k-1} + d).$$
+    $$\begin{aligned}
+    e_k &= \hat x_k^- + \alpha(x_k - \hat x_k^-) - x_k\\
+    &= (1-\alpha)(\hat x_k^- - x_k)\\
+    &= (1-\alpha)(\hat x_{k-1} + \Delta x - x_{k-1} - c)\\
+    &= (1-\alpha)(e_{k-1} + d).
+    \end{aligned}$$
 
     The number $e^* = \frac{1-\alpha}{\alpha}\,d$ satisfies the same equation, $e^* = (1-\alpha)(e^* + d)$, as expanding the right-hand side confirms. Subtracting the two equations gives $e_k - e^* = (1-\alpha)(e_{k-1} - e^*)$, so each step multiplies the distance from $e^*$ by $1-\alpha$, and
 
@@ -1255,12 +1277,13 @@ def _(mo):
     def alpha_beta_filter(measurements, alpha, beta, delta_x_initial):
         "\"\"Alpha-beta filter with first-measurement initialization.
 
-        Returns arrays of the predictions x_pred[k], the estimates x_hat[k], and the expected
-        changes delta_x_hat[k+1], one entry per measurement (there is no prediction for k = 1,
-        so that entry is NaN).
+        Returns arrays of the predictions x_pred[k], the estimates x_hat[k],
+        and the expected changes delta_x_hat[k+1], one entry per measurement
+        (there is no prediction for k = 1, so that entry is NaN).
         "\"\"
         x_hat = measurements[0]  # x_hat[1] = z[1]
-        delta_x_hat = delta_x_initial  # delta_x_hat[2]: initial guess for the change from step 1 to 2
+        # delta_x_hat[2]: initial guess for the change from step 1 to 2
+        delta_x_hat = delta_x_initial
         predictions, estimates, changes = [np.nan], [x_hat], [delta_x_hat]
         for z in measurements[1:]:
             # Prediction step
@@ -1284,12 +1307,13 @@ def _(np):
     def alpha_beta_filter(measurements, alpha, beta, delta_x_initial):
         """Alpha-beta filter with first-measurement initialization.
 
-        Returns arrays of the predictions x_pred[k], the estimates x_hat[k], and the expected
-        changes delta_x_hat[k+1], one entry per measurement (there is no prediction for k = 1,
-        so that entry is NaN).
+        Returns arrays of the predictions x_pred[k], the estimates x_hat[k],
+        and the expected changes delta_x_hat[k+1], one entry per measurement
+        (there is no prediction for k = 1, so that entry is NaN).
         """
         x_hat = measurements[0]  # x_hat[1] = z[1]
-        delta_x_hat = delta_x_initial  # delta_x_hat[2]: initial guess for the change from step 1 to 2
+        # delta_x_hat[2]: initial guess for the change from step 1 to 2
+        delta_x_hat = delta_x_initial
         predictions, estimates, changes = [np.nan], [x_hat], [delta_x_hat]
         for z in measurements[1:]:
             # Prediction step
@@ -1387,7 +1411,7 @@ def alpha_beta_fig_interactive(
     _out = graphic(_fig)
     plt.close(_fig)
 
-    mo.vstack([mo.hstack([ab_alpha, ab_beta, ab_dx0], justify="start", gap=2), _out])
+    mo.vstack([mo.hstack([ab_alpha, ab_beta, ab_dx0], justify="start", wrap=True, gap=2), _out])
     return ab_changes, ab_estimates
 
 

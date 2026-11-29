@@ -442,9 +442,15 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     For a continuous input $a$, integrating $\ddot p = a$ from $t_{k-1}$ gives $\dot p(t) = \dot p(t_{k-1}) + \int_{t_{k-1}}^t a(s)\,ds$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)). Integrating once more and exchanging the order of integration over the triangle $t_{k-1} \le s \le t \le t_k$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
-    $$p(t_k) = p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}\int_{t_{k-1}}^{t}a(s)\,ds\,dt = p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}(t_k - s)\,a(s)\,ds.$$
+    $$\begin{aligned}
+    p(t_k) &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}\int_{t_{k-1}}^{t}a(s)\,ds\,dt\\
+    &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}(t_k - s)\,a(s)\,ds.
+    \end{aligned}$$
     For white noise these formulas are taken as the definition of the solution. So $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf w_k = \int_{t_{k-1}}^{t_k}\mathbf g(s)a(s)\,ds$ and $\mathbf g(s) := [t_k - s,\ 1]^\top$. By (W), applied entry by entry, and the substitution $\tau = t_k - s$,
-    $$\mathbf Q_{\text{cw}} = q\int_{t_{k-1}}^{t_k}\mathbf g(s)\mathbf g(s)^\top ds = q\int_0^{\Delta t}\begin{bmatrix}\tau^2 & \tau \\ \tau & 1\end{bmatrix}d\tau = q\begin{bmatrix}\tfrac13\Delta t^3 & \tfrac12\Delta t^2 \\ \tfrac12\Delta t^2 & \Delta t\end{bmatrix}.$$
+    $$\begin{aligned}
+    \mathbf Q_{\text{cw}} &= q\int_{t_{k-1}}^{t_k}\mathbf g(s)\mathbf g(s)^\top ds = q\int_0^{\Delta t}\begin{bmatrix}\tau^2 & \tau \\ \tau & 1\end{bmatrix}d\tau\\
+    &= q\begin{bmatrix}\tfrac13\Delta t^3 & \tfrac12\Delta t^2 \\ \tfrac12\Delta t^2 & \Delta t\end{bmatrix}.
+    \end{aligned}$$
     For $j \ne k$, $\mathbf w_j$ and $\mathbf w_k$ are integrals over disjoint intervals, hence uncorrelated by (W): the sequence is white. $\blacksquare$
     ///
 
@@ -528,9 +534,15 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $\mathbf A := \mathbf P^-$, so $\mathbf P = \mathbf A - \mathbf A\mathbf H^\top\mathbf S^{-1}\mathbf H\mathbf A$. Multiplying out and collecting terms,
-    $$\mathbf P\big(\mathbf A^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H\big) = \mathbf I + \mathbf A\mathbf H^\top\Big[\mathbf R^{-1} - \mathbf S^{-1} - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\mathbf R^{-1}\Big]\mathbf H.$$
+    $$\begin{aligned}
+    &\mathbf P\big(\mathbf A^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H\big)\\
+    &\quad= \mathbf I + \mathbf A\mathbf H^\top\Big[\mathbf R^{-1} - \mathbf S^{-1} - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\mathbf R^{-1}\Big]\mathbf H.
+    \end{aligned}$$
     The bracket is $\mathbf R^{-1} - \mathbf S^{-1}(\mathbf R + \mathbf H\mathbf A\mathbf H^\top)\mathbf R^{-1} = \mathbf R^{-1} - \mathbf S^{-1}\mathbf S\mathbf R^{-1} = \mathbf 0$, so the product is $\mathbf I$. For square matrices a one-sided inverse is two-sided (the Invertible Matrix Theorem in [Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), which proves the first formula. Next,
-    $$\mathbf P\mathbf H^\top\mathbf R^{-1} = \mathbf A\mathbf H^\top\big(\mathbf I - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1} = \mathbf A\mathbf H^\top\mathbf S^{-1}\big(\mathbf S - \mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1} = \mathbf A\mathbf H^\top\mathbf S^{-1} = \mathbf K.$$
+    $$\begin{aligned}
+    \mathbf P\mathbf H^\top\mathbf R^{-1} &= \mathbf A\mathbf H^\top\big(\mathbf I - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1}\\
+    &= \mathbf A\mathbf H^\top\mathbf S^{-1}\big(\mathbf S - \mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1} = \mathbf A\mathbf H^\top\mathbf S^{-1} = \mathbf K.
+    \end{aligned}$$
     Finally, $\mathbf P^{-1}\hat{\mathbf x} = \mathbf P^{-1}\hat{\mathbf x}^- + \mathbf P^{-1}\mathbf K(\mathbf z - \mathbf H\hat{\mathbf x}^-) = (\mathbf A^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H)\hat{\mathbf x}^- + \mathbf H^\top\mathbf R^{-1}(\mathbf z - \mathbf H\hat{\mathbf x}^-) = \mathbf A^{-1}\hat{\mathbf x}^- + \mathbf H^\top\mathbf R^{-1}\mathbf z$. $\blacksquare$
     ///
 
@@ -742,7 +754,7 @@ def fusion_interactive(
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
     mo.vstack([
-        mo.hstack([q_scale_slider, r_scale_slider, dropout_slider], justify="start", gap=2),
+        mo.hstack([q_scale_slider, r_scale_slider, dropout_slider], justify="start", wrap=True, gap=2),
         graphic(_fig),
     ])
     return fusion_dr_err, fusion_err, fusion_meas_err, fusion_sd
@@ -777,7 +789,10 @@ def _(mo):
     ### An Unmodeled Bias
 
     Real accelerometers have a bias; Part VI's default is $0.05\ \text{m/s}^2$. Dead reckoning turns a constant bias $b$ into a position error of $\tfrac12bt^2$, which is 10 m after 20 s. The filter above assumes zero-mean accelerometer noise, assumption (A2), so a bias violates its model. The remedy suggested in Chapter 13 is to make the bias a state. With $\mathbf x = [p, \dot p, b]^\top$, a constant bias, and $u_k = a_k + b + n_k$,
-    $$\mathbf x_k = \begin{bmatrix}1 & \Delta t & -\tfrac12\Delta t^2 \\ 0 & 1 & -\Delta t \\ 0 & 0 & 1\end{bmatrix}\mathbf x_{k-1} + \begin{bmatrix}\tfrac12\Delta t^2 \\ \Delta t \\ 0\end{bmatrix}(u_k - n_k), \qquad z_k = [1\ \ 0\ \ 0]\,\mathbf x_k + v_k.$$
+    $$\begin{aligned}
+    \mathbf x_k &= \begin{bmatrix}1 & \Delta t & -\tfrac12\Delta t^2 \\ 0 & 1 & -\Delta t \\ 0 & 0 & 1\end{bmatrix}\mathbf x_{k-1} + \begin{bmatrix}\tfrac12\Delta t^2 \\ \Delta t \\ 0\end{bmatrix}(u_k - n_k),\\
+    z_k &= [1\ \ 0\ \ 0]\,\mathbf x_k + v_k.
+    \end{aligned}$$
     Is the bias observable from position readings alone? The rank test answers it. For the model with $\mathbf F$ over one 0.1 s interval between position readings (the 100 Hz matrix raised to the 10th power), the observability matrix $[\mathbf H; \mathbf H\mathbf F; \mathbf H\mathbf F^2]$ has rank 3, so yes, but its smallest singular value is small compared with its largest (computed below). The bias is observable, but only weakly, and learning it takes time. The figure compares the two-state filter with the three-state filter on data with a $0.05\ \text{m/s}^2$ bias. The three-state filter starts with $\hat b_0 = 0$ and a standard deviation of $0.1\ \text{m/s}^2$.
     """)
     return
@@ -1132,7 +1147,7 @@ def consistency_interactive(
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
     mo.vstack([
-        mo.hstack([q_scale_slider, r_scale_slider, dropout_slider], justify="start", gap=2),
+        mo.hstack([q_scale_slider, r_scale_slider, dropout_slider], justify="start", wrap=True, gap=2),
         graphic(_fig),
     ])
     return cons_nees, cons_nees_band, cons_nis, cons_nis_band
@@ -1413,7 +1428,11 @@ def _(mo):
     ## Smoothing
 
     The filter's estimate $\hat{\mathbf x}_k$ uses $\mathbf z_1, \ldots, \mathbf z_k$ only, because a real-time filter cannot see the future. When the whole record is available afterwards, as in the gait analysis of Part VI, the estimate of $\mathbf x_k$ can also use $\mathbf z_{k+1}, \ldots, \mathbf z_K$. The **Rauch–Tung–Striebel smoother** does this with one backward pass over the filter's stored output. Starting from $\hat{\mathbf x}_K^s = \hat{\mathbf x}_K$ and $\mathbf P_K^s = \mathbf P_K$, for $k = K-1, \ldots, 1$:
-    $$\mathbf C_k = \mathbf P_k\mathbf F^\top(\mathbf P_{k+1}^-)^{-1}, \qquad \hat{\mathbf x}_k^s = \hat{\mathbf x}_k + \mathbf C_k\big(\hat{\mathbf x}_{k+1}^s - \hat{\mathbf x}_{k+1}^-\big), \qquad \mathbf P_k^s = \mathbf P_k + \mathbf C_k\big(\mathbf P_{k+1}^s - \mathbf P_{k+1}^-\big)\mathbf C_k^\top.$$
+    $$\begin{aligned}
+    \mathbf C_k &= \mathbf P_k\mathbf F^\top(\mathbf P_{k+1}^-)^{-1},\\
+    \hat{\mathbf x}_k^s &= \hat{\mathbf x}_k + \mathbf C_k\big(\hat{\mathbf x}_{k+1}^s - \hat{\mathbf x}_{k+1}^-\big),\\
+    \mathbf P_k^s &= \mathbf P_k + \mathbf C_k\big(\mathbf P_{k+1}^s - \mathbf P_{k+1}^-\big)\mathbf C_k^\top.
+    \end{aligned}$$
     Under (A1)–(A6), $\hat{\mathbf x}_k^s = \mathbb E[\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_K]$ and $\mathbf P_k^s = \operatorname{Cov}(\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_K)$. The proof is not given here; see @rauch1965. The hidden cell below checks the claim numerically against direct Gaussian conditioning on all measurements of a short record, and then applies the smoother to the position-only cart filter with $\sigma_a = 1\ \text{m/s}^2$.
     """)
     return

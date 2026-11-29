@@ -145,7 +145,10 @@ def _(mo):
     $$\mathbb E[X] = \int_a^b \frac{x}{b - a}\,dx = \frac{b^2 - a^2}{2(b - a)} = \frac{a + b}{2}.$$
 
     *Normal.* First let $Z \sim \mathcal N(0, 1)$. An antiderivative of $z e^{-z^2/2}$ is $-e^{-z^2/2}$, so $\int_0^M z\varphi(z)\,dz = \frac{1}{\sqrt{2\pi}}\big(1 - e^{-M^2/2}\big) \to \frac{1}{\sqrt{2\pi}}$ as $M \to \infty$. Since $\varphi$ is symmetric, $\int_{-\infty}^\infty |z|\varphi(z)\,dz = \frac{2}{\sqrt{2\pi}} < \infty$, and $\int_{-\infty}^\infty z\varphi(z)\,dz = \int_0^\infty z\varphi(z)\,dz - \int_0^\infty z\varphi(z)\,dz = 0$. For $X \sim \mathcal N(\mu, \sigma^2)$, substitute $x = \mu + \sigma z$:
-    $$\int_{-\infty}^\infty |x|\,\varphi_{\mu,\sigma}(x)\,dx = \int_{-\infty}^\infty |\mu + \sigma z|\,\varphi(z)\,dz \le |\mu| + \sigma \int_{-\infty}^\infty |z|\,\varphi(z)\,dz < \infty,$$
+    $$\begin{aligned}
+    \int_{-\infty}^\infty |x|\,\varphi_{\mu,\sigma}(x)\,dx &= \int_{-\infty}^\infty |\mu + \sigma z|\,\varphi(z)\,dz\\
+    &\le |\mu| + \sigma \int_{-\infty}^\infty |z|\,\varphi(z)\,dz < \infty,
+    \end{aligned}$$
     $$\mathbb E[X] = \int_{-\infty}^\infty (\mu + \sigma z)\,\varphi(z)\,dz = \mu \cdot 1 + \sigma \cdot 0 = \mu. \qquad \blacksquare$$
     ///
 
@@ -310,7 +313,10 @@ def _(mo):
     1. $X^2 = X$ because $X \in \{0, 1\}$, so $\mathbb E[X^2] = \mathbb E[X] = p$ and $\operatorname{Var}(X) = p - p^2$.
     2. $\mathbb E[X^2] = \int_a^b \frac{x^2}{b-a}\,dx = \frac{b^3 - a^3}{3(b-a)} = \frac{a^2 + ab + b^2}{3}$. Subtracting $\big(\frac{a+b}{2}\big)^2$ gives $\frac{4a^2 + 4ab + 4b^2 - 3a^2 - 6ab - 3b^2}{12} = \frac{(b-a)^2}{12}$.
     3. First let $Z \sim \mathcal N(0, 1)$. Integrate by parts on $[-M, M]$ with $u = z$ and $dv = z\varphi(z)\,dz$, $v = -\varphi(z)$:
-    $$\int_{-M}^{M} z^2 \varphi(z)\,dz = \big[-z\varphi(z)\big]_{-M}^{M} + \int_{-M}^{M}\varphi(z)\,dz = -2M\varphi(M) + \int_{-M}^{M}\varphi(z)\,dz.$$
+    $$\begin{aligned}
+    \int_{-M}^{M} z^2 \varphi(z)\,dz &= \big[-z\varphi(z)\big]_{-M}^{M} + \int_{-M}^{M}\varphi(z)\,dz\\
+    &= -2M\varphi(M) + \int_{-M}^{M}\varphi(z)\,dz.
+    \end{aligned}$$
     Since $e^{t} \ge 1 + t \ge t$ for $t \ge 0$ ([Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), $e^{M^2/2} \ge M^2/2$, so $0 \le M\varphi(M) \le \frac{2}{M\sqrt{2\pi}} \to 0$. Hence $\mathbb E[Z^2] = 1$ and, since $\mathbb E[Z] = 0$, $\operatorname{Var}(Z) = 1$. For $X \sim \mathcal N(\mu, \sigma^2)$, Chapter 5's affine corollary gives $Z := (X - \mu)/\sigma \sim \mathcal N(0, 1)$, so $\operatorname{Var}(Z) = 1$ by the first case. Since $X = \mu + \sigma Z$, part 3 of the previous theorem gives $\operatorname{Var}(X) = \sigma^2$. $\blacksquare$
     ///
 
@@ -405,7 +411,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Variance of a Linear Combination)**
         attrs: {class: theorem, id: ch6-thm-variance-of-a-linear-combination}
     Let $X_1, \ldots, X_n$ have finite second moments and $a_1, \ldots, a_n \in \mathbb R$. Then
-    $$\operatorname{Var}\Big(\sum_{i=1}^n a_i X_i\Big) = \sum_{i=1}^n\sum_{j=1}^n a_i a_j \operatorname{Cov}(X_i, X_j) = \sum_{i=1}^n a_i^2 \operatorname{Var}(X_i) + 2\sum_{i < j} a_i a_j \operatorname{Cov}(X_i, X_j).$$
+    $$\begin{aligned}
+    \operatorname{Var}\Big(\sum_{i=1}^n a_i X_i\Big) &= \sum_{i=1}^n\sum_{j=1}^n a_i a_j \operatorname{Cov}(X_i, X_j)\\
+    &= \sum_{i=1}^n a_i^2 \operatorname{Var}(X_i) + 2\sum_{i < j} a_i a_j \operatorname{Cov}(X_i, X_j).
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -544,7 +553,10 @@ def _(mo):
     $$\mathbb E[X] \ge \sum_{x \in C,\ x \ge a} x\,p_X(x) \ge a \sum_{x \in C,\ x \ge a} p_X(x) = a\,\mathbb P(X \ge a).$$
 
     *Density case.* As in the proof of positivity, $\int_{-\infty}^0 x f_X(x)\,dx = 0$, so
-    $$\mathbb E[X] = \int_0^\infty x f_X(x)\,dx \ge \int_a^\infty x f_X(x)\,dx \ge a\int_a^\infty f_X(x)\,dx = a\,\mathbb P(X \ge a).$$
+    $$\begin{aligned}
+    \mathbb E[X] = \int_0^\infty x f_X(x)\,dx &\ge \int_a^\infty x f_X(x)\,dx\\
+    &\ge a\int_a^\infty f_X(x)\,dx = a\,\mathbb P(X \ge a).
+    \end{aligned}$$
 
     *General case.* $a\mathbf 1_{\{X \ge a\}} \le X$ pointwise, so $a\,\mathbb P(X \ge a) = \mathbb E[a\mathbf 1_{\{X \ge a\}}] \le \mathbb E[X]$ by positivity. $\blacksquare$
     ///
@@ -564,7 +576,7 @@ def _(mo):
     /// admonition | 📐 **Theorem (Weak Law of Large Numbers)**
         attrs: {class: theorem, id: ch6-thm-weak-law-of-large-numbers}
     Let $X_1, X_2, \ldots$ be pairwise uncorrelated with a common mean $\mu$ and a common variance $\sigma^2 < \infty$. Then for every $\varepsilon > 0$ and every $k \ge 1$,
-    $$\mathbb P\big(|\bar X_k - \mu| \ge \varepsilon\big) \le \frac{\sigma^2}{k\varepsilon^2}, \qquad \text{and hence} \qquad \lim_{k \to \infty} \mathbb P\big(|\bar X_k - \mu| \ge \varepsilon\big) = 0.$$
+    $$\mathbb P\big(|\bar X_k - \mu| \ge \varepsilon\big) \le \frac{\sigma^2}{k\varepsilon^2}, \quad \text{and hence} \quad \lim_{k \to \infty} \mathbb P\big(|\bar X_k - \mu| \ge \varepsilon\big) = 0.$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -720,7 +732,10 @@ def _(mo):
     ## The EMA as an Estimator
 
     For the rest of the chapter, let $Z_k = x_k + V_k$, where the noise values $V_1, V_2, \ldots$ are pairwise uncorrelated with mean $0$ and variance $\sigma^2$; the standard measurement-noise model is a special case. The Introduction's {term}`exponential moving average` with first-measurement initialization is the sequence of estimators
-    $$\hat X_1 := Z_1, \qquad \hat X_k := \hat X_{k-1} + \alpha\big(Z_k - \hat X_{k-1}\big) = (1 - \alpha)\hat X_{k-1} + \alpha Z_k \quad (k \ge 2),$$
+    $$\begin{aligned}
+    \hat X_1 &:= Z_1,\\
+    \hat X_k &:= \hat X_{k-1} + \alpha\big(Z_k - \hat X_{k-1}\big) = (1 - \alpha)\hat X_{k-1} + \alpha Z_k \quad (k \ge 2),
+    \end{aligned}$$
     for a fixed $\alpha \in (0, 1]$. (With $\alpha = 1$ it simply reports the latest reading.) Each $\hat X_k$ is a weighted sum of the readings so far.
 
     /// admonition | 📐 **Lemma (EMA Weights)**
@@ -742,16 +757,25 @@ def _(mo):
     /// admonition | 📐 **Theorem (EMA of a Constant Value)**
         attrs: {class: theorem, id: ch6-thm-ema-of-a-constant-value}
     If $x_k = x$ for every $k$, then for every $k \ge 1$ the EMA $\hat X_k$ is an unbiased estimator of $x$, and
-    $$\operatorname{Var}(\hat X_k) = \sigma^2\Big[(1-\alpha)^{2(k-1)} + \alpha^2\,\frac{1 - (1-\alpha)^{2(k-1)}}{1 - (1-\alpha)^2}\Big] = \sigma^2\,\frac{\alpha + 2(1 - \alpha)^{2k-1}}{2 - \alpha}.$$
+    $$\begin{aligned}
+    \operatorname{Var}(\hat X_k) &= \sigma^2\Big[(1-\alpha)^{2(k-1)} + \alpha^2\,\frac{1 - (1-\alpha)^{2(k-1)}}{1 - (1-\alpha)^2}\Big]\\
+    &= \sigma^2\,\frac{\alpha + 2(1 - \alpha)^{2k-1}}{2 - \alpha}.
+    \end{aligned}$$
     This is nonincreasing in $k$, and as $k \to \infty$ it converges to $\sigma^2\,\dfrac{\alpha}{2 - \alpha}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By the [EMA Weights lemma](#ch6-lem-ema-weights) and linearity, $\mathbb E[\hat X_k] = \sum_i w_{k,i}\,x = x$ for every $x$. By Bienaymé's corollary, $\operatorname{Var}(\hat X_k) = \sigma^2\sum_i w_{k,i}^2$. Let $r := (1 - \alpha)^2$, so $0 \le r < 1$. Then
-    $$\sum_{i=1}^k w_{k,i}^2 = r^{k-1} + \alpha^2\sum_{i=2}^{k} r^{k-i} = r^{k-1} + \alpha^2\sum_{j=0}^{k-2} r^{j} = r^{k-1} + \alpha^2\,\frac{1 - r^{k-1}}{1 - r}$$
+    $$\begin{aligned}
+    \sum_{i=1}^k w_{k,i}^2 &= r^{k-1} + \alpha^2\sum_{i=2}^{k} r^{k-i} = r^{k-1} + \alpha^2\sum_{j=0}^{k-2} r^{j}\\
+    &= r^{k-1} + \alpha^2\,\frac{1 - r^{k-1}}{1 - r}
+    \end{aligned}$$
     by the finite geometric sum ([Appendix C: Series](#appc-sec-series)), which is the first form. Since $1 - r = \alpha(2 - \alpha)$, the factor $\frac{\alpha^2}{1-r}$ equals $\frac{\alpha}{2-\alpha}$, and
-    $$r^{k-1} + \frac{\alpha}{2-\alpha}\big(1 - r^{k-1}\big) = \frac{\alpha}{2-\alpha} + r^{k-1}\,\frac{2(1-\alpha)}{2-\alpha} = \frac{\alpha + 2(1-\alpha)^{2k-1}}{2-\alpha}.$$
+    $$\begin{aligned}
+    r^{k-1} + \frac{\alpha}{2-\alpha}\big(1 - r^{k-1}\big) &= \frac{\alpha}{2-\alpha} + r^{k-1}\,\frac{2(1-\alpha)}{2-\alpha}\\
+    &= \frac{\alpha + 2(1-\alpha)^{2k-1}}{2-\alpha}.
+    \end{aligned}$$
     Since $0 \le 1 - \alpha < 1$, the powers $(1 - \alpha)^{2k-1}$ are nonincreasing in $k$ and tend to $0$ ([Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits)). $\blacksquare$
     ///
 
@@ -826,7 +850,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $m_k := \mathbb E[\hat X_k]$. Taking expectations in the EMA recursion (linearity) gives $m_1 = x_1$ and $m_k = (1-\alpha)m_{k-1} + \alpha x_k$: the mean is the EMA of the noise-free truth. So $b_1 = 0$, and for $k \ge 2$,
-    $$b_k = (1 - \alpha)m_{k-1} + \alpha x_k - x_k = (1-\alpha)(m_{k-1} - x_k) = (1-\alpha)(b_{k-1} + x_{k-1} - x_k) = (1-\alpha)(b_{k-1} - c).$$
+    $$\begin{aligned}
+    b_k &= (1 - \alpha)m_{k-1} + \alpha x_k - x_k = (1-\alpha)(m_{k-1} - x_k)\\
+    &= (1-\alpha)(b_{k-1} + x_{k-1} - x_k) = (1-\alpha)(b_{k-1} - c).
+    \end{aligned}$$
     Let $e := -c(1-\alpha)/\alpha$. It satisfies the same recursion, $e = (1-\alpha)(e - c)$, because $(1-\alpha)(e - c) = e - \alpha e - (1-\alpha)c = e + (1-\alpha)c - (1-\alpha)c = e$. Subtracting, $b_k - e = (1-\alpha)(b_{k-1} - e)$, so by induction $b_k - e = (1-\alpha)^{k-1}(b_1 - e) = -(1-\alpha)^{k-1}e$, which is the formula for $b_k$.
 
     For the variance, $\hat X_k - m_k = \sum_i w_{k,i}(Z_i - x_i) = \sum_i w_{k,i}V_i$, exactly as for a constant value, so the variance is unchanged. The bias–variance decomposition gives the MSE, and $(1-\alpha)^{k-1} \to 0$ gives the limits. $\blacksquare$
@@ -882,7 +909,10 @@ def _(mo):
 
 
     def ema_ramp_theory(alpha, c, sigma, k):
-        "\"\"Exact bias, variance, and MSE of the k-th EMA estimate on a ramp of slope c."\"\"
+        "\"\"Exact bias, variance, and MSE of the k-th EMA estimate.
+
+        The true value is a ramp of slope c.
+        "\"\"
         bias = -c * (1 - alpha) / alpha * (1 - (1 - alpha) ** (k - 1))
         var = sigma**2 * (alpha + 2 * (1 - alpha) ** (2 * k - 1)) / (2 - alpha)
         return bias, var, bias**2 + var
@@ -904,7 +934,10 @@ def _(np):
 
 
     def ema_ramp_theory(alpha, c, sigma, k):
-        """Exact bias, variance, and MSE of the k-th EMA estimate on a ramp of slope c."""
+        """Exact bias, variance, and MSE of the k-th EMA estimate.
+
+        The true value is a ramp of slope c.
+        """
         bias = -c * (1 - alpha) / alpha * (1 - (1 - alpha) ** (k - 1))
         var = sigma**2 * (alpha + 2 * (1 - alpha) ** (2 * k - 1)) / (2 - alpha)
         return bias, var, bias**2 + var

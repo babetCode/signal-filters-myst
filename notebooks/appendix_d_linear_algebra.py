@@ -196,7 +196,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     If $\mathbf y = \mathbf 0$, both sides are $0$. Otherwise $\mathbf y\cdot\mathbf y > 0$; put $t := (\mathbf x\cdot\mathbf y)/(\mathbf y\cdot\mathbf y)$. By the dot product rules,
-    $$0 \le (\mathbf x - t\mathbf y)\cdot(\mathbf x - t\mathbf y) = \mathbf x\cdot\mathbf x - 2t\,(\mathbf x\cdot\mathbf y) + t^2\,(\mathbf y\cdot\mathbf y) = \|\mathbf x\|^2 - \frac{(\mathbf x\cdot\mathbf y)^2}{\|\mathbf y\|^2}.$$
+    $$\begin{aligned}
+    0 &\le (\mathbf x - t\mathbf y)\cdot(\mathbf x - t\mathbf y) = \mathbf x\cdot\mathbf x - 2t\,(\mathbf x\cdot\mathbf y) + t^2\,(\mathbf y\cdot\mathbf y)\\
+    &= \|\mathbf x\|^2 - \frac{(\mathbf x\cdot\mathbf y)^2}{\|\mathbf y\|^2}.
+    \end{aligned}$$
     So $(\mathbf x\cdot\mathbf y)^2 \le \|\mathbf x\|^2\|\mathbf y\|^2$. Both $|\mathbf x\cdot\mathbf y|$ and $\|\mathbf x\|\|\mathbf y\|$ are nonnegative, and for $a, b \ge 0$, $a^2 \le b^2$ implies $a \le b$; this gives the inequality. Equality holds exactly when $\mathbf x - t\mathbf y = \mathbf 0$ (rule 3). If $\mathbf x = s\mathbf y$ for some $s$, then $t = s$ and indeed $\mathbf x - t\mathbf y = \mathbf 0$. $\blacksquare$
     ///
 
@@ -351,7 +354,10 @@ def _(mo):
     /// admonition | 📐 **Lemma (Block Multiplication)**
         attrs: {class: lemma, id: appd-lem-block-multiplication}
     Let $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf B \in \mathbb R^{n\times p}$, and split $m = m_1 + m_2$, $n = n_1 + n_2$, $p = p_1 + p_2$ into positive integers. Let $\mathbf A_{rs} \in \mathbb R^{m_r\times n_s}$ consist of the entries of $\mathbf A$ in the $r$-th group of rows and $s$-th group of columns, and similarly $\mathbf B_{st} \in \mathbb R^{n_s\times p_t}$. Then
-    $$\begin{bmatrix} \mathbf A_{11} & \mathbf A_{12} \\ \mathbf A_{21} & \mathbf A_{22}\end{bmatrix}\begin{bmatrix} \mathbf B_{11} & \mathbf B_{12} \\ \mathbf B_{21} & \mathbf B_{22}\end{bmatrix} = \begin{bmatrix} \mathbf A_{11}\mathbf B_{11} + \mathbf A_{12}\mathbf B_{21} & \mathbf A_{11}\mathbf B_{12} + \mathbf A_{12}\mathbf B_{22} \\ \mathbf A_{21}\mathbf B_{11} + \mathbf A_{22}\mathbf B_{21} & \mathbf A_{21}\mathbf B_{12} + \mathbf A_{22}\mathbf B_{22}\end{bmatrix}.$$
+    $$\begin{aligned}
+    &\begin{bmatrix} \mathbf A_{11} & \mathbf A_{12} \\ \mathbf A_{21} & \mathbf A_{22}\end{bmatrix}\begin{bmatrix} \mathbf B_{11} & \mathbf B_{12} \\ \mathbf B_{21} & \mathbf B_{22}\end{bmatrix}\\
+    &\quad= \begin{bmatrix} \mathbf A_{11}\mathbf B_{11} + \mathbf A_{12}\mathbf B_{21} & \mathbf A_{11}\mathbf B_{12} + \mathbf A_{12}\mathbf B_{22} \\ \mathbf A_{21}\mathbf B_{11} + \mathbf A_{22}\mathbf B_{21} & \mathbf A_{21}\mathbf B_{12} + \mathbf A_{22}\mathbf B_{22}\end{bmatrix}.
+    \end{aligned}$$
     The same holds if the rows of $\mathbf A$ or the columns of $\mathbf B$ are not split (one block row or one block column), for example $\begin{bmatrix} \mathbf A_{11} & \mathbf A_{12} \\ \mathbf A_{21} & \mathbf A_{22}\end{bmatrix}\begin{bmatrix} \mathbf x_1 \\ \mathbf x_2\end{bmatrix} = \begin{bmatrix} \mathbf A_{11}\mathbf x_1 + \mathbf A_{12}\mathbf x_2 \\ \mathbf A_{21}\mathbf x_1 + \mathbf A_{22}\mathbf x_2\end{bmatrix}$.
     ///
 
@@ -425,7 +431,8 @@ def _(mo):
 
     Running the cart prediction backwards, from $(p', v')$ to $(p, v) = (p' - \Delta t\,v',\ v')$, undoes $\mathbf F$. Its matrix $\begin{bmatrix} 1 & -\Delta t \\ 0 & 1\end{bmatrix}$ satisfies
 
-    $$\begin{bmatrix} 1 & \Delta t \\ 0 & 1\end{bmatrix}\begin{bmatrix} 1 & -\Delta t \\ 0 & 1\end{bmatrix} = \begin{bmatrix} 1 & -\Delta t + \Delta t \\ 0 & 1\end{bmatrix} = \mathbf I, \quad\text{and likewise in the other order.}$$
+    $$\begin{bmatrix} 1 & \Delta t \\ 0 & 1\end{bmatrix}\begin{bmatrix} 1 & -\Delta t \\ 0 & 1\end{bmatrix} = \begin{bmatrix} 1 & -\Delta t + \Delta t \\ 0 & 1\end{bmatrix} = \mathbf I,$$
+    and likewise in the other order.
 
     /// note | 📖 **Definition**
     <u>**Invertible matrix**</u>
@@ -438,7 +445,10 @@ def _(mo):
     /// admonition | 📐 **Lemma (Inverse Rules)**
         attrs: {class: lemma, id: appd-lem-inverse-rules}
     Let $\mathbf A, \mathbf B \in \mathbb R^{n\times n}$ be invertible and $c \ne 0$. Then $\mathbf A^{-1}$, $\mathbf A\mathbf B$, $\mathbf A^\top$, and $c\mathbf A$ are invertible, with
-    $$(\mathbf A^{-1})^{-1} = \mathbf A, \qquad (\mathbf A\mathbf B)^{-1} = \mathbf B^{-1}\mathbf A^{-1}, \qquad (\mathbf A^\top)^{-1} = (\mathbf A^{-1})^\top, \qquad (c\mathbf A)^{-1} = c^{-1}\mathbf A^{-1}.$$
+    $$\begin{aligned}
+    (\mathbf A^{-1})^{-1} &= \mathbf A, & (\mathbf A\mathbf B)^{-1} &= \mathbf B^{-1}\mathbf A^{-1},\\
+    (\mathbf A^\top)^{-1} &= (\mathbf A^{-1})^\top, & (c\mathbf A)^{-1} &= c^{-1}\mathbf A^{-1}.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -582,7 +592,10 @@ def _(mo):
 
     For $n = 2$ and $n = 3$ this gives
 
-    $$\det\begin{bmatrix} a & b \\ c & d\end{bmatrix} = ad - bc, \qquad \det\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i\end{bmatrix} = a(ei - fh) - b(di - fg) + c(dh - eg).$$
+    $$\begin{aligned}
+    \det\begin{bmatrix} a & b \\ c & d\end{bmatrix} &= ad - bc,\\
+    \det\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i\end{bmatrix} &= a(ei - fh) - b(di - fg) + c(dh - eg).
+    \end{aligned}$$
 
     **Examples.** The cart matrix $\begin{bmatrix} 1 & \Delta t \\ 0 & 1\end{bmatrix}$ has determinant $1$: it shears the unit square without changing its area. A rotation has $\det\mathbf R(\theta) = \cos^2\theta + \sin^2\theta = 1$. A $2\times 2$ covariance matrix with standard deviations $\sigma_x, \sigma_y$ and correlation coefficient $\rho$ has
     $$\det\begin{bmatrix} \sigma_x^2 & \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix} = \sigma_x^2\sigma_y^2(1 - \rho^2),$$
@@ -840,7 +853,10 @@ def _(mo):
 
     The function $p_{\mathbf A}(\lambda) := \det(\lambda\mathbf I - \mathbf A)$ is the **characteristic polynomial** of $\mathbf A$. For $n = 2$ we can compute it directly:
 
-    $$p_{\mathbf A}(\lambda) = \det\begin{bmatrix} \lambda - a & -b \\ -c & \lambda - d\end{bmatrix} = \lambda^2 - (a + d)\lambda + (ad - bc) = \lambda^2 - (\operatorname{tr}\mathbf A)\lambda + \det\mathbf A,$$
+    $$\begin{aligned}
+    p_{\mathbf A}(\lambda) &= \det\begin{bmatrix} \lambda - a & -b \\ -c & \lambda - d\end{bmatrix} = \lambda^2 - (a + d)\lambda + (ad - bc)\\
+    &= \lambda^2 - (\operatorname{tr}\mathbf A)\lambda + \det\mathbf A,
+    \end{aligned}$$
 
     so the quadratic formula gives the eigenvalues $\lambda = \tfrac12\operatorname{tr}\mathbf A \pm \sqrt{\tfrac14(\operatorname{tr}\mathbf A)^2 - \det\mathbf A}$, where a negative radicand $-s$ has the square roots $\pm i\sqrt s$. For general $n$ we state the analogous facts.
 
@@ -975,7 +991,7 @@ def _(eig_a, eig_b, eig_c, eig_d, graphic, mo, np, plt):
         rf"$\det\mathbf A = {_det:.3f}$ (signed area of the blue parallelogram), "
         rf"$\operatorname{{tr}}\mathbf A = {_tr:.3f}$, eigenvalues {_eig_text}."
     )
-    mo.vstack([mo.hstack([eig_a, eig_b, eig_c, eig_d]), _plot, _info])
+    mo.vstack([mo.hstack([eig_a, eig_b, eig_c, eig_d], wrap=True), _plot, _info])
     return
 
 
@@ -1208,7 +1224,10 @@ def _(mo):
     so $\mathbf A = \mathbf L\mathbf L^\top$ holds if and only if $l^2 = a$, $l\,\mathbf l = \mathbf b$, and $\mathbf M\mathbf M^\top = \mathbf C - \mathbf l\mathbf l^\top$. Since $a > 0$, these force $l = \sqrt a$ and $\mathbf l = \mathbf b/\sqrt a$, and leave
     $$\mathbf M\mathbf M^\top = \mathbf A' := \mathbf C - \frac{\mathbf b\mathbf b^\top}{a}.$$
     $\mathbf A'$ is symmetric. It is positive definite: for $\mathbf y \ne \mathbf 0$ in $\mathbb R^{n-1}$, let $\mathbf x := (-\mathbf b^\top\mathbf y/a,\ \mathbf y) \ne \mathbf 0$; block multiplication gives
-    $$0 < \mathbf x^\top\mathbf A\mathbf x = a\,x_1^2 + 2x_1\,\mathbf b^\top\mathbf y + \mathbf y^\top\mathbf C\mathbf y = \frac{(\mathbf b^\top\mathbf y)^2}{a} - \frac{2(\mathbf b^\top\mathbf y)^2}{a} + \mathbf y^\top\mathbf C\mathbf y = \mathbf y^\top\mathbf A'\mathbf y.$$
+    $$\begin{aligned}
+    0 < \mathbf x^\top\mathbf A\mathbf x &= a\,x_1^2 + 2x_1\,\mathbf b^\top\mathbf y + \mathbf y^\top\mathbf C\mathbf y\\
+    &= \frac{(\mathbf b^\top\mathbf y)^2}{a} - \frac{2(\mathbf b^\top\mathbf y)^2}{a} + \mathbf y^\top\mathbf C\mathbf y = \mathbf y^\top\mathbf A'\mathbf y.
+    \end{aligned}$$
     By the induction hypothesis there is exactly one admissible $\mathbf M$, hence exactly one $\mathbf L$. $\blacksquare$
     ///
 
@@ -1299,7 +1318,8 @@ def _(cholesky, mo, np):
     mo.plain_text(
         f"L =\n{L_chol}\n"
         f"L @ L.T == A:                {np.allclose(L_chol @ L_chol.T, A_chol)}\n"
-        f"agrees with numpy:           {np.allclose(L_chol, np.linalg.cholesky(A_chol))}\n"
+        f"agrees with numpy:           "
+        f"{np.allclose(L_chol, np.linalg.cholesky(A_chol))}\n"
         f"det A = (l11 l22 l33)^2:     {np.prod(np.diag(L_chol)) ** 2:.1f}\n"
         f"[[1, 2], [2, 1]] is {indefinite_result}"
     )
@@ -1396,7 +1416,7 @@ def _(chol_rho, chol_samples_w, chol_sx, chol_sy, cholesky, graphic, mo, np, plt
         rf"$\quad\mathbf L\mathbf L^\top = \mathbf A^{{1/2}}\mathbf A^{{1/2}} = \mathbf A$ up to rounding: "
         rf"{np.allclose(_L @ _L.T, _A) and np.allclose(_root @ _root, _A)}."
     )
-    mo.vstack([mo.hstack([chol_sx, chol_sy, chol_rho]), _plot, _info])
+    mo.vstack([mo.hstack([chol_sx, chol_sy, chol_rho], wrap=True), _plot, _info])
     return
 
 
@@ -1496,9 +1516,9 @@ def _(mo):
         attrs: {class: proof}
     Multiply, using $\mathbf U + \mathbf U\mathbf C\mathbf V\mathbf A^{-1}\mathbf U = \mathbf U\mathbf C(\mathbf C^{-1} + \mathbf V\mathbf A^{-1}\mathbf U) = \mathbf U\mathbf C\mathbf W$:
     $$\begin{aligned}
-    (\mathbf A + \mathbf U\mathbf C\mathbf V)(\mathbf A^{-1} - \mathbf A^{-1}\mathbf U\mathbf W^{-1}\mathbf V\mathbf A^{-1})
-    &= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - (\mathbf U + \mathbf U\mathbf C\mathbf V\mathbf A^{-1}\mathbf U)\mathbf W^{-1}\mathbf V\mathbf A^{-1} \\
-    &= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - \mathbf U\mathbf C\mathbf W\mathbf W^{-1}\mathbf V\mathbf A^{-1} = \mathbf I.
+    &(\mathbf A + \mathbf U\mathbf C\mathbf V)(\mathbf A^{-1} - \mathbf A^{-1}\mathbf U\mathbf W^{-1}\mathbf V\mathbf A^{-1})\\
+    &\quad= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - (\mathbf U + \mathbf U\mathbf C\mathbf V\mathbf A^{-1}\mathbf U)\mathbf W^{-1}\mathbf V\mathbf A^{-1} \\
+    &\quad= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - \mathbf U\mathbf C\mathbf W\mathbf W^{-1}\mathbf V\mathbf A^{-1} = \mathbf I.
     \end{aligned}$$
     A one-sided inverse of a square matrix is its inverse. $\blacksquare$
     ///
@@ -1606,13 +1626,19 @@ def _(mo):
     /// admonition | 📐 **Theorem (Rotations Respect Cross Products)**
         attrs: {class: theorem, id: appd-thm-rotations-respect-cross-products}
     If $\mathbf Q \in \mathbb R^{3\times 3}$ is orthogonal with $\det\mathbf Q = 1$, then for all $\mathbf a, \mathbf b \in \mathbb R^3$
-    $$\mathbf Q(\mathbf a\times\mathbf b) = (\mathbf Q\mathbf a)\times(\mathbf Q\mathbf b), \qquad\text{equivalently}\qquad \mathbf Q[\mathbf a]_\times\mathbf Q^\top = [\mathbf Q\mathbf a]_\times.$$
+    $$\begin{aligned}
+    \mathbf Q(\mathbf a\times\mathbf b) &= (\mathbf Q\mathbf a)\times(\mathbf Q\mathbf b), \qquad\text{equivalently}\\
+    \mathbf Q[\mathbf a]_\times\mathbf Q^\top &= [\mathbf Q\mathbf a]_\times.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     For every $\mathbf c \in \mathbb R^3$, using the triple product, the column view of products ($[\mathbf c\ \ \mathbf Q\mathbf a\ \ \mathbf Q\mathbf b] = \mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]$, since $\mathbf Q\mathbf Q^\top = \mathbf I$), and property 2 of the determinant:
-    $$\mathbf c\cdot(\mathbf Q\mathbf a\times\mathbf Q\mathbf b) = \det\big(\mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]\big) = \det\mathbf Q\,(\mathbf Q^\top\mathbf c)\cdot(\mathbf a\times\mathbf b) = \mathbf c\cdot\mathbf Q(\mathbf a\times\mathbf b),$$
+    $$\begin{aligned}
+    \mathbf c\cdot(\mathbf Q\mathbf a\times\mathbf Q\mathbf b) &= \det\big(\mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]\big) = \det\mathbf Q\,(\mathbf Q^\top\mathbf c)\cdot(\mathbf a\times\mathbf b)\\
+    &= \mathbf c\cdot\mathbf Q(\mathbf a\times\mathbf b),
+    \end{aligned}$$
     where the last step uses $\det\mathbf Q = 1$ and transpose rule 4. Taking $\mathbf c = \mathbf e_i$ for $i = 1, 2, 3$ shows that the two vectors have the same entries. For the matrix form, $\mathbf Q[\mathbf a]_\times\mathbf Q^\top\mathbf b = \mathbf Q\big(\mathbf a\times\mathbf Q^\top\mathbf b\big) = \mathbf Q\mathbf a\times\mathbf Q\mathbf Q^\top\mathbf b = [\mathbf Q\mathbf a]_\times\mathbf b$ for every $\mathbf b$. $\blacksquare$
     ///
 
@@ -1628,7 +1654,7 @@ def _(mo):
     mo.md("""
     ```python
     def skew(a):
-        "\"\"The cross-product matrix [a]_x, so that skew(a) @ b == np.cross(a, b)."\"\"
+        "\"\"Cross-product matrix [a]_x, so that skew(a) @ b == np.cross(a, b)."\"\"
         return np.array([[0.0, -a[2], a[1]],
                          [a[2], 0.0, -a[0]],
                          [-a[1], a[0], 0.0]])
@@ -1641,7 +1667,7 @@ def _(mo):
 def _(np):
     # jb: include=false
     def skew(a):
-        """The cross-product matrix [a]_x, so that skew(a) @ b == np.cross(a, b)."""
+        """Cross-product matrix [a]_x, so that skew(a) @ b == np.cross(a, b)."""
         return np.array([[0.0, -a[2], a[1]],
                          [a[2], 0.0, -a[0]],
                          [-a[1], a[0], 0.0]])
@@ -1662,13 +1688,17 @@ def _(mo, np, skew):
     # jb: editor=true server-output=false
     rng_cross = np.random.default_rng(3)
     a_vec, b_vec = rng_cross.standard_normal(3), rng_cross.standard_normal(3)
+    _square = np.outer(a_vec, a_vec) - (a_vec @ a_vec) * np.eye(3)
 
     mo.plain_text(
-        f"[a]x b == a x b:             {np.allclose(skew(a_vec) @ b_vec, np.cross(a_vec, b_vec))}\n"
-        f"[a]x is skew-symmetric:      {np.allclose(skew(a_vec).T, -skew(a_vec))}\n"
+        f"[a]x b == a x b:             "
+        f"{np.allclose(skew(a_vec) @ b_vec, np.cross(a_vec, b_vec))}\n"
+        f"[a]x is skew-symmetric:      "
+        f"{np.allclose(skew(a_vec).T, -skew(a_vec))}\n"
         f"[a]x^2 == a a^T - |a|^2 I:   "
-        f"{np.allclose(skew(a_vec) @ skew(a_vec), np.outer(a_vec, a_vec) - (a_vec @ a_vec) * np.eye(3))}\n"
-        f"a . (a x b) == 0:            {np.isclose(a_vec @ np.cross(a_vec, b_vec), 0.0)}"
+        f"{np.allclose(skew(a_vec) @ skew(a_vec), _square)}\n"
+        f"a . (a x b) == 0:            "
+        f"{np.isclose(a_vec @ np.cross(a_vec, b_vec), 0.0)}"
     )
     return
 
@@ -1727,7 +1757,10 @@ def _(mo):
     (2) $(\mathbf V\mathbf A\mathbf V^{-1})^k = \mathbf V\mathbf A^k\mathbf V^{-1}$ by induction (the inner $\mathbf V^{-1}\mathbf V$ cancel), so the partial sums are $\mathbf V\big(\sum_{k\le N}\mathbf A^k/k!\big)\mathbf V^{-1}$; pass to the limit.
 
     (3) Because $\mathbf A$ and $\mathbf B$ commute, the binomial theorem $(\mathbf A + \mathbf B)^m = \sum_{k=0}^m\binom{m}{k}\mathbf A^k\mathbf B^{m-k}$ holds (its usual induction proof uses only distributivity, associativity, and $\mathbf A\mathbf B = \mathbf B\mathbf A$). Fix $i, j$. For each $l$, the product $[\exp\mathbf A]_{il}[\exp\mathbf B]_{lj}$ of two absolutely convergent series equals, by the Cauchy Product ([Appendix C: Series](#appc-sec-series)), $\sum_{m=0}^\infty\sum_{k=0}^m [\mathbf A^k]_{il}[\mathbf B^{m-k}]_{lj}/\big(k!\,(m-k)!\big)$. Summing over the finitely many $l$ inside the limit,
-    $$[\exp\mathbf A\exp\mathbf B]_{ij} = \sum_{m=0}^\infty\frac{1}{m!}\sum_{k=0}^m\binom{m}{k}[\mathbf A^k\mathbf B^{m-k}]_{ij} = \sum_{m=0}^\infty\frac{[(\mathbf A + \mathbf B)^m]_{ij}}{m!} = [\exp(\mathbf A + \mathbf B)]_{ij}.$$
+    $$\begin{aligned}
+    [\exp\mathbf A\exp\mathbf B]_{ij} &= \sum_{m=0}^\infty\frac{1}{m!}\sum_{k=0}^m\binom{m}{k}[\mathbf A^k\mathbf B^{m-k}]_{ij}\\
+    &= \sum_{m=0}^\infty\frac{[(\mathbf A + \mathbf B)^m]_{ij}}{m!} = [\exp(\mathbf A + \mathbf B)]_{ij}.
+    \end{aligned}$$
 
     (4) $\mathbf A$ and $-\mathbf A$ commute, so by (3) and (1), $\exp(\mathbf A)\exp(-\mathbf A) = \exp(\mathbf 0) = \mathbf I$, and likewise in the other order. $s\mathbf A$ and $t\mathbf A$ commute.
 
@@ -1754,7 +1787,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Property 5 gives $\dot{\mathbf x} = \mathbf A\exp(t\mathbf A)\mathbf x_0 = \mathbf A\mathbf x$, and property 1 gives $\mathbf x(0) = \mathbf x_0$. Uniqueness: let $\mathbf y$ be another such function and $\mathbf g(t) := \exp(-t\mathbf A)\mathbf y(t)$. By the product rule, applied entry by entry ([Appendix C: Derivatives](#appc-sec-derivatives)), and property 5 for $-\mathbf A$,
-    $$\dot{\mathbf g} = -\mathbf A\exp(-t\mathbf A)\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y = -\exp(-t\mathbf A)\mathbf A\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y = \mathbf 0.$$
+    $$\begin{aligned}
+    \dot{\mathbf g} &= -\mathbf A\exp(-t\mathbf A)\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y\\
+    &= -\exp(-t\mathbf A)\mathbf A\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y = \mathbf 0.
+    \end{aligned}$$
     A function with zero derivative everywhere is constant ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)), so $\mathbf g(t) = \mathbf g(0) = \mathbf x_0$, and by property 4, $\mathbf y(t) = \exp(t\mathbf A)\mathbf g(t) = \mathbf x(t)$. The last claim is property 4: $\exp\big((t + \Delta t)\mathbf A\big)\mathbf x_0 = \exp(\Delta t\,\mathbf A)\exp(t\mathbf A)\mathbf x_0$. $\blacksquare$
     ///
 
@@ -1788,7 +1824,7 @@ def _(mo):
     mo.md("""
     ```python
     def expm_series(A, terms=30):
-        "\"\"Partial sum I + A + A^2/2! + ... + A^(terms-1)/(terms-1)! of the exponential series.
+        "\"\"Partial sum I + A + A^2/2! + ... + A^(terms-1)/(terms-1)! of exp(A).
 
         Fine for moderate ||A||_F; production code (scipy.linalg.expm) adds
         "scaling and squaring" so that large matrices are handled accurately.
@@ -1809,7 +1845,7 @@ def _(mo):
 def _(np):
     # jb: include=false
     def expm_series(A, terms=30):
-        """Partial sum I + A + A^2/2! + ... + A^(terms-1)/(terms-1)! of the exponential series.
+        """Partial sum I + A + A^2/2! + ... + A^(terms-1)/(terms-1)! of exp(A).
 
         Fine for moderate ||A||_F; production code (scipy.linalg.expm) adds
         "scaling and squaring" so that large matrices are handled accurately.
@@ -1836,20 +1872,23 @@ def _(mo):
 @app.cell
 def _(expm_series, mo, np, skew):
     # jb: editor=true server-output=false
-    dt_demo = 0.1                                       # s
-    A_cart = np.array([[0.0, 1.0], [0.0, 0.0]])         # d/dt (p, v) = (v, 0)
-    B_other = np.array([[0.0, 0.0], [1.0, 0.0]])        # does not commute with A_cart
+    dt_demo = 0.1                                 # s
+    A_cart = np.array([[0.0, 1.0], [0.0, 0.0]])   # d/dt (p, v) = (v, 0)
+    B_other = np.array([[0.0, 0.0], [1.0, 0.0]])  # does not commute with A_cart
 
-    omega_demo = np.array([0.3, -0.2, 0.9])             # constant body rate, rad/s
-    R_demo = expm_series(skew(omega_demo) * 1.0)        # attitude change over 1 s
+    omega_demo = np.array([0.3, -0.2, 0.9])       # constant body rate, rad/s
+    R_demo = expm_series(skew(omega_demo) * 1.0)  # attitude change over 1 s
+    _exp_product = expm_series(A_cart) @ expm_series(B_other)
 
     mo.plain_text(
         f"exp(A dt) for the cart =\n{expm_series(A_cart * dt_demo)}\n"
-        f"R^T R == I:                     {np.allclose(R_demo.T @ R_demo, np.eye(3))}\n"
+        f"R^T R == I:                     "
+        f"{np.allclose(R_demo.T @ R_demo, np.eye(3))}\n"
         f"det R:                          {np.linalg.det(R_demo):.12f}\n"
-        f"R omega == omega (axis fixed):  {np.allclose(R_demo @ omega_demo, omega_demo)}\n"
+        f"R omega == omega (axis fixed):  "
+        f"{np.allclose(R_demo @ omega_demo, omega_demo)}\n"
         f"exp(A + B) == exp(A) exp(B):    "
-        f"{np.allclose(expm_series(A_cart + B_other), expm_series(A_cart) @ expm_series(B_other))}"
+        f"{np.allclose(expm_series(A_cart + B_other), _exp_product)}"
         f"   (A and B do not commute)"
     )
     return
@@ -1896,7 +1935,10 @@ def _(mo):
     (2) By the cyclic property, $\operatorname{tr}(\mathbf X\mathbf M^\top) = \operatorname{tr}(\mathbf M^\top\mathbf X)$, so (1) with $\mathbf A = \mathbf M^\top$ gives $\mathbf M$. Also $\operatorname{tr}(\mathbf M\mathbf X^\top) = \operatorname{tr}\big((\mathbf X\mathbf M^\top)^\top\big) = \operatorname{tr}(\mathbf X\mathbf M^\top)$.
 
     (3) $\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top) = \sum_{i=1}^m\sum_{k=1}^n\sum_{l=1}^n x_{ik}a_{kl}x_{il}$. By the product rule, $\partial(x_{ik}x_{il})/\partial x_{pq} = \delta_{ip}\delta_{kq}\,x_{il} + x_{ik}\,\delta_{ip}\delta_{lq}$. Summing,
-    $$\frac{\partial\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top)}{\partial x_{pq}} = \sum_{l=1}^n a_{ql}x_{pl} + \sum_{k=1}^n x_{pk}a_{kq} = [\mathbf X\mathbf A^\top]_{pq} + [\mathbf X\mathbf A]_{pq}. \qquad\blacksquare$$
+    $$\begin{aligned}
+    \frac{\partial\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top)}{\partial x_{pq}} &= \sum_{l=1}^n a_{ql}x_{pl} + \sum_{k=1}^n x_{pk}a_{kq}\\
+    &= [\mathbf X\mathbf A^\top]_{pq} + [\mathbf X\mathbf A]_{pq}. \qquad\blacksquare
+    \end{aligned}$$
     ///
 
     With $m = n = 1$ these reduce to $\tfrac{d}{dx}(ax) = a$ and $\tfrac{d}{dx}(ax^2) = 2ax$.
@@ -1927,7 +1969,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     $\mathbf S^{-1}$ is symmetric, so $\mathbf X_\star\mathbf S = \mathbf M$, $\mathbf S\mathbf X_\star^\top = (\mathbf X_\star\mathbf S)^\top = \mathbf M^\top$, and $\mathbf X_\star\mathbf S\mathbf X_\star^\top = \mathbf M\mathbf S^{-1}\mathbf M^\top$. Expanding,
-    $$(\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top = \mathbf X\mathbf S\mathbf X^\top - \mathbf X\mathbf M^\top - \mathbf M\mathbf X^\top + \mathbf M\mathbf S^{-1}\mathbf M^\top = f(\mathbf X) - \big(\mathbf C - \mathbf M\mathbf S^{-1}\mathbf M^\top\big).$$
+    $$\begin{aligned}
+    &(\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top\\
+    &\quad= \mathbf X\mathbf S\mathbf X^\top - \mathbf X\mathbf M^\top - \mathbf M\mathbf X^\top + \mathbf M\mathbf S^{-1}\mathbf M^\top\\
+    &\quad= f(\mathbf X) - \big(\mathbf C - \mathbf M\mathbf S^{-1}\mathbf M^\top\big).
+    \end{aligned}$$
     At $\mathbf X = \mathbf X_\star$ the left side is $\mathbf 0$, so $f(\mathbf X_\star) = \mathbf C - \mathbf M\mathbf S^{-1}\mathbf M^\top$, and the identity follows.
 
     (1) $(\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top$ is positive semidefinite by the [Building Positive Definite Matrices lemma](#appd-lem-building-positive-definite-matrices). (2) Let $\mathbf Y := \mathbf X - \mathbf X_\star$ with rows $\mathbf y_1^\top, \ldots, \mathbf y_m^\top$. Then $\operatorname{tr}(\mathbf Y\mathbf S\mathbf Y^\top) = \sum_i\mathbf y_i^\top\mathbf S\mathbf y_i \ge 0$, with equality only if every $\mathbf y_i = \mathbf 0$. (3) $\operatorname{tr}(\mathbf M\mathbf X^\top) = \operatorname{tr}(\mathbf X\mathbf M^\top)$, so $\operatorname{tr}f(\mathbf X) = \operatorname{tr}\mathbf C - 2\operatorname{tr}(\mathbf X\mathbf M^\top) + \operatorname{tr}(\mathbf X\mathbf S\mathbf X^\top)$, whose derivative is $-2\mathbf M + 2\mathbf X\mathbf S$ by the Trace Derivatives theorem. It vanishes exactly when $\mathbf X = \mathbf M\mathbf S^{-1}$. $\blacksquare$
@@ -1959,7 +2005,7 @@ def _(mo):
 def _(mo, np):
     # jb: editor=true server-output=false
     def numerical_gradient(f, X, h=1e-6):
-        """Central-difference approximation of the matrix of partial derivatives df/dX."""
+        """Central-difference approximation of the partial derivatives df/dX."""
         G = np.zeros_like(X)
         for p in range(X.shape[0]):
             for q in range(X.shape[1]):
@@ -1975,10 +2021,12 @@ def _(mo, np):
     B_grad = rng_grad.standard_normal((3, 3))   # for tr(X B X^T); not symmetric
 
     grad_linear = numerical_gradient(lambda X: np.trace(A_grad @ X), X_grad)
-    grad_quadratic = numerical_gradient(lambda X: np.trace(X @ B_grad @ X.T), X_grad)
+    grad_quadratic = numerical_gradient(lambda X: np.trace(X @ B_grad @ X.T),
+                                        X_grad)
     mo.plain_text(
         f"d tr(A X)/dX     == A^T:          {np.allclose(grad_linear, A_grad.T)}\n"
-        f"d tr(X B X^T)/dX == X (B + B^T):  {np.allclose(grad_quadratic, X_grad @ (B_grad + B_grad.T))}"
+        f"d tr(X B X^T)/dX == X (B + B^T):  "
+        f"{np.allclose(grad_quadratic, X_grad @ (B_grad + B_grad.T))}"
     )
     return
 

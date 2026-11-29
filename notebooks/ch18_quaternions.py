@@ -106,7 +106,12 @@ def _(mo):
     $$p\otimes q = \begin{bmatrix}p_wq_w - p_xq_x - p_yq_y - p_zq_z\\ p_wq_x + p_xq_w + p_yq_z - p_zq_y\\ p_wq_y - p_xq_z + p_yq_w + p_zq_x\\ p_wq_z + p_xq_y - p_yq_x + p_zq_w\end{bmatrix}.$$
 
     The definition reproduces Hamilton's famous rules. For example $i\otimes j = [0 - \mathbf e_x\cdot\mathbf e_y,\ \mathbf e_x\times\mathbf e_y] = [0, \mathbf e_z] = k$, while $j\otimes i = [0, \mathbf e_y\times\mathbf e_x] = -k$, and $i\otimes i = [-\mathbf e_x\cdot\mathbf e_x, \mathbf 0] = -1$. In full:
-    $$i\otimes i = j\otimes j = k\otimes k = i\otimes j\otimes k = -1,\qquad i\otimes j = k = -j\otimes i,\quad j\otimes k = i = -k\otimes j,\quad k\otimes i = j = -i\otimes k.$$
+    $$\begin{aligned}
+    i\otimes i = j\otimes j = k\otimes k = i\otimes j\otimes k &= -1,\\
+    i\otimes j = k &= -j\otimes i,\\
+    j\otimes k = i &= -k\otimes j,\\
+    k\otimes i = j &= -i\otimes k.
+    \end{aligned}$$
 
     Four elementary facts follow straight from the definition:
 
@@ -123,15 +128,27 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $p = [a, \mathbf u]$, $q = [b, \mathbf v]$, $r = [c, \mathbf w]$. Expanding with the definition,
-    $$(p\otimes q)\otimes r = \big[abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - (\mathbf u\times\mathbf v)\cdot\mathbf w,\ \ \mathbf s - (\mathbf u\cdot\mathbf v)\mathbf w + (\mathbf u\times\mathbf v)\times\mathbf w\big],$$
-    $$p\otimes(q\otimes r) = \big[abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - \mathbf u\cdot(\mathbf v\times\mathbf w),\ \ \mathbf s - (\mathbf v\cdot\mathbf w)\mathbf u + \mathbf u\times(\mathbf v\times\mathbf w)\big],$$
+    $$\begin{aligned}
+    (p\otimes q)\otimes r = \big[&abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - (\mathbf u\times\mathbf v)\cdot\mathbf w,\\
+    &\mathbf s - (\mathbf u\cdot\mathbf v)\mathbf w + (\mathbf u\times\mathbf v)\times\mathbf w\big],
+    \end{aligned}$$
+    $$\begin{aligned}
+    p\otimes(q\otimes r) = \big[&abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - \mathbf u\cdot(\mathbf v\times\mathbf w),\\
+    &\mathbf s - (\mathbf v\cdot\mathbf w)\mathbf u + \mathbf u\times(\mathbf v\times\mathbf w)\big],
+    \end{aligned}$$
     where $\mathbf s := ab\,\mathbf w + ac\,\mathbf v + bc\,\mathbf u + a\,\mathbf v\times\mathbf w + b\,\mathbf u\times\mathbf w + c\,\mathbf u\times\mathbf v$ collects the terms the two expansions share. The scalar parts agree because $(\mathbf u\times\mathbf v)\cdot\mathbf w = \mathbf u\cdot(\mathbf v\times\mathbf w)$. For the vector parts, the triple-product expansion gives
-    $$(\mathbf u\times\mathbf v)\times\mathbf w = -\mathbf w\times(\mathbf u\times\mathbf v) = \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf u(\mathbf v\cdot\mathbf w),\qquad \mathbf u\times(\mathbf v\times\mathbf w) = \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf w(\mathbf u\cdot\mathbf v),$$
+    $$\begin{aligned}
+    (\mathbf u\times\mathbf v)\times\mathbf w &= -\mathbf w\times(\mathbf u\times\mathbf v) = \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf u(\mathbf v\cdot\mathbf w),\\
+    \mathbf u\times(\mathbf v\times\mathbf w) &= \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf w(\mathbf u\cdot\mathbf v),
+    \end{aligned}$$
     so both remaining parts equal $\mathbf v(\mathbf u\cdot\mathbf w) - \mathbf u(\mathbf v\cdot\mathbf w) - \mathbf w(\mathbf u\cdot\mathbf v)$. $\blacksquare$
     ///
 
     Associativity lets us drop parentheses in products such as $q\otimes v\otimes q^*$. Because $\otimes$ is bilinear, multiplying by a fixed quaternion is a linear map of $\mathbb R^4$, so it has a $4\times 4$ matrix:
-    $$p\otimes q = [p]_L\,q = [q]_R\,p,\qquad [p]_L = \begin{bmatrix}p_w & -\mathbf p_v^\top\\ \mathbf p_v & p_w\mathbf I + [\mathbf p_v]_\times\end{bmatrix},\quad [q]_R = \begin{bmatrix}q_w & -\mathbf q_v^\top\\ \mathbf q_v & q_w\mathbf I - [\mathbf q_v]_\times\end{bmatrix}.$$
+    $$\begin{aligned}
+    p\otimes q &= [p]_L\,q = [q]_R\,p,\\
+    [p]_L &= \begin{bmatrix}p_w & -\mathbf p_v^\top\\ \mathbf p_v & p_w\mathbf I + [\mathbf p_v]_\times\end{bmatrix},\quad [q]_R = \begin{bmatrix}q_w & -\mathbf q_v^\top\\ \mathbf q_v & q_w\mathbf I - [\mathbf q_v]_\times\end{bmatrix}.
+    \end{aligned}$$
     (Check the bottom rows against the definition: $\mathbf p_v q_w + (p_w\mathbf I + [\mathbf p_v]_\times)\mathbf q_v$ and $\mathbf q_v p_w + (q_w\mathbf I - [\mathbf q_v]_\times)\mathbf p_v$ both equal $p_w\mathbf q_v + q_w\mathbf p_v + \mathbf p_v\times\mathbf q_v$.)
     """)
     return
@@ -169,7 +186,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By the [Conjugates lemma](#ch18-lem-conjugates) and associativity,
-    $$\|p\otimes q\|^2 = (p\otimes q)\otimes(p\otimes q)^* = p\otimes(q\otimes q^*)\otimes p^* = p\otimes\|q\|^2\otimes p^* = \|q\|^2\,(p\otimes p^*) = \|q\|^2\|p\|^2,$$
+    $$\begin{aligned}
+    \|p\otimes q\|^2 &= (p\otimes q)\otimes(p\otimes q)^* = p\otimes(q\otimes q^*)\otimes p^*\\
+    &= p\otimes\|q\|^2\otimes p^* = \|q\|^2\,(p\otimes p^*) = \|q\|^2\|p\|^2,
+    \end{aligned}$$
     where we used that the real number $\|q\|^2$ acts as a scalar. Take square roots. $\blacksquare$
     ///
 
@@ -194,20 +214,31 @@ def _(mo):
 
     Start with a concrete case. Let $q = [\cos 45^\circ, 0, 0, \sin 45^\circ] = \tfrac{1}{\sqrt2}[1, 0, 0, 1]$ and $\mathbf v = \mathbf e_x$ (East). Then
     $$q\otimes[0, \mathbf e_x] = \tfrac{1}{\sqrt2}\big[-\mathbf e_z\cdot\mathbf e_x,\ \mathbf e_x + \mathbf e_z\times\mathbf e_x\big] = \tfrac{1}{\sqrt2}[0,\ \mathbf e_x + \mathbf e_y],$$
-    $$q\otimes[0, \mathbf e_x]\otimes q^* = \tfrac12\,[0, \mathbf e_x + \mathbf e_y]\otimes[1, -\mathbf e_z] = \tfrac12\big[(\mathbf e_x + \mathbf e_y)\cdot\mathbf e_z,\ \mathbf e_x + \mathbf e_y - (\mathbf e_x + \mathbf e_y)\times\mathbf e_z\big] = \tfrac12[0,\ \mathbf e_x + \mathbf e_y + \mathbf e_y - \mathbf e_x] = [0, \mathbf e_y].$$
+    $$\begin{aligned}
+    &q\otimes[0, \mathbf e_x]\otimes q^*\\
+    &\quad= \tfrac12\,[0, \mathbf e_x + \mathbf e_y]\otimes[1, -\mathbf e_z]\\
+    &\quad= \tfrac12\big[(\mathbf e_x + \mathbf e_y)\cdot\mathbf e_z,\ \mathbf e_x + \mathbf e_y - (\mathbf e_x + \mathbf e_y)\times\mathbf e_z\big]\\
+    &\quad= \tfrac12[0,\ \mathbf e_x + \mathbf e_y + \mathbf e_y - \mathbf e_x] = [0, \mathbf e_y].
+    \end{aligned}$$
     The "sandwich" turned East into North: a $90^\circ$ rotation about Up, with $q = [\cos\tfrac{\vartheta}{2}, \sin\tfrac{\vartheta}{2}\,\mathbf e_z]$ for $\vartheta = 90^\circ$. Note the half angle. The general statement:
 
     /// admonition | 📐 **Theorem (Quaternion Rotation)**
         attrs: {class: theorem, id: ch18-thm-quaternion-rotation}
     Let $q = [s, \mathbf w]$ be a unit quaternion. For every $\mathbf v \in \mathbb R^3$,
-    $$q\otimes[0, \mathbf v]\otimes q^* = [0,\ \mathbf R(q)\mathbf v],\qquad \mathbf R(q) := (s^2 - \|\mathbf w\|^2)\,\mathbf I + 2\,\mathbf w\mathbf w^\top + 2s\,[\mathbf w]_\times.$$
+    $$\begin{aligned}
+    q\otimes[0, \mathbf v]\otimes q^* &= [0,\ \mathbf R(q)\mathbf v],\\
+    \mathbf R(q) &:= (s^2 - \|\mathbf w\|^2)\,\mathbf I + 2\,\mathbf w\mathbf w^\top + 2s\,[\mathbf w]_\times.
+    \end{aligned}$$
     Every unit quaternion can be written $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ with $\mathbf u$ a unit vector and $\vartheta \in [0, 2\pi]$, and then $\mathbf R(q) = \mathbf R(\mathbf u, \vartheta) = \operatorname{Exp}(\vartheta\mathbf u)$. In particular, $\mathbf R(q) \in SO(3)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     First, $q\otimes[0, \mathbf v] = [-\mathbf w\cdot\mathbf v,\ s\mathbf v + \mathbf w\times\mathbf v]$. Multiplying on the right by $q^* = [s, -\mathbf w]$, the scalar part is $-s\,\mathbf w\cdot\mathbf v + (s\mathbf v + \mathbf w\times\mathbf v)\cdot\mathbf w = 0$ (because $(\mathbf w\times\mathbf v)\cdot\mathbf w = 0$), and the vector part is
-    $$(\mathbf w\cdot\mathbf v)\mathbf w + s(s\mathbf v + \mathbf w\times\mathbf v) - (s\mathbf v + \mathbf w\times\mathbf v)\times\mathbf w = (\mathbf w\cdot\mathbf v)\mathbf w + s^2\mathbf v + 2s\,\mathbf w\times\mathbf v - (\mathbf w\times\mathbf v)\times\mathbf w.$$
+    $$\begin{aligned}
+    &(\mathbf w\cdot\mathbf v)\mathbf w + s(s\mathbf v + \mathbf w\times\mathbf v) - (s\mathbf v + \mathbf w\times\mathbf v)\times\mathbf w\\
+    &\quad= (\mathbf w\cdot\mathbf v)\mathbf w + s^2\mathbf v + 2s\,\mathbf w\times\mathbf v - (\mathbf w\times\mathbf v)\times\mathbf w.
+    \end{aligned}$$
     By the triple-product expansion, $(\mathbf w\times\mathbf v)\times\mathbf w = -\mathbf w\times(\mathbf w\times\mathbf v) = \|\mathbf w\|^2\mathbf v - (\mathbf w\cdot\mathbf v)\mathbf w$, so the vector part is $(s^2 - \|\mathbf w\|^2)\mathbf v + 2(\mathbf w\cdot\mathbf v)\mathbf w + 2s\,\mathbf w\times\mathbf v = \mathbf R(q)\mathbf v$.
 
     For the second claim, $s^2 + \|\mathbf w\|^2 = 1$ gives $s \in [-1, 1]$; let $\vartheta := 2\arccos s \in [0, 2\pi]$, so that $s = \cos\tfrac\vartheta2$ and $\|\mathbf w\| = \sqrt{1 - s^2} = \sin\tfrac\vartheta2$. Take $\mathbf u := \mathbf w/\|\mathbf w\|$ if $\mathbf w \ne \mathbf 0$ (any unit vector otherwise). Substituting and using $\cos^2\tfrac\vartheta2 - \sin^2\tfrac\vartheta2 = \cos\vartheta$, $2\sin^2\tfrac\vartheta2 = 1 - \cos\vartheta$, and $2\sin\tfrac\vartheta2\cos\tfrac\vartheta2 = \sin\vartheta$:
@@ -259,8 +290,15 @@ def _(mo):
     /// admonition | 📐 **Theorem (Quaternion from a Rotation Matrix)**
         attrs: {class: theorem, id: ch18-thm-quaternion-from-a-rotation-matrix}
     If $q$ is a unit quaternion and $\mathbf R(q) = \mathbf R$ has entries $r_{ij}$, then
-    $$4q_w^2 = 1 + r_{11} + r_{22} + r_{33},\quad 4q_x^2 = 1 + r_{11} - r_{22} - r_{33},\quad 4q_y^2 = 1 - r_{11} + r_{22} - r_{33},\quad 4q_z^2 = 1 - r_{11} - r_{22} + r_{33},$$
-    $$4q_wq_x = r_{32} - r_{23},\quad 4q_wq_y = r_{13} - r_{31},\quad 4q_wq_z = r_{21} - r_{12},\quad 4q_xq_y = r_{12} + r_{21},\quad 4q_xq_z = r_{13} + r_{31},\quad 4q_yq_z = r_{23} + r_{32}.$$
+    $$\begin{aligned}
+    4q_w^2 &= 1 + r_{11} + r_{22} + r_{33}, & 4q_x^2 &= 1 + r_{11} - r_{22} - r_{33},\\
+    4q_y^2 &= 1 - r_{11} + r_{22} - r_{33}, & 4q_z^2 &= 1 - r_{11} - r_{22} + r_{33},
+    \end{aligned}$$
+    $$\begin{aligned}
+    4q_wq_x &= r_{32} - r_{23}, & 4q_xq_y &= r_{12} + r_{21},\\
+    4q_wq_y &= r_{13} - r_{31}, & 4q_xq_z &= r_{13} + r_{31},\\
+    4q_wq_z &= r_{21} - r_{12}, & 4q_yq_z &= r_{23} + r_{32}.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -349,7 +387,11 @@ def _(mo):
     **Euler angles.** The elementary rotations are $\mathbf R_x(\phi) = \operatorname{Exp}(\phi\,\mathbf e_x)$ and so on, so their quaternions are $q_x(\phi) := [\cos\tfrac\phi2, \sin\tfrac\phi2, 0, 0]$, $q_y(\theta) := [\cos\tfrac\theta2, 0, \sin\tfrac\theta2, 0]$, and $q_z(\psi) := [\cos\tfrac\psi2, 0, 0, \sin\tfrac\psi2]$. By the composition theorem the attitude with ZYX Euler angles $(\phi, \theta, \psi)$ is $q^n_b = q_z(\psi)\otimes q_y(\theta)\otimes q_x(\phi)$. Multiplying out, with $c_\phi := \cos\tfrac\phi2$, $s_\phi := \sin\tfrac\phi2$, and so on (half angles here),
     $$q^n_b = \begin{bmatrix}c_\phi c_\theta c_\psi + s_\phi s_\theta s_\psi\\ s_\phi c_\theta c_\psi - c_\phi s_\theta s_\psi\\ c_\phi s_\theta c_\psi + s_\phi c_\theta s_\psi\\ c_\phi c_\theta s_\psi - s_\phi s_\theta c_\psi\end{bmatrix}.$$
     In the other direction, apply Chapter 17's extraction to the entries of $\mathbf R(q)$:
-    $$\phi = \operatorname{atan2}\big(2(q_yq_z + q_wq_x),\ 1 - 2(q_x^2 + q_y^2)\big),\quad \theta = \arcsin\big(2(q_wq_y - q_xq_z)\big),\quad \psi = \operatorname{atan2}\big(2(q_xq_y + q_wq_z),\ 1 - 2(q_y^2 + q_z^2)\big).$$
+    $$\begin{aligned}
+    \phi &= \operatorname{atan2}\big(2(q_yq_z + q_wq_x),\ 1 - 2(q_x^2 + q_y^2)\big),\\
+    \theta &= \arcsin\big(2(q_wq_y - q_xq_z)\big),\\
+    \psi &= \operatorname{atan2}\big(2(q_xq_y + q_wq_z),\ 1 - 2(q_y^2 + q_z^2)\big).
+    \end{aligned}$$
     Gimbal lock now lives only in this last conversion, where $2(q_wq_y - q_xq_z) = \pm 1$. The quaternion itself is perfectly well behaved there; only its translation into Euler angles is not.
 
     **Composition order.** Exactly as with matrices: a rotation expressed in body coordinates (such as a gyroscope increment) multiplies on the **right**, $q^n_b \leftarrow q^n_b\otimes\Delta q$; a rotation expressed in navigation coordinates multiplies on the **left**.
@@ -364,7 +406,7 @@ def _(mo):
     mo.md("""
     ```python
     def qmul(p, q):
-        "\"\"Hamilton product of scalar-first quaternions p and q, each [w, x, y, z]."\"\"
+        "\"\"Hamilton product p q of scalar-first quaternions [w, x, y, z]."\"\"
         pw, px, py, pz = p
         qw, qx, qy, qz = q
         return np.array([pw * qw - px * qx - py * qy - pz * qz,
@@ -378,25 +420,36 @@ def _(mo):
     def q_to_R(q):
         "\"\"Unit quaternion q^n_b -> rotation matrix R^n_b."\"\"
         w, x, y, z = q
-        return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
-                         [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
-                         [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+        return np.array([
+            [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+            [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+            [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+        ])
 
     def R_to_q(R):
-        "\"\"Rotation matrix -> one of its two unit quaternions (largest-square method)."\"\"
-        sq = np.array([1 + R[0, 0] + R[1, 1] + R[2, 2], 1 + R[0, 0] - R[1, 1] - R[2, 2],
-                       1 - R[0, 0] + R[1, 1] - R[2, 2], 1 - R[0, 0] - R[1, 1] + R[2, 2]])
+        "\"\"Rotation matrix -> one of its two unit quaternions.
+
+        Uses the largest-square method.
+        "\"\"
+        sq = np.array([1 + R[0, 0] + R[1, 1] + R[2, 2],
+                       1 + R[0, 0] - R[1, 1] - R[2, 2],
+                       1 - R[0, 0] + R[1, 1] - R[2, 2],
+                       1 - R[0, 0] - R[1, 1] + R[2, 2]])
         i = int(np.argmax(sq))
         c = 0.5 * np.sqrt(sq[i])          # the largest component, >= 1/2
         f = 1.0 / (4.0 * c)
         if i == 0:
-            q = [c, (R[2, 1] - R[1, 2]) * f, (R[0, 2] - R[2, 0]) * f, (R[1, 0] - R[0, 1]) * f]
+            q = [c, (R[2, 1] - R[1, 2]) * f,
+                 (R[0, 2] - R[2, 0]) * f, (R[1, 0] - R[0, 1]) * f]
         elif i == 1:
-            q = [(R[2, 1] - R[1, 2]) * f, c, (R[0, 1] + R[1, 0]) * f, (R[0, 2] + R[2, 0]) * f]
+            q = [(R[2, 1] - R[1, 2]) * f, c,
+                 (R[0, 1] + R[1, 0]) * f, (R[0, 2] + R[2, 0]) * f]
         elif i == 2:
-            q = [(R[0, 2] - R[2, 0]) * f, (R[0, 1] + R[1, 0]) * f, c, (R[1, 2] + R[2, 1]) * f]
+            q = [(R[0, 2] - R[2, 0]) * f, (R[0, 1] + R[1, 0]) * f,
+                 c, (R[1, 2] + R[2, 1]) * f]
         else:
-            q = [(R[1, 0] - R[0, 1]) * f, (R[0, 2] + R[2, 0]) * f, (R[1, 2] + R[2, 1]) * f, c]
+            q = [(R[1, 0] - R[0, 1]) * f, (R[0, 2] + R[2, 0]) * f,
+                 (R[1, 2] + R[2, 1]) * f, c]
         return np.array(q)
 
     def q_exp(theta_vec):
@@ -404,7 +457,8 @@ def _(mo):
         angle = np.linalg.norm(theta_vec)
         if angle < 1e-12:
             return np.array([1.0, *(0.5 * np.asarray(theta_vec))])
-        return np.array([np.cos(angle / 2), *(np.sin(angle / 2) / angle * np.asarray(theta_vec))])
+        axis = np.asarray(theta_vec) / angle
+        return np.array([np.cos(angle / 2), *(np.sin(angle / 2) * axis)])
 
     def q_log(q):
         "\"\"Unit quaternion -> rotation vector with norm <= pi."\"\"
@@ -430,7 +484,7 @@ def _(mo):
                          np.arctan2(2 * (x * y + w * z), 1 - 2 * (y * y + z * z))])
 
     def q_rotate(q, v):
-        "\"\"Rotate a 3-vector v: the vector part of the Hamilton product q [0, v] q*."\"\"
+        "\"\"Rotate a 3-vector v: the vector part of the product q [0, v] q*."\"\"
         return qmul(qmul(q, np.array([0.0, *v])), qconj(q))[1:]
     ```
     """)
@@ -441,7 +495,7 @@ def _(mo):
 def quaternion_library(np):
     # jb: include=false
     def qmul(p, q):
-        """Hamilton product of scalar-first quaternions p and q, each [w, x, y, z]."""
+        """Hamilton product p q of scalar-first quaternions [w, x, y, z]."""
         pw, px, py, pz = p
         qw, qx, qy, qz = q
         return np.array([pw * qw - px * qx - py * qy - pz * qz,
@@ -455,25 +509,36 @@ def quaternion_library(np):
     def q_to_R(q):
         """Unit quaternion q^n_b -> rotation matrix R^n_b."""
         w, x, y, z = q
-        return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
-                         [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
-                         [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+        return np.array([
+            [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+            [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+            [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+        ])
 
     def R_to_q(R):
-        """Rotation matrix -> one of its two unit quaternions (largest-square method)."""
-        sq = np.array([1 + R[0, 0] + R[1, 1] + R[2, 2], 1 + R[0, 0] - R[1, 1] - R[2, 2],
-                       1 - R[0, 0] + R[1, 1] - R[2, 2], 1 - R[0, 0] - R[1, 1] + R[2, 2]])
+        """Rotation matrix -> one of its two unit quaternions.
+
+        Uses the largest-square method.
+        """
+        sq = np.array([1 + R[0, 0] + R[1, 1] + R[2, 2],
+                       1 + R[0, 0] - R[1, 1] - R[2, 2],
+                       1 - R[0, 0] + R[1, 1] - R[2, 2],
+                       1 - R[0, 0] - R[1, 1] + R[2, 2]])
         i = int(np.argmax(sq))
         c = 0.5 * np.sqrt(sq[i])          # the largest component, >= 1/2
         f = 1.0 / (4.0 * c)
         if i == 0:
-            q = [c, (R[2, 1] - R[1, 2]) * f, (R[0, 2] - R[2, 0]) * f, (R[1, 0] - R[0, 1]) * f]
+            q = [c, (R[2, 1] - R[1, 2]) * f,
+                 (R[0, 2] - R[2, 0]) * f, (R[1, 0] - R[0, 1]) * f]
         elif i == 1:
-            q = [(R[2, 1] - R[1, 2]) * f, c, (R[0, 1] + R[1, 0]) * f, (R[0, 2] + R[2, 0]) * f]
+            q = [(R[2, 1] - R[1, 2]) * f, c,
+                 (R[0, 1] + R[1, 0]) * f, (R[0, 2] + R[2, 0]) * f]
         elif i == 2:
-            q = [(R[0, 2] - R[2, 0]) * f, (R[0, 1] + R[1, 0]) * f, c, (R[1, 2] + R[2, 1]) * f]
+            q = [(R[0, 2] - R[2, 0]) * f, (R[0, 1] + R[1, 0]) * f,
+                 c, (R[1, 2] + R[2, 1]) * f]
         else:
-            q = [(R[1, 0] - R[0, 1]) * f, (R[0, 2] + R[2, 0]) * f, (R[1, 2] + R[2, 1]) * f, c]
+            q = [(R[1, 0] - R[0, 1]) * f, (R[0, 2] + R[2, 0]) * f,
+                 (R[1, 2] + R[2, 1]) * f, c]
         return np.array(q)
 
     def q_exp(theta_vec):
@@ -481,7 +546,8 @@ def quaternion_library(np):
         angle = np.linalg.norm(theta_vec)
         if angle < 1e-12:
             return np.array([1.0, *(0.5 * np.asarray(theta_vec))])
-        return np.array([np.cos(angle / 2), *(np.sin(angle / 2) / angle * np.asarray(theta_vec))])
+        axis = np.asarray(theta_vec) / angle
+        return np.array([np.cos(angle / 2), *(np.sin(angle / 2) * axis)])
 
     def q_log(q):
         """Unit quaternion -> rotation vector with norm <= pi."""
@@ -507,7 +573,7 @@ def quaternion_library(np):
                          np.arctan2(2 * (x * y + w * z), 1 - 2 * (y * y + z * z))])
 
     def q_rotate(q, v):
-        """Rotate a 3-vector v: the vector part of the Hamilton product q [0, v] q*."""
+        """Rotate a 3-vector v: the vector part of the product q [0, v] q*."""
         return qmul(qmul(q, np.array([0.0, *v])), qconj(q))[1:]
 
     return R_to_q, euler_to_q, q_exp, q_log, q_rotate, q_to_R, q_to_euler, qconj, qmul
@@ -626,7 +692,11 @@ def _(mo):
     *Step 1: $q^*\otimes\dot q$ is pure.* Let $\Omega := q^*\otimes\dot q$. Differentiating $q^*\otimes q = 1$ with the product rule gives $\dot q^*\otimes q + q^*\otimes\dot q = 0$, and $\dot q^*\otimes q = (q^*\otimes\dot q)^* = \Omega^*$ by the conjugate lemma. So $\Omega^* = -\Omega$, meaning the scalar part of $\Omega$ is zero: $\Omega = [0, \mathbf a]$ for some $\mathbf a \in \mathbb R^3$. Multiplying $\Omega = q^*\otimes\dot q$ on the left by $q$ gives $\dot q = q\otimes\Omega$.
 
     *Step 2: identify $\mathbf a$.* Fix $\mathbf v \in \mathbb R^3$ and write $v := [0, \mathbf v]$. Differentiating $[0, \mathbf R(q)\mathbf v] = q\otimes v\otimes q^*$,
-    $$[0, \dot{\mathbf R}\mathbf v] = \dot q\otimes v\otimes q^* + q\otimes v\otimes\dot q^* = q\otimes(\Omega\otimes v + v\otimes\Omega^*)\otimes q^* = q\otimes(\Omega\otimes v - v\otimes\Omega)\otimes q^*.$$
+    $$\begin{aligned}
+    [0, \dot{\mathbf R}\mathbf v] &= \dot q\otimes v\otimes q^* + q\otimes v\otimes\dot q^*\\
+    &= q\otimes(\Omega\otimes v + v\otimes\Omega^*)\otimes q^*\\
+    &= q\otimes(\Omega\otimes v - v\otimes\Omega)\otimes q^*.
+    \end{aligned}$$
     By the commutator formula, $\Omega\otimes v - v\otimes\Omega = [0, 2\,\mathbf a\times\mathbf v]$, so $\dot{\mathbf R}\mathbf v = \mathbf R\,(2\mathbf a\times\mathbf v) = \mathbf R[2\mathbf a]_\times\mathbf v$ for every $\mathbf v$. Hence $\dot{\mathbf R} = \mathbf R[2\mathbf a]_\times$, and since the angular velocity is the *unique* vector with this property, $2\mathbf a = \boldsymbol\omega^b$. Therefore $\dot q = q\otimes[0, \tfrac12\boldsymbol\omega^b]$.
 
     *Step 3: navigation form.* $q\otimes[0, \boldsymbol\omega^b] = (q\otimes[0, \boldsymbol\omega^b]\otimes q^*)\otimes q = [0, \mathbf R^n_b\boldsymbol\omega^b]\otimes q = [0, \boldsymbol\omega^n]\otimes q$. $\blacksquare$
@@ -661,7 +731,11 @@ def _(mo):
     *Uniqueness.* With $\mathbf A := \tfrac12\boldsymbol\Omega(\boldsymbol\omega)$ constant, any solution of $\dot q = \mathbf A q$ satisfies $\tfrac{d}{dt}\big(\exp(-(t - t_0)\mathbf A)\,q(t)\big) = \exp(-(t - t_0)\mathbf A)(-\mathbf A q + \dot q) = 0$, so $q(t) = \exp((t - t_0)\mathbf A)\,q(t_0)$: there is exactly one solution with a given $q(t_0)$.
 
     *The candidate solves the equation.* If $\boldsymbol\omega = \mathbf 0$ there is nothing to prove. Otherwise let $\alpha := \|\boldsymbol\omega\|$, $\hat{\boldsymbol\omega} := \boldsymbol\omega/\alpha$, and $e(\tau) := \operatorname{Exp}_q(\boldsymbol\omega\tau) = [\cos\tfrac{\alpha\tau}2, \sin\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega}]$. Then
-    $$\dot e(\tau) = \tfrac\alpha2\big[-\sin\tfrac{\alpha\tau}2,\ \cos\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega}\big] \quad\text{and}\quad e(\tau)\otimes[0, \tfrac12\boldsymbol\omega] = \big[-\tfrac\alpha2\sin\tfrac{\alpha\tau}2,\ \tfrac\alpha2\cos\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega} + \tfrac\alpha2\sin\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega}\times\hat{\boldsymbol\omega}\big],$$
+    $$\begin{aligned}
+    \dot e(\tau) &= \tfrac\alpha2\big[-\sin\tfrac{\alpha\tau}2,\ \cos\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega}\big] \quad\text{and}\\
+    e(\tau)\otimes[0, \tfrac12\boldsymbol\omega] &= \big[-\tfrac\alpha2\sin\tfrac{\alpha\tau}2,\\
+    &\qquad \tfrac\alpha2\cos\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega} + \tfrac\alpha2\sin\tfrac{\alpha\tau}2\,\hat{\boldsymbol\omega}\times\hat{\boldsymbol\omega}\big],
+    \end{aligned}$$
     which agree because $\hat{\boldsymbol\omega}\times\hat{\boldsymbol\omega} = \mathbf 0$. So $p(t) := q(t_0)\otimes e(t - t_0)$ satisfies $\dot p = \tfrac12 p\otimes[0, \boldsymbol\omega]$ and $p(t_0) = q(t_0)$. By uniqueness $p = q$. $\blacksquare$
     ///
 
@@ -782,7 +856,7 @@ def _(
         norm_sim=np.linalg.norm(_E[-1]), norm_pred=(1 + 0.25 * _w**2 * _dt**2) ** (_N / 2),
         ang_sim=attitude_error_deg(_Qt[-1:], _Nm[-1:])[0], ang_pred=np.degrees(_N * (_w * _dt) ** 3 / 12),
     )
-    _out = mo.vstack([mo.hstack([drift_omega, drift_rate], justify="start"), graphic(_fig)])
+    _out = mo.vstack([mo.hstack([drift_omega, drift_rate], justify="start", wrap=True), graphic(_fig)])
     plt.close(_fig)
     _out
     return (drift_summary,)
@@ -926,7 +1000,7 @@ def _(
         rf"$\|q\| = {np.linalg.norm(_q):.12f}$; "
         rf"$(\phi, \theta, \psi) = ({_e[0]:.1f}^\circ,\ {_e[1]:.1f}^\circ,\ {_e[2]:.1f}^\circ)$"
     )
-    _out = mo.vstack([mo.hstack([gl_miss, gl_time], justify="start"), graphic(_fig), _txt])
+    _out = mo.vstack([mo.hstack([gl_miss, gl_time], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
     return

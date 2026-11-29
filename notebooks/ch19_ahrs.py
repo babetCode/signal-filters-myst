@@ -215,7 +215,11 @@ def _(mo):
     ### Measurement Models
 
     We model the three sensors as in the book-wide conventions:
-    $$\boldsymbol\omega_m = \boldsymbol\omega^b + \mathbf b_g + \mathbf n_g,\qquad \mathbf f_m = \mathbf f^b + \mathbf b_a + \mathbf n_a,\qquad \mathbf m_m = (\mathbf R^n_b)^\top\mathbf m^n + \mathbf n_m,$$
+    $$\begin{aligned}
+    \boldsymbol\omega_m &= \boldsymbol\omega^b + \mathbf b_g + \mathbf n_g,\\
+    \mathbf f_m &= \mathbf f^b + \mathbf b_a + \mathbf n_a,\\
+    \mathbf m_m &= (\mathbf R^n_b)^\top\mathbf m^n + \mathbf n_m,
+    \end{aligned}$$
     where $\mathbf b_g$ and $\mathbf b_a$ are {term}`sensor biases <sensor bias>` (constant, or a slow {term}`random walk`), $\mathbf n_g$, $\mathbf n_a$, $\mathbf n_m$ are zero-mean Gaussian {term}`white noise` with independent components, and $\mathbf m^n = [0, 22, -42]^\top\ \mu\text{T}$ is the Earth's field in the navigation frame: it points north and steeply down, as at mid-northern latitudes. The default parameters, typical of a consumer MEMS IMU, are
 
     | quantity | value |
@@ -333,7 +337,11 @@ def _(mo):
     /// admonition | 📐 **Theorem (Tilt-Compensated Heading)**
         attrs: {class: theorem, id: ch19-thm-tilt-compensated-heading}
     If $\mathbf m_m = (\mathbf R^n_b)^\top\mathbf m^n$ exactly, with $\mathbf R^n_b = \mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$, then the *leveled* field $\mathbf m_h := \mathbf R_y(\theta)\mathbf R_x(\phi)\,\mathbf m_m$ equals $[B_N\sin\psi,\ B_N\cos\psi,\ -B_D]^\top$. Hence
-    $$\psi = \operatorname{atan2}(m_{h,x},\ m_{h,y}) = \operatorname{atan2}\big(\cos\theta\,m_x + \sin\theta\sin\phi\,m_y + \sin\theta\cos\phi\,m_z,\ \ \cos\phi\,m_y - \sin\phi\,m_z\big).$$
+    $$\begin{aligned}
+    \psi &= \operatorname{atan2}(m_{h,x},\ m_{h,y})\\
+    &= \operatorname{atan2}\big(\cos\theta\,m_x + \sin\theta\sin\phi\,m_y + \sin\theta\cos\phi\,m_z,\\
+    &\qquad\qquad \cos\phi\,m_y - \sin\phi\,m_z\big).
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -357,13 +365,16 @@ def _(mo):
     mo.md("""
     ```python
     def tilt_from_accel(f):
-        "\"\"Roll and pitch (rad) from a specific-force sample, assuming no acceleration."\"\"
+        "\"\"Roll and pitch (rad) from specific force f, assuming no acceleration."\"\"
         roll = np.arctan2(f[1], f[2])
         pitch = np.arctan2(-f[0], np.hypot(f[1], f[2]))
         return roll, pitch
 
     def heading_from_mag(m, roll, pitch):
-        "\"\"Tilt-compensated yaw (rad, counterclockwise from East) from a magnetometer sample."\"\"
+        "\"\"Tilt-compensated yaw (rad) from a magnetometer sample.
+
+        Yaw is measured counterclockwise from East.
+        "\"\"
         m_h = rot_y(pitch) @ rot_x(roll) @ m
         return np.arctan2(m_h[0], m_h[1])
     ```
@@ -375,13 +386,16 @@ def _(mo):
 def snapshot_functions(np, rot_x, rot_y):
     # jb: include=false
     def tilt_from_accel(f):
-        """Roll and pitch (rad) from a specific-force sample, assuming no acceleration."""
+        """Roll and pitch (rad) from specific force f, assuming no acceleration."""
         roll = np.arctan2(f[1], f[2])
         pitch = np.arctan2(-f[0], np.hypot(f[1], f[2]))
         return roll, pitch
 
     def heading_from_mag(m, roll, pitch):
-        """Tilt-compensated yaw (rad, counterclockwise from East) from a magnetometer sample."""
+        """Tilt-compensated yaw (rad) from a magnetometer sample.
+
+        Yaw is measured counterclockwise from East.
+        """
         m_h = rot_y(pitch) @ rot_x(roll) @ m
         return np.arctan2(m_h[0], m_h[1])
 
@@ -495,10 +509,14 @@ def _(mo):
     mo.md("""
     ```python
     def complementary_filter(omega_m, z, alpha, dt):
-        "\"\"Scalar complementary filter = the Introduction's alpha filter with dx_k = omega_k * dt.
-        Index i holds time step k = i + 1; omega_m[i] covers the interval from k - 1 to k."\"\"
+        "\"\"Scalar complementary filter.
+
+        This is the Introduction's alpha filter with dx_k = omega_k * dt.
+        Index i holds time step k = i + 1; omega_m[i] covers the interval
+        from k - 1 to k.
+        "\"\"
         est = np.zeros(len(z))
-        est[0] = z[0]                                   # first-measurement initialization
+        est[0] = z[0]  # first-measurement initialization
         for i in range(1, len(z)):
             prediction = est[i - 1] + omega_m[i] * dt   # x_k^- = x_{k-1} + dx_k
             est[i] = prediction + alpha * (z[i] - prediction)
@@ -512,10 +530,14 @@ def _(mo):
 def complementary_code(np):
     # jb: include=false
     def complementary_filter(omega_m, z, alpha, dt):
-        """Scalar complementary filter = the Introduction's alpha filter with dx_k = omega_k * dt.
-        Index i holds time step k = i + 1; omega_m[i] covers the interval from k - 1 to k."""
+        """Scalar complementary filter.
+
+        This is the Introduction's alpha filter with dx_k = omega_k * dt.
+        Index i holds time step k = i + 1; omega_m[i] covers the interval
+        from k - 1 to k.
+        """
         est = np.zeros(len(z))
-        est[0] = z[0]                                   # first-measurement initialization
+        est[0] = z[0]  # first-measurement initialization
         for i in range(1, len(z)):
             prediction = est[i - 1] + omega_m[i] * dt   # x_k^- = x_{k-1} + dx_k
             est[i] = prediction + alpha * (z[i] - prediction)
@@ -541,7 +563,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $D_k := \hat\theta_k - G_k$, so $D_1 = 0$. For $k \ge 2$, using $G_k = G_{k-1} + \omega_{m,k}\Delta t$,
-    $$D_k = (1 - \alpha)(\hat\theta_{k-1} + \omega_{m,k}\Delta t) + \alpha z_k - G_k = (1 - \alpha)(\hat\theta_{k-1} - G_{k-1}) + (1 - \alpha)G_k + \alpha z_k - G_k = (1 - \alpha)D_{k-1} + \alpha(z_k - G_k).$$
+    $$\begin{aligned}
+    D_k &= (1 - \alpha)(\hat\theta_{k-1} + \omega_{m,k}\Delta t) + \alpha z_k - G_k\\
+    &= (1 - \alpha)(\hat\theta_{k-1} - G_{k-1}) + (1 - \alpha)G_k + \alpha z_k - G_k\\
+    &= (1 - \alpha)D_{k-1} + \alpha(z_k - G_k).
+    \end{aligned}$$
     This is the recursion defining $\mathcal L[z - G]$, with the same start, so $D = \mathcal L[z - G]$. The map $\mathcal L$ is linear (each $\mathcal L[y]_k$ is a fixed weighted sum of $y_2, \dots, y_k$), so $D = \mathcal L[z] - \mathcal L[G]$. $\blacksquare$
     ///
 
@@ -667,7 +693,7 @@ def _(
         if _alpha < 1 else
         r"With $\alpha = 1$ the filter ignores the gyroscope and returns the accelerometer pitch."
     )
-    _out = mo.vstack([mo.hstack([cf_alpha, cf_bias, cf_acc], justify="start"), graphic(_fig), _txt])
+    _out = mo.vstack([mo.hstack([cf_alpha, cf_bias, cf_acc], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
     return
@@ -710,7 +736,11 @@ def _(mo):
     ### State, Error, and Nominal Propagation
 
     The nominal state is the attitude quaternion and the gyroscope-bias estimate, $(\hat q, \hat{\mathbf b}_g)$. The error state is
-    $$\delta\mathbf x = \begin{bmatrix}\delta\boldsymbol\theta\\ \delta\mathbf b_g\end{bmatrix} \in \mathbb R^6,\qquad q = \hat q\otimes\delta q(\delta\boldsymbol\theta),\quad \mathbf b_g = \hat{\mathbf b}_g + \delta\mathbf b_g,\qquad \delta q(\delta\boldsymbol\theta) := \operatorname{Exp}_q(\delta\boldsymbol\theta) \approx \big[1, \tfrac12\delta\boldsymbol\theta\big].$$
+    $$\begin{aligned}
+    \delta\mathbf x &= \begin{bmatrix}\delta\boldsymbol\theta\\ \delta\mathbf b_g\end{bmatrix} \in \mathbb R^6,\\
+    q &= \hat q\otimes\delta q(\delta\boldsymbol\theta), \quad \mathbf b_g = \hat{\mathbf b}_g + \delta\mathbf b_g,\\
+    \delta q(\delta\boldsymbol\theta) &:= \operatorname{Exp}_q(\delta\boldsymbol\theta) \approx \big[1, \tfrac12\delta\boldsymbol\theta\big].
+    \end{aligned}$$
     In matrix form the attitude error is the right (body-frame) perturbation of Chapter 17, $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$, where $\hat{\mathbf R} := \mathbf R(\hat q)$. An error here is what must be *added to* the nominal value to obtain the true one (the opposite sign to Chapter 7's $e = \hat x - x$). We model the bias as a slow {term}`random walk`, $\dot{\mathbf b}_g = \mathbf w_b$ with intensity $\sigma_{bg}^2$, so the filter can follow a slowly changing bias.
 
     The nominal state is propagated with the bias-corrected rate $\hat{\boldsymbol\omega}_k := \boldsymbol\omega_{m,k} - \hat{\mathbf b}_g$ and Chapter 18's exact update:
@@ -788,7 +818,12 @@ def _(mo):
     **What each sensor can see.** $[\hat{\mathbf h}_a]_\times\delta\boldsymbol\theta = \hat{\mathbf h}_a\times\delta\boldsymbol\theta$ vanishes exactly when $\delta\boldsymbol\theta$ is parallel to $\hat{\mathbf h}_a$, the body-frame direction of Up. In navigation coordinates such an error is $\hat{\mathbf R}\,\delta\boldsymbol\theta \parallel \mathbf e_z$: a heading error. So, to first order as well as exactly (as shown earlier), gravity observes tilt but not heading. The magnetometer is blind to rotations about $\mathbf m^n$ instead, and since $\mathbf m^n$ is not vertical, the two sensors together observe all three components of $\delta\boldsymbol\theta$ ([Chapter 13](#ch13-sec-observability)'s observability). The bias has no direct measurement; it becomes observable through $\boldsymbol\Phi_k$, because a bias error makes the attitude error grow in a recognizable way.
 
     **Update.** For each available measurement, in turn ({term}`sequential updates <sequential update>`, [Chapter 14](#ch14-thm-sequential-update); valid because accelerometer and magnetometer noise are independent), apply the extended Kalman filter update of [Chapter 15](#ch15-sec-update) to the error state, whose predicted mean is zero:
-    $$\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R_{\text{meas}},\quad \mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1},\quad \delta\hat{\mathbf x} = \mathbf K\,(\mathbf z - \hat{\mathbf h}),\quad \mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf P^-(\mathbf I - \mathbf K\mathbf H)^\top + \mathbf K\mathbf R_{\text{meas}}\mathbf K^\top,$$
+    $$\begin{aligned}
+    \mathbf S &= \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R_{\text{meas}},\\
+    \mathbf K &= \mathbf P^-\mathbf H^\top\mathbf S^{-1},\\
+    \delta\hat{\mathbf x} &= \mathbf K\,(\mathbf z - \hat{\mathbf h}),\\
+    \mathbf P &= (\mathbf I - \mathbf K\mathbf H)\mathbf P^-(\mathbf I - \mathbf K\mathbf H)^\top + \mathbf K\mathbf R_{\text{meas}}\mathbf K^\top,
+    \end{aligned}$$
     using the {term}`Joseph form` for numerical robustness.
 
     <!-- label: ch19-sec-injection-and-reset -->
@@ -885,7 +920,8 @@ def _(mo):
         R_acc, R_mag = sigma_acc ** 2 * np.eye(3), sigma_mag ** 2 * np.eye(3)
         Phi = np.eye(6)
         Phi[0:3, 3:6] = -dt * np.eye(3)
-        q_hist, b_hist, P_hist = np.zeros((n, 4)), np.zeros((n, 3)), np.zeros((n, 6, 6))
+        q_hist, b_hist = np.zeros((n, 4)), np.zeros((n, 3))
+        P_hist = np.zeros((n, 6, 6))
 
         def update(q, b, P, z, h, R_meas):
             H = np.zeros((3, 6))
@@ -903,7 +939,8 @@ def _(mo):
             return q, b, G_r @ P @ G_r.T
 
         for k in range(n):
-            # predict: nominal state with the exact quaternion update, covariance with Phi
+            # predict: the nominal state with the exact quaternion update,
+            # the covariance with Phi
             w_hat = w_m[k] - b
             q = qmul(q, q_exp(w_hat * dt))
             Phi[0:3, 0:3] = Exp(w_hat * dt).T
@@ -912,7 +949,8 @@ def _(mo):
             if not gate or abs(np.linalg.norm(f_m[k]) - GRAVITY) < 0.5:
                 q, b, P = update(q, b, P, f_m[k], q_to_R(q).T @ (-G_N), R_acc)
             # magnetometer update
-            if use_mag and (not gate or abs(np.linalg.norm(m_m[k]) - np.linalg.norm(M_N)) < 2.0):
+            mag_ok = abs(np.linalg.norm(m_m[k]) - np.linalg.norm(M_N)) < 2.0
+            if use_mag and (not gate or mag_ok):
                 q, b, P = update(q, b, P, m_m[k], q_to_R(q).T @ M_N, R_mag)
             q_hist[k], b_hist[k], P_hist[k] = q, b, P
         return q_hist, b_hist, P_hist
@@ -935,7 +973,8 @@ def eskf_code(Exp, GRAVITY, G_N, M_N, np, q_exp, q_to_R, qmul, skew):
         R_acc, R_mag = sigma_acc ** 2 * np.eye(3), sigma_mag ** 2 * np.eye(3)
         Phi = np.eye(6)
         Phi[0:3, 3:6] = -dt * np.eye(3)
-        q_hist, b_hist, P_hist = np.zeros((n, 4)), np.zeros((n, 3)), np.zeros((n, 6, 6))
+        q_hist, b_hist = np.zeros((n, 4)), np.zeros((n, 3))
+        P_hist = np.zeros((n, 6, 6))
 
         def update(q, b, P, z, h, R_meas):
             H = np.zeros((3, 6))
@@ -953,7 +992,8 @@ def eskf_code(Exp, GRAVITY, G_N, M_N, np, q_exp, q_to_R, qmul, skew):
             return q, b, G_r @ P @ G_r.T
 
         for k in range(n):
-            # predict: nominal state with the exact quaternion update, covariance with Phi
+            # predict: the nominal state with the exact quaternion update,
+            # the covariance with Phi
             w_hat = w_m[k] - b
             q = qmul(q, q_exp(w_hat * dt))
             Phi[0:3, 0:3] = Exp(w_hat * dt).T
@@ -962,7 +1002,8 @@ def eskf_code(Exp, GRAVITY, G_N, M_N, np, q_exp, q_to_R, qmul, skew):
             if not gate or abs(np.linalg.norm(f_m[k]) - GRAVITY) < 0.5:
                 q, b, P = update(q, b, P, f_m[k], q_to_R(q).T @ (-G_N), R_acc)
             # magnetometer update
-            if use_mag and (not gate or abs(np.linalg.norm(m_m[k]) - np.linalg.norm(M_N)) < 2.0):
+            mag_ok = abs(np.linalg.norm(m_m[k]) - np.linalg.norm(M_N)) < 2.0
+            if use_mag and (not gate or mag_ok):
                 q, b, P = update(q, b, P, m_m[k], q_to_R(q).T @ M_N, R_mag)
             q_hist[k], b_hist[k], P_hist[k] = q, b, P
         return q_hist, b_hist, P_hist
@@ -1163,10 +1204,10 @@ def _(
     _late = _t > 10
     _within = (np.abs(_r["err_n"]) <= 2 * _r["sig_n"])[_late].mean(axis=0)
     _table = "\n".join([
-        "| method | RMS attitude error, t > 10 s | final attitude error |",
+        r"| method | RMS error, $t > 10$ s | final error |",
         "|:---|:---:|:---:|",
         rf"| gyroscope only | {np.sqrt(np.mean(_r['ang_gyro'][_late] ** 2)):.2f}$^\circ$ | {_r['ang_gyro'][-1]:.2f}$^\circ$ |",
-        rf"| accelerometer + magnetometer snapshot | {np.sqrt(np.mean(_r['ang_snap'][_late] ** 2)):.2f}$^\circ$ | {_r['ang_snap'][-1]:.2f}$^\circ$ |",
+        rf"| snapshot attitude | {np.sqrt(np.mean(_r['ang_snap'][_late] ** 2)):.2f}$^\circ$ | {_r['ang_snap'][-1]:.2f}$^\circ$ |",
         rf"| error-state Kalman filter | {np.sqrt(np.mean(_r['ang_eskf'][_late] ** 2)):.2f}$^\circ$ | {_r['ang_eskf'][-1]:.2f}$^\circ$ |",
     ])
     _cons = mo.md(
@@ -1176,8 +1217,8 @@ def _(
         + "(about 95% is expected for a consistent filter)."
     )
     _out = mo.vstack([
-        mo.hstack([ek_bias, ek_acc, ek_sig], justify="start"),
-        mo.hstack([ek_mag, ek_gate, ek_abias, ek_dist], justify="start"),
+        mo.hstack([ek_bias, ek_acc, ek_sig], justify="start", wrap=True),
+        mo.hstack([ek_mag, ek_gate, ek_abias, ek_dist], justify="start", wrap=True),
         graphic(_fig),
         _cons,
     ])

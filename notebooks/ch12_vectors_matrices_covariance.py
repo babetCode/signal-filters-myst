@@ -188,7 +188,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Symmetry: $\operatorname{Cov}(x_i, x_j) = \operatorname{Cov}(x_j, x_i)$. For the quadratic form, the linearity lemma gives $\mathbb E[\mathbf a^\top\mathbf x] = \mathbf a^\top\boldsymbol\mu$ and
-    $$\mathbf a^\top\boldsymbol\Sigma\,\mathbf a = \mathbb E\big[\mathbf a^\top(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf a\big] = \mathbb E\big[(\mathbf a^\top\mathbf x - \mathbf a^\top\boldsymbol\mu)^2\big] = \operatorname{Var}(\mathbf a^\top\mathbf x),$$
+    $$\begin{aligned}
+    \mathbf a^\top\boldsymbol\Sigma\,\mathbf a &= \mathbb E\big[\mathbf a^\top(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf a\big]\\
+    &= \mathbb E\big[(\mathbf a^\top\mathbf x - \mathbf a^\top\boldsymbol\mu)^2\big] = \operatorname{Var}(\mathbf a^\top\mathbf x),
+    \end{aligned}$$
     because $(\mathbf x - \boldsymbol\mu)^\top\mathbf a$ is the same number as $\mathbf a^\top(\mathbf x - \boldsymbol\mu)$. A variance is never negative. $\blacksquare$
     ///
 
@@ -225,7 +228,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Expanding shows that for $\mathbf a = [a_1, a_2]^\top$,
-    $$\mathbf a^\top\boldsymbol\Sigma\,\mathbf a = \sigma_x^2a_1^2 + 2\rho\sigma_x\sigma_y a_1a_2 + \sigma_y^2a_2^2 = (\sigma_x a_1 + \rho\sigma_y a_2)^2 + (1 - \rho^2)\,\sigma_y^2a_2^2.$$
+    $$\begin{aligned}
+    \mathbf a^\top\boldsymbol\Sigma\,\mathbf a &= \sigma_x^2a_1^2 + 2\rho\sigma_x\sigma_y a_1a_2 + \sigma_y^2a_2^2\\
+    &= (\sigma_x a_1 + \rho\sigma_y a_2)^2 + (1 - \rho^2)\,\sigma_y^2a_2^2.
+    \end{aligned}$$
     If $|\rho| \le 1$ both terms are $\ge 0$. If $|\rho| < 1$ the sum is $0$ only if $a_2 = 0$ and then $\sigma_x a_1 = 0$, that is, only if $\mathbf a = \mathbf 0$. For $\mathbf a = [-\rho\sigma_y, \sigma_x]^\top \neq \mathbf 0$ the first term is $0$ and the second is $(1 - \rho^2)\sigma_y^2\sigma_x^2$, which is $< 0$ if $|\rho| > 1$ and $= 0$ if $|\rho| = 1$. The last claim follows because every covariance matrix is positive semidefinite. $\blacksquare$
     ///
     """)
@@ -246,7 +252,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     The mean follows from the linearity lemma. Then $\mathbf y - \mathbb E[\mathbf y] = \mathbf A(\mathbf x - \boldsymbol\mu)$, so
-    $$\operatorname{Cov}(\mathbf y) = \mathbb E\big[\mathbf A(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf A^\top\big] = \mathbf A\,\mathbb E\big[(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\big]\,\mathbf A^\top = \mathbf A\boldsymbol\Sigma\mathbf A^\top. \;\blacksquare$$
+    $$\begin{aligned}
+    \operatorname{Cov}(\mathbf y) &= \mathbb E\big[\mathbf A(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf A^\top\big]\\
+    &= \mathbf A\,\mathbb E\big[(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\big]\,\mathbf A^\top = \mathbf A\boldsymbol\Sigma\mathbf A^\top. \;\blacksquare
+    \end{aligned}$$
     ///
 
     **Example (the rate model).** In Chapter 10's rate model, one prediction step maps the error vector $\mathbf e = [e^x, e^r]^\top$ (weight, daily rate) to $\mathbf F\mathbf e$ with $\mathbf F = \begin{bmatrix}1 & 1\\ 0 & 1\end{bmatrix}$, ignoring process noise. Suppose today the errors are uncorrelated, with standard deviations $0.5$ kg and $0.05$ kg/day: $\mathbf P = \operatorname{diag}(0.25, 0.0025)$. Then
@@ -313,8 +322,11 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Multivariate normal distribution**</u>
 
-    Let $\boldsymbol\mu \in \mathbb R^n$ and let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be positive definite. A random vector $\mathbf x$ has the multivariate normal distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ iff it has the joint density
-    $$f(\mathbf x) = (2\pi)^{-n/2}(\det\boldsymbol\Sigma)^{-1/2}\exp\Big(-\tfrac12(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu)\Big) \qquad \text{for all } \mathbf x \in \mathbb R^n.$$
+    Let $\boldsymbol\mu \in \mathbb R^n$ and let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be positive definite. A random vector $\mathbf x$ has the multivariate normal distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ iff it has the joint density defined, for every $\mathbf x \in \mathbb R^n$, by
+    $$\begin{aligned}
+    f(\mathbf x) &= (2\pi)^{-n/2}(\det\boldsymbol\Sigma)^{-1/2}\\
+    &\quad\times\exp\Big(-\tfrac12(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu)\Big).
+    \end{aligned}$$
     Random vectors $\mathbf x$ and $\mathbf z$ are *jointly normal* iff the stacked vector $[\mathbf x; \mathbf z]$ has a multivariate normal distribution.
     ///
 
@@ -375,7 +387,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\mathbf m := \mathbf A\boldsymbol\mu + \mathbf b$. By the change-of-variables theorem, $\mathbf y := \mathbf A\mathbf x + \mathbf b$ has density $f_{\mathbf x}\big(\mathbf A^{-1}(\mathbf y - \mathbf b)\big)/|\det\mathbf A|$. Since $\mathbf A^{-1}(\mathbf y - \mathbf b) - \boldsymbol\mu = \mathbf A^{-1}(\mathbf y - \mathbf m)$, the exponent is
-    $$-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A^{-1})^\top\boldsymbol\Sigma^{-1}\mathbf A^{-1}(\mathbf y - \mathbf m) = -\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m).$$
+    $$\begin{aligned}
+    &-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A^{-1})^\top\boldsymbol\Sigma^{-1}\mathbf A^{-1}(\mathbf y - \mathbf m)\\
+    &\quad= -\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m).
+    \end{aligned}$$
     So the density of $\mathbf y$ is a constant times $\exp\big(-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m)\big)$, where $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is positive definite (lemma above). By the normalization lemma, $\mathbf y \sim \mathcal N(\mathbf m, \mathbf A\boldsymbol\Sigma\mathbf A^\top)$. $\blacksquare$
     ///
 
@@ -392,7 +407,11 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\mathbf D$ be the block-diagonal matrix above. It is positive definite, since $[\mathbf a; \mathbf b]^\top\mathbf D[\mathbf a; \mathbf b] = \mathbf a^\top\boldsymbol\Sigma_x\mathbf a + \mathbf b^\top\boldsymbol\Sigma_v\mathbf b > 0$ unless $\mathbf a$ and $\mathbf b$ are both $\mathbf 0$, and multiplying block by block shows that its inverse is block diagonal with blocks $\boldsymbol\Sigma_x^{-1}$ and $\boldsymbol\Sigma_v^{-1}$. So the product of the two densities is a constant times
-    $$\exp\Big(-\tfrac12\big[(\mathbf x - \boldsymbol\mu_x)^\top\boldsymbol\Sigma_x^{-1}(\mathbf x - \boldsymbol\mu_x) + (\mathbf v - \boldsymbol\mu_v)^\top\boldsymbol\Sigma_v^{-1}(\mathbf v - \boldsymbol\mu_v)\big]\Big) = \exp\Big(-\tfrac12\,\mathbf d^\top\mathbf D^{-1}\mathbf d\Big),$$
+    $$\begin{aligned}
+    &\exp\Big(-\tfrac12\big[(\mathbf x - \boldsymbol\mu_x)^\top\boldsymbol\Sigma_x^{-1}(\mathbf x - \boldsymbol\mu_x)\\
+    &\qquad + (\mathbf v - \boldsymbol\mu_v)^\top\boldsymbol\Sigma_v^{-1}(\mathbf v - \boldsymbol\mu_v)\big]\Big)\\
+    &\quad= \exp\Big(-\tfrac12\,\mathbf d^\top\mathbf D^{-1}\mathbf d\Big),
+    \end{aligned}$$
     with $\mathbf d$ the stacked deviation from the stacked mean. Apply the normalization lemma. $\blacksquare$
     ///
     """)
@@ -437,7 +456,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     With $\mathbf y$ as in the previous proof, the probability is the integral of the $\mathcal N(\mathbf 0, \mathbf I)$ density over the disk $y_1^2 + y_2^2 \le r^2$. In polar coordinates $y_1 = s\cos\theta$, $y_2 = s\sin\theta$, whose area element is $s\,ds\,d\theta$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
-    $$\int_0^{2\pi}\!\!\int_0^r \frac{1}{2\pi}e^{-s^2/2}\,s\,ds\,d\theta = \int_0^r s\,e^{-s^2/2}\,ds = \Big[-e^{-s^2/2}\Big]_0^r = 1 - e^{-r^2/2},$$
+    $$\begin{aligned}
+    \int_0^{2\pi}\!\!\int_0^r \frac{1}{2\pi}e^{-s^2/2}\,s\,ds\,d\theta &= \int_0^r s\,e^{-s^2/2}\,ds\\
+    &= \Big[-e^{-s^2/2}\Big]_0^r = 1 - e^{-r^2/2},
+    \end{aligned}$$
     using the fundamental theorem of calculus ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)). $\blacksquare$
     ///
 
@@ -469,7 +491,11 @@ def _(mo):
         attrs: {class: proof}
     1. Since $\boldsymbol\Sigma\mathbf q_i = \lambda_i\mathbf q_i$ and $\mathbf q_i^\top\mathbf q_i = 1$, we get $\lambda_i = \mathbf q_i^\top\boldsymbol\Sigma\mathbf q_i > 0$. Next, $\boldsymbol\Sigma^{-1} = \mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$, because $\mathbf Q\boldsymbol\Lambda\mathbf Q^\top\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top = \mathbf Q\mathbf Q^\top = \mathbf I$. Hence $(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf u^\top\boldsymbol\Lambda^{-1}\mathbf u = u_1^2/\lambda_1 + u_2^2/\lambda_2$, and $\mathbf x = \boldsymbol\mu + \mathbf Q\mathbf u$. The map $\mathbf u \mapsto \boldsymbol\mu + \mathbf Q\mathbf u$ preserves lengths and angles (it is a rotation, possibly with a reflection, followed by a shift), so it carries the axis-aligned ellipse onto $E_p$ with the coordinate axes going to the directions $\mathbf q_i$.
     2. The density $f$ of $\mathbf x$ is a decreasing function of $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)$, so with $t := (2\pi)^{-1}(\det\boldsymbol\Sigma)^{-1/2}e^{-r_p^2/2} > 0$ we have $f \ge t$ on $E_p$ and $f < t$ outside it. If $B$ has infinite area there is nothing to prove. Otherwise
-    $$0 = \mathbb P(\mathbf x \in B) - \mathbb P(\mathbf x \in E_p) = \int_{B\setminus E_p} f - \int_{E_p\setminus B} f \le t\,\big(\operatorname{area}(B\setminus E_p) - \operatorname{area}(E_p\setminus B)\big) = t\,\big(\operatorname{area}(B) - \operatorname{area}(E_p)\big),$$
+    $$\begin{aligned}
+    0 &= \mathbb P(\mathbf x \in B) - \mathbb P(\mathbf x \in E_p) = \int_{B\setminus E_p} f - \int_{E_p\setminus B} f\\
+    &\le t\,\big(\operatorname{area}(B\setminus E_p) - \operatorname{area}(E_p\setminus B)\big)\\
+    &= t\,\big(\operatorname{area}(B) - \operatorname{area}(E_p)\big),
+    \end{aligned}$$
     so $\operatorname{area}(B) \ge \operatorname{area}(E_p)$. $\blacksquare$
     ///
 
@@ -483,7 +509,7 @@ def _(mo):
     mo.md("""
     ```python
     def confidence_ellipse(mu, Sigma, p, n_points=200):
-        "\"\"Boundary of the p confidence ellipse of N(mu, Sigma) in 2-D (2 x n_points)."\"\"
+        "\"\"Boundary (2 x n_points) of the p confidence ellipse of N(mu, Sigma)."\"\"
         r = np.sqrt(-2 * np.log(1 - p))        # Mahalanobis radius
         lam, Q = np.linalg.eigh(Sigma)         # Sigma = Q diag(lam) Q^T
         theta = np.linspace(0, 2 * np.pi, n_points)
@@ -498,7 +524,7 @@ def _(mo):
 def _(np):
     # jb: include=false
     def confidence_ellipse(mu, Sigma, p, n_points=200):
-        """Boundary of the p confidence ellipse of N(mu, Sigma) in 2-D (2 x n_points)."""
+        """Boundary (2 x n_points) of the p confidence ellipse of N(mu, Sigma)."""
         r = np.sqrt(-2 * np.log(1 - p))        # Mahalanobis radius
         lam, Q = np.linalg.eigh(Sigma)         # Sigma = Q diag(lam) Q^T
         theta = np.linspace(0, 2 * np.pi, n_points)
@@ -583,7 +609,7 @@ def _(
         f"Eigenvalues $\\lambda_1 = {_lam[0]:.2f}$, $\\lambda_2 = {_lam[1]:.2f}$; "
         f"semi-axes $r_p\\sqrt{{\\lambda_i}} = {np.sqrt(_r2 * _lam[0]):.2f}$ and {np.sqrt(_r2 * _lam[1]):.2f}."
     )
-    mo.vstack([mo.hstack([ell_sx, ell_sy, ell_rho, ell_p], justify="start", gap=1.5), graphic(_fig), _text])
+    mo.vstack([mo.hstack([ell_sx, ell_sy, ell_rho, ell_p], justify="start", wrap=True, gap=1.5), graphic(_fig), _text])
     return
 
 
@@ -643,7 +669,10 @@ def _(mo):
     Throughout, write $\mathbf d_x := \mathbf x - \boldsymbol\mu_x$, $\mathbf d_z := \mathbf z - \boldsymbol\mu_z$, and
     $$\mathbf m(\mathbf z) := \boldsymbol\mu_x + \mathbf G(\mathbf z - \boldsymbol\mu_z), \qquad \kappa_{x\mid z} := (2\pi)^{-n/2}\big(\det\boldsymbol\Sigma_{x\mid z}\big)^{-1/2}.$$
     By the [Completing the Square with a Schur Complement lemma](#ch12-lem-completing-the-square-with-a-schur-complement), $\mathbf d_x - \mathbf G\mathbf d_z = \mathbf x - \mathbf m(\mathbf z)$, so the joint density factors as
-    $$f(\mathbf x, \mathbf z) = \kappa\,\exp\Big(-\tfrac12\,\mathbf d_z^\top\boldsymbol\Sigma_{zz}^{-1}\mathbf d_z\Big)\,\exp\Big(-\tfrac12\big(\mathbf x - \mathbf m(\mathbf z)\big)^\top\boldsymbol\Sigma_{x\mid z}^{-1}\big(\mathbf x - \mathbf m(\mathbf z)\big)\Big), \qquad (\ast)$$
+    $$\begin{aligned}
+    f(\mathbf x, \mathbf z) &= \kappa\,\exp\Big(-\tfrac12\,\mathbf d_z^\top\boldsymbol\Sigma_{zz}^{-1}\mathbf d_z\Big)\\
+    &\quad\times\exp\Big(-\tfrac12\big(\mathbf x - \mathbf m(\mathbf z)\big)^\top\boldsymbol\Sigma_{x\mid z}^{-1}\big(\mathbf x - \mathbf m(\mathbf z)\big)\Big), \qquad (\ast)
+    \end{aligned}$$
     where $\kappa$ is the constant of the joint density.
 
     /// admonition | 📐 **Theorem (Marginals of a Multivariate Normal)**
@@ -764,14 +793,21 @@ def _(mo):
     /// admonition | 📐 **Theorem (Best Linear Estimator)**
         attrs: {class: theorem, id: ch12-thm-best-linear-estimator}
     Let $\mathbf x, \mathbf z$ be random vectors (not necessarily normal) with finite variances, means $\boldsymbol\mu_x, \boldsymbol\mu_z$, covariances $\boldsymbol\Sigma_{xx}, \boldsymbol\Sigma_{xz}, \boldsymbol\Sigma_{zz}$, and $\boldsymbol\Sigma_{zz}$ positive definite. For every matrix $\mathbf A \in \mathbb R^{n\times m}$ and vector $\mathbf b \in \mathbb R^n$, the error $\mathbf e := \mathbf x - (\mathbf A\mathbf z + \mathbf b)$ satisfies
-    $$\mathbb E[\mathbf e\mathbf e^\top] = \boldsymbol\Sigma_{x\mid z} + (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\,\mathbf c^\top, \qquad \mathbf c := \boldsymbol\mu_x - \mathbf A\boldsymbol\mu_z - \mathbf b.$$
+    $$\begin{aligned}
+    \mathbb E[\mathbf e\mathbf e^\top] &= \boldsymbol\Sigma_{x\mid z} + (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\,\mathbf c^\top,\\
+    \mathbf c &:= \boldsymbol\mu_x - \mathbf A\boldsymbol\mu_z - \mathbf b.
+    \end{aligned}$$
     Hence every component's mean squared error $\mathbb E[e_i^2]$ is at least the $i$-th diagonal entry of $\boldsymbol\Sigma_{x\mid z}$, with equality for all components iff $\mathbf A = \mathbf G$ and $\mathbf b = \boldsymbol\mu_x - \mathbf G\boldsymbol\mu_z$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\mathbf e^* := \mathbf x - \boldsymbol\mu_x - \mathbf G(\mathbf z - \boldsymbol\mu_z)$. It has mean $\mathbf 0$, and by the cross-covariance rules
-    $$\operatorname{Cov}(\mathbf e^*, \mathbf z) = \boldsymbol\Sigma_{xz} - \mathbf G\boldsymbol\Sigma_{zz} = \mathbf 0, \qquad \operatorname{Cov}(\mathbf e^*) = \boldsymbol\Sigma_{xx} - \mathbf G\boldsymbol\Sigma_{zx} - \boldsymbol\Sigma_{xz}\mathbf G^\top + \mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top = \boldsymbol\Sigma_{x\mid z},$$
+    $$\begin{aligned}
+    \operatorname{Cov}(\mathbf e^*, \mathbf z) &= \boldsymbol\Sigma_{xz} - \mathbf G\boldsymbol\Sigma_{zz} = \mathbf 0,\\
+    \operatorname{Cov}(\mathbf e^*) &= \boldsymbol\Sigma_{xx} - \mathbf G\boldsymbol\Sigma_{zx} - \boldsymbol\Sigma_{xz}\mathbf G^\top + \mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top\\
+    &= \boldsymbol\Sigma_{x\mid z},
+    \end{aligned}$$
     because $\mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx} = \mathbf G\boldsymbol\Sigma_{zx}$. Rearranging, $\mathbf e = \mathbf e^* + \mathbf g$ with $\mathbf g := (\mathbf G - \mathbf A)(\mathbf z - \boldsymbol\mu_z) + \mathbf c$. The cross terms vanish: $\mathbb E[\mathbf e^*\mathbf g^\top] = \operatorname{Cov}(\mathbf e^*, \mathbf z)(\mathbf G - \mathbf A)^\top + \mathbb E[\mathbf e^*]\,\mathbf c^\top = \mathbf 0$. And $\mathbb E[\mathbf g\mathbf g^\top] = (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\mathbf c^\top$, because $\mathbf z - \boldsymbol\mu_z$ has mean $\mathbf 0$. This proves the formula. Both added matrices are positive semidefinite, so their diagonal entries are $\ge 0$. They are all $0$ iff $\mathbf c = \mathbf 0$ and every row $\mathbf r$ of $\mathbf G - \mathbf A$ has $\mathbf r\boldsymbol\Sigma_{zz}\mathbf r^\top = 0$, that is, $\mathbf r = \mathbf 0$ since $\boldsymbol\Sigma_{zz}$ is positive definite. $\blacksquare$
     ///
 
@@ -809,7 +845,11 @@ def _(mo):
     $$\begin{bmatrix}\mathbf I & \mathbf 0\\ \mathbf H & \mathbf I\end{bmatrix}\begin{bmatrix}\mathbf P^- & \mathbf 0\\ \mathbf 0 & \mathbf R\end{bmatrix}\begin{bmatrix}\mathbf I & \mathbf H^\top\\ \mathbf 0 & \mathbf I\end{bmatrix} = \begin{bmatrix}\mathbf P^- & \mathbf P^-\mathbf H^\top\\ \mathbf H\mathbf P^- & \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R\end{bmatrix}.$$
 
     **Conditioning.** Read off $\boldsymbol\Sigma_{xx} = \mathbf P^-$, $\boldsymbol\Sigma_{xz} = \mathbf P^-\mathbf H^\top$, and $\boldsymbol\Sigma_{zz} = \mathbf S := \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$, the covariance of the measurement. The conditioning theorem says that, given the measurement $\mathbf z$, the state is normal with
-    $$\boxed{\ \hat{\mathbf x} = \hat{\mathbf x}^- + \mathbf K\,(\mathbf z - \mathbf H\hat{\mathbf x}^-), \qquad \mathbf P = \mathbf P^- - \mathbf K\mathbf H\mathbf P^- = (\mathbf I - \mathbf K\mathbf H)\,\mathbf P^-, \qquad \mathbf K := \mathbf P^-\mathbf H^\top\mathbf S^{-1}.\ }$$
+    $$\boxed{\begin{aligned}
+    \hat{\mathbf x} &= \hat{\mathbf x}^- + \mathbf K\,(\mathbf z - \mathbf H\hat{\mathbf x}^-),\\
+    \mathbf P &= \mathbf P^- - \mathbf K\mathbf H\mathbf P^- = (\mathbf I - \mathbf K\mathbf H)\,\mathbf P^-,\\
+    \mathbf K &:= \mathbf P^-\mathbf H^\top\mathbf S^{-1}.
+    \end{aligned}}$$
     This is the Kalman filter's update step for vectors: prediction plus gain times {term}`innovation`, with the innovation $\mathbf z - \mathbf H\hat{\mathbf x}^-$ having covariance $\mathbf S$ (it is $\boldsymbol\Sigma_{zz}$, the covariance of $\mathbf z$ around its predicted value). For one state and one measurement, $\mathbf H = h$, it reads $K = P^-h/(h^2P^- + R)$, Chapter 11's gain, and for $h = 1$ it is Chapter 7's $P^-/(P^- + R)$. The covariance update, a Schur complement, is $P = (1 - Kh)P^-$.
 
     [Chapter 13](#ch13-sec-the-optimal-gain) derives the same gain without assuming normality, by minimizing the error variance over all gains, and adds the prediction step. The best-linear-estimator theorem above already tells us why the two derivations agree: the conditional mean of jointly normal vectors is the best linear update.
@@ -824,7 +864,10 @@ def _(mo):
     mo.md("""
     ```python
     def condition_on_measurement(x_prior, P_prior, H, R, z):
-        "\"\"Mean and covariance of x given z = H x + v, for x ~ N(x_prior, P_prior), v ~ N(0, R)."\"\"
+        "\"\"Mean and covariance of x given z = H x + v.
+
+        Here x ~ N(x_prior, P_prior) and v ~ N(0, R).
+        "\"\"
         S = H @ P_prior @ H.T + R                # covariance of z (Sigma_zz)
         K = P_prior @ H.T @ np.linalg.inv(S)     # Sigma_xz Sigma_zz^{-1}
         x_post = x_prior + K @ (z - H @ x_prior)
@@ -839,7 +882,10 @@ def _(mo):
 def _(np):
     # jb: include=false
     def condition_on_measurement(x_prior, P_prior, H, R, z):
-        """Mean and covariance of x given z = H x + v, for x ~ N(x_prior, P_prior), v ~ N(0, R)."""
+        """Mean and covariance of x given z = H x + v.
+
+        Here x ~ N(x_prior, P_prior) and v ~ N(0, R).
+        """
         S = H @ P_prior @ H.T + R                # covariance of z (Sigma_zz)
         K = P_prior @ H.T @ np.linalg.inv(S)     # Sigma_xz Sigma_zz^{-1}
         x_post = x_prior + K @ (z - H @ x_prior)
@@ -905,7 +951,7 @@ def _(
     _lines = [f"Given the standing measurement: {_describe(_x1, _P1)}."]
     if use_empty.value:
         _lines.append(f"Given both measurements: {_describe(_x2, _P2)}.")
-    mo.vstack([mo.hstack([offset_sd, use_empty], justify="start", gap=2), graphic(_fig), mo.md("  \n".join(_lines))])
+    mo.vstack([mo.hstack([offset_sd, use_empty], justify="start", wrap=True, gap=2), graphic(_fig), mo.md("  \n".join(_lines))])
     return
 
 

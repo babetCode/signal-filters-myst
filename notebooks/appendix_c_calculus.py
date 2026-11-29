@@ -105,7 +105,7 @@ def _(mo):
 
     Recall the {term}`exponential moving average` from the [Introduction](#intro-sec-exponential-moving-average): starting from an initial value $\hat x_0$, it computes $\hat x_k = \hat x_{k-1} + \alpha(z_k - \hat x_{k-1})$ with a smoothing factor $0 < \alpha < 1$. Suppose there is no noise at all, so every measurement equals the true weight, $z_k = x$, but the initial value $\hat x_0$ is wrong. Subtracting $x$ from both sides of the update shows that the error $e_k := \hat x_k - x$ satisfies
 
-    $$e_k = (\hat x_{k-1} - x) + \alpha(x - \hat x_{k-1}) = (1 - \alpha)\,e_{k-1}, \qquad\text{so}\qquad e_k = (1-\alpha)^k e_0$$
+    $$e_k = (\hat x_{k-1} - x) + \alpha(x - \hat x_{k-1}) = (1 - \alpha)\,e_{k-1}, \quad\text{so}\quad e_k = (1-\alpha)^k e_0$$
 
     by induction on $k$. With $\alpha = 0.2$, each step removes 20% of the remaining error. The error is never exactly zero (unless $e_0 = 0$), yet it becomes as small as we like: for any tolerance, say $0.1$ kg, there is a step after which the error stays below that tolerance forever. "Eventually within any tolerance" is exactly what a limit is.
 
@@ -233,7 +233,7 @@ def _(eps_seq, eps_slider, graphic, mo, np, plt):
             f"With $\\varepsilon = {_eps:.2f}$, the smallest winning index is $N = {_N}$: "
             f"$|a_n - 0| < {_eps:.2f}$ for every $n \\ge {_N}$."
         )
-    mo.vstack([mo.hstack([eps_seq, eps_slider], justify="start"), graphic(_fig), mo.md(_text)])
+    mo.vstack([mo.hstack([eps_seq, eps_slider], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
     return
 
 
@@ -860,7 +860,10 @@ def _(mo):
     2. $f(x)g(x) - f(a)g(a) = \big(f(x) - f(a)\big)g(x) + f(a)\big(g(x) - g(a)\big) = \big[\varphi(x)\,g(x) + f(a)\,\psi(x)\big](x - a)$, and the bracket has value $f'(a)g(a) + f(a)g'(a)$ at $a$.
     3. First, $\frac{1}{g(x)} - \frac{1}{g(a)} = -\frac{g(x) - g(a)}{g(x)\,g(a)} = \left[-\frac{\psi(x)}{g(x)\,g(a)}\right](x - a)$, so $(1/g)'(a) = -g'(a)/g(a)^2$. Then apply the product rule to $f \cdot \frac1g$.
     4. Let $b := g(a)$ and write $f(y) - f(b) = \chi(y)(y - b)$ for $y \in E$, with $\chi$ continuous at $b$ and $\chi(b) = f'(b)$. Then for every $x \in D$,
-    $$f(g(x)) - f(g(a)) = \chi(g(x))\,\big(g(x) - g(a)\big) = \big[\chi(g(x))\,\psi(x)\big](x - a).$$
+    $$\begin{aligned}
+    f(g(x)) - f(g(a)) &= \chi(g(x))\,\big(g(x) - g(a)\big)\\
+    &= \big[\chi(g(x))\,\psi(x)\big](x - a).
+    \end{aligned}$$
     The bracket is continuous at $a$ (a composition and a product of functions continuous at the relevant points) with value $f'(g(a))\,g'(a)$. $\blacksquare$
     ///
 
@@ -1015,7 +1018,11 @@ def _(mo):
     <u>**Taylor polynomial**</u>
 
     Let $n \in \mathbb N$ and let $f$ be a function whose derivatives $f', f'', \ldots, f^{(n)}$ exist at the point $a$ (with $f^{(0)} := f$). The Taylor polynomial of degree $n$ of $f$ at $a$ is
-    $$T_{n,a}f(x) := \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2}(x-a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}(x - a)^n.$$
+    $$\begin{aligned}
+    T_{n,a}f(x) &:= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k\\
+    &= f(a) + f'(a)(x - a) + \frac{f''(a)}{2}(x-a)^2\\
+    &\quad + \cdots + \frac{f^{(n)}(a)}{n!}(x - a)^n.
+    \end{aligned}$$
     ///
 
     The factorials make $T_{n,a}f$ match $f$ to order $n$ at $a$: by the power and chain rules, the $j$-th derivative of $(x - a)^k$ at $x = a$ is $k!$ if $j = k$ and $0$ otherwise, so $(T_{n,a}f)^{(j)}(a) = f^{(j)}(a)$ for $j = 0, 1, \ldots, n$. The degree-$1$ Taylor polynomial is the tangent line.
@@ -1033,7 +1040,10 @@ def _(mo):
     with the constant $K$ chosen so that $G(a) = 0$ (possible because $(x - a)^{n+1} \ne 0$). Also $G(x) = 0$, because at $t = x$ only the $k = 0$ term survives and it equals $f(x)$. Each $f^{(k)}$ with $k \le n$ is differentiable on $I$, so the product and chain rules give, for $k \ge 1$,
     $$\frac{d}{dt}\Big[\frac{f^{(k)}(t)}{k!}(x - t)^k\Big] = \frac{f^{(k+1)}(t)}{k!}(x-t)^k - \frac{f^{(k)}(t)}{(k-1)!}(x - t)^{k-1},$$
     and $f'(t)$ for $k = 0$. Summing over $k = 0, \ldots, n$, consecutive terms cancel (the sum *telescopes*), leaving $\frac{f^{(n+1)}(t)}{n!}(x - t)^n$. Therefore
-    $$G'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n + K\,\frac{(x - t)^n}{n!} = \frac{(x - t)^n}{n!}\big(K - f^{(n+1)}(t)\big).$$
+    $$\begin{aligned}
+    G'(t) &= -\frac{f^{(n+1)}(t)}{n!}(x - t)^n + K\,\frac{(x - t)^n}{n!}\\
+    &= \frac{(x - t)^n}{n!}\big(K - f^{(n+1)}(t)\big).
+    \end{aligned}$$
     Rolle's Theorem on the closed interval between $a$ and $x$ gives a $\xi$ strictly between them with $G'(\xi) = 0$. Since $(x - \xi)^n \ne 0$, $K = f^{(n+1)}(\xi)$, and $G(a) = 0$ is exactly the claimed formula. $\blacksquare$
     ///
 
@@ -1111,8 +1121,8 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Riemann integral**</u>
 
-    Let $a < b$ and $f: [a, b] \to \mathbb R$. The function $f$ is *Riemann integrable* on $[a, b]$ with Riemann integral $I \in \mathbb R$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that
-    $$|R(f, P, t) - I| < \varepsilon \quad\text{for every tagged subdivision } (P, t) \text{ of } [a, b] \text{ with } \operatorname{mesh}(P) < \delta.$$
+    Let $a < b$ and $f: [a, b] \to \mathbb R$. The function $f$ is *Riemann integrable* on $[a, b]$ with Riemann integral $I \in \mathbb R$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that, for every tagged subdivision $(P, t)$ of $[a, b]$ with $\operatorname{mesh}(P) < \delta$,
+    $$|R(f, P, t) - I| < \varepsilon.$$
     We then write $\int_a^b f(x)\,dx := I$. By convention, $\int_a^a f(x)\,dx := 0$ and $\int_b^a f(x)\,dx := -\int_a^b f(x)\,dx$.
     ///
 
@@ -1181,7 +1191,7 @@ def _(graphic, mo, np, plt, riemann_fn, riemann_n, riemann_tag):
         f"Riemann sum $R = {_R:.5f}$; integral $= {_exact:.5f}$; "
         f"error $R - \\int = {_R - _exact:+.5f}$."
     )
-    mo.vstack([mo.hstack([riemann_fn, riemann_tag, riemann_n], justify="start"), graphic(_fig), mo.md(_text)])
+    mo.vstack([mo.hstack([riemann_fn, riemann_tag, riemann_n], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
     return
 
 
@@ -1342,7 +1352,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     $F$ is defined because $f$ is continuous, hence integrable, on every closed bounded subinterval of $J$. Let $x \in J$ and $\varepsilon > 0$. Continuity of $f$ at $x$ gives $\delta > 0$ with $|f(s) - f(x)| < \varepsilon$ for $s \in J$ with $|s - x| < \delta$. Let $h \ne 0$ with $x + h \in J$ and $|h| < \delta$. By additivity, $F(x + h) - F(x) = \int_x^{x+h} f(s)\,ds$, and $\int_x^{x+h} f(x)\,ds = f(x)\,h$ (the integral of a constant). Therefore, using parts 2 and 3 of Properties of the Integral on the interval between $x$ and $x + h$,
-    $$\left|\frac{F(x+h) - F(x)}{h} - f(x)\right| = \frac{1}{|h|}\left|\int_x^{x+h} \big(f(s) - f(x)\big)\,ds\right| \le \frac{1}{|h|}\,\varepsilon\,|h| = \varepsilon.$$
+    $$\begin{aligned}
+    \left|\frac{F(x+h) - F(x)}{h} - f(x)\right| &= \frac{1}{|h|}\left|\int_x^{x+h} \big(f(s) - f(x)\big)\,ds\right|\\
+    &\le \frac{1}{|h|}\,\varepsilon\,|h| = \varepsilon.
+    \end{aligned}$$
     As $\varepsilon > 0$ was arbitrary, the difference quotient tends to $f(x)$. $\blacksquare$
     ///
 
@@ -1452,7 +1465,11 @@ def _(mo):
     3. Fix $x$, let $0 < |h| \le 1$, and let $\rho := |x| + 1$. For $n \ge 2$, Taylor's Theorem with degree $1$, applied to the polynomial $t \mapsto t^n$ at $x$, gives $(x + h)^n = x^n + n x^{n-1} h + \frac12 n(n-1)\,\xi^{n-2} h^2$ for some $\xi$ between $x$ and $x + h$, so $|\xi| \le \rho$ and
     $$\left|\frac{(x+h)^n - x^n}{h} - n x^{n-1}\right| \le \tfrac12 n(n-1)\,\rho^{n-2}\,|h|.$$
     This also holds for $n = 0, 1$, where the left side is $0$. By linearity of series and $\left|\sum a_n\right| \le \sum|a_n|$,
-    $$\left|\frac{f(x+h) - f(x)}{h} - \sum_{n\ge1} n\,c_n\,x^{n-1}\right| = \left|\sum_n c_n\Big[\frac{(x+h)^n - x^n}{h} - n x^{n-1}\Big]\right| \le \frac{|h|}{2}\sum_{n \ge 2} n(n-1)\,|c_n|\,\rho^{n-2}.$$
+    $$\begin{aligned}
+    &\left|\frac{f(x+h) - f(x)}{h} - \sum_{n\ge1} n\,c_n\,x^{n-1}\right|\\
+    &\quad= \left|\sum_n c_n\Big[\frac{(x+h)^n - x^n}{h} - n x^{n-1}\Big]\right|\\
+    &\quad\le \frac{|h|}{2}\sum_{n \ge 2} n(n-1)\,|c_n|\,\rho^{n-2}.
+    \end{aligned}$$
     The last series is $\sum_n |c''_n|\,\rho^n$ for the coefficients $c''$ of the twice term-by-term differentiated series, so it converges by part 2 applied twice. The right side is therefore a constant times $|h|$, which tends to $0$ as $h \to 0$. $\blacksquare$
     ///
 
@@ -1530,7 +1547,10 @@ def _(mo):
     ### Sine and Cosine
 
     Sine and cosine can be defined by power series in the same way. For every real $x$, let
-    $$\sin x := \sum_{n=0}^\infty (-1)^n\frac{x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots, \qquad \cos x := \sum_{n=0}^\infty (-1)^n \frac{x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots.$$
+    $$\begin{aligned}
+    \sin x &:= \sum_{n=0}^\infty (-1)^n\frac{x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots,\\
+    \cos x &:= \sum_{n=0}^\infty (-1)^n \frac{x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots.
+    \end{aligned}$$
     Written as $\sum_k c_k x^k$, each has $|c_k| \le \frac{1}{k!}$, so by comparison with the exponential series both satisfy the hypothesis of the Differentiating a Power Series lemma.
 
     /// admonition | 📐 **Theorem (Properties of Sine and Cosine)**
@@ -1627,7 +1647,7 @@ def _(factorial, graphic, mo, np, plt, taylor_deg, taylor_fn):
         f"Largest error for $|x| \\le 0.5$: ${_err_near:.2e}$. "
         f"Largest error over the plotted range: ${_err_all:.2e}$."
     )
-    mo.vstack([mo.hstack([taylor_fn, taylor_deg], justify="start"), graphic(_fig), mo.md(_text)])
+    mo.vstack([mo.hstack([taylor_fn, taylor_deg], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
     return
 
 
@@ -1793,7 +1813,7 @@ def _(graphic, lin_theta0, lin_width, mo, np, plt):
         f"Largest error for $|\\theta - \\theta_0| \\le {_w:.2f}$: ${float(np.max(_err)):.4f}$ m; "
         f"Taylor bound $w^2/2 = {_w**2 / 2:.4f}$ m."
     )
-    mo.vstack([mo.hstack([lin_theta0, lin_width], justify="start"), graphic(_fig), mo.md(_text)])
+    mo.vstack([mo.hstack([lin_theta0, lin_width], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
     return
 
 
@@ -1902,7 +1922,10 @@ def _(mo, np):
 
 
     def numerical_jacobian(f, x, h=1e-6):
-        """Central differences: column j approximates the partial derivatives with respect to x_j."""
+        """Jacobian of f at x by central differences.
+
+        Column j approximates the partial derivatives with respect to x_j.
+        """
         x = np.asarray(x, dtype=float)
         columns = []
         for j in range(x.size):
@@ -1915,7 +1938,8 @@ def _(mo, np):
     _x0 = np.array([0.5, 0.1])
     _J_exact = pendulum_jacobian(_x0)
     _J_numeric = numerical_jacobian(pendulum_step, _x0)
-    _names = [r"$\partial f_1/\partial \theta$", r"$\partial f_1/\partial \omega$", r"$\partial f_2/\partial \theta$", r"$\partial f_2/\partial \omega$"]
+    _names = [r"$\partial f_1/\partial \theta$", r"$\partial f_1/\partial \omega$",
+              r"$\partial f_2/\partial \theta$", r"$\partial f_2/\partial \omega$"]
     _rows = [
         f"| {_name} | {_a:.8f} | {_b:.8f} |"
         for _name, _a, _b in zip(_names, _J_exact.ravel(), _J_numeric.ravel())
@@ -1950,7 +1974,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Since $\|\mathbf r\| \le \sum_i |r_i|$, it suffices to treat one coordinate, so let $m = 1$. Choose $\rho > 0$ with $B(\mathbf a, \rho) \subseteq U$ and let $0 < \|\mathbf h\| < \rho$. Set $\mathbf p_0 := \mathbf a$ and $\mathbf p_j := \mathbf a + (h_1, \ldots, h_j, 0, \ldots, 0)$ for $j = 1, \ldots, n$, so that $\mathbf p_n = \mathbf a + \mathbf h$ and $\mathbf p_j - \mathbf p_{j-1} = h_j\mathbf e_j$. Each point $\mathbf p_{j-1} + s\mathbf e_j$ with $s$ between $0$ and $h_j$ differs from $\mathbf a$ by $(h_1, \ldots, h_{j-1}, s, 0, \ldots, 0)$, whose length is at most $\|\mathbf h\|$, so it lies in the ball. On that segment, the one-variable function $s \mapsto f(\mathbf p_{j-1} + s\mathbf e_j)$ has derivative $\frac{\partial f}{\partial x_j}(\mathbf p_{j-1} + s\mathbf e_j)$, so the Mean Value Theorem gives a point $\mathbf q_j$ on the segment with $f(\mathbf p_j) - f(\mathbf p_{j-1}) = \frac{\partial f}{\partial x_j}(\mathbf q_j)\,h_j$ (if $h_j = 0$, take $\mathbf q_j := \mathbf p_{j-1}$). Summing the telescoping differences,
-    $$r(\mathbf h) := f(\mathbf a + \mathbf h) - f(\mathbf a) - \sum_{j=1}^n \frac{\partial f}{\partial x_j}(\mathbf a)\,h_j = \sum_{j=1}^n \Big(\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\Big)h_j.$$
+    $$\begin{aligned}
+    r(\mathbf h) &:= f(\mathbf a + \mathbf h) - f(\mathbf a) - \sum_{j=1}^n \frac{\partial f}{\partial x_j}(\mathbf a)\,h_j\\
+    &= \sum_{j=1}^n \Big(\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\Big)h_j.
+    \end{aligned}$$
     Since $|h_j| \le \|\mathbf h\|$, we get $|r(\mathbf h)| \le \|\mathbf h\|\sum_j \big|\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\big|$. Given $\varepsilon > 0$, continuity of the $n$ partial derivatives at $\mathbf a$ gives $\delta \le \rho$ such that each term of the last sum is below $\varepsilon/n$ whenever $\|\mathbf q_j - \mathbf a\| < \delta$, which holds when $\|\mathbf h\| < \delta$. Hence $|r(\mathbf h)|/\|\mathbf h\| < \varepsilon$ for $0 < \|\mathbf h\| < \delta$. $\blacksquare$
     ///
 
@@ -2020,7 +2047,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Fubini's Theorem for Continuous Functions on Rectangles)**
         attrs: {class: theorem, id: appc-thm-fubinis-theorem-for-continuous-functions-on-rectangles}
     Let $f: [a, b] \times [c, d] \to \mathbb R$ be continuous. Then $G(x) := \int_c^d f(x, y)\,dy$ is continuous on $[a, b]$, and
-    $$\iint_{[a,b]\times[c,d]} f(x, y)\,d(x, y) = \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx = \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy.$$
+    $$\begin{aligned}
+    \iint_{[a,b]\times[c,d]} f(x, y)\,d(x, y) &= \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx\\
+    &= \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -2107,7 +2137,10 @@ def _(mo):
     Let $I := \int_{-\infty}^\infty e^{-x^2/2}\,dx$, which converges by Gaussian Moments Converge, and $I_R := \int_{-R}^R e^{-x^2/2}\,dx$, so that $I_R \to I$ as $R \to \infty$. Let $f(x, y) := e^{-(x^2 + y^2)/2} = e^{-x^2/2}\,e^{-y^2/2}$, a positive continuous function.
 
     *Cartesian coordinates.* By Fubini on the square and linearity (the inner integral $I_R$ is a constant),
-    $$\int_{[-R,R]^2} f = \int_{-R}^R e^{-x^2/2}\left(\int_{-R}^R e^{-y^2/2}\,dy\right)dx = I_R \int_{-R}^R e^{-x^2/2}\,dx = I_R^2,$$
+    $$\begin{aligned}
+    \int_{[-R,R]^2} f &= \int_{-R}^R e^{-x^2/2}\left(\int_{-R}^R e^{-y^2/2}\,dy\right)dx\\
+    &= I_R \int_{-R}^R e^{-x^2/2}\,dx = I_R^2,
+    \end{aligned}$$
     so $\int_{\mathbb R^2} f = \lim_{R\to\infty} I_R^2 = I^2$.
 
     *Polar coordinates.* Since $\cos^2\theta + \sin^2\theta = 1$, we have $f(r\cos\theta, r\sin\theta) = e^{-r^2/2}$. By the chain rule, $-e^{-r^2/2}$ is an antiderivative of $r\,e^{-r^2/2}$, so
@@ -2205,7 +2238,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Exact Discretization)**
         attrs: {class: theorem, id: appc-thm-exact-discretization}
     Under a zero-order hold, the samples satisfy exactly
-    $$x_k = a_d\,x_{k-1} + b_d\,u_k, \qquad a_d := e^{a\Delta t}, \qquad b_d := \begin{cases} b\,\dfrac{e^{a\Delta t} - 1}{a} & a \ne 0, \\[1ex] b\,\Delta t & a = 0. \end{cases}$$
+    $$\begin{aligned}
+    x_k &= a_d\,x_{k-1} + b_d\,u_k,\\
+    a_d &:= e^{a\Delta t}, \qquad b_d := \begin{cases} b\,\dfrac{e^{a\Delta t} - 1}{a} & a \ne 0, \\[1ex] b\,\Delta t & a = 0. \end{cases}
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**

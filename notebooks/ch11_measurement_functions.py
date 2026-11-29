@@ -144,7 +144,10 @@ def _(mo):
     ///
 
     For a straight line, $\theta = (h, c)$ and $g_\theta(x) = hx + c$. Write
-    $$\bar x := \frac1n\sum_{i=1}^n x_i, \qquad \bar z := \frac1n\sum_{i=1}^n z_i, \qquad S_{xx} := \sum_{i=1}^n (x_i - \bar x)^2, \qquad S_{xz} := \sum_{i=1}^n (x_i - \bar x)(z_i - \bar z).$$
+    $$\begin{aligned}
+    \bar x &:= \frac1n\sum_{i=1}^n x_i, & \bar z &:= \frac1n\sum_{i=1}^n z_i,\\
+    S_{xx} &:= \sum_{i=1}^n (x_i - \bar x)^2, & S_{xz} &:= \sum_{i=1}^n (x_i - \bar x)(z_i - \bar z).
+    \end{aligned}$$
 
     /// admonition | 📐 **Theorem (Least-Squares Line)**
         attrs: {class: theorem, id: ch11-thm-least-squares-line}
@@ -161,14 +164,20 @@ def _(mo):
     For fixed $h$ this is smallest exactly when $c = \bar r = \bar z - h\bar x$.
 
     *Step 2 (best $h$).* With that $c$, $r_i - \bar r = (z_i - \bar z) - h(x_i - \bar x)$, so, writing $S_{zz} := \sum_i (z_i - \bar z)^2$,
-    $$J(h, \bar z - h\bar x) = S_{zz} - 2h\,S_{xz} + h^2 S_{xx} = S_{xx}\Big(h - \frac{S_{xz}}{S_{xx}}\Big)^2 + S_{zz} - \frac{S_{xz}^2}{S_{xx}}.$$
+    $$\begin{aligned}
+    J(h, \bar z - h\bar x) &= S_{zz} - 2h\,S_{xz} + h^2 S_{xx}\\
+    &= S_{xx}\Big(h - \frac{S_{xz}}{S_{xx}}\Big)^2 + S_{zz} - \frac{S_{xz}^2}{S_{xx}}.
+    \end{aligned}$$
     Because $S_{xx} > 0$ (the $x_i$ are not all equal), this is smallest exactly when $h = S_{xz}/S_{xx} = \hat h$.
 
     *Conclusion.* For every $(h, c)$, $J(h, c) \ge J(h, \bar z - h\bar x) \ge J(\hat h, \bar z - \hat h\bar x) = J(\hat h, \hat c)$. Equality throughout requires $h = \hat h$ (Step 2) and then $c = \bar z - \hat h\bar x = \hat c$ (Step 1). $\blacksquare$
     ///
 
     The same answer comes from calculus ([Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables)): at a minimum both partial derivatives vanish,
-    $$\frac{\partial J}{\partial c} = -2\sum_{i=1}^n (z_i - h x_i - c) = 0, \qquad \frac{\partial J}{\partial h} = -2\sum_{i=1}^n x_i\,(z_i - h x_i - c) = 0.$$
+    $$\begin{aligned}
+    \frac{\partial J}{\partial c} &= -2\sum_{i=1}^n (z_i - h x_i - c) = 0,\\
+    \frac{\partial J}{\partial h} &= -2\sum_{i=1}^n x_i\,(z_i - h x_i - c) = 0.
+    \end{aligned}$$
     These are the **normal equations**. Vanishing derivatives are only a *necessary* condition for a minimum; the proof above shows that here they are also sufficient. The name comes from geometry: the equations say that the list of residuals $(z_i - hx_i - c)_i$ has dot product $0$ with the lists $(1, \ldots, 1)$ and $(x_1, \ldots, x_n)$, that is, it is perpendicular ("normal") to both ([Appendix D: Vectors](#appd-sec-vectors)).
     """)
     return
@@ -224,7 +233,11 @@ def _(mo):
     /// admonition | 📐 **Theorem (Accuracy of the Calibration)**
         attrs: {class: theorem, id: ch11-thm-accuracy-of-the-calibration}
     Suppose the plate weights $x_i$ are known exactly, not all equal, and $z_i = h x_i + c + v_i$, where the $v_i$ have mean $0$, variance $R$, and are pairwise {term}`uncorrelated`. Then $\hat h$ and $\hat c$ are {term}`unbiased`, and
-    $$\operatorname{Var}(\hat h) = \frac{R}{S_{xx}}, \qquad \operatorname{Var}(\hat c) = R\Big(\frac1n + \frac{\bar x^2}{S_{xx}}\Big), \qquad \operatorname{Cov}(\hat h, \hat c) = -\frac{\bar x\,R}{S_{xx}}.$$
+    $$\begin{aligned}
+    \operatorname{Var}(\hat h) &= \frac{R}{S_{xx}},\\
+    \operatorname{Var}(\hat c) &= R\Big(\frac1n + \frac{\bar x^2}{S_{xx}}\Big),\\
+    \operatorname{Cov}(\hat h, \hat c) &= -\frac{\bar x\,R}{S_{xx}}.
+    \end{aligned}$$
     ///
 
     /// admonition | ✍️ **Proof**
@@ -339,7 +352,7 @@ def _(
         f"correlation {np.corrcoef(h_hat_mc, c_hat_mc)[0, 1]:.2f}. "
         f"At 70 kg this calibration is off by **{_err70:+.2f} kg** (s.d. {_sd70:.2f} kg)."
     )
-    mo.vstack([mo.hstack([cal_sigma, cal_m], justify="start", gap=2), graphic(_fig), _text])
+    mo.vstack([mo.hstack([cal_sigma, cal_m], justify="start", wrap=True, gap=2), graphic(_fig), _text])
     return
 
 
@@ -386,16 +399,25 @@ def _(mo):
     1. For every gain $K$, the updated estimate is unbiased, with error variance
     $$P(K) = (1 - Kh)^2 P_k^- + K^2 R.$$
     2. $P(K)$ is minimized by exactly one gain,
-    $$K_k = \frac{P_k^-\,h}{h^2 P_k^- + R}, \qquad\text{which gives}\qquad P_k = (1 - K_k h)\,P_k^- = \frac{P_k^- R}{h^2 P_k^- + R}.$$
+    $$\begin{aligned}
+    K_k &= \frac{P_k^-\,h}{h^2 P_k^- + R}, \qquad\text{which gives}\\
+    P_k &= (1 - K_k h)\,P_k^- = \frac{P_k^- R}{h^2 P_k^- + R}.
+    \end{aligned}$$
     3. The innovation has mean $0$ and variance $S_k = h^2 P_k^- + R$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     The estimation error is
-    $$e_k = \hat x_k^- + K\big(h x_k + c + v_k - h\hat x_k^- - c\big) - x_k = e_k^- + K\,(v_k - h\,e_k^-) = (1 - Kh)\,e_k^- + K\,v_k.$$
+    $$\begin{aligned}
+    e_k &= \hat x_k^- + K\big(h x_k + c + v_k - h\hat x_k^- - c\big) - x_k\\
+    &= e_k^- + K\,(v_k - h\,e_k^-) = (1 - Kh)\,e_k^- + K\,v_k.
+    \end{aligned}$$
     Its mean is $0$ by linearity, and since $e_k^-$ and $v_k$ are uncorrelated its variance is $(1 - Kh)^2 P_k^- + K^2 R$ ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)). Expanding and completing the square in $K$, with $S := h^2 P_k^- + R > 0$,
-    $$P(K) = S\,K^2 - 2h P_k^- K + P_k^- = S\Big(K - \frac{h P_k^-}{S}\Big)^2 + P_k^- - \frac{h^2 (P_k^-)^2}{S},$$
+    $$\begin{aligned}
+    P(K) &= S\,K^2 - 2h P_k^- K + P_k^-\\
+    &= S\Big(K - \frac{h P_k^-}{S}\Big)^2 + P_k^- - \frac{h^2 (P_k^-)^2}{S},
+    \end{aligned}$$
     which is smallest exactly when $K = hP_k^-/S$, with minimum $P_k^-\big(S - h^2 P_k^-\big)/S = P_k^- R/S$. Since $1 - K_k h = (S - h^2P_k^-)/S = R/S$, this equals $(1 - K_k h)P_k^-$. Finally, the innovation is $\tilde y_k = h x_k + c + v_k - h\hat x_k^- - c = v_k - h\,e_k^-$, with mean $0$ and variance $h^2 P_k^- + R$. $\blacksquare$
     ///
 
@@ -425,7 +447,10 @@ def _(mo):
     mo.md("""
     ```python
     def kalman_filter_counts(z, h, c, Q, R, x0, P0):
-        "\"\"Scalar Kalman filter: x_k = x_{k-1} + w_k (kg), z_k = h x_k + c + v_k (counts)."\"\"
+        "\"\"Scalar Kalman filter for x_k = x_{k-1} + w_k (kg).
+
+        The measurements are z_k = h x_k + c + v_k (counts).
+        "\"\"
         x_hat, P = float(x0), float(P0)
         estimates, variances = [], []
         for z_k in z:
@@ -449,7 +474,10 @@ def _(mo):
 def _(np):
     # jb: include=false
     def kalman_filter_counts(z, h, c, Q, R, x0, P0):
-        """Scalar Kalman filter: x_k = x_{k-1} + w_k (kg), z_k = h x_k + c + v_k (counts)."""
+        """Scalar Kalman filter for x_k = x_{k-1} + w_k (kg).
+
+        The measurements are z_k = h x_k + c + v_k (counts).
+        """
         x_hat, P = float(x0), float(P0)
         estimates, variances = [], []
         for z_k in z:

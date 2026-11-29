@@ -103,7 +103,9 @@ def helpers(np):
 
     def skew(a):
         """[a]_x, so that skew(a) @ b == np.cross(a, b)."""
-        return np.array([[0.0, -a[2], a[1]], [a[2], 0.0, -a[0]], [-a[1], a[0], 0.0]])
+        return np.array([[0.0, -a[2], a[1]],
+                         [a[2], 0.0, -a[0]],
+                         [-a[1], a[0], 0.0]])
 
     def quat_mult(p, q):
         """Hamilton product of scalar-first quaternions p and q."""
@@ -125,7 +127,8 @@ def helpers(np):
         if angle < 1e-12:
             q = np.array([1.0, 0.5 * phi[0], 0.5 * phi[1], 0.5 * phi[2]])
             return q / np.linalg.norm(q)
-        return np.concatenate([[np.cos(angle / 2)], np.sin(angle / 2) * phi / angle])
+        vector = np.sin(angle / 2) * phi / angle
+        return np.concatenate([[np.cos(angle / 2)], vector])
 
     def quat_log(q):
         """Rotation vector of the unit quaternion q (angle in [0, pi])."""
@@ -145,7 +148,10 @@ def helpers(np):
         ])
 
     def rotmat_to_euler(R):
-        """ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll); R may be (..., 3, 3)."""
+        """ZYX Euler angles (roll, pitch, yaw) of R = Rz(yaw) Ry(pitch) Rx(roll).
+
+        R may be a stack of matrices, of shape (..., 3, 3).
+        """
         roll = np.arctan2(R[..., 2, 1], R[..., 2, 2])
         pitch = -np.arcsin(np.clip(R[..., 2, 0], -1.0, 1.0))
         yaw = np.arctan2(R[..., 1, 0], R[..., 0, 0])
@@ -169,25 +175,29 @@ def strapdown_cell(G_N, np, quat_exp, quat_mult, quat_to_rotmat):
     # jb: include=false
     # Copied verbatim from Chapter 20.
     def strapdown(omega_m, f_m, dt, q0, v0, p0):
-        """Integrate N x 3 arrays of IMU samples from the initial state (q0, v0, p0)."""
+        """Integrate N x 3 arrays of IMU samples, starting at (q0, v0, p0)."""
         N = len(omega_m)
         q, v, p = np.empty((N, 4)), np.empty((N, 3)), np.empty((N, 3))
         q[0], v[0], p[0] = q0, v0, p0
         a_prev = quat_to_rotmat(q0) @ f_m[0] + G_N
         for k in range(1, N):
-            q_k = quat_mult(q[k - 1], quat_exp(0.5 * (omega_m[k - 1] + omega_m[k]) * dt))
+            omega_mid = 0.5 * (omega_m[k - 1] + omega_m[k])
+            q_k = quat_mult(q[k - 1], quat_exp(omega_mid * dt))
             q[k] = q_k / np.linalg.norm(q_k)
-            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N      # navigation-frame acceleration
+            # navigation-frame acceleration
+            a_k = quat_to_rotmat(q[k]) @ f_m[k] + G_N
             v[k] = v[k - 1] + 0.5 * (a_prev + a_k) * dt
             p[k] = p[k - 1] + 0.5 * (v[k - 1] + v[k]) * dt
             a_prev = a_k
         return q, v, p
 
     def align_level(f_m_still):
-        """Initial attitude from the mean specific force of a stationary IMU (yaw = 0)."""
+        """Initial attitude (yaw = 0) from the mean specific force at rest."""
         fx, fy, fz = f_m_still.mean(axis=0)
         roll, pitch = np.arctan2(fy, fz), np.arctan2(-fx, np.hypot(fy, fz))
-        return quat_mult(quat_exp(np.array([0.0, pitch, 0.0])), quat_exp(np.array([roll, 0.0, 0.0])))
+        q_pitch = quat_exp(np.array([0.0, pitch, 0.0]))
+        q_roll = quat_exp(np.array([roll, 0.0, 0.0]))
+        return quat_mult(q_pitch, q_roll)
 
     return align_level, strapdown
 
@@ -197,24 +207,29 @@ def simulator(G_N, np):
     # jb: include=false
     # Copied verbatim from Chapter 20.
     def min_jerk(x):
-        """Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5 and its first two derivatives."""
+        """Minimum-jerk profile s(x) = 10x^3 - 15x^4 + 6x^5, s'(x), and s''(x)."""
         return (10 * x**3 - 15 * x**4 + 6 * x**5, 30 * x**2 * (1 - x) ** 2,
                 60 * x * (1 - x) * (1 - 2 * x))
 
     def simulate_gait(
-        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6, flat_frac=0.3,
-        clearance=0.12, pitch_toe_off=0.5, pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0,
-        still_start=2.0, still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
+        n_strides=20, stride_time=1.1, stride_length=1.4, stance_frac=0.6,
+        flat_frac=0.3, clearance=0.12, pitch_toe_off=0.5,
+        pitch_heel_strike=-0.35, turn_angles=0.0, rise=0.0, still_start=2.0,
+        still_end=1.0, fs=100.0, gyro_noise=0.01, gyro_bias=0.01,
         accel_noise=0.05, accel_bias=0.05, seed=0,
     ):
-        """Foot-mounted IMU during walking. Angles in rad, lengths in m, times in s.
-        turn_angles and rise are per stride (scalars are broadcast)."""
+        """Foot-mounted IMU during walking.
+
+        Angles are in rad, lengths in m, and times in s. turn_angles and rise
+        are per stride (scalars are broadcast).
+        """
         dt = 1.0 / fs
         # Event timing in whole samples; each moving window starts at heel off
         nT = round(stride_time * fs)
         n_move = round((1.0 - flat_frac) * stride_time * fs)
-        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)   # heel off -> toe off
-        n_swing = round((1.0 - stance_frac) * stride_time * fs)              # toe off -> heel strike
+        # heel off -> toe off, and toe off -> heel strike
+        n_push = round(0.5 * (stance_frac - flat_frac) * stride_time * fs)
+        n_swing = round((1.0 - stance_frac) * stride_time * fs)
         n0 = round(still_start * fs)
         N = n0 + (n_strides - 1) * nT + n_move + round(still_end * fs) + 1
         turns = np.broadcast_to(np.asarray(turn_angles, float), (n_strides,))
@@ -223,10 +238,12 @@ def simulator(G_N, np):
         # Footprints (IMU position during foot flat) and stance headings
         psi_fp = np.concatenate([[0.0], np.cumsum(turns)])
         chi = psi_fp[:-1] + 0.5 * turns
-        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi), rises], axis=1)
+        d = np.stack([stride_length * np.cos(chi), stride_length * np.sin(chi),
+                      rises], axis=1)
         P_fp = np.vstack([np.zeros(3), np.cumsum(d, axis=0)])
 
-        # Stride index i, sample within stride u, normalized time tau of the moving window
+        # Stride index i, sample u within the stride, and normalized time tau
+        # of the moving window
         k = np.arange(N)
         i = np.clip((k - n0) // nT, 0, n_strides - 1)
         u = k - n0 - i * nT
@@ -247,24 +264,29 @@ def simulator(G_N, np):
         a = (m * s2 / Tm**2)[:, None] * d[i]
         a[:, 2] += m * clearance * c2 / Tm**2
 
-        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3 through the keyframes
+        # Heading: minimum-jerk turn. Pitch: A tau^3 (1-tau)^4 + B tau^4 (1-tau)^3
+        # through the keyframes
         psi = psi_fp[i] + (m * s + after) * turns[i]
         psi_dot = m * s1 / Tm * turns[i]
         tau_to, tau_hs = n_push / n_move, (n_push + n_swing) / n_move
         basis = lambda x: np.array([x**3 * (1 - x) ** 4, x**4 * (1 - x) ** 3])
-        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]), [pitch_toe_off, pitch_heel_strike])
+        A, B = np.linalg.solve(np.stack([basis(tau_to), basis(tau_hs)]),
+                               [pitch_toe_off, pitch_heel_strike])
         theta = m * (A * tau**3 * (1 - tau) ** 4 + B * tau**4 * (1 - tau) ** 3)
         theta_dot = m * (A * tau**2 * (1 - tau) ** 3 * (3 - 7 * tau)
                          + B * tau**3 * (1 - tau) ** 2 * (4 - 7 * tau)) / Tm
 
-        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), specific force
+        # Attitude R = Rz(psi) Ry(theta), quaternion, body rate (lemma), and
+        # specific force
         cps, sps, cth, sth = np.cos(psi), np.sin(psi), np.cos(theta), np.sin(theta)
         R = np.zeros((N, 3, 3))
         R[:, 0, 0], R[:, 0, 1], R[:, 0, 2] = cps * cth, -sps, cps * sth
         R[:, 1, 0], R[:, 1, 1], R[:, 1, 2] = sps * cth, cps, sps * sth
         R[:, 2, 0], R[:, 2, 2] = -sth, cth
-        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2), -np.sin(psi / 2) * np.sin(theta / 2),
-                      np.cos(psi / 2) * np.sin(theta / 2), np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
+        q = np.stack([np.cos(psi / 2) * np.cos(theta / 2),
+                      -np.sin(psi / 2) * np.sin(theta / 2),
+                      np.cos(psi / 2) * np.sin(theta / 2),
+                      np.sin(psi / 2) * np.cos(theta / 2)], axis=1)
         omega = np.stack([-psi_dot * sth, theta_dot, psi_dot * cth], axis=1)
         f = np.einsum("nji,nj->ni", R, a - G_N)
 
@@ -277,12 +299,15 @@ def simulator(G_N, np):
 
         t_ho = (n0 + np.arange(n_strides) * nT) * dt
         events = dict(heel_off=t_ho, toe_off=t_ho + n_push * dt,
-                      heel_strike=t_ho + (n_push + n_swing) * dt, foot_flat=t_ho + Tm)
+                      heel_strike=t_ho + (n_push + n_swing) * dt,
+                      foot_flat=t_ho + Tm)
         return dict(
-            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R, roll=0 * psi, pitch=theta, yaw=psi,
-            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a, still=~moving,
-            events=events, footprints=P_fp, headings=psi_fp,
-            stride_length=np.linalg.norm(d[:, :2], axis=1), stride_time=np.full(n_strides, nT * dt),
+            t=k * dt, dt=dt, p=p, v=v, a=a, q=q, R=R,
+            roll=0 * psi, pitch=theta, yaw=psi,
+            omega=omega, f=f, omega_m=omega_m, f_m=f_m, b_g=b_g, b_a=b_a,
+            still=~moving, events=events, footprints=P_fp, headings=psi_fp,
+            stride_length=np.linalg.norm(d[:, :2], axis=1),
+            stride_time=np.full(n_strides, nT * dt),
             clearance=np.full(n_strides, clearance), turn=np.array(turns),
         )
 
@@ -294,14 +319,20 @@ def detectors(G, np):
     # jb: include=false
     # Copied verbatim from Chapter 20.
     def imu_windows(x, W):
-        """Windows of W samples centered on each sample (edges padded): shape (N, W, 3)."""
+        """Windows of W samples centered on each sample: shape (N, W, 3).
+
+        The edges are padded by repeating the first and last samples.
+        """
         h = W // 2
-        xp = np.concatenate([np.repeat(x[:1], h, axis=0), x, np.repeat(x[-1:], W - 1 - h, axis=0)])
+        start = np.repeat(x[:1], h, axis=0)
+        end = np.repeat(x[-1:], W - 1 - h, axis=0)
+        xp = np.concatenate([start, x, end])
         return np.stack([xp[j:j + len(x)] for j in range(W)], axis=1)
 
     def stat_mag(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         """Acceleration-magnitude statistic."""
-        return ((np.linalg.norm(imu_windows(f_m, W), axis=2) - G) ** 2).mean(axis=1) / sigma_a**2
+        norms = np.linalg.norm(imu_windows(f_m, W), axis=2)
+        return ((norms - G) ** 2).mean(axis=1) / sigma_a**2
 
     def stat_are(f_m, omega_m, W=5, sigma_a=0.05, sigma_g=0.01):
         """Angular-rate-energy statistic."""
@@ -381,12 +412,21 @@ def _(mo):
 
     - a **nominal state** $\hat{\mathbf x} = (\hat{\mathbf p}, \hat{\mathbf v}, \hat q, \hat{\mathbf b}_a, \hat{\mathbf b}_g)$, propagated by Chapter 20's mechanization with bias-corrected readings $\hat{\boldsymbol\omega} := \boldsymbol\omega_m - \hat{\mathbf b}_g$ and $\hat{\mathbf f} := \mathbf f_m - \hat{\mathbf b}_a$ (the bias estimates are held constant between updates);
     - an **error state** $\delta\mathbf x = [\delta\mathbf p^\top, \delta\mathbf v^\top, \delta\boldsymbol\theta^\top, \delta\mathbf b_a^\top, \delta\mathbf b_g^\top]^\top \in \mathbb R^{15}$, the small correction that turns the nominal state into the true one:
-    $$\mathbf p = \hat{\mathbf p} + \delta\mathbf p,\quad \mathbf v = \hat{\mathbf v} + \delta\mathbf v,\quad q = \hat q\otimes\operatorname{Exp}_q(\delta\boldsymbol\theta)\ \ \big(\text{so } \mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)\big),\quad \mathbf b_a = \hat{\mathbf b}_a + \delta\mathbf b_a,\quad \mathbf b_g = \hat{\mathbf b}_g + \delta\mathbf b_g.$$
+    $$\begin{aligned}
+    \mathbf p &= \hat{\mathbf p} + \delta\mathbf p, & \mathbf v &= \hat{\mathbf v} + \delta\mathbf v,\\
+    q &= \hat q\otimes\operatorname{Exp}_q(\delta\boldsymbol\theta)\ \ \big(\text{so } \mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)\big),\\
+    \mathbf b_a &= \hat{\mathbf b}_a + \delta\mathbf b_a, & \mathbf b_g &= \hat{\mathbf b}_g + \delta\mathbf b_g.
+    \end{aligned}$$
 
     We write this as $\mathbf x = \hat{\mathbf x}\oplus\delta\mathbf x$. The filter estimates the mean and covariance $\mathbf P$ of $\delta\mathbf x$. The attitude error is a rotation vector, three numbers, even though the nominal attitude is a four-number quaternion, so the covariance is $15\times15$ and never singular for want of a unit-norm constraint.
 
     For the true state we need a model of how the biases evolve. We model each as a slow {term}`random walk`, $\dot{\mathbf b}_a = \mathbf w_a$ and $\dot{\mathbf b}_g = \mathbf w_g$, with white noise of intensities $\sigma_{ba}^2$ and $\sigma_{bg}^2$. The truth then obeys
-    $$\dot{\mathbf p} = \mathbf v, \qquad \dot{\mathbf v} = \mathbf R(\mathbf f_m - \mathbf b_a - \mathbf n_a) + \mathbf g^n, \qquad \dot{\mathbf R} = \mathbf R[\boldsymbol\omega_m - \mathbf b_g - \mathbf n_g]_\times, \qquad \dot{\mathbf b}_a = \mathbf w_a, \qquad \dot{\mathbf b}_g = \mathbf w_g,$$
+    $$\begin{aligned}
+    \dot{\mathbf p} &= \mathbf v,\\
+    \dot{\mathbf v} &= \mathbf R(\mathbf f_m - \mathbf b_a - \mathbf n_a) + \mathbf g^n,\\
+    \dot{\mathbf R} &= \mathbf R[\boldsymbol\omega_m - \mathbf b_g - \mathbf n_g]_\times,\\
+    \dot{\mathbf b}_a &= \mathbf w_a, \qquad \dot{\mathbf b}_g = \mathbf w_g,
+    \end{aligned}$$
     obtained by solving the IMU model for the true $\mathbf f$ and $\boldsymbol\omega$, while the nominal state obeys the same equations with all noise set to zero and the biases replaced by their (constant) estimates.
     """)
     return
@@ -416,7 +456,10 @@ def _(mo):
     *Position.* $\dot{\delta\mathbf p} = \dot{\mathbf p} - \dot{\hat{\mathbf p}} = \mathbf v - \hat{\mathbf v} = \delta\mathbf v$.
 
     *Velocity.* Write $\mathbf f_m - \mathbf b_a - \mathbf n_a = \hat{\mathbf f} - \delta\mathbf b_a - \mathbf n_a$ and $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta) = \hat{\mathbf R}(\mathbf I + [\delta\boldsymbol\theta]_\times) + O(\lVert\delta\boldsymbol\theta\rVert^2)$ ([Chapter 17](#ch17-thm-small-angle-approximation)). Then
-    $$\dot{\mathbf v} - \dot{\hat{\mathbf v}} = \hat{\mathbf R}(\mathbf I + [\delta\boldsymbol\theta]_\times)(\hat{\mathbf f} - \delta\mathbf b_a - \mathbf n_a) - \hat{\mathbf R}\hat{\mathbf f} = \hat{\mathbf R}[\delta\boldsymbol\theta]_\times\hat{\mathbf f} - \hat{\mathbf R}\,\delta\mathbf b_a - \hat{\mathbf R}\,\mathbf n_a + (\text{second order}),$$
+    $$\begin{aligned}
+    \dot{\mathbf v} - \dot{\hat{\mathbf v}} &= \hat{\mathbf R}(\mathbf I + [\delta\boldsymbol\theta]_\times)(\hat{\mathbf f} - \delta\mathbf b_a - \mathbf n_a) - \hat{\mathbf R}\hat{\mathbf f}\\
+    &= \hat{\mathbf R}[\delta\boldsymbol\theta]_\times\hat{\mathbf f} - \hat{\mathbf R}\,\delta\mathbf b_a - \hat{\mathbf R}\,\mathbf n_a + (\text{second order}),
+    \end{aligned}$$
     and $[\delta\boldsymbol\theta]_\times\hat{\mathbf f} = \delta\boldsymbol\theta\times\hat{\mathbf f} = -\hat{\mathbf f}\times\delta\boldsymbol\theta = -[\hat{\mathbf f}]_\times\delta\boldsymbol\theta$.
 
     *Attitude.* Let $\mathbf E := \operatorname{Exp}(\delta\boldsymbol\theta) = \hat{\mathbf R}^\top\mathbf R$ and $\boldsymbol\omega := \boldsymbol\omega_m - \mathbf b_g - \mathbf n_g = \hat{\boldsymbol\omega} - \delta\mathbf b_g - \mathbf n_g$. Differentiating $\mathbf R = \hat{\mathbf R}\mathbf E$ and using $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$, $\dot{\hat{\mathbf R}} = \hat{\mathbf R}[\hat{\boldsymbol\omega}]_\times$:
@@ -465,7 +508,10 @@ def _(mo):
     I3 = np.eye(3)
 
     def error_state_F(R_hat, f_hat, omega_hat):
-        "\"\"Continuous-time matrix F of the error state [dp, dv, dtheta, db_a, db_g]."\"\"
+        "\"\"Continuous-time matrix F of the error state.
+
+        The error state is [dp, dv, dtheta, db_a, db_g].
+        "\"\"
         F = np.zeros((15, 15))
         F[0:3, 3:6] = I3
         F[3:6, 6:9] = -R_hat @ skew(f_hat)
@@ -475,7 +521,10 @@ def _(mo):
         return F
 
     def nominal_step(x, omega_prev, omega_k, f_prev, f_k, dt):
-        "\"\"Chapter 20's mechanization for one sample, with bias-corrected readings. x = (p, v, q, b_a, b_g)."\"\"
+        "\"\"One step of Chapter 20's mechanization, with bias-corrected readings.
+
+        The nominal state is x = (p, v, q, b_a, b_g).
+        "\"\"
         p, v, q, b_a, b_g = x
         q_new = quat_mult(q, quat_exp(0.5 * (omega_prev + omega_k - 2 * b_g) * dt))
         q_new /= np.linalg.norm(q_new)
@@ -488,12 +537,14 @@ def _(mo):
         "\"\"Apply a 15-element error state dx to a nominal state x (x oplus dx)."\"\"
         p, v, q, b_a, b_g = x
         q_new = quat_mult(q, quat_exp(dx[6:9]))
-        return (p + dx[0:3], v + dx[3:6], q_new / np.linalg.norm(q_new), b_a + dx[9:12], b_g + dx[12:15])
+        return (p + dx[0:3], v + dx[3:6], q_new / np.linalg.norm(q_new),
+                b_a + dx[9:12], b_g + dx[12:15])
 
     def error_between(x, x_hat):
         "\"\"The error state dx with x = x_hat oplus dx."\"\"
         dtheta = quat_log(quat_mult(quat_conj(x_hat[2]), x[2]))
-        return np.concatenate([x[0] - x_hat[0], x[1] - x_hat[1], dtheta, x[3] - x_hat[3], x[4] - x_hat[4]])
+        return np.concatenate([x[0] - x_hat[0], x[1] - x_hat[1], dtheta,
+                               x[3] - x_hat[3], x[4] - x_hat[4]])
     ```
     """)
     return
@@ -505,7 +556,10 @@ def ekf_model(G_N, np, quat_conj, quat_exp, quat_log, quat_mult, quat_to_rotmat,
     I3 = np.eye(3)
 
     def error_state_F(R_hat, f_hat, omega_hat):
-        """Continuous-time matrix F of the error state [dp, dv, dtheta, db_a, db_g]."""
+        """Continuous-time matrix F of the error state.
+
+        The error state is [dp, dv, dtheta, db_a, db_g].
+        """
         F = np.zeros((15, 15))
         F[0:3, 3:6] = I3
         F[3:6, 6:9] = -R_hat @ skew(f_hat)
@@ -515,7 +569,10 @@ def ekf_model(G_N, np, quat_conj, quat_exp, quat_log, quat_mult, quat_to_rotmat,
         return F
 
     def nominal_step(x, omega_prev, omega_k, f_prev, f_k, dt):
-        """Chapter 20's mechanization for one sample, with bias-corrected readings. x = (p, v, q, b_a, b_g)."""
+        """One step of Chapter 20's mechanization, with bias-corrected readings.
+
+        The nominal state is x = (p, v, q, b_a, b_g).
+        """
         p, v, q, b_a, b_g = x
         q_new = quat_mult(q, quat_exp(0.5 * (omega_prev + omega_k - 2 * b_g) * dt))
         q_new /= np.linalg.norm(q_new)
@@ -528,12 +585,14 @@ def ekf_model(G_N, np, quat_conj, quat_exp, quat_log, quat_mult, quat_to_rotmat,
         """Apply a 15-element error state dx to a nominal state x (x oplus dx)."""
         p, v, q, b_a, b_g = x
         q_new = quat_mult(q, quat_exp(dx[6:9]))
-        return (p + dx[0:3], v + dx[3:6], q_new / np.linalg.norm(q_new), b_a + dx[9:12], b_g + dx[12:15])
+        return (p + dx[0:3], v + dx[3:6], q_new / np.linalg.norm(q_new),
+                b_a + dx[9:12], b_g + dx[12:15])
 
     def error_between(x, x_hat):
         """The error state dx with x = x_hat oplus dx."""
         dtheta = quat_log(quat_mult(quat_conj(x_hat[2]), x[2]))
-        return np.concatenate([x[0] - x_hat[0], x[1] - x_hat[1], dtheta, x[3] - x_hat[3], x[4] - x_hat[4]])
+        return np.concatenate([x[0] - x_hat[0], x[1] - x_hat[1], dtheta,
+                               x[3] - x_hat[3], x[4] - x_hat[4]])
 
     return I3, error_between, error_state_F, inject, nominal_step
 
@@ -544,26 +603,36 @@ def _(mo):
     ```python
     _rng = np.random.default_rng(3)
     _q = _rng.standard_normal(4)
-    _x_hat = (_rng.standard_normal(3), _rng.standard_normal(3), _q / np.linalg.norm(_q),
+    _x_hat = (_rng.standard_normal(3), _rng.standard_normal(3),
+              _q / np.linalg.norm(_q),
               0.1 * _rng.standard_normal(3), 0.05 * _rng.standard_normal(3))
     _omega_m = 2.0 * _rng.standard_normal(3)                     # rad/s
     _f_m = 5.0 * _rng.standard_normal(3) + [0.0, 0.0, 9.81]      # m/s^2
 
     def numerical_Phi(x_hat, omega_m, f_m, dt, eps=1e-5):
-        "\"\"Central-difference Jacobian of one nonlinear step with respect to the error state."\"\"
-        x_next = nominal_step(x_hat, omega_m, omega_m, f_m, f_m, dt)
+        "\"\"Central-difference Jacobian of one nonlinear step.
+
+        The derivatives are with respect to the error state.
+        "\"\"
+        def step(x):
+            return nominal_step(x, omega_m, omega_m, f_m, f_m, dt)
+
+        x_next = step(x_hat)
         Phi = np.zeros((15, 15))
         for j in range(15):
             dx = np.zeros(15)
             dx[j] = eps
-            plus = error_between(nominal_step(inject(x_hat, dx), omega_m, omega_m, f_m, f_m, dt), x_next)
-            minus = error_between(nominal_step(inject(x_hat, -dx), omega_m, omega_m, f_m, f_m, dt), x_next)
+            plus = error_between(step(inject(x_hat, dx)), x_next)
+            minus = error_between(step(inject(x_hat, -dx)), x_next)
             Phi[:, j] = (plus - minus) / (2 * eps)
         return Phi
 
-    _F = error_state_F(quat_to_rotmat(_x_hat[2]), _f_m - _x_hat[3], _omega_m - _x_hat[4])
-    F_check_error = np.abs((numerical_Phi(_x_hat, _omega_m, _f_m, 1e-6) - np.eye(15)) / 1e-6 - _F).max()
-    Phi_check_error = np.abs(numerical_Phi(_x_hat, _omega_m, _f_m, 0.01) - (np.eye(15) + _F * 0.01)).max()
+    _F = error_state_F(quat_to_rotmat(_x_hat[2]), _f_m - _x_hat[3],
+                       _omega_m - _x_hat[4])
+    _Phi_tiny = numerical_Phi(_x_hat, _omega_m, _f_m, 1e-6)
+    F_check_error = np.abs((_Phi_tiny - np.eye(15)) / 1e-6 - _F).max()
+    _Phi_step = numerical_Phi(_x_hat, _omega_m, _f_m, 0.01)
+    Phi_check_error = np.abs(_Phi_step - (np.eye(15) + _F * 0.01)).max()
     F_check_scale = np.abs(_F).max()
     ```
     """)
@@ -575,26 +644,36 @@ def _(error_between, error_state_F, inject, nominal_step, np, quat_to_rotmat):
     # jb: include=false
     _rng = np.random.default_rng(3)
     _q = _rng.standard_normal(4)
-    _x_hat = (_rng.standard_normal(3), _rng.standard_normal(3), _q / np.linalg.norm(_q),
+    _x_hat = (_rng.standard_normal(3), _rng.standard_normal(3),
+              _q / np.linalg.norm(_q),
               0.1 * _rng.standard_normal(3), 0.05 * _rng.standard_normal(3))
     _omega_m = 2.0 * _rng.standard_normal(3)                     # rad/s
     _f_m = 5.0 * _rng.standard_normal(3) + [0.0, 0.0, 9.81]      # m/s^2
 
     def numerical_Phi(x_hat, omega_m, f_m, dt, eps=1e-5):
-        """Central-difference Jacobian of one nonlinear step with respect to the error state."""
-        x_next = nominal_step(x_hat, omega_m, omega_m, f_m, f_m, dt)
+        """Central-difference Jacobian of one nonlinear step.
+
+        The derivatives are with respect to the error state.
+        """
+        def step(x):
+            return nominal_step(x, omega_m, omega_m, f_m, f_m, dt)
+
+        x_next = step(x_hat)
         Phi = np.zeros((15, 15))
         for j in range(15):
             dx = np.zeros(15)
             dx[j] = eps
-            plus = error_between(nominal_step(inject(x_hat, dx), omega_m, omega_m, f_m, f_m, dt), x_next)
-            minus = error_between(nominal_step(inject(x_hat, -dx), omega_m, omega_m, f_m, f_m, dt), x_next)
+            plus = error_between(step(inject(x_hat, dx)), x_next)
+            minus = error_between(step(inject(x_hat, -dx)), x_next)
             Phi[:, j] = (plus - minus) / (2 * eps)
         return Phi
 
-    _F = error_state_F(quat_to_rotmat(_x_hat[2]), _f_m - _x_hat[3], _omega_m - _x_hat[4])
-    F_check_error = np.abs((numerical_Phi(_x_hat, _omega_m, _f_m, 1e-6) - np.eye(15)) / 1e-6 - _F).max()
-    Phi_check_error = np.abs(numerical_Phi(_x_hat, _omega_m, _f_m, 0.01) - (np.eye(15) + _F * 0.01)).max()
+    _F = error_state_F(quat_to_rotmat(_x_hat[2]), _f_m - _x_hat[3],
+                       _omega_m - _x_hat[4])
+    _Phi_tiny = numerical_Phi(_x_hat, _omega_m, _f_m, 1e-6)
+    F_check_error = np.abs((_Phi_tiny - np.eye(15)) / 1e-6 - _F).max()
+    _Phi_step = numerical_Phi(_x_hat, _omega_m, _f_m, 0.01)
+    Phi_check_error = np.abs(_Phi_step - (np.eye(15) + _F * 0.01)).max()
     F_check_scale = np.abs(_F).max()
     return F_check_error, F_check_scale, Phi_check_error
 
@@ -681,49 +760,62 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    def zupt_ekf(omega_m, f_m, dt, stationary, q0, zaru=False, sigma_a=0.05, sigma_g=0.01,
-                 sigma_ba=1e-4, sigma_bg=1e-5, sigma_z=0.01):
-        "\"\"15-state error-state EKF with zero-velocity updates (and optional ZARU)."\"\"
+    def zupt_ekf(omega_m, f_m, dt, stationary, q0, zaru=False, sigma_a=0.05,
+                 sigma_g=0.01, sigma_ba=1e-4, sigma_bg=1e-5, sigma_z=0.01):
+        "\"\"15-state error-state EKF with ZUPT (and optional ZARU) updates."\"\"
         N = len(omega_m)
-        x = (np.zeros(3), np.zeros(3), q0.copy(), np.zeros(3), np.zeros(3))  # p, v, q, b_a, b_g
-        P = np.diag(np.r_[np.full(3, 1e-8), np.full(3, 0.01**2), [0.01**2, 0.01**2, 1e-8],
+        # nominal state (p, v, q, b_a, b_g)
+        x = (np.zeros(3), np.zeros(3), q0.copy(), np.zeros(3), np.zeros(3))
+        P = np.diag(np.r_[np.full(3, 1e-8), np.full(3, 0.01**2),
+                          [0.01**2, 0.01**2, 1e-8],
                           np.full(3, 0.05**2), np.full(3, 0.02**2)])
-        Q = np.diag(np.r_[np.zeros(3), np.full(3, (sigma_a * dt) ** 2), np.full(3, (sigma_g * dt) ** 2),
-                          np.full(3, sigma_ba**2 * dt), np.full(3, sigma_bg**2 * dt)])
-        H_v = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])      # ZUPT: measures dv
-        H_w = np.hstack([np.zeros((3, 12)), I3])                       # ZARU: measures db_g
+        Q = np.diag(np.r_[np.zeros(3),
+                          np.full(3, (sigma_a * dt) ** 2),
+                          np.full(3, (sigma_g * dt) ** 2),
+                          np.full(3, sigma_ba**2 * dt),
+                          np.full(3, sigma_bg**2 * dt)])
+        # ZUPT measures dv; ZARU measures db_g
+        H_v = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])
+        H_w = np.hstack([np.zeros((3, 12)), I3])
         out = dict(p=np.zeros((N, 3)), v=np.zeros((N, 3)), q=np.zeros((N, 4)),
-                   b_a=np.zeros((N, 3)), b_g=np.zeros((N, 3)), P_diag=np.zeros((N, 15)),
-                   P_theta=np.zeros((N, 3, 3)))
+                   b_a=np.zeros((N, 3)), b_g=np.zeros((N, 3)),
+                   P_diag=np.zeros((N, 15)), P_theta=np.zeros((N, 3, 3)))
 
         def record(k):
             for key, value in zip(["p", "v", "q", "b_a", "b_g"], x):
                 out[key][k] = value
             out["P_diag"][k] = np.diag(P)
-            out["P_theta"][k] = P[6:9, 6:9]      # attitude-error covariance (body frame)
+            # attitude-error covariance (body frame)
+            out["P_theta"][k] = P[6:9, 6:9]
 
         record(0)
         for k in range(1, N):
-            # 1-3: linearize at the start of the period, propagate nominal state and covariance
-            Phi = np.eye(15) + error_state_F(quat_to_rotmat(x[2]), f_m[k - 1] - x[3], omega_m[k - 1] - x[4]) * dt
+            # 1-3: linearize at the start of the period, then propagate the
+            # nominal state and the covariance
+            F = error_state_F(quat_to_rotmat(x[2]), f_m[k - 1] - x[3],
+                              omega_m[k - 1] - x[4])
+            Phi = np.eye(15) + F * dt
             x = nominal_step(x, omega_m[k - 1], omega_m[k], f_m[k - 1], f_m[k], dt)
             P = Phi @ P @ Phi.T + Q
             # 4: pseudo-measurement update at stationary samples
             if stationary[k]:
-                H, y, R_meas = H_v, -x[1], sigma_z**2 * I3              # innovation 0 - v_hat
+                # innovation 0 - v_hat
+                H, y, R_meas = H_v, -x[1], sigma_z**2 * I3
                 if zaru:
                     H = np.vstack([H_v, H_w])
-                    y = np.r_[-x[1], omega_m[k] - x[4]]                 # innovation omega_m - b_g_hat
-                    R_meas = np.diag(np.r_[np.full(3, sigma_z**2), np.full(3, sigma_g**2)])
+                    # innovation omega_m - b_g_hat
+                    y = np.r_[-x[1], omega_m[k] - x[4]]
+                    R_meas = np.diag(np.r_[np.full(3, sigma_z**2),
+                                           np.full(3, sigma_g**2)])
                 S = H @ P @ H.T + R_meas
-                K = np.linalg.solve(S, H @ P).T                         # K = P H^T S^-1
+                K = np.linalg.solve(S, H @ P).T  # K = P H^T S^-1
                 dx = K @ y
                 A = np.eye(15) - K @ H
-                P = A @ P @ A.T + K @ R_meas @ K.T                      # Joseph form
-                x = inject(x, dx)                                       # x_hat <- x_hat oplus dx_hat
+                P = A @ P @ A.T + K @ R_meas @ K.T  # Joseph form
+                x = inject(x, dx)  # x_hat <- x_hat oplus dx_hat
                 G_r = np.eye(15)
                 G_r[6:9, 6:9] = I3 - 0.5 * skew(dx[6:9])
-                P = G_r @ P @ G_r.T                                     # reset
+                P = G_r @ P @ G_r.T  # reset
             record(k)
         return out
     ```
@@ -734,49 +826,62 @@ def _(mo):
 @app.cell
 def ekf_cell(I3, error_state_F, inject, nominal_step, np, quat_to_rotmat, skew):
     # jb: include=false
-    def zupt_ekf(omega_m, f_m, dt, stationary, q0, zaru=False, sigma_a=0.05, sigma_g=0.01,
-                 sigma_ba=1e-4, sigma_bg=1e-5, sigma_z=0.01):
-        """15-state error-state EKF with zero-velocity updates (and optional ZARU)."""
+    def zupt_ekf(omega_m, f_m, dt, stationary, q0, zaru=False, sigma_a=0.05,
+                 sigma_g=0.01, sigma_ba=1e-4, sigma_bg=1e-5, sigma_z=0.01):
+        """15-state error-state EKF with ZUPT (and optional ZARU) updates."""
         N = len(omega_m)
-        x = (np.zeros(3), np.zeros(3), q0.copy(), np.zeros(3), np.zeros(3))  # p, v, q, b_a, b_g
-        P = np.diag(np.r_[np.full(3, 1e-8), np.full(3, 0.01**2), [0.01**2, 0.01**2, 1e-8],
+        # nominal state (p, v, q, b_a, b_g)
+        x = (np.zeros(3), np.zeros(3), q0.copy(), np.zeros(3), np.zeros(3))
+        P = np.diag(np.r_[np.full(3, 1e-8), np.full(3, 0.01**2),
+                          [0.01**2, 0.01**2, 1e-8],
                           np.full(3, 0.05**2), np.full(3, 0.02**2)])
-        Q = np.diag(np.r_[np.zeros(3), np.full(3, (sigma_a * dt) ** 2), np.full(3, (sigma_g * dt) ** 2),
-                          np.full(3, sigma_ba**2 * dt), np.full(3, sigma_bg**2 * dt)])
-        H_v = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])      # ZUPT: measures dv
-        H_w = np.hstack([np.zeros((3, 12)), I3])                       # ZARU: measures db_g
+        Q = np.diag(np.r_[np.zeros(3),
+                          np.full(3, (sigma_a * dt) ** 2),
+                          np.full(3, (sigma_g * dt) ** 2),
+                          np.full(3, sigma_ba**2 * dt),
+                          np.full(3, sigma_bg**2 * dt)])
+        # ZUPT measures dv; ZARU measures db_g
+        H_v = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])
+        H_w = np.hstack([np.zeros((3, 12)), I3])
         out = dict(p=np.zeros((N, 3)), v=np.zeros((N, 3)), q=np.zeros((N, 4)),
-                   b_a=np.zeros((N, 3)), b_g=np.zeros((N, 3)), P_diag=np.zeros((N, 15)),
-                   P_theta=np.zeros((N, 3, 3)))
+                   b_a=np.zeros((N, 3)), b_g=np.zeros((N, 3)),
+                   P_diag=np.zeros((N, 15)), P_theta=np.zeros((N, 3, 3)))
 
         def record(k):
             for key, value in zip(["p", "v", "q", "b_a", "b_g"], x):
                 out[key][k] = value
             out["P_diag"][k] = np.diag(P)
-            out["P_theta"][k] = P[6:9, 6:9]      # attitude-error covariance (body frame)
+            # attitude-error covariance (body frame)
+            out["P_theta"][k] = P[6:9, 6:9]
 
         record(0)
         for k in range(1, N):
-            # 1-3: linearize at the start of the period, propagate nominal state and covariance
-            Phi = np.eye(15) + error_state_F(quat_to_rotmat(x[2]), f_m[k - 1] - x[3], omega_m[k - 1] - x[4]) * dt
+            # 1-3: linearize at the start of the period, then propagate the
+            # nominal state and the covariance
+            F = error_state_F(quat_to_rotmat(x[2]), f_m[k - 1] - x[3],
+                              omega_m[k - 1] - x[4])
+            Phi = np.eye(15) + F * dt
             x = nominal_step(x, omega_m[k - 1], omega_m[k], f_m[k - 1], f_m[k], dt)
             P = Phi @ P @ Phi.T + Q
             # 4: pseudo-measurement update at stationary samples
             if stationary[k]:
-                H, y, R_meas = H_v, -x[1], sigma_z**2 * I3              # innovation 0 - v_hat
+                # innovation 0 - v_hat
+                H, y, R_meas = H_v, -x[1], sigma_z**2 * I3
                 if zaru:
                     H = np.vstack([H_v, H_w])
-                    y = np.r_[-x[1], omega_m[k] - x[4]]                 # innovation omega_m - b_g_hat
-                    R_meas = np.diag(np.r_[np.full(3, sigma_z**2), np.full(3, sigma_g**2)])
+                    # innovation omega_m - b_g_hat
+                    y = np.r_[-x[1], omega_m[k] - x[4]]
+                    R_meas = np.diag(np.r_[np.full(3, sigma_z**2),
+                                           np.full(3, sigma_g**2)])
                 S = H @ P @ H.T + R_meas
-                K = np.linalg.solve(S, H @ P).T                         # K = P H^T S^-1
+                K = np.linalg.solve(S, H @ P).T  # K = P H^T S^-1
                 dx = K @ y
                 A = np.eye(15) - K @ H
-                P = A @ P @ A.T + K @ R_meas @ K.T                      # Joseph form
-                x = inject(x, dx)                                       # x_hat <- x_hat oplus dx_hat
+                P = A @ P @ A.T + K @ R_meas @ K.T  # Joseph form
+                x = inject(x, dx)  # x_hat <- x_hat oplus dx_hat
                 G_r = np.eye(15)
                 G_r[6:9, 6:9] = I3 - 0.5 * skew(dx[6:9])
-                P = G_r @ P @ G_r.T                                     # reset
+                P = G_r @ P @ G_r.T  # reset
             record(k)
         return out
 
@@ -799,14 +904,18 @@ def _(mo):
     mo.md("""
     ```python
     q0 = align_level(sim["f_m"][:100])
-    run_free = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], np.zeros(len(sim["t"]), bool), q0)
+    _no_updates = np.zeros(len(sim["t"]), bool)
+    run_free = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], _no_updates, q0)
     run_zupt = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0)
 
     def estimated_yaw(run):
         return rotmat_to_euler(np.array([quat_to_rotmat(q) for q in run["q"]]))[2]
 
     def nav_attitude_std(run):
-        "\"\"Std. dev. of the attitude error about East, North, Up: covariance of R_hat dtheta."\"\"
+        "\"\"Standard deviations of the attitude error about East, North, and Up.
+
+        They come from the covariance of R_hat dtheta.
+        "\"\"
         R_hat = np.array([quat_to_rotmat(q) for q in run["q"]])
         cov = R_hat @ run["P_theta"] @ np.transpose(R_hat, (0, 2, 1))
         return np.sqrt(np.diagonal(cov, axis1=1, axis2=2))
@@ -819,14 +928,18 @@ def _(mo):
 def _(align_level, np, quat_to_rotmat, rotmat_to_euler, sim, stationary, zupt_ekf):
     # jb: include=false
     q0 = align_level(sim["f_m"][:100])
-    run_free = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], np.zeros(len(sim["t"]), bool), q0)
+    _no_updates = np.zeros(len(sim["t"]), bool)
+    run_free = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], _no_updates, q0)
     run_zupt = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0)
 
     def estimated_yaw(run):
         return rotmat_to_euler(np.array([quat_to_rotmat(q) for q in run["q"]]))[2]
 
     def nav_attitude_std(run):
-        """Std. dev. of the attitude error about East, North, Up: covariance of R_hat dtheta."""
+        """Standard deviations of the attitude error about East, North, and Up.
+
+        They come from the covariance of R_hat dtheta.
+        """
         R_hat = np.array([quat_to_rotmat(q) for q in run["q"]])
         cov = R_hat @ run["P_theta"] @ np.transpose(R_hat, (0, 2, 1))
         return np.sqrt(np.diagonal(cov, axis1=1, axis2=2))
@@ -949,7 +1062,8 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    _Phi = np.eye(15) + error_state_F(np.eye(3), np.array([0.0, 0.0, G]), np.zeros(3)) * 0.01
+    _F_level = error_state_F(np.eye(3), np.array([0.0, 0.0, G]), np.zeros(3))
+    _Phi = np.eye(15) + _F_level * 0.01
     _H_zupt = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])
     _H_zaru = np.hstack([np.zeros((3, 12)), I3])
 
@@ -958,14 +1072,16 @@ def _(mo):
 
     _O = observability_matrix(_H_zupt, _Phi)
     rank_zupt = np.linalg.matrix_rank(_O)
-    rank_zupt_zaru = np.linalg.matrix_rank(observability_matrix(np.vstack([_H_zupt, _H_zaru]), _Phi))
-    # The seven hidden directions derived above, as columns (order: p, v, theta, b_a, b_g)
+    _H_both = np.vstack([_H_zupt, _H_zaru])
+    rank_zupt_zaru = np.linalg.matrix_rank(observability_matrix(_H_both, _Phi))
+    # The seven hidden directions derived above, as columns
+    # (order: p, v, theta, b_a, b_g)
     _hidden = np.zeros((15, 7))
-    _hidden[0, 0] = _hidden[1, 1] = _hidden[2, 2] = 1.0       # position
-    _hidden[8, 3] = 1.0                                       # yaw
-    _hidden[14, 4] = 1.0                                      # vertical gyroscope bias
-    _hidden[7, 5], _hidden[9, 5] = 1.0, G                     # tilt about y with x accel bias
-    _hidden[6, 6], _hidden[10, 6] = 1.0, -G                   # tilt about x with y accel bias
+    _hidden[0, 0] = _hidden[1, 1] = _hidden[2, 2] = 1.0  # position
+    _hidden[8, 3] = 1.0  # yaw
+    _hidden[14, 4] = 1.0  # vertical gyroscope bias
+    _hidden[7, 5], _hidden[9, 5] = 1.0, G  # tilt about y with x accel bias
+    _hidden[6, 6], _hidden[10, 6] = 1.0, -G  # tilt about x with y accel bias
     hidden_residual = np.abs(_O @ _hidden).max()
     ```
     """)
@@ -975,7 +1091,8 @@ def _(mo):
 @app.cell
 def _(G, I3, error_state_F, np):
     # jb: include=false
-    _Phi = np.eye(15) + error_state_F(np.eye(3), np.array([0.0, 0.0, G]), np.zeros(3)) * 0.01
+    _F_level = error_state_F(np.eye(3), np.array([0.0, 0.0, G]), np.zeros(3))
+    _Phi = np.eye(15) + _F_level * 0.01
     _H_zupt = np.hstack([np.zeros((3, 3)), I3, np.zeros((3, 9))])
     _H_zaru = np.hstack([np.zeros((3, 12)), I3])
 
@@ -984,14 +1101,16 @@ def _(G, I3, error_state_F, np):
 
     _O = observability_matrix(_H_zupt, _Phi)
     rank_zupt = np.linalg.matrix_rank(_O)
-    rank_zupt_zaru = np.linalg.matrix_rank(observability_matrix(np.vstack([_H_zupt, _H_zaru]), _Phi))
-    # The seven hidden directions derived above, as columns (order: p, v, theta, b_a, b_g)
+    _H_both = np.vstack([_H_zupt, _H_zaru])
+    rank_zupt_zaru = np.linalg.matrix_rank(observability_matrix(_H_both, _Phi))
+    # The seven hidden directions derived above, as columns
+    # (order: p, v, theta, b_a, b_g)
     _hidden = np.zeros((15, 7))
-    _hidden[0, 0] = _hidden[1, 1] = _hidden[2, 2] = 1.0       # position
-    _hidden[8, 3] = 1.0                                       # yaw
-    _hidden[14, 4] = 1.0                                      # vertical gyroscope bias
-    _hidden[7, 5], _hidden[9, 5] = 1.0, G                     # tilt about y with x accel bias
-    _hidden[6, 6], _hidden[10, 6] = 1.0, -G                   # tilt about x with y accel bias
+    _hidden[0, 0] = _hidden[1, 1] = _hidden[2, 2] = 1.0  # position
+    _hidden[8, 3] = 1.0  # yaw
+    _hidden[14, 4] = 1.0  # vertical gyroscope bias
+    _hidden[7, 5], _hidden[9, 5] = 1.0, G  # tilt about y with x accel bias
+    _hidden[6, 6], _hidden[10, 6] = 1.0, -G  # tilt about x with y accel bias
     hidden_residual = np.abs(_O @ _hidden).max()
     return hidden_residual, rank_zupt, rank_zupt_zaru
 
@@ -1034,7 +1153,8 @@ def _(mo):
 def _(mo):
     mo.md("""
     ```python
-    run_zaru = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0, zaru=True)
+    run_zaru = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0,
+                        zaru=True)
     ```
     """)
     return
@@ -1043,7 +1163,8 @@ def _(mo):
 @app.cell
 def _(q0, sim, stationary, zupt_ekf):
     # jb: include=false
-    run_zaru = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0, zaru=True)
+    run_zaru = zupt_ekf(sim["omega_m"], sim["f_m"], sim["dt"], stationary, q0,
+                        zaru=True)
     return (run_zaru,)
 
 
@@ -1175,22 +1296,30 @@ def _(mo):
     mo.md("""
     ```python
     def stance_segments(stationary, min_len=5):
-        "\"\"Start and end (exclusive) indices of runs of at least min_len stationary samples."\"\"
+        "\"\"Start and end (exclusive) indices of stationary runs.
+
+        Only runs of at least min_len samples are kept.
+        "\"\"
         edges = np.diff(np.r_[False, stationary, False].astype(int))
         starts, ends = np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)
         keep = ends - starts >= min_len
         return starts[keep], ends[keep]
 
     def gait_parameters(t, p, yaw, stationary, min_len=5):
-        "\"\"Per-stride gait parameters from an estimated trajectory and the stationary decisions."\"\"
+        "\"\"Per-stride gait parameters from a trajectory and stance detection."\"\"
         s, e = stance_segments(stationary, min_len)
         P = np.array([p[a:b].mean(axis=0) for a, b in zip(s, e)]).reshape(-1, 3)
-        psi = np.unwrap([np.angle(np.mean(np.exp(1j * yaw[a:b]))) for a, b in zip(s, e)])
+        psi = np.unwrap([np.angle(np.mean(np.exp(1j * yaw[a:b])))
+                         for a, b in zip(s, e)])
         stride_length = np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1)
-        stride_time = np.diff(t[s])[1:]          # onset to onset, from the second stride on
-        clearance = np.array([p[e[i]:s[i + 1], 2].max() - P[i, 2] for i in range(len(s) - 1)])
-        return dict(stride_length=stride_length, stride_time=stride_time, cadence=120.0 / stride_time,
-                    gait_speed=stride_length[1:] / stride_time, clearance=clearance,
+        # onset to onset, from the second stride on
+        stride_time = np.diff(t[s])[1:]
+        clearance = np.array([p[e[i]:s[i + 1], 2].max() - P[i, 2]
+                              for i in range(len(s) - 1)])
+        return dict(stride_length=stride_length, stride_time=stride_time,
+                    cadence=120.0 / stride_time,
+                    gait_speed=stride_length[1:] / stride_time,
+                    clearance=clearance,
                     turning_angle=np.degrees(np.diff(psi)), n_stances=len(s))
     ```
     """)
@@ -1201,22 +1330,30 @@ def _(mo):
 def _(np):
     # jb: include=false
     def stance_segments(stationary, min_len=5):
-        """Start and end (exclusive) indices of runs of at least min_len stationary samples."""
+        """Start and end (exclusive) indices of stationary runs.
+
+        Only runs of at least min_len samples are kept.
+        """
         edges = np.diff(np.r_[False, stationary, False].astype(int))
         starts, ends = np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)
         keep = ends - starts >= min_len
         return starts[keep], ends[keep]
 
     def gait_parameters(t, p, yaw, stationary, min_len=5):
-        """Per-stride gait parameters from an estimated trajectory and the stationary decisions."""
+        """Per-stride gait parameters from a trajectory and stance detection."""
         s, e = stance_segments(stationary, min_len)
         P = np.array([p[a:b].mean(axis=0) for a, b in zip(s, e)]).reshape(-1, 3)
-        psi = np.unwrap([np.angle(np.mean(np.exp(1j * yaw[a:b]))) for a, b in zip(s, e)])
+        psi = np.unwrap([np.angle(np.mean(np.exp(1j * yaw[a:b])))
+                         for a, b in zip(s, e)])
         stride_length = np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1)
-        stride_time = np.diff(t[s])[1:]          # onset to onset, from the second stride on
-        clearance = np.array([p[e[i]:s[i + 1], 2].max() - P[i, 2] for i in range(len(s) - 1)])
-        return dict(stride_length=stride_length, stride_time=stride_time, cadence=120.0 / stride_time,
-                    gait_speed=stride_length[1:] / stride_time, clearance=clearance,
+        # onset to onset, from the second stride on
+        stride_time = np.diff(t[s])[1:]
+        clearance = np.array([p[e[i]:s[i + 1], 2].max() - P[i, 2]
+                              for i in range(len(s) - 1)])
+        return dict(stride_length=stride_length, stride_time=stride_time,
+                    cadence=120.0 / stride_time,
+                    gait_speed=stride_length[1:] / stride_time,
+                    clearance=clearance,
                     turning_angle=np.degrees(np.diff(psi)), n_stances=len(s))
 
     return (gait_parameters,)

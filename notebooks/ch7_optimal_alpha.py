@@ -320,7 +320,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By Chapter 6's rule for the variance of a weighted sum,
-    $$\operatorname{Var}\big((1 - \alpha)\,e^- + \alpha\, v\big) = (1 - \alpha)^2 P^- + \alpha^2 R + 2\alpha(1 - \alpha)\operatorname{Cov}(e^-, v),$$
+    $$\begin{aligned}
+    \operatorname{Var}\big((1 - \alpha)\,e^- + \alpha\, v\big) &= (1 - \alpha)^2 P^- + \alpha^2 R\\
+    &\quad + 2\alpha(1 - \alpha)\operatorname{Cov}(e^-, v),
+    \end{aligned}$$
     and the last term is zero by (A3). $\blacksquare$
     ///
 
@@ -358,7 +361,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. Expanding, $P(\alpha) = (P^- + R)\,\alpha^2 - 2P^-\alpha + P^-$. Since $P^- = (P^- + R)\,\alpha^*$, adding and subtracting $(P^- + R)\,\alpha^{*2}$ gives
-       $$P(\alpha) = (P^- + R)\big(\alpha^2 - 2\alpha\alpha^* + \alpha^{*2}\big) + P^- - (P^- + R)\,\alpha^{*2} = (P^- + R)(\alpha - \alpha^*)^2 + P^- - \frac{(P^-)^2}{P^- + R}.$$
+       $$\begin{aligned}
+       P(\alpha) &= (P^- + R)\big(\alpha^2 - 2\alpha\alpha^* + \alpha^{*2}\big) + P^- - (P^- + R)\,\alpha^{*2}\\
+       &= (P^- + R)(\alpha - \alpha^*)^2 + P^- - \frac{(P^-)^2}{P^- + R}.
+       \end{aligned}$$
        The constant is $\dfrac{P^-(P^- + R) - (P^-)^2}{P^- + R} = \dfrac{P^- R}{P^- + R} = P^*$.
     2. Because $P^- + R > 0$ and $(\alpha - \alpha^*)^2 \ge 0$, item 1 gives $P(\alpha) \ge P^* = P(\alpha^*)$ for every $\alpha$, so $\alpha^*$ is optimal. If $\alpha \ne \alpha^*$, then $(\alpha - \alpha^*)^2 > 0$, so $P(\alpha) > P(\alpha^*)$ and $\alpha$ is not optimal. Hence $\alpha^*$ is the only optimal gain.
     3. $1 - \alpha^* = R/(P^- + R)$, so $(1 - \alpha^*)P^- = P^- R/(P^- + R) = P^*$, and $\alpha^* R = P^- R/(P^- + R) = P^*$.
@@ -501,7 +507,7 @@ def _(combo_draw, graphic, mo, normal_pdf, np, plt, pm_slider, r_slider):
     _fig.tight_layout()
 
     _out = mo.vstack([
-        mo.hstack([pm_slider, r_slider], justify="start", gap=2),
+        mo.hstack([pm_slider, r_slider], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"$\alpha^* = {_a_star:.3f}$, $\;P^* = {_P_star:.3f}\ \text{{kg}}^2$, "
@@ -606,8 +612,8 @@ def _(
     _fig.tight_layout()
 
     _out = mo.vstack([
-        mo.hstack([pm_slider, r_slider], justify="start", gap=2),
-        mo.hstack([mc_shape, mc_rho, mc_alpha], justify="start", gap=2),
+        mo.hstack([pm_slider, r_slider], justify="start", wrap=True, gap=2),
+        mo.hstack([mc_shape, mc_rho, mc_alpha], justify="start", wrap=True, gap=2),
         graphic(_fig),
         mo.md(
             rf"Covariance $c = {_c:.3f}$; optimal gain ${_a_opt:.3f}$ "
@@ -647,7 +653,10 @@ def _(mo):
     /// admonition | 📐 **Theorem (Optimal Gains for a Constant)**
         attrs: {class: theorem, id: ch7-thm-optimal-gains-for-a-constant}
     Under the assumptions above, if each gain $\alpha_k$ ($k \ge 2$) is chosen as the optimal gain for step $k$, then for every $k \ge 1$
-    $$\alpha_k = \frac1k \ (k \ge 2), \qquad P_k = \frac Rk, \qquad e_k = \frac1k\sum_{i=1}^k v_i, \qquad \hat x_k = \frac1k\sum_{i=1}^k z_i.$$
+    $$\begin{aligned}
+    \alpha_k &= \frac1k \ (k \ge 2), & P_k &= \frac Rk,\\
+    e_k &= \frac1k\sum_{i=1}^k v_i, & \hat x_k &= \frac1k\sum_{i=1}^k z_i.
+    \end{aligned}$$
     So the optimal filter is exactly the Introduction's cumulative average.
     ///
 
@@ -664,7 +673,10 @@ def _(mo):
     - (A3): by the linearity of covariance, $\operatorname{Cov}(e_k^-, v_k) = \frac{1}{k-1}\sum_{i<k}\operatorname{Cov}(v_i, v_k) = 0$.
 
     The Optimal Gain theorem therefore gives
-    $$\alpha_k = \frac{P_k^-}{P_k^- + R} = \frac{R/(k-1)}{R/(k-1) + R} = \frac{1}{1 + (k-1)} = \frac1k, \qquad P_k = (1 - \alpha_k)\,P_k^- = \frac{k-1}{k}\cdot\frac{R}{k-1} = \frac Rk,$$
+    $$\begin{aligned}
+    \alpha_k &= \frac{P_k^-}{P_k^- + R} = \frac{R/(k-1)}{R/(k-1) + R} = \frac{1}{1 + (k-1)} = \frac1k,\\
+    P_k &= (1 - \alpha_k)\,P_k^- = \frac{k-1}{k}\cdot\frac{R}{k-1} = \frac Rk,
+    \end{aligned}$$
     and the Error of the Update lemma gives
     $$e_k = \Big(1 - \frac1k\Big)e_{k-1} + \frac1k v_k = \frac{k-1}{k}\cdot\frac{1}{k-1}\sum_{i<k} v_i + \frac1k v_k = \frac1k\sum_{i=1}^k v_i.$$
     This is $S(k)$. Finally, $\hat x_k = x + e_k = \frac1k\sum_{i=1}^k (x + v_i) = \frac1k\sum_{i=1}^k z_i$. $\blacksquare$
@@ -834,10 +846,16 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     By Chapter 6, $\operatorname{Var}(v - e^-) = R + P^- - 2c = D$, and variances are nonnegative. The formula for $P(\alpha)$ is the weighted-sum rule with the covariance term kept. Expanding it,
-    $$P(\alpha) = (P^- + R - 2c)\,\alpha^2 - 2(P^- - c)\,\alpha + P^- = D\alpha^2 - 2(P^- - c)\,\alpha + P^-.$$
+    $$\begin{aligned}
+    P(\alpha) &= (P^- + R - 2c)\,\alpha^2 - 2(P^- - c)\,\alpha + P^-\\
+    &= D\alpha^2 - 2(P^- - c)\,\alpha + P^-.
+    \end{aligned}$$
 
     1. If $D > 0$, complete the square exactly as before: $P(\alpha) = D(\alpha - \alpha_c)^2 + P^- - (P^- - c)^2/D$, and
-       $$P^- - \frac{(P^- - c)^2}{D} = \frac{P^-(P^- + R - 2c) - (P^- - c)^2}{D} = \frac{P^- R - c^2}{D} = P_c.$$
+       $$\begin{aligned}
+       P^- - \frac{(P^- - c)^2}{D} &= \frac{P^-(P^- + R - 2c) - (P^- - c)^2}{D}\\
+       &= \frac{P^- R - c^2}{D} = P_c.
+       \end{aligned}$$
        Uniqueness follows as in the Optimal Gain theorem.
     2. By the Cauchy–Schwarz inequality (Chapter 6), $c^2 \le P^- R$. Now suppose $D = 0$, so $c = (P^- + R)/2$. Then $(P^- + R)^2/4 \le P^- R$, that is, $(P^- - R)^2 \le 0$, so $P^- = R = c$. Hence $P^- - c = 0$, and the expansion above reduces to $P(\alpha) = P^-$. $\blacksquare$
     ///
