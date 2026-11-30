@@ -69,7 +69,7 @@ def _(mo):
     - [Chapter 10](#ch10): {term}`process models <process model>` and [discretization of continuous-time models](#ch10-sec-continuous-time-models-and-discretization).
     - [Chapter 11](#ch11): {term}`measurement functions <measurement function>`.
     - [Chapter 12](#ch12): {term}`mean vectors <mean vector>`, [covariance matrices](#ch12-sec-covariance-matrices), $\operatorname{Cov}(\mathbf A\mathbf x + \mathbf b) = \mathbf A\boldsymbol\Sigma\mathbf A^\top$, {term}`multivariate normal distributions <multivariate normal distribution>`, and {term}`confidence ellipses <confidence ellipse>`.
-    - [Chapter 13](#ch13): the Kalman filter's [predict and update equations](#ch13-sec-the-algorithm), and the {term}`Joseph form`.
+    - [Chapter 13](#ch13): the {term}`Kalman filter <kalman filter>`'s [predict and update equations](#ch13-sec-the-algorithm), and the {term}`Joseph form`.
     - [Chapter 14](#ch14): [the continuous white-noise acceleration model](#ch14-sec-continuous-white-noise-acceleration) for $\mathbf Q$, [multi-rate operation](#ch14-sec-missing-measurements-and-multi-rate-data), [NEES consistency tests](#ch14-sec-consistency-tests), and {term}`filter divergence`.
     - [Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem): [the Lagrange form of the remainder](#appc-thm-taylors-theorem-with-lagrange-remainder).
     - [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables): {term}`partial derivatives <partial derivative>`, the {term}`Jacobian`, [the chain rule](#appc-thm-chain-rule-in-several-variables), and [first-order Taylor approximation](#appc-thm-first-order-taylor-approximation).
@@ -86,7 +86,7 @@ def _(mo):
     This chapter's key concept is **linearization**: near the current estimate, replace each nonlinear function by the affine function that matches it best, and run the Kalman filter on that approximation. The result is the **extended Kalman filter** (EKF). It is the most widely used nonlinear filter, and it is the filter behind the attitude and gait estimators of [Chapter 19](#ch19-sec-an-error-state-kalman-filter) and [Chapter 21](#ch21-sec-the-error-state-filter).
 
     /// attention | 🗝️ **Key Idea**
-    The EKF moves the estimate through the true nonlinear functions, but moves the covariance through their Jacobians evaluated at the current estimate. It works well when the state's uncertainty is small compared with the region over which those functions look linear.
+    The EKF moves the {term}`estimate` through the true nonlinear {term}`functions <function>`, but moves the {term}`covariance` through their {term}`Jacobians <jacobian>` evaluated at the current estimate. It works well when the state's uncertainty is small compared with the region over which those functions look linear.
     ///
     """)
     return
@@ -128,7 +128,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Nonlinear system**</u>
 
-    A {term}`system` modeled, in a chosen state $\mathbf x_k$, by a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$ and $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$, in which the process function $f$ is not affine in $(\mathbf x_{k-1}, \mathbf u_k)$ or the measurement function $h$ is not affine in $\mathbf x_k$.
+    A {term}`system` modeled, in a chosen state $\mathbf x_k$, by a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$ and $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$, in which the process {term}`function` $f$ is not affine in $(\mathbf x_{k-1}, \mathbf u_k)$ or the {term}`measurement function` $h$ is not affine in $\mathbf x_k$.
     ///
     """)
     return
@@ -173,14 +173,14 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Mean Error of the Tangent Line)**
         attrs: {class: lemma, id: ch15-lem-mean-error-of-the-tangent-line}
-    Let $\phi: \mathbb R \to \mathbb R$ be twice continuously differentiable with $|\phi''(t)| \le M$ for all $t$, and let $x$ be a random variable with mean $\mu$ and finite variance $\sigma^2$. Then $\mathbb E[\phi(x)]$ exists and
+    Let $\phi: \mathbb R \to \mathbb R$ be twice continuously {term}`differentiable` with $|\phi''(t)| \le M$ for all $t$, and let $x$ be a {term}`random variable` with mean $\mu$ and finite {term}`variance` $\sigma^2$. Then $\mathbb E[\phi(x)]$ exists and
 
     $$\big|\,\mathbb E[\phi(x)] - \phi(\mu)\,\big| \le \frac{M\sigma^2}{2}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Define the remainder $r(t) := \phi(t) - \phi(\mu) - \phi'(\mu)(t - \mu)$, a continuous function of $t$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, for each $t$ there is a $\xi$ between $\mu$ and $t$ with $r(t) = \tfrac12\phi''(\xi)(t - \mu)^2$, so
+    Define the remainder $r(t) := \phi(t) - \phi(\mu) - \phi'(\mu)(t - \mu)$, a {term}`continuous` {term}`function` of $t$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, for each $t$ there is a $\xi$ between $\mu$ and $t$ with $r(t) = \tfrac12\phi''(\xi)(t - \mu)^2$, so
 
     $$|r(t)| \le \tfrac M2 (t - \mu)^2 \quad \text{for every } t.$$
 
@@ -293,7 +293,7 @@ def _(mo):
     Try $\phi(x) = \sin x$ with $\mu = 0.8$. At $\sigma = 0.1$ the two means differ by less than $0.005$. At $\sigma = 1$ the tangent line misses the mean by more than $0.2$, because $\sin x$ never exceeds 1, so the distribution of $y$ piles up just below 1 instead of spreading symmetrically. With $\phi(x) = x^2$ and $\mu = 0$, the tangent line is flat, so it predicts zero variance, which is badly wrong for any $\sigma$. These are the same errors an EKF makes at every step.
 
     /// attention | 🗝️ **Key Idea**
-    Pushing a Gaussian through a nonlinear function shifts its mean (by about $\tfrac12\phi''(\mu)\sigma^2$), changes its spread, and bends its shape. The tangent line keeps the Gaussian shape and misses the shift. Its error is small when $\sigma$ is small compared with the distance over which $\phi'$ changes appreciably.
+    Pushing a Gaussian through a nonlinear {term}`function` shifts its mean (by about $\tfrac12\phi''(\mu)\sigma^2$), changes its spread, and bends its shape. The tangent line keeps the Gaussian shape and misses the shift. Its error is small when $\sigma$ is small compared with the distance over which $\phi'$ changes appreciably.
     ///
     """)
     return
@@ -314,7 +314,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Linearization**</u>
 
-    The linearization of a function $\phi: \mathbb R^n \to \mathbb R^m$ at a point $\mathbf a \in \mathbb R^n$ where all first {term}`partial derivatives <partial derivative>` of $\phi$ exist is the affine function
+    The linearization of a {term}`function` $\phi: \mathbb R^n \to \mathbb R^m$ at a point $\mathbf a \in \mathbb R^n$ where all first {term}`partial derivatives <partial derivative>` of $\phi$ exist is the affine function
     $$\mathbf x \mapsto \phi(\mathbf a) + \mathbf J_\phi(\mathbf a)(\mathbf x - \mathbf a),$$
     where $\mathbf J_\phi(\mathbf a)$ is the {term}`Jacobian` of $\phi$ at $\mathbf a$. To *linearize* $\phi$ at $\mathbf a$ is to replace $\phi$ by this function.
     ///
@@ -323,7 +323,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (First-Order Taylor Approximation)**
         attrs: {class: theorem, id: ch15-thm-first-order-taylor-approximation}
-    Let $U \subseteq \mathbb R^n$ be open, $\mathbf a \in U$, and let $\phi: U \to \mathbb R^m$ have continuous first partial derivatives on $U$. Then
+    Let $U \subseteq \mathbb R^n$ be open, $\mathbf a \in U$, and let $\phi: U \to \mathbb R^m$ have {term}`continuous` first {term}`partial derivatives <partial derivative>` on $U$. Then
     $$\lim_{\mathbf x \to \mathbf a}\frac{\big\|\phi(\mathbf x) - \phi(\mathbf a) - \mathbf J_\phi(\mathbf a)(\mathbf x - \mathbf a)\big\|}{\|\mathbf x - \mathbf a\|} = 0.$$
     ///
 
@@ -336,7 +336,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Linearizing an Affine Function)**
         attrs: {class: lemma, id: ch15-lem-linearizing-an-affine-function}
-    If $\phi(\mathbf x) = \mathbf A\mathbf x + \mathbf b$, then $\mathbf J_\phi(\mathbf a) = \mathbf A$ for every $\mathbf a$, so the linearization of $\phi$ at any point is $\phi$ itself.
+    If $\phi(\mathbf x) = \mathbf A\mathbf x + \mathbf b$, then $\mathbf J_\phi(\mathbf a) = \mathbf A$ for every $\mathbf a$, so the {term}`linearization` of $\phi$ at any point is $\phi$ itself.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -416,7 +416,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (The EKF Generalizes the Kalman Filter)**
         attrs: {class: lemma, id: ch15-lem-the-ekf-generalizes-the-kalman-filter}
-    If $f(\mathbf x, \mathbf u) = \mathbf F\mathbf x + \mathbf B\mathbf u$ and $h(\mathbf x) = \mathbf H\mathbf x$, then the EKF's equations are exactly the Kalman filter's equations of [Chapter 13](#ch13-sec-the-algorithm).
+    If $f(\mathbf x, \mathbf u) = \mathbf F\mathbf x + \mathbf B\mathbf u$ and $h(\mathbf x) = \mathbf H\mathbf x$, then the EKF's equations are exactly the {term}`Kalman filter <kalman filter>`'s equations of [Chapter 13](#ch13-sec-the-algorithm).
     ///
 
     /// admonition | ✍️ **Proof**
@@ -427,30 +427,30 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Extended Kalman filter**</u>
 
-    For a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$, $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ with noise covariances $\mathbf Q$ and $\mathbf R$, the {term}`filter` that starts from an initial estimate $\hat{\mathbf x}_0$ and covariance $\mathbf P_0$ and, for each $k \ge 1$, computes
+    For a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$, $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ with {term}`noise` {term}`covariances <covariance>` $\mathbf Q$ and $\mathbf R$, the {term}`filter` that starts from an initial {term}`estimate` $\hat{\mathbf x}_0$ and covariance $\mathbf P_0$ and, for each $k \ge 1$, computes
     $$\hat{\mathbf x}_k^- = f(\hat{\mathbf x}_{k-1}, \mathbf u_k), \qquad \mathbf P_k^- = \mathbf F_k\mathbf P_{k-1}\mathbf F_k^\top + \mathbf Q,$$
     $$\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R, \qquad \mathbf K_k = \mathbf P_k^-\mathbf H_k^\top\mathbf S_k^{-1},$$
     $$\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k\big(\mathbf z_k - h(\hat{\mathbf x}_k^-)\big), \qquad \mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H_k)\mathbf P_k^-,$$
-    where $\mathbf F_k$ is the {term}`Jacobian` of $\mathbf x \mapsto f(\mathbf x, \mathbf u_k)$ at $\hat{\mathbf x}_{k-1}$ and $\mathbf H_k$ is the Jacobian of $h$ at $\hat{\mathbf x}_k^-$. Computing $\mathbf P_k$ with the {term}`Joseph form` instead gives the same matrix in exact arithmetic.
+    where $\mathbf F_k$ is the {term}`Jacobian` of $\mathbf x \mapsto f(\mathbf x, \mathbf u_k)$ at $\hat{\mathbf x}_{k-1}$ and $\mathbf H_k$ is the Jacobian of $h$ at $\hat{\mathbf x}_k^-$. Computing $\mathbf P_k$ with the {term}`Joseph form` instead gives the same {term}`matrix` in exact arithmetic.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The EKF is the Kalman filter with three substitutions:
+    The EKF is the {term}`Kalman filter <kalman filter>` with three substitutions:
 
-    | | Kalman filter | Extended Kalman filter |
+    | | Kalman filter | {term}`Extended Kalman filter <extended kalman filter>` |
     |:---|:---:|:---|
-    | prediction | $\mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ | $f(\hat{\mathbf x}_{k-1}, \mathbf u_k)$ |
+    | {term}`prediction` | $\mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ | $f(\hat{\mathbf x}_{k-1}, \mathbf u_k)$ |
     | predicted measurement | $\mathbf H\hat{\mathbf x}_k^-$ | $h(\hat{\mathbf x}_k^-)$ |
-    | matrices in $\mathbf P_k^-$, $\mathbf S_k$, $\mathbf K_k$, $\mathbf P_k$ | $\mathbf F$, $\mathbf H$ | Jacobians $\mathbf F_k$, $\mathbf H_k$ at the current estimate |
+    | {term}`matrices <matrix>` in $\mathbf P_k^-$, $\mathbf S_k$, $\mathbf K_k$, $\mathbf P_k$ | $\mathbf F$, $\mathbf H$ | {term}`Jacobians <jacobian>` $\mathbf F_k$, $\mathbf H_k$ at the current {term}`estimate` |
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Dropped remainders are not small.** When the uncertainty is large compared with the region over which $f$ or $h$ looks linear, the predicted mean is biased (as in the Gaussian explorer above) and $\mathbf P_k$ is typically too small. The filter becomes overconfident and can diverge.
-    - **The linearization point is far from the truth.** The Jacobians then describe the wrong part of the function, and the update can push the estimate the wrong way. A large initial error is the usual cause.
-    - **(E2) fails.** If $f$ or $h$ is not differentiable at the estimate (a saturation, an absolute value, or an angle that wraps from $\pi$ to $-\pi$), the Jacobian is undefined or meaningless there. Reparametrize the state, or use a derivative-free filter ([Chapter 16](#ch16-sec-the-unscented-kalman-filter)).
-    - **Non-additive noise.** If the model is $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k, \mathbf w_k)$, linearize in $\mathbf w$ as well: $\mathbf P_k^- = \mathbf F_k\mathbf P_{k-1}\mathbf F_k^\top + \mathbf L_k\mathbf Q\mathbf L_k^\top$ with $\mathbf L_k := \partial f/\partial\mathbf w$ at $(\hat{\mathbf x}_{k-1}, \mathbf u_k, \mathbf 0)$, and similarly for $\mathbf v$ in $h$.
-    - **(E1) fails.** Correlated noise has the same effects as in Chapter 13: overconfidence, and gains that are no longer appropriate.
-    - **Wrong Jacobians.** A coding or derivation error in $\mathbf F_k$ or $\mathbf H_k$ does not stop the filter from running; it silently makes the covariance wrong. Always check Jacobians numerically, as below.
+    - **Dropped remainders are not small.** When the uncertainty is large compared with the region over which $f$ or $h$ looks linear, the predicted mean is biased (as in the Gaussian explorer above) and $\mathbf P_k$ is typically too small. The {term}`filter` becomes overconfident and can diverge.
+    - **The {term}`linearization` point is far from the truth.** The {term}`Jacobians <jacobian>` then describe the wrong part of the {term}`function`, and the update can push the {term}`estimate` the wrong way. A large initial error is the usual cause.
+    - **(E2) fails.** If $f$ or $h$ is not {term}`differentiable` at the estimate (a saturation, an {term}`absolute value`, or an angle that wraps from $\pi$ to $-\pi$), the Jacobian is undefined or meaningless there. Reparametrize the state, or use a derivative-free filter ([Chapter 16](#ch16-sec-the-unscented-kalman-filter)).
+    - **Non-additive {term}`noise`.** If the model is $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k, \mathbf w_k)$, linearize in $\mathbf w$ as well: $\mathbf P_k^- = \mathbf F_k\mathbf P_{k-1}\mathbf F_k^\top + \mathbf L_k\mathbf Q\mathbf L_k^\top$ with $\mathbf L_k := \partial f/\partial\mathbf w$ at $(\hat{\mathbf x}_{k-1}, \mathbf u_k, \mathbf 0)$, and similarly for $\mathbf v$ in $h$.
+    - **(E1) fails.** Correlated noise has the same effects as in Chapter 13: overconfidence, and {term}`gains <gain>` that are no longer appropriate.
+    - **Wrong Jacobians.** A coding or derivation error in $\mathbf F_k$ or $\mathbf H_k$ does not stop the filter from running; it silently makes the {term}`covariance` wrong. Always check Jacobians numerically, as below.
     ///
     """)
     return
@@ -531,7 +531,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Jacobian of an RK4 Step)**
         attrs: {class: lemma, id: ch15-lem-jacobian-of-an-rk4-step}
-    Let $a: \mathbb R^n \to \mathbb R^n$ have continuous first partial derivatives and Jacobian $\mathbf A(\mathbf x)$, and let $f$ be the RK4 step above. Then $f$ has continuous first partial derivatives and
+    Let $a: \mathbb R^n \to \mathbb R^n$ have {term}`continuous` first {term}`partial derivatives <partial derivative>` and {term}`Jacobian <jacobian>` $\mathbf A(\mathbf x)$, and let $f$ be the RK4 step above. Then $f$ has continuous first partial derivatives and
     $$\mathbf J_f(\mathbf x) = \mathbf I + \frac{\Delta t}6\big(\mathbf K_1 + 2\mathbf K_2 + 2\mathbf K_3 + \mathbf K_4\big),$$
     where
     $$\begin{aligned}
@@ -544,7 +544,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    We show that $\mathbf K_i$ is the Jacobian of the stage $\mathbf k_i$, viewed as a function of $\mathbf x$. For $\mathbf k_1 = a(\mathbf x)$ this is the definition of $\mathbf A$. Next, $\mathbf k_2 = a(\mathbf g_2(\mathbf x))$ with $\mathbf g_2(\mathbf x) := \mathbf x + \tfrac{\Delta t}2\mathbf k_1(\mathbf x)$. A partial derivative of a sum is the sum of the partial derivatives, a constant factor comes out, and the Jacobian of $\mathbf x \mapsto \mathbf x$ is $\mathbf I$, so $\mathbf J_{\mathbf g_2} = \mathbf I + \tfrac{\Delta t}2\mathbf K_1$. The chain rule ([Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables)) gives $\mathbf J_{\mathbf k_2}(\mathbf x) = \mathbf A(\mathbf g_2(\mathbf x))\,\mathbf J_{\mathbf g_2}(\mathbf x) = \mathbf K_2$. The same argument with $\mathbf g_3(\mathbf x) := \mathbf x + \tfrac{\Delta t}2\mathbf k_2(\mathbf x)$ and $\mathbf g_4(\mathbf x) := \mathbf x + \Delta t\,\mathbf k_3(\mathbf x)$ gives $\mathbf K_3$ and $\mathbf K_4$. Finally, $f = \mathbf x + \tfrac{\Delta t}6(\mathbf k_1 + 2\mathbf k_2 + 2\mathbf k_3 + \mathbf k_4)$ gives the formula by the same sum and constant-factor rules. Each $\mathbf K_i$ is built from continuous functions by sums, products, and composition, so it is continuous. $\blacksquare$
+    We show that $\mathbf K_i$ is the {term}`Jacobian <jacobian>` of the stage $\mathbf k_i$, viewed as a {term}`function` of $\mathbf x$. For $\mathbf k_1 = a(\mathbf x)$ this is the definition of $\mathbf A$. Next, $\mathbf k_2 = a(\mathbf g_2(\mathbf x))$ with $\mathbf g_2(\mathbf x) := \mathbf x + \tfrac{\Delta t}2\mathbf k_1(\mathbf x)$. A {term}`partial derivative` of a sum is the sum of the partial derivatives, a constant factor comes out, and the Jacobian of $\mathbf x \mapsto \mathbf x$ is $\mathbf I$, so $\mathbf J_{\mathbf g_2} = \mathbf I + \tfrac{\Delta t}2\mathbf K_1$. The chain rule ([Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables)) gives $\mathbf J_{\mathbf k_2}(\mathbf x) = \mathbf A(\mathbf g_2(\mathbf x))\,\mathbf J_{\mathbf g_2}(\mathbf x) = \mathbf K_2$. The same argument with $\mathbf g_3(\mathbf x) := \mathbf x + \tfrac{\Delta t}2\mathbf k_2(\mathbf x)$ and $\mathbf g_4(\mathbf x) := \mathbf x + \Delta t\,\mathbf k_3(\mathbf x)$ gives $\mathbf K_3$ and $\mathbf K_4$. Finally, $f = \mathbf x + \tfrac{\Delta t}6(\mathbf k_1 + 2\mathbf k_2 + 2\mathbf k_3 + \mathbf k_4)$ gives the formula by the same sum and constant-factor rules. Each $\mathbf K_i$ is built from {term}`continuous` functions by sums, products, and {term}`composition`, so it is continuous. $\blacksquare$
     ///
 
     Multiplying out the products shows $\mathbf J_f(\mathbf x) = \mathbf I + \Delta t\,\mathbf A(\mathbf x) + (\text{terms in } \Delta t^2, \Delta t^3, \Delta t^4)$. To first order in $\Delta t$ it is the Jacobian of Euler's step, and many texts use $\mathbf I + \Delta t\,\mathbf A$ as $\mathbf F_k$. We use the exact Jacobian of the step we actually take, so that the covariance prediction matches the state prediction and the numerical check below can verify it to rounding error. For the EKF,
@@ -1334,9 +1334,9 @@ def _(mo):
     The IEKF helps when an accurate measurement passes through a strongly curved $h$. It does nothing for the prediction step, and it cannot resolve an ambiguity like the pendulum's fold: started on the wrong side, Gauss–Newton converges to the wrong minimum.
 
     /// attention | 🗝️ **Key Idea**
-    Most of the EKF's failures trace back to its one approximation, the dropped Taylor remainders; the rest are mistakes in the Jacobians. Guard against both by:
+    Most of the EKF's failures trace back to its one approximation, the dropped Taylor remainders; the rest are mistakes in the {term}`Jacobians <jacobian>`. Guard against both by:
 
-    - verifying every Jacobian numerically before running the filter;
+    - verifying every Jacobian numerically before running the {term}`filter`;
     - running Monte Carlo NEES tests (Chapter 14) with realistic initial errors, not just small ones;
     - initializing as close to the truth as possible (for the pendulum, from the first measurement, $\hat\theta_0 = \arcsin(z_1/L)$ with $z_1$ clipped to $[-L, L]$, which lands on the correct side of the fold whenever the bob stays below the pivot);
     - when the uncertainty must stay large, inflating $\mathbf Q$, iterating the update, or switching to the filters of the next chapter.

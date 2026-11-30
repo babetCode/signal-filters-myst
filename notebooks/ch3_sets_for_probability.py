@@ -97,7 +97,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    Every question about a noisy measurement is a set of outcomes. Set operations are the logic of those questions, and whether a set can be listed (is countable) decides how probabilities can be added up.
+    Every question about a noisy measurement is a set of {term}`outcomes <outcome>`. Set operations are the logic of those questions, and whether a set can be listed (is {term}`countable`) decides how probabilities can be added up.
     ///
     """)
     return
@@ -130,7 +130,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Rules for Complements)**
         attrs: {class: lemma, id: ch3-lem-rules-for-complements}
-    Let $A, B \subseteq \Omega$, with complements taken relative to $\Omega$. Then:
+    Let $A, B \subseteq \Omega$, with {term}`complements <complement>` taken relative to $\Omega$. Then:
 
     1. $(A^c)^c = A$;
     2. $\Omega^c = \emptyset$ and $\emptyset^c = \Omega$;
@@ -141,12 +141,12 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Every set in these statements is a subset of $\Omega$. So by Extensionality it suffices to show, for each $x \in \Omega$, that $x$ belongs to the left side if and only if it belongs to the right side.
+    Every set in these statements is a {term}`subset` of $\Omega$. So by Extensionality it suffices to show, for each $x \in \Omega$, that $x$ belongs to the left side if and only if it belongs to the right side.
 
     1. $x \in (A^c)^c \iff \neg(x \in A^c) \iff \neg\neg(x \in A) \iff x \in A$, by double negation.
     2. No $x \in \Omega$ satisfies $x \notin \Omega$, and every $x \in \Omega$ satisfies $x \notin \emptyset$.
-    3. $x \in A \land x \notin A$ is a contradiction, and $x \in A \lor x \notin A$ is a tautology.
-    4. Since $A \subseteq \Omega$, the statement $A \subseteq B$ says $\forallin{x}{\Omega} (x \in A \rightarrow x \in B)$. This is logically equivalent to its contrapositive $\forallin{x}{\Omega} (x \notin B \rightarrow x \notin A)$, which says $B^c \subseteq A^c$.
+    3. $x \in A \land x \notin A$ is a contradiction, and $x \in A \lor x \notin A$ is a {term}`tautology`.
+    4. Since $A \subseteq \Omega$, the statement $A \subseteq B$ says $\forallin{x}{\Omega} (x \in A \rightarrow x \in B)$. This is {term}`logically equivalent` to its contrapositive $\forallin{x}{\Omega} (x \notin B \rightarrow x \notin A)$, which says $B^c \subseteq A^c$.
     5. $x \in A \setminus B \iff (x \in A \land x \notin B) \iff (x \in A \land x \in B^c)$. $\blacksquare$
     ///
     """)
@@ -217,8 +217,8 @@ def _(mo):
     - $+$ and $\cdot$ are associative and commutative, $\cdot$ distributes over $+$, and $n + 0 = n$, $n \cdot 1 = n$, $n \cdot 0 = 0$.
     - $<$ is a strict total order: for all $m, n$, exactly one of $m < n$, $m = n$, $n < m$ holds. Moreover $m < n + 1$ if and only if $m \le n$, and $m < n$ implies $m + k < n + k$.
     - If $m \le n$, there is exactly one $d \in \mathbb N$ with $m + d = n$; we write $d = n - m$.
-    - Every $n \neq 0$ is a successor: $n = m + 1$ for some $m \in \mathbb N$.
-    - **Well-ordering:** every nonempty subset of $\mathbb N$ has a least element.
+    - Every $n \neq 0$ is a {term}`successor`: $n = m + 1$ for some $m \in \mathbb N$.
+    - **Well-ordering:** every nonempty {term}`subset` of $\mathbb N$ has a least element.
     ///
     """)
     return
@@ -248,7 +248,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (De Morgan's Laws for Families)**
         attrs: {class: theorem, id: ch3-thm-de-morgans-laws-for-families}
-    Let $(A_i)_{i \in I}$ be a family of subsets of $\Omega$ with $I \neq \emptyset$. Then
+    Let $(A_i)_{i \in I}$ be a family of {term}`subsets <subset>` of $\Omega$ with $I \neq \emptyset$. Then
     $$\Big(\bigcup_{i \in I} A_i\Big)^c = \bigcap_{i \in I} A_i^c \qquad\text{and}\qquad \Big(\bigcap_{i \in I} A_i\Big)^c = \bigcup_{i \in I} A_i^c.$$
     ///
 
@@ -259,9 +259,9 @@ def _(mo):
     x \in \Big(\bigcup_{i \in I} A_i\Big)^c &\iff \neg\existsin{i}{I} (x \in A_i) \iff \forallin{i}{I} (x \notin A_i)\\
     &\iff \forallin{i}{I} (x \in A_i^c) \iff x \in \bigcap_{i \in I} A_i^c,
     \end{aligned}$$
-    using the rule for negating a quantifier ([Chapter 1](#ch1-sec-negating-quantified-statements)) and $x \in \Omega$ in the third step. For the second law, apply the first to the family $(A_i^c)_{i \in I}$ and use $(B^c)^c = B$:
+    using the rule for negating a {term}`quantifier` ([Chapter 1](#ch1-sec-negating-quantified-statements)) and $x \in \Omega$ in the third step. For the second law, apply the first to the family $(A_i^c)_{i \in I}$ and use $(B^c)^c = B$:
     $$\Big(\bigcup_{i \in I} A_i^c\Big)^c = \bigcap_{i \in I} (A_i^c)^c = \bigcap_{i \in I} A_i.$$
-    Taking complements of both sides gives $\bigcup_{i \in I} A_i^c = \big(\bigcap_{i \in I} A_i\big)^c$. $\blacksquare$
+    Taking {term}`complements <complement>` of both sides gives $\bigcup_{i \in I} A_i^c = \big(\bigcap_{i \in I} A_i\big)^c$. $\blacksquare$
     ///
 
     The two-set laws are the special case $I = \{1, 2\}$.
@@ -302,7 +302,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Partition**</u>
 
-    A partition of a set $\Omega$ is a pairwise {term}`disjoint` set $\mathcal P$ of nonempty subsets of $\Omega$ whose union is $\Omega$, that is, $\bigcup \mathcal P = \Omega$.
+    A partition of a set $\Omega$ is a pairwise {term}`disjoint` set $\mathcal P$ of nonempty {term}`subsets <subset>` of $\Omega$ whose {term}`union` is $\Omega$, that is, $\bigcup \mathcal P = \Omega$.
     ///
 
     Equivalently, a set $\mathcal P$ of nonempty subsets of $\Omega$ is a partition if and only if every element of $\Omega$ lies in exactly one member of $\mathcal P$: "at least one" is $\bigcup \mathcal P = \Omega$, and "at most one" is pairwise disjointness. For example, $\{\{1, 3, 5\}, \{2, 4, 6\}\}$ partitions $\{1, \ldots, 6\}$ by parity. In Chapter 4 a partition describes partial information: being told which member contains the outcome, but nothing more.
@@ -317,12 +317,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Disjointification)**
         attrs: {class: lemma, id: ch3-lem-disjointification}
-    Let $(A_n)_{n=1}^\infty$ be a sequence of sets and define
+    Let $(A_n)_{n=1}^\infty$ be a {term}`sequence` of sets and define
     $$D_n := A_n \setminus \bigcup_{k=1}^{n-1} A_k \qquad (n \in \mathbb N^+),$$
     so that $D_1 = A_1$. Then:
 
     1. $D_n \subseteq A_n$ for every $n$;
-    2. $(D_n)_{n=1}^\infty$ is pairwise disjoint;
+    2. $(D_n)_{n=1}^\infty$ is pairwise {term}`disjoint`;
     3. $\bigcup_{k=1}^n D_k = \bigcup_{k=1}^n A_k$ for every $n \in \mathbb N$;
     4. $\bigcup_{n=1}^\infty D_n = \bigcup_{n=1}^\infty A_n$.
 
@@ -331,8 +331,8 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. By definition of set difference.
-    2. Let $m < n$. Then $D_m \subseteq A_m \subseteq \bigcup_{k=1}^{n-1} A_k$, and $D_n$ contains no element of that union, so $D_m \cap D_n = \emptyset$.
+    1. By definition of {term}`set difference`.
+    2. Let $m < n$. Then $D_m \subseteq A_m \subseteq \bigcup_{k=1}^{n-1} A_k$, and $D_n$ contains no element of that {term}`union`, so $D_m \cap D_n = \emptyset$.
     3. and 4. The inclusions $\subseteq$ follow from 1. Conversely, let $x \in A_k$ for some index $k$ (with $k \le n$ in part 3). By well-ordering there is a least index $m$ with $x \in A_m$, and $m \le k$. Then $x \notin A_j$ for all $j < m$, so $x \in D_m$.
 
     If $A_1 \subseteq A_2 \subseteq \cdots$, then $A_k \subseteq A_{n-1}$ for all $k \le n - 1$ (by induction on $n - 1 - k$), so $\bigcup_{k=1}^{n-1} A_k = A_{n-1}$ for $n \ge 2$. $\blacksquare$
@@ -360,12 +360,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Rules for Finite Sums)**
         attrs: {class: lemma, id: ch3-lem-rules-for-finite-sums}
-    Let $(a_k)$ and $(b_k)$ be sequences in $S$ and $n \in \mathbb N$.
+    Let $(a_k)$ and $(b_k)$ be {term}`sequences <sequence>` in $S$ and $n \in \mathbb N$.
 
     1. $\sum_{k=1}^n (a_k + b_k) = \sum_{k=1}^n a_k + \sum_{k=1}^n b_k$.
     2. If $S$ has a multiplication that distributes over $+$ and satisfies $c \cdot 0 = 0$, then $c \sum_{k=1}^n a_k = \sum_{k=1}^n c\, a_k$.
     3. If $S$ has an order $\le$ such that $a \le b$ implies $a + c \le b + c$, and $a_k \le b_k$ for $k = 1, \ldots, n$, then $\sum_{k=1}^n a_k \le \sum_{k=1}^n b_k$.
-    4. For a doubly indexed family $(a_{jk})_{j, k \in \mathbb N^+}$ in $S$ and $m \in \mathbb N$, $\;\sum_{j=1}^m \sum_{k=1}^n a_{jk} = \sum_{k=1}^n \sum_{j=1}^m a_{jk}$.
+    4. For a doubly {term}`indexed family` $(a_{jk})_{j, k \in \mathbb N^+}$ in $S$ and $m \in \mathbb N$, $\;\sum_{j=1}^m \sum_{k=1}^n a_{jk} = \sum_{k=1}^n \sum_{j=1}^m a_{jk}$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -424,18 +424,18 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Preimages Preserve Set Operations)**
         attrs: {class: lemma, id: ch3-lem-preimages-preserve-set-operations}
-    Let $f: X \to Y$, let $B, B' \subseteq Y$, and let $(B_i)_{i \in I}$ be a family of subsets of $Y$. Then:
+    Let $f: X \to Y$, let $B, B' \subseteq Y$, and let $(B_i)_{i \in I}$ be a family of {term}`subsets <subset>` of $Y$. Then:
 
     1. $f^{-1}\big[\bigcup_{i \in I} B_i\big] = \bigcup_{i \in I} f^{-1}[B_i]$;
     2. $f^{-1}\big[\bigcap_{i \in I} B_i\big] = \bigcap_{i \in I} f^{-1}[B_i]$ if $I \neq \emptyset$;
-    3. $f^{-1}[Y \setminus B] = X \setminus f^{-1}[B]$, that is, $f^{-1}[B^c] = \big(f^{-1}[B]\big)^c$ with complements relative to $Y$ and $X$;
+    3. $f^{-1}[Y \setminus B] = X \setminus f^{-1}[B]$, that is, $f^{-1}[B^c] = \big(f^{-1}[B]\big)^c$ with {term}`complements <complement>` relative to $Y$ and $X$;
     4. $f^{-1}[Y] = X$ and $f^{-1}[\emptyset] = \emptyset$;
     5. if $B \subseteq B'$ then $f^{-1}[B] \subseteq f^{-1}[B']$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    All sets involved are subsets of $X$. For $x \in X$:
+    All sets involved are {term}`subsets <subset>` of $X$. For $x \in X$:
 
     1. $x \in f^{-1}\big[\bigcup_i B_i\big] \iff f(x) \in \bigcup_i B_i \iff \existsin{i}{I} \big(f(x) \in B_i\big) \iff \existsin{i}{I} \big(x \in f^{-1}[B_i]\big) \iff x \in \bigcup_i f^{-1}[B_i]$.
     2. The same chain with $\forallin{i}{I}$ in place of $\existsin{i}{I}$.
@@ -448,7 +448,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Images)**
         attrs: {class: lemma, id: ch3-lem-images}
-    Let $f: X \to Y$, $A, A' \subseteq X$, and let $(A_i)_{i \in I}$ be a family of subsets of $X$. Then $f\big[\bigcup_{i \in I} A_i\big] = \bigcup_{i \in I} f[A_i]$ and $f[A \cap A'] \subseteq f[A] \cap f[A']$.
+    Let $f: X \to Y$, $A, A' \subseteq X$, and let $(A_i)_{i \in I}$ be a family of {term}`subsets <subset>` of $X$. Then $f\big[\bigcup_{i \in I} A_i\big] = \bigcup_{i \in I} f[A_i]$ and $f[A \cap A'] \subseteq f[A] \cap f[A']$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -467,7 +467,7 @@ def _(mo):
     **Why random variables are defined with preimages.** In [Chapter 5](#ch5-sec-definition) a {term}`random variable` will be a function $X$ from the set of outcomes $\Omega$ to $\mathbb R$; for the scale, it is the noise in a reading as a function of the outcome. The question "is $X$ in $B$?" has the answer *yes* exactly for the outcomes in $X^{-1}[B]$. By the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations), "$X \in B$ or $X \in B'$" has the answer *yes* exactly for the outcomes in $X^{-1}[B] \cup X^{-1}[B']$, "not $X \in B$" exactly for those in the complement $X^{-1}[B]^c$, and likewise for infinitely many conditions. So combining questions about the value of $X$ with "or", "and", and "not" corresponds exactly to combining their sets of outcomes with $\cup$, $\cap$, and complement. Images have no such property, which is why Chapter 5 defines random variables through preimages.
 
     /// attention | 🗝️ **Key Idea**
-    Preimages commute with every set operation; images do not. A condition on a measured value becomes a set of outcomes through a preimage, and combining conditions with "not", "or", and "and" combines those sets in the same way.
+    {term}`Preimages <preimage>` commute with every set operation; {term}`images <image>` do not. A condition on a measured value becomes a set of {term}`outcomes <outcome>` through a preimage, and combining conditions with "not", "or", and "and" combines those sets in the same way.
     ///
 
     The explorer below shows preimages under the dice sum $s$. Choose two sets of sums $B_1$ and $B_2$ and an operation. The right panel shows $s^{-1}[B_1 \cup B_2]$ (or $\cap$, or $\setminus$), and by the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations) it always coincides with the same operation applied to the two left panels.
@@ -588,22 +588,22 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Composition**</u>
 
-    For functions $f: X \to Y$ and $g: Y \to Z$, the composition of $g$ with $f$ is the function $g \circ f : X \to Z$ given by $(g \circ f)(x) := g(f(x))$. As a set, $g \circ f := \{(x, g(f(x))) : x \in X\}$.
+    For {term}`functions <function>` $f: X \to Y$ and $g: Y \to Z$, the composition of $g$ with $f$ is the function $g \circ f : X \to Z$ given by $(g \circ f)(x) := g(f(x))$. As a set, $g \circ f := \{(x, g(f(x))) : x \in X\}$.
     ///
 
     /// admonition | 📐 **Lemma (Compositions)**
         attrs: {class: lemma, id: ch3-lem-compositions}
     Let $f: X \to Y$ and $g: Y \to Z$.
 
-    1. If $f$ and $g$ are injective, so is $g \circ f$.
-    2. If $f$ and $g$ are surjective, so is $g \circ f$.
-    3. If $f$ and $g$ are bijective, so is $g \circ f$.
+    1. If $f$ and $g$ are {term}`injective`, so is $g \circ f$.
+    2. If $f$ and $g$ are {term}`surjective`, so is $g \circ f$.
+    3. If $f$ and $g$ are {term}`bijective`, so is $g \circ f$.
     4. $(g \circ f)^{-1}[C] = f^{-1}\big[g^{-1}[C]\big]$ for every $C \subseteq Z$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. If $g(f(x)) = g(f(x'))$, then $f(x) = f(x')$ because $g$ is injective, and $x = x'$ because $f$ is injective.
+    1. If $g(f(x)) = g(f(x'))$, then $f(x) = f(x')$ because $g$ is {term}`injective`, and $x = x'$ because $f$ is injective.
     2. Given $z \in Z$, there is $y \in Y$ with $g(y) = z$, and there is $x \in X$ with $f(x) = y$; then $(g \circ f)(x) = z$.
     3. Combine 1 and 2.
     4. $x \in (g \circ f)^{-1}[C] \iff g(f(x)) \in C \iff f(x) \in g^{-1}[C] \iff x \in f^{-1}\big[g^{-1}[C]\big]$. $\blacksquare$
@@ -617,12 +617,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Inverse Functions)**
         attrs: {class: lemma, id: ch3-lem-inverse-functions}
-    Let $f: X \to Y$ be a bijection. Then $f^{-1}$ is a bijection from $Y$ to $X$, with $f^{-1}(f(x)) = x$ for all $x \in X$ and $f(f^{-1}(y)) = y$ for all $y \in Y$. For $B \subseteq Y$, the preimage $f^{-1}[B]$ equals the image of $B$ under the inverse function.
+    Let $f: X \to Y$ be a bijection. Then $f^{-1}$ is a bijection from $Y$ to $X$, with $f^{-1}(f(x)) = x$ for all $x \in X$ and $f(f^{-1}(y)) = y$ for all $y \in Y$. For $B \subseteq Y$, the {term}`preimage` $f^{-1}[B]$ equals the {term}`image` of $B$ under the {term}`inverse function`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The set $\{(y, x) : (x, y) \in f\}$ exists by Replacement and is a subset of $Y \times X$. Each $y \in Y$ is the second coordinate of at least one pair in $f$ (surjectivity) and of at most one (injectivity), so $f^{-1}$ is a function from $Y$ to $X$. Since $(x, f(x)) \in f$, we have $(f(x), x) \in f^{-1}$, that is, $f^{-1}(f(x)) = x$. Since $(f^{-1}(y), y) \in f$, we have $f(f^{-1}(y)) = y$. If $f^{-1}(y) = f^{-1}(y')$, applying $f$ gives $y = y'$, so $f^{-1}$ is injective; and every $x$ equals $f^{-1}(f(x))$, so $f^{-1}$ is surjective. Finally, $x \in f^{-1}[B] \iff f(x) \in B \iff x = f^{-1}(y)$ for some $y \in B$. $\blacksquare$
+    The set $\{(y, x) : (x, y) \in f\}$ exists by Replacement and is a {term}`subset` of $Y \times X$. Each $y \in Y$ is the second coordinate of at least one pair in $f$ (surjectivity) and of at most one (injectivity), so $f^{-1}$ is a {term}`function` from $Y$ to $X$. Since $(x, f(x)) \in f$, we have $(f(x), x) \in f^{-1}$, that is, $f^{-1}(f(x)) = x$. Since $(f^{-1}(y), y) \in f$, we have $f(f^{-1}(y)) = y$. If $f^{-1}(y) = f^{-1}(y')$, applying $f$ gives $y = y'$, so $f^{-1}$ is {term}`injective`; and every $x$ equals $f^{-1}(f(x))$, so $f^{-1}$ is {term}`surjective`. Finally, $x \in f^{-1}[B] \iff f(x) \in B \iff x = f^{-1}(y)$ for some $y \in B$. $\blacksquare$
     ///
 
     The last statement means the notation $f^{-1}[B]$ is unambiguous: for a bijection, the preimage and the image under the inverse function are the same set. **Example:** $\operatorname{succ}: \mathbb N \to \mathbb N^+$ is a bijection, because it is injective and every $n \neq 0$ is a successor. Its inverse is $n \mapsto n - 1$. This is the re-indexing between sequences on $\mathbb N$ and on $\mathbb N^+$.
@@ -651,7 +651,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The identity $\operatorname{id}_X$ is a bijection; the inverse of a bijection is a bijection (Inverse Functions lemma); and a composition of bijections is a bijection (Compositions lemma). $\blacksquare$
+    The identity $\operatorname{id}_X$ is a bijection; the inverse of a bijection is a bijection (Inverse Functions lemma); and a {term}`composition` of bijections is a bijection (Compositions lemma). $\blacksquare$
     ///
 
     The bijection $\operatorname{succ} : \mathbb N \to \mathbb N^+$ shows $\mathbb N \approx \mathbb N^+$: an infinite set can be equinumerous to a part of itself. For the sets $\{1, \ldots, n\}$ this is impossible, which is the content of the [Pigeonhole Principle](#ch3-lem-pigeonhole-principle) below.
@@ -663,7 +663,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Induction on $n$. For $n = 0$ there is no function at all from the nonempty set $\{1\}$ to $\emptyset$. Suppose the statement holds for $n$, and suppose $f : \{1, \ldots, n + 2\} \to \{1, \ldots, n + 1\}$ were injective.
+    Induction on $n$. For $n = 0$ there is no {term}`function` at all from the nonempty set $\{1\}$ to $\emptyset$. Suppose the statement holds for $n$, and suppose $f : \{1, \ldots, n + 2\} \to \{1, \ldots, n + 1\}$ were {term}`injective`.
 
     - If no $k \le n + 1$ has $f(k) = n + 1$, then $f$ restricted to $\{1, \ldots, n + 1\}$ is an injection into $\{1, \ldots, n\}$, contradicting the induction hypothesis.
     - Otherwise $f(j) = n + 1$ for some $j \le n + 1$, and $f(n + 2) \neq n + 1$ by injectivity. Define $g$ on $\{1, \ldots, n + 1\}$ by $g(j) := f(n + 2)$ and $g(k) := f(k)$ for $k \neq j$. The values of $g$ are the values $f(k)$ for $k \neq j$, which are distinct and different from $f(j) = n + 1$. So $g$ is an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$, again a contradiction. $\blacksquare$
@@ -695,7 +695,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Splitting and Reordering Finite Sums)**
         attrs: {class: lemma, id: ch3-lem-splitting-and-reordering-finite-sums}
-    Let $(a_k)$ be a sequence in a set $S$ with addition as in Finite Sums and Products, and let $m, n \in \mathbb N$.
+    Let $(a_k)$ be a {term}`sequence` in a set $S$ with addition as in Finite Sums and Products, and let $m, n \in \mathbb N$.
 
     1. *(Splitting)* $\sum_{k=1}^{m+n} a_k = \sum_{k=1}^m a_k + \sum_{k=1}^n a_{m+k}$.
     2. *(Reordering)* If $\sigma : \{1, \ldots, n\} \to \{1, \ldots, n\}$ is a bijection, then $\sum_{k=1}^n a_{\sigma(k)} = \sum_{k=1}^n a_k$.
@@ -709,7 +709,7 @@ def _(mo):
     \sum_{k=1}^{n+1} a_{\sigma(k)} &= \sum_{k=1}^n a_{\tau(k)} + a_{n+1},\\
     \tau(k) &:= \begin{cases} \sigma(k), & k < j, \\ \sigma(k + 1), & j \le k \le n. \end{cases}
     \end{aligned}$$
-    The function $\tau$ is a bijection from $\{1, \ldots, n\}$ onto $\{1, \ldots, n + 1\} \setminus \{n + 1\} = \{1, \ldots, n\}$, so by the induction hypothesis the right side equals $\sum_{k=1}^n a_k + a_{n+1} = \sum_{k=1}^{n+1} a_k$. $\blacksquare$
+    The {term}`function` $\tau$ is a bijection from $\{1, \ldots, n\}$ onto $\{1, \ldots, n + 1\} \setminus \{n + 1\} = \{1, \ldots, n\}$, so by the induction hypothesis the right side equals $\sum_{k=1}^n a_k + a_{n+1} = \sum_{k=1}^{n+1} a_k$. $\blacksquare$
     ///
 
     For a finite set $F$ with $|F| = n$ and a family $(a_i)_{i \in F}$ in $S$, we define
@@ -738,14 +738,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Listing Countable Sets)**
         attrs: {class: theorem, id: ch3-thm-listing-countable-sets}
-    A nonempty set $X$ is countable if and only if there is a surjection $g : \mathbb N \to X$, that is, a sequence $(x_n)_{n \in \mathbb N}$ with $\{x_n : n \in \mathbb N\} = X$. The same holds with $\mathbb N^+$ in place of $\mathbb N$.
+    A nonempty set $X$ is {term}`countable` if and only if there is a surjection $g : \mathbb N \to X$, that is, a {term}`sequence` $(x_n)_{n \in \mathbb N}$ with $\{x_n : n \in \mathbb N\} = X$. The same holds with $\mathbb N^+$ in place of $\mathbb N$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Rightarrow$) Let $f : X \to \mathbb N$ be injective and fix $x_0 \in X$. Let
+    ($\Rightarrow$) Let $f : X \to \mathbb N$ be {term}`injective` and fix $x_0 \in X$. Let
     $$g := \{(n, x) \in \mathbb N \times X : f(x) = n \ \lor\ (n \notin f[X] \land x = x_0)\}.$$
-    For $n \in f[X]$ exactly one $x$ has $f(x) = n$, by injectivity, and for $n \notin f[X]$ the only partner is $x_0$. So $g$ is a function $\mathbb N \to X$, and it is surjective because $g(f(x)) = x$.
+    For $n \in f[X]$ exactly one $x$ has $f(x) = n$, by injectivity, and for $n \notin f[X]$ the only partner is $x_0$. So $g$ is a {term}`function` $\mathbb N \to X$, and it is {term}`surjective` because $g(f(x)) = x$.
 
     ($\Leftarrow$) Let $g : \mathbb N \to X$ be surjective. For $x \in X$ the set $g^{-1}[\{x\}] \subseteq \mathbb N$ is nonempty, so it has a least element by well-ordering; let $f(x)$ be that element. Then $g(f(x)) = x$, so $f(x) = f(x')$ implies $x = g(f(x)) = g(f(x')) = x'$, and $f$ is injective.
 
@@ -756,28 +756,28 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Subsets and Images)**
         attrs: {class: corollary, id: ch3-cor-subsets-and-images}
-    1. Every subset of a countable set is countable.
+    1. Every {term}`subset` of a {term}`countable` set is countable.
     2. If $X$ is countable and $f : X \to Y$, then $f[X]$ is countable.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Restrict the injection to the subset.
-    2. If $X = \emptyset$, then $f[X] = \emptyset$, which is countable because the empty function is an injection. Otherwise take a surjection $g : \mathbb N \to X$. Viewed as a function into $f[X]$, $f$ is surjective, so $f \circ g : \mathbb N \to f[X]$ is a surjection (Compositions lemma), and $f[X]$ is countable by the theorem. $\blacksquare$
+    1. Restrict the injection to the {term}`subset`.
+    2. If $X = \emptyset$, then $f[X] = \emptyset$, which is {term}`countable` because the empty {term}`function` is an injection. Otherwise take a surjection $g : \mathbb N \to X$. Viewed as a function into $f[X]$, $f$ is {term}`surjective`, so $f \circ g : \mathbb N \to f[X]$ is a surjection (Compositions lemma), and $f[X]$ is countable by the theorem. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Countable Sets Are Finite or Countably Infinite)**
         attrs: {class: theorem, id: ch3-thm-countable-sets-are-finite-or-countably-infinite}
-    A set is countable if and only if it is finite or countably infinite.
+    A set is {term}`countable` if and only if it is {term}`finite` or countably infinite.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Finite and countably infinite sets are countable, as shown above. Conversely, let $f : X \to \mathbb N$ be injective. Then $f$ is a bijection from $X$ onto $f[X]$, so by the Equinumerosity lemma it suffices to show that every $Y \subseteq \mathbb N$ is finite or countably infinite.
+    {term}`Finite <finite>` and countably infinite sets are {term}`countable`, as shown above. Conversely, let $f : X \to \mathbb N$ be {term}`injective`. Then $f$ is a bijection from $X$ onto $f[X]$, so by the Equinumerosity lemma it suffices to show that every $Y \subseteq \mathbb N$ is finite or countably infinite.
 
-    *Case 1: $Y$ is bounded,* that is, $Y \subseteq \{k \in \mathbb N : k < m\}$ for some $m$. We show by induction on $m$ that every subset of $\{k : k < m\}$ is finite. For $m = 0$ the only subset is $\emptyset = \{1, \ldots, 0\}$. If $Y \subseteq \{k : k < m + 1\}$, then $Y' := Y \setminus \{m\} \subseteq \{k : k < m\}$ is finite by the induction hypothesis, say via a bijection $h : Y' \to \{1, \ldots, j\}$. If $m \notin Y$, then $Y = Y'$. If $m \in Y$, then $h \cup \{(m, j + 1)\}$ is a bijection $Y \to \{1, \ldots, j + 1\}$.
+    *Case 1: $Y$ is bounded,* that is, $Y \subseteq \{k \in \mathbb N : k < m\}$ for some $m$. We show by induction on $m$ that every {term}`subset` of $\{k : k < m\}$ is finite. For $m = 0$ the only subset is $\emptyset = \{1, \ldots, 0\}$. If $Y \subseteq \{k : k < m + 1\}$, then $Y' := Y \setminus \{m\} \subseteq \{k : k < m\}$ is finite by the induction hypothesis, say via a bijection $h : Y' \to \{1, \ldots, j\}$. If $m \notin Y$, then $Y = Y'$. If $m \in Y$, then $h \cup \{(m, j + 1)\}$ is a bijection $Y \to \{1, \ldots, j + 1\}$.
 
-    *Case 2: $Y$ is unbounded,* that is, every $m \in \mathbb N$ has some $y \in Y$ with $y > m$. Let $\nu(m) := \min\{y \in Y : y > m\}$, which exists by well-ordering. By the Recursion Theorem there is a sequence $e : \mathbb N \to \mathbb N$ with $e(0) = \min Y$ and $e(k + 1) = \nu(e(k))$. Every $e(k)$ is in $Y$ and $e(k) < e(k + 1)$. By induction, $k < l$ implies $e(k) < e(l)$, so $e$ is injective, and $e(k) \ge k$ for every $k$. For surjectivity let $y \in Y$. The set $\{k : e(k) \ge y\}$ contains $y$, so it has a least element $k$. If $k = 0$, then $\min Y \le y \le e(0) = \min Y$. If $k = j + 1$, then $e(j) < y$, so $y$ belongs to $\{y' \in Y : y' > e(j)\}$, whose least element is $e(k)$; hence $e(k) \le y \le e(k)$. Either way $y = e(k)$. So $e : \mathbb N \to Y$ is a bijection. $\blacksquare$
+    *Case 2: $Y$ is unbounded,* that is, every $m \in \mathbb N$ has some $y \in Y$ with $y > m$. Let $\nu(m) := \min\{y \in Y : y > m\}$, which exists by well-ordering. By the Recursion Theorem there is a {term}`sequence` $e : \mathbb N \to \mathbb N$ with $e(0) = \min Y$ and $e(k + 1) = \nu(e(k))$. Every $e(k)$ is in $Y$ and $e(k) < e(k + 1)$. By induction, $k < l$ implies $e(k) < e(l)$, so $e$ is injective, and $e(k) \ge k$ for every $k$. For surjectivity let $y \in Y$. The set $\{k : e(k) \ge y\}$ contains $y$, so it has a least element $k$. If $k = 0$, then $\min Y \le y \le e(0) = \min Y$. If $k = j + 1$, then $e(j) < y$, so $y$ belongs to $\{y' \in Y : y' > e(j)\}$, whose least element is $e(k)$; hence $e(k) \le y \le e(k)$. Either way $y = e(k)$. So $e : \mathbb N \to Y$ is a bijection. $\blacksquare$
     ///
     """)
     return
@@ -793,12 +793,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Pairing)**
         attrs: {class: theorem, id: ch3-thm-pairing}
-    The function $\pi : \mathbb N \times \mathbb N \to \mathbb N$, $\pi(m, n) := T(m + n) + n$, is a bijection. Hence $\mathbb N \times \mathbb N$ is countably infinite.
+    The {term}`function` $\pi : \mathbb N \times \mathbb N \to \mathbb N$, $\pi(m, n) := T(m + n) + n$, is a bijection. Hence $\mathbb N \times \mathbb N$ is countably infinite.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since $T(t + 1) = T(t) + t + 1$, the function $T$ is strictly increasing, and by induction $T(t) \ge t$.
+    Since $T(t + 1) = T(t) + t + 1$, the {term}`function` $T$ is strictly increasing, and by induction $T(t) \ge t$.
 
     *Claim: for every $N \in \mathbb N$ there is exactly one $s \in \mathbb N$ with $T(s) \le N < T(s + 1)$.* For existence, $T(N + 1) \ge N + 1 > N$, so the set $\{t \in \mathbb N : N < T(t)\}$ is nonempty and has a least element $t_0$. Since $T(0) = 0 \le N$, $t_0 \neq 0$, so $t_0 = s + 1$ for some $s$, and $T(s) \le N$ by minimality. For uniqueness, if $s < s'$ then $T(s + 1) \le T(s')$, so $N < T(s + 1)$ and $T(s') \le N$ cannot both hold.
 
@@ -811,16 +811,16 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Products of Countable Sets)**
         attrs: {class: corollary, id: ch3-cor-products-of-countable-sets}
-    If $X$ and $Y$ are countable, so is $X \times Y$.
+    If $X$ and $Y$ are {term}`countable`, so is $X \times Y$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With injections $f : X \to \mathbb N$ and $g : Y \to \mathbb N$, the function $(x, y) \mapsto \pi(f(x), g(y))$ is injective, because $\pi$ is injective and two ordered pairs are equal only if their coordinates are equal. $\blacksquare$
+    With injections $f : X \to \mathbb N$ and $g : Y \to \mathbb N$, the {term}`function` $(x, y) \mapsto \pi(f(x), g(y))$ is {term}`injective`, because $\pi$ is injective and two {term}`ordered pairs <ordered pair>` are equal only if their coordinates are equal. $\blacksquare$
     ///
 
     /// tip | **Facts about $\mathbb Z$ and $\mathbb Q$ used in this chapter**
-    [Appendix B: The Integers](#appb-sec-the-integers) and [Appendix B: The Rational Numbers](#appb-sec-the-rational-numbers) construct the integers $\mathbb Z$ and the rational numbers $\mathbb Q$, and identify $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q$ so that $+$, $\cdot$, and $<$ extend those of $\mathbb N$. We use: every integer is $m - n$ for some $m, n \in \mathbb N$; every rational number is $a/b$ for some $a \in \mathbb Z$ and $b \in \mathbb N^+$, and every positive rational number is $a/b$ with $a, b \in \mathbb N^+$; $\mathbb Z$ is closed under $+$, $-$, and $\cdot$, and $\mathbb Q$ is in addition closed under division by nonzero elements.
+    [Appendix B: The Integers](#appb-sec-the-integers) and [Appendix B: The Rational Numbers](#appb-sec-the-rational-numbers) construct the {term}`integers` $\mathbb Z$ and the {term}`rational numbers` $\mathbb Q$, and identify $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q$ so that $+$, $\cdot$, and $<$ extend those of $\mathbb N$. We use: every integer is $m - n$ for some $m, n \in \mathbb N$; every rational number is $a/b$ for some $a \in \mathbb Z$ and $b \in \mathbb N^+$, and every positive rational number is $a/b$ with $a, b \in \mathbb N^+$; $\mathbb Z$ is closed under $+$, $-$, and $\cdot$, and $\mathbb Q$ is in addition closed under division by nonzero elements.
     ///
 
     /// admonition | 📐 **Theorem (The Integers and the Rationals Are Countable)**
@@ -830,7 +830,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The function $(m, n) \mapsto m - n$ maps $\mathbb N \times \mathbb N$ onto $\mathbb Z$, so $\mathbb Z$ is countable by the Pairing theorem and the Subsets and Images corollary. The function $(a, n) \mapsto a/(n + 1)$ maps $\mathbb Z \times \mathbb N$ onto $\mathbb Q$, and $\mathbb Z \times \mathbb N$ is countable by the previous corollary, so $\mathbb Q$ is countable. Both are infinite because they contain $\mathbb N$: an injection from either into $\{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. By the previous theorem both are countably infinite. $\blacksquare$
+    The {term}`function` $(m, n) \mapsto m - n$ maps $\mathbb N \times \mathbb N$ onto $\mathbb Z$, so $\mathbb Z$ is {term}`countable` by the Pairing theorem and the Subsets and Images corollary. The function $(a, n) \mapsto a/(n + 1)$ maps $\mathbb Z \times \mathbb N$ onto $\mathbb Q$, and $\mathbb Z \times \mathbb N$ is countable by the previous corollary, so $\mathbb Q$ is countable. Both are infinite because they contain $\mathbb N$: an injection from either into $\{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. By the previous theorem both are countably infinite. $\blacksquare$
     ///
 
     The diagram below lists the positive rationals using the proof. The $k$-th term is $q_k := (m + 1)/(n + 1)$ where $(m, n) = \pi^{-1}(k)$, so the list runs along the diagonals of the grid of numerators and denominators. Every positive rational $a/b$ appears, at position $\pi(a - 1, b - 1)$. Fractions not in lowest terms, such as $2/2$, repeat an earlier value, which a listing is allowed to do.
@@ -904,29 +904,29 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Countable Choice)**
         attrs: {class: lemma, id: ch3-lem-countable-choice}
-    If $(S_n)_{n \in \mathbb N}$ is a sequence of nonempty sets, there is a sequence $(s_n)_{n \in \mathbb N}$ with $s_n \in S_n$ for every $n$.
+    If $(S_n)_{n \in \mathbb N}$ is a {term}`sequence` of nonempty sets, there is a sequence $(s_n)_{n \in \mathbb N}$ with $s_n \in S_n$ for every $n$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $F := \{\{n\} \times S_n : n \in \mathbb N\}$, a set by Replacement. Its members are nonempty, and two different members share no element, since elements of $\{n\} \times S_n$ have first coordinate $n$. By the Axiom of Choice there is a set $C$ containing exactly one element of each member of $F$. Then $c := C \cap \bigcup F$ contains, for each $n$, exactly one pair $(n, s)$, and that pair has $s \in S_n$. So $c$ is a function on $\mathbb N$ with $c(n) \in S_n$; let $s_n := c(n)$. (With the function form of Choice from Chapter 2, apply it to the set $\{S_n : n \in \mathbb N\}$ directly.) $\blacksquare$
+    Let $F := \{\{n\} \times S_n : n \in \mathbb N\}$, a set by Replacement. Its members are nonempty, and two different members share no element, since elements of $\{n\} \times S_n$ have first coordinate $n$. By the Axiom of Choice there is a set $C$ containing exactly one element of each member of $F$. Then $c := C \cap \bigcup F$ contains, for each $n$, exactly one pair $(n, s)$, and that pair has $s \in S_n$. So $c$ is a {term}`function` on $\mathbb N$ with $c(n) \in S_n$; let $s_n := c(n)$. (With the function form of Choice from Chapter 2, apply it to the set $\{S_n : n \in \mathbb N\}$ directly.) $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Countable Unions of Countable Sets)**
         attrs: {class: theorem, id: ch3-thm-countable-unions-of-countable-sets}
-    If $(A_n)_{n \in \mathbb N}$ is a sequence of countable sets, then $\bigcup_{n \in \mathbb N} A_n$ is countable.
+    If $(A_n)_{n \in \mathbb N}$ is a {term}`sequence` of {term}`countable` sets, then $\bigcup_{n \in \mathbb N} A_n$ is countable.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $S_n$ be the set of injections $A_n \to \mathbb N$, a subset of $\mathbb N^{A_n}$ by Separation. Each $S_n$ is nonempty because $A_n$ is countable, so by Countable Choice there is a sequence $(f_n)$ with each $f_n : A_n \to \mathbb N$ injective. For $x \in U := \bigcup_n A_n$, let $n_x := \min\{n : x \in A_n\}$ (well-ordering) and define
+    Let $S_n$ be the set of injections $A_n \to \mathbb N$, a {term}`subset` of $\mathbb N^{A_n}$ by Separation. Each $S_n$ is nonempty because $A_n$ is {term}`countable`, so by Countable Choice there is a {term}`sequence` $(f_n)$ with each $f_n : A_n \to \mathbb N$ {term}`injective`. For $x \in U := \bigcup_n A_n$, let $n_x := \min\{n : x \in A_n\}$ (well-ordering) and define
     $$F(x) := \pi\big(n_x,\ f_{n_x}(x)\big).$$
     If $F(x) = F(y)$, then since $\pi$ is injective, $n_x = n_y =: n$ and $f_n(x) = f_n(y)$, so $x = y$ because $f_n$ is injective. Thus $F : U \to \mathbb N$ is an injection. $\blacksquare$
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Choice is used.** Each $A_n$ has many injections into $\mathbb N$, and nothing singles one out, so choosing one for every $n$ at once needs the Axiom of Choice. Without it the theorem can fail: if the other axioms of set theory are consistent, they remain consistent when "$\mathbb R$ is a countable union of countable sets" is added (the Feferman–Lévy model; see [Axiom of countable choice](https://en.wikipedia.org/wiki/Axiom_of_countable_choice)). When the injections are given explicitly, as for $\mathbb Z$ and $\mathbb Q$ above, or when there are only finitely many sets, no choice is needed.
-    - **"Countably many" is essential.** An uncountable union of countable sets can be uncountable: $\mathbb R = \bigcup_{x \in \mathbb R} \{x\}$, and $\mathbb R$ is uncountable, as we prove below.
+    - **Choice is used.** Each $A_n$ has many injections into $\mathbb N$, and nothing singles one out, so choosing one for every $n$ at once needs the Axiom of Choice. Without it the theorem can fail: if the other axioms of set theory are consistent, they remain consistent when "$\mathbb R$ is a {term}`countable` {term}`union` of countable sets" is added (the Feferman–Lévy model; see [Axiom of countable choice](https://en.wikipedia.org/wiki/Axiom_of_countable_choice)). When the injections are given explicitly, as for $\mathbb Z$ and $\mathbb Q$ above, or when there are only finitely many sets, no choice is needed.
+    - **"Countably many" is essential.** An {term}`uncountable` union of countable sets can be uncountable: $\mathbb R = \bigcup_{x \in \mathbb R} \{x\}$, and $\mathbb R$ is uncountable, as we prove below.
     ///
     """)
     return
@@ -942,22 +942,22 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Cantor)**
         attrs: {class: theorem, id: ch3-thm-cantor}
-    For every set $X$, no function $f : X \to \mathcal P(X)$ is surjective.
+    For every set $X$, no {term}`function` $f : X \to \mathcal P(X)$ is {term}`surjective`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $f : X \to \mathcal P(X)$ and let $D := \{x \in X : x \notin f(x)\}$, a subset of $X$ by Separation. If $D = f(d)$ for some $d \in X$, then $d \in D \iff d \notin f(d) = D$, a contradiction. So $D$ is not an output of $f$. $\blacksquare$
+    Let $f : X \to \mathcal P(X)$ and let $D := \{x \in X : x \notin f(x)\}$, a {term}`subset` of $X$ by Separation. If $D = f(d)$ for some $d \in X$, then $d \in D \iff d \notin f(d) = D$, a contradiction. So $D$ is not an output of $f$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (The Power Set of $\mathbb N$ Is Uncountable)**
         attrs: {class: corollary, id: ch3-cor-the-power-set-of-n-is-uncountable}
-    $\mathcal P(\mathbb N)$ is uncountable.
+    $\mathcal P(\mathbb N)$ is {term}`uncountable`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathcal P(\mathbb N)$ is nonempty. If it were countable, the Listing theorem would give a surjection $\mathbb N \to \mathcal P(\mathbb N)$, contradicting Cantor's theorem. $\blacksquare$
+    $\mathcal P(\mathbb N)$ is nonempty. If it were {term}`countable`, the Listing theorem would give a surjection $\mathbb N \to \mathcal P(\mathbb N)$, contradicting Cantor's theorem. $\blacksquare$
     ///
 
     Since $x \mapsto \{x\}$ is an injection $X \to \mathcal P(X)$ but there is no surjection back, $\mathcal P(X)$ is in this sense strictly larger than $X$, and the sequence $X$, $\mathcal P(X)$, $\mathcal P(\mathcal P(X))$, … never stops growing. The set of real numbers, which we define next, is also uncountable, by a second diagonal argument.
@@ -976,7 +976,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Field**</u>
 
-    A set $F$ together with two functions $+ : F \times F \to F$ and $\cdot : F \times F \to F$ and two elements $0 \neq 1$ of $F$, such that for all $a, b, c \in F$:
+    A set $F$ together with two {term}`functions <function>` $+ : F \times F \to F$ and $\cdot : F \times F \to F$ and two elements $0 \neq 1$ of $F$, such that for all $a, b, c \in F$:
 
     1. (associativity) $(a + b) + c = a + (b + c)$ and $(a \cdot b) \cdot c = a \cdot (b \cdot c)$;
     2. (commutativity) $a + b = b + a$ and $a \cdot b = b \cdot a$;
@@ -991,7 +991,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Ordered field**</u>
 
-    A {term}`field` $F$ together with a relation $<$ on $F$ such that for all $a, b, c \in F$:
+    A {term}`field` $F$ together with a {term}`relation` $<$ on $F$ such that for all $a, b, c \in F$:
 
     1. (trichotomy) exactly one of $a < b$, $a = b$, $b < a$ holds;
     2. (transitivity) if $a < b$ and $b < c$, then $a < c$;
@@ -1009,7 +1009,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Rules of Algebra)**
         attrs: {class: lemma, id: ch3-lem-rules-of-algebra}
-    In an ordered field, for all $a, b, c, d$:
+    In an {term}`ordered field`, for all $a, b, c, d$:
 
     1. $a \cdot 0 = 0$, $(-a) b = -(ab)$, and $(-a)(-b) = ab$;
     2. $a < b$ if and only if $-b < -a$; in particular, $a > 0$ if and only if $-a < 0$;
@@ -1049,13 +1049,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Supremum**</u>
 
-    Let $S$ be a subset of an {term}`ordered field` $F$. An element $u \in F$ is a supremum (*least upper bound*) of $S$ if $u$ is an {term}`upper bound` of $S$ and $u \le v$ for every upper bound $v$ of $S$. It is written $\sup S$.
+    Let $S$ be a {term}`subset` of an {term}`ordered field` $F$. An element $u \in F$ is a supremum (*least {term}`upper bound`*) of $S$ if $u$ is an {term}`upper bound` of $S$ and $u \le v$ for every upper bound $v$ of $S$. It is written $\sup S$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Infimum**</u>
 
-    Let $S$ be a subset of an {term}`ordered field` $F$. An element $l \in F$ is an infimum (*greatest lower bound*) of $S$ if $l$ is a lower bound of $S$ and $v \le l$ for every lower bound $v$ of $S$. It is written $\inf S$.
+    Let $S$ be a {term}`subset` of an {term}`ordered field` $F$. An element $l \in F$ is an infimum (*greatest lower bound*) of $S$ if $l$ is a lower bound of $S$ and $v \le l$ for every lower bound $v$ of $S$. It is written $\inf S$.
     ///
 
     A set has at most one supremum: if $u$ and $u'$ are both suprema, then $u \le u'$ and $u' \le u$, so $u = u'$ by trichotomy. The same holds for infima, so the notations $\sup S$ and $\inf S$ are justified whenever these exist. A supremum need not belong to the set. In $\mathbb Q$, the set $S = \{q \in \mathbb Q : q < 0\}$ has supremum $0 \notin S$: $0$ is an upper bound, and no $u < 0$ is one, because $u < u/2 < 0$ with $u/2 \in S$.
@@ -1063,17 +1063,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Complete ordered field**</u>
 
-    An {term}`ordered field` in which every nonempty subset that is bounded above has a {term}`supremum`. This requirement is called the *least-upper-bound property*.
+    An {term}`ordered field` in which every nonempty {term}`subset` that is bounded above has a {term}`supremum`. This requirement is called the *least-upper-bound property*.
     ///
 
     /// admonition | 📐 **Theorem (The Real Numbers)**
         attrs: {class: theorem, id: ch3-thm-the-real-numbers}
-    There exists a complete ordered field. If $F$ and $F'$ are complete ordered fields, there is exactly one bijection $\varphi : F \to F'$ with $\varphi(a + b) = \varphi(a) + \varphi(b)$, $\varphi(ab) = \varphi(a)\varphi(b)$, and $a < b \iff \varphi(a) < \varphi(b)$ for all $a, b \in F$.
+    There exists a {term}`complete ordered field`. If $F$ and $F'$ are complete ordered fields, there is exactly one bijection $\varphi : F \to F'$ with $\varphi(a + b) = \varphi(a) + \varphi(b)$, $\varphi(ab) = \varphi(a)\varphi(b)$, and $a < b \iff \varphi(a) < \varphi(b)$ for all $a, b \in F$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proven here. [Appendix B: The Real Numbers](#appb-sec-the-real-numbers) constructs a complete ordered field from $\mathbb Q$ using Dedekind cuts, and [Appendix B: Uniqueness of the Real Numbers](#appb-sec-uniqueness-of-the-real-numbers) states uniqueness precisely, sketches why it holds, and links to a full proof.
+    Not proven here. [Appendix B: The Real Numbers](#appb-sec-the-real-numbers) constructs a {term}`complete ordered field` from $\mathbb Q$ using {term}`Dedekind cuts <dedekind cut>`, and [Appendix B: Uniqueness of the Real Numbers](#appb-sec-uniqueness-of-the-real-numbers) states uniqueness precisely, sketches why it holds, and links to a full proof.
     ///
 
     We fix one complete ordered field, call its elements the *real numbers*, and denote it $\mathbb R$. By the theorem, any other choice differs only by renaming its elements, so nothing in this book depends on the choice. Appendix B builds $\mathbb R$ so that $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, with the $+$, $\cdot$, and $<$ of $\mathbb R$ extending those of the smaller systems. In particular, the successor of $n \in \mathbb N$ is $n + 1$, and the facts about $\mathbb N$, $\mathbb Z$, and $\mathbb Q$ listed earlier hold inside $\mathbb R$.
@@ -1082,12 +1082,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Infima)**
         attrs: {class: lemma, id: ch3-lem-infima}
-    Every nonempty $S \subseteq \mathbb R$ that is bounded below has an infimum, namely $\inf S = -\sup(-S)$, where $-S := \{-s : s \in S\}$.
+    Every nonempty $S \subseteq \mathbb R$ that is bounded below has an {term}`infimum`, namely $\inf S = -\sup(-S)$, where $-S := \{-s : s \in S\}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Rules of Algebra part 2, $l$ is a lower bound of $S$ if and only if $-l$ is an upper bound of $-S$. So $-S$ is nonempty and bounded above, and $u := \sup(-S)$ exists. Then $-u$ is a lower bound of $S$. If $v$ is any lower bound of $S$, then $-v$ is an upper bound of $-S$, so $u \le -v$, that is, $v \le -u$. $\blacksquare$
+    By Rules of Algebra part 2, $l$ is a lower bound of $S$ if and only if $-l$ is an {term}`upper bound` of $-S$. So $-S$ is nonempty and bounded above, and $u := \sup(-S)$ exists. Then $-u$ is a lower bound of $S$. If $v$ is any lower bound of $S$, then $-v$ is an upper bound of $-S$, so $u \le -v$, that is, $v \le -u$. $\blacksquare$
     ///
     """)
     return
@@ -1106,7 +1106,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose not: then $x$ is an upper bound of $\mathbb N$, which is nonempty, so $s := \sup \mathbb N$ exists. Since $s - 1 < s$, the number $s - 1$ is not an upper bound, so some $n \in \mathbb N$ has $n > s - 1$. Then $n + 1 \in \mathbb N$ and $n + 1 > s$, contradicting that $s$ is an upper bound. For the second statement, choose $n \in \mathbb N$ with $n > 1/\varepsilon$. Then $n > 0$, so $n \in \mathbb N^+$, and $1/n < \varepsilon$ by Rules of Algebra part 5. $\blacksquare$
+    Suppose not: then $x$ is an {term}`upper bound` of $\mathbb N$, which is nonempty, so $s := \sup \mathbb N$ exists. Since $s - 1 < s$, the number $s - 1$ is not an upper bound, so some $n \in \mathbb N$ has $n > s - 1$. Then $n + 1 \in \mathbb N$ and $n + 1 > s$, contradicting that $s$ is an upper bound. For the second statement, choose $n \in \mathbb N$ with $n > 1/\varepsilon$. Then $n > 0$, so $n \in \mathbb N^+$, and $1/n < \varepsilon$ by Rules of Algebra part 5. $\blacksquare$
     ///
 
     Completeness is needed: there are ordered fields with elements larger than every natural number (see [Archimedean property](https://en.wikipedia.org/wiki/Archimedean_property)).
@@ -1154,7 +1154,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Interval**</u>
 
-    A subset of $\mathbb R$ of one of the following forms, where $a, b \in \mathbb R$ with $a \le b$, and $x$ ranges over $\mathbb R$:
+    A {term}`subset` of $\mathbb R$ of one of the following forms, where $a, b \in \mathbb R$ with $a \le b$, and $x$ ranges over $\mathbb R$:
 
     - $[a, b] := \{x : a \le x \le b\}$, $(a, b) := \{x : a < x < b\}$, $[a, b) := \{x : a \le x < b\}$, $(a, b] := \{x : a < x \le b\}$;
     - $[a, \infty) := \{x : x \ge a\}$, $(a, \infty) := \{x : x > a\}$, $(-\infty, b] := \{x : x \le b\}$, $(-\infty, b) := \{x : x < b\}$, or $(-\infty, \infty) := \mathbb R$.
@@ -1180,31 +1180,31 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction, $a_n \le a_m$ and $b_m \le b_n$ whenever $n \le m$. So for any $n, m$, with $k$ the larger of the two, $a_n \le a_k \le b_k \le b_m$. Thus $A := \{a_n : n \in \mathbb N\}$ is nonempty and every $b_m$ is an upper bound of $A$. Let $s := \sup A$. Then $a_n \le s$ for all $n$ because $s$ is an upper bound, and $s \le b_m$ for all $m$ because $s$ is the least one. So $s \in [a_n, b_n]$ for every $n$. $\blacksquare$
+    By induction, $a_n \le a_m$ and $b_m \le b_n$ whenever $n \le m$. So for any $n, m$, with $k$ the larger of the two, $a_n \le a_k \le b_k \le b_m$. Thus $A := \{a_n : n \in \mathbb N\}$ is nonempty and every $b_m$ is an {term}`upper bound` of $A$. Let $s := \sup A$. Then $a_n \le s$ for all $n$ because $s$ is an upper bound, and $s \le b_m$ for all $m$ because $s$ is the least one. So $s \in [a_n, b_n]$ for every $n$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (The Real Numbers Are Uncountable)**
         attrs: {class: theorem, id: ch3-thm-the-real-numbers-are-uncountable}
-    For every sequence $(x_n)_{n \in \mathbb N}$ of real numbers and all real $a < b$, there is a $c \in [a, b]$ with $c \neq x_n$ for every $n$. Consequently every interval $[a, b]$ with $a < b$ is uncountable, and so is $\mathbb R$.
+    For every {term}`sequence` $(x_n)_{n \in \mathbb N}$ of real numbers and all real $a < b$, there is a $c \in [a, b]$ with $c \neq x_n$ for every $n$. Consequently every {term}`interval` $[a, b]$ with $a < b$ is {term}`uncountable`, and so is $\mathbb R$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For $u < v$ let $d := v - u > 0$, and consider the left third $L := [u, u + d/3]$ and the right third $R := [v - d/3, v]$ of $[u, v]$. They are disjoint, since $u + d/3 < u + 2d/3 = v - d/3$. Let $P := \{(u, v) \in \mathbb R \times \mathbb R : u < v\}$ and define $g : \mathbb N \times P \to P$ by
+    For $u < v$ let $d := v - u > 0$, and consider the left third $L := [u, u + d/3]$ and the right third $R := [v - d/3, v]$ of $[u, v]$. They are {term}`disjoint`, since $u + d/3 < u + 2d/3 = v - d/3$. Let $P := \{(u, v) \in \mathbb R \times \mathbb R : u < v\}$ and define $g : \mathbb N \times P \to P$ by
     $$g\big(n, (u, v)\big) := \begin{cases} (u,\ u + d/3) & \text{if } x_n \notin L, \\ (v - d/3,\ v) & \text{if } x_n \in L. \end{cases}$$
-    By the Recursion Theorem there is a sequence $(a_n, b_n)_{n \in \mathbb N}$ in $P$ with $(a_0, b_0) = (a, b)$ and $(a_{n+1}, b_{n+1}) = g\big(n, (a_n, b_n)\big)$. If $x_n \notin L$ we keep $L$, which avoids $x_n$; if $x_n \in L$ then $x_n \notin R$, and we keep $R$. Either way $x_n \notin [a_{n+1}, b_{n+1}]$. Both thirds lie in $[u, v]$, so $a_n \le a_{n+1} < b_{n+1} \le b_n$. By the Nested Intervals lemma some $c$ lies in every $[a_n, b_n]$. Then $c \in [a_0, b_0] = [a, b]$, and $c \neq x_n$ because $c \in [a_{n+1}, b_{n+1}]$ while $x_n$ is not.
+    By the Recursion Theorem there is a {term}`sequence` $(a_n, b_n)_{n \in \mathbb N}$ in $P$ with $(a_0, b_0) = (a, b)$ and $(a_{n+1}, b_{n+1}) = g\big(n, (a_n, b_n)\big)$. If $x_n \notin L$ we keep $L$, which avoids $x_n$; if $x_n \in L$ then $x_n \notin R$, and we keep $R$. Either way $x_n \notin [a_{n+1}, b_{n+1}]$. Both thirds lie in $[u, v]$, so $a_n \le a_{n+1} < b_{n+1} \le b_n$. By the Nested Intervals lemma some $c$ lies in every $[a_n, b_n]$. Then $c \in [a_0, b_0] = [a, b]$, and $c \neq x_n$ because $c \in [a_{n+1}, b_{n+1}]$ while $x_n$ is not.
 
-    If $[a, b]$ were countable, it would be nonempty, so it would be the set of terms of some sequence (Listing theorem), and the point $c$ for that sequence would be missing from it. So $[a, b]$ is uncountable, and $\mathbb R \supseteq [a, b]$ is uncountable because subsets of countable sets are countable. $\blacksquare$
+    If $[a, b]$ were {term}`countable`, it would be nonempty, so it would be the set of terms of some sequence (Listing theorem), and the point $c$ for that sequence would be missing from it. So $[a, b]$ is {term}`uncountable`, and $\mathbb R \supseteq [a, b]$ is uncountable because {term}`subsets <subset>` of countable sets are countable. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Irrational Numbers)**
         attrs: {class: corollary, id: ch3-cor-irrational-numbers}
-    For real $a < b$, the set $[a, b] \setminus \mathbb Q$ of irrational numbers in $[a, b]$ is uncountable.
+    For real $a < b$, the set $[a, b] \setminus \mathbb Q$ of irrational numbers in $[a, b]$ is {term}`uncountable`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The union of two countable sets $A$ and $B$ is countable: with injections $f : A \to \mathbb N$ and $g : B \to \mathbb N$, the function sending $x \in A$ to $\pi(0, f(x))$ and $x \in B \setminus A$ to $\pi(1, g(x))$ is injective, because $\pi$ is. Now $[a, b] = ([a, b] \cap \mathbb Q) \cup ([a, b] \setminus \mathbb Q)$, and $[a, b] \cap \mathbb Q \subseteq \mathbb Q$ is countable. If $[a, b] \setminus \mathbb Q$ were countable too, $[a, b]$ would be countable. $\blacksquare$
+    The {term}`union` of two {term}`countable` sets $A$ and $B$ is countable: with injections $f : A \to \mathbb N$ and $g : B \to \mathbb N$, the {term}`function` sending $x \in A$ to $\pi(0, f(x))$ and $x \in B \setminus A$ to $\pi(1, g(x))$ is {term}`injective`, because $\pi$ is. Now $[a, b] = ([a, b] \cap \mathbb Q) \cup ([a, b] \setminus \mathbb Q)$, and $[a, b] \cap \mathbb Q \subseteq \mathbb Q$ is countable. If $[a, b] \setminus \mathbb Q$ were countable too, $[a, b]$ would be countable. $\blacksquare$
     ///
     """)
     return
@@ -1315,7 +1315,7 @@ def _(Fraction, graphic, mo, nested_slider, plt):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Completeness is essential.** The proof uses completeness exactly once, in the [Nested Intervals lemma](#ch3-lem-nested-intervals). It must fail for $\mathbb Q$, which is countable. Indeed, running the construction inside $\mathbb Q$ on the listing above gives nested intervals $[a_n, b_n] \cap \mathbb Q$ that are all nonempty but have no rational number in common. In $\mathbb Q$, nested closed intervals can have empty intersection.
+    - **Completeness is essential.** The proof uses completeness exactly once, in the [Nested Intervals lemma](#ch3-lem-nested-intervals). It must fail for $\mathbb Q$, which is {term}`countable`. Indeed, running the construction inside $\mathbb Q$ on the listing above gives nested {term}`intervals <interval>` $[a_n, b_n] \cap \mathbb Q$ that are all nonempty but have no {term}`rational number <rational numbers>` in common. In $\mathbb Q$, nested closed intervals can have empty {term}`intersection`.
     - **Countable does not mean sparse.** $\mathbb Q$ is countable, yet it meets every interval $(a, b)$ with $a < b$ ([Density of the Rationals](#ch3-thm-density-of-the-rationals)). Countable sets are small only in the sense of listing. [Chapter 4](#ch4-sec-lebesgue-measure) shows that they are also small in the sense of length: a countable set has length $0$.
     ///
     """)
@@ -1352,7 +1352,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    When none of the numbers involved is $\infty$, these are rules for nonnegative real numbers: field axioms, ordered-field axiom 3, and Rules of Algebra parts 1 and 4. Otherwise, note that a sum is $\infty$ exactly when some summand is $\infty$, and a product is $0$ exactly when some factor is $0$, and is otherwise $\infty$ exactly when some factor is $\infty$.
+    When none of the numbers involved is $\infty$, these are rules for nonnegative real numbers: {term}`field` axioms, ordered-field axiom 3, and Rules of Algebra parts 1 and 4. Otherwise, note that a sum is $\infty$ exactly when some summand is $\infty$, and a product is $0$ exactly when some factor is $0$, and is otherwise $\infty$ exactly when some factor is $\infty$.
 
     - *Sums.* If some summand is $\infty$, both sides of the associative and commutative laws are $\infty$. For $a \le b$: if $c = \infty$ or $b = \infty$, then $b + c = \infty$; and $a = \infty$ forces $b = \infty$.
     - *Products.* If some factor is $0$, both sides of the associative and commutative laws are $0$; otherwise all factors are positive, and if one is $\infty$, both sides are $\infty$. Also $\infty \cdot 1 = \infty$.
@@ -1376,12 +1376,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Suprema in the Extended Reals)**
         attrs: {class: lemma, id: ch3-lem-suprema-in-the-extended-reals}
-    Every subset $S \subseteq \overline{\mathbb R}$ has a supremum in $\overline{\mathbb R}$. If $S \subseteq [0, \infty]$ is nonempty, then $\sup S \in [0, \infty]$.
+    Every {term}`subset` $S \subseteq \overline{\mathbb R}$ has a {term}`supremum` in $\overline{\mathbb R}$. If $S \subseteq [0, \infty]$ is nonempty, then $\sup S \in [0, \infty]$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    - If $+\infty \in S$, or $S \cap \mathbb R$ has no upper bound in $\mathbb R$, then $+\infty$ is the only upper bound of $S$, so $\sup S = +\infty$.
+    - If $+\infty \in S$, or $S \cap \mathbb R$ has no {term}`upper bound` in $\mathbb R$, then $+\infty$ is the only upper bound of $S$, so $\sup S = +\infty$.
     - If $S \subseteq \{-\infty\}$ (including $S = \emptyset$), every element of $\overline{\mathbb R}$ is an upper bound, and the least one is $-\infty$.
     - Otherwise $S \cap \mathbb R$ is nonempty and bounded above in $\mathbb R$, and $+\infty \notin S$. Then $s := \sup(S \cap \mathbb R)$ exists in $\mathbb R$ by completeness, and $s$ is an upper bound of $S$ (also of $-\infty$, if present). Every upper bound of $S$ is either $+\infty$ or a real upper bound of $S \cap \mathbb R$, and in both cases it is $\ge s$; it cannot be $-\infty$, because $S \cap \mathbb R \neq \emptyset$.
 

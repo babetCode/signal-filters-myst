@@ -8,38 +8,13 @@ Notes I've taken while reading through the chapter and finding places that poten
 
 ### Introduction
 
-//LINK - notebooks/introduction.py:1189
-This equation is too wide for the page and should be formatted using the align environment, like:
+The introduction would probably be a good place to define "gain", since $\alpha$ and $\beta$ are gain terms.
 
-$$\begin{align*}
-e_k &= \hat x_k^- + \alpha(x_k - \hat x_k^-) - x_k \\
-&= (1-\alpha)(\hat x_k^- - x_k) \\
-&= (1-\alpha)(\hat x_{k-1} + \Delta x - x_{k-1} - c) \\
-&= (1-\alpha)(e_{k-1} + d). \\
-\end{align*}$$
+//LINK - notebooks/introduction.py:133  
+The use of "domain" in the definition of "function" should have a term directive. In general, every first instance of a glossary defined term within an admonition of any kind (prerequisites, key idea, tip, definition, proof, theorem, lemma, etc...) should be a term directive. Similarly, the use of "relation" in the definition of function should be a directive and there are many other instances of glossary terms being used in admonitions without the proper term directive which need to be fixed. This allows for the core feature of mystmd that this book is build around: rabbit-hole links. This allows a reader to hover over the defintion of "signal", the within the pop-up hover over the definition of "function", then within that popup hover on the definition of "relation", then within that popup hover on the definiton of "ordered pair", then within that popup hover on the definitions of "singleton" and "axiom of pairing". In general, rabbit hole links allow the reader to see the layers of abstraction for every concept, all the way down to the axioms. This is the ultimate adherence to the guiding principle "assume minimal prerequisite knowlege", becasue even if the reader starts at the most advanced chapter, whenever they encouter an unfalimiar concept they can go however deep they need to go down the rabbit-hole until they understand the concepts it's built on and then keep reading.
 
-//LINK - notebooks/introduction.py:1255
-The docstring and the delta_x_hat comment are both too wide for the page, and should be broken into multiple lines to prevent horizontal scrolling
-
-### Chapter 1
-
-//LINK - notebooks/ch1_language_of_logic.py:229
-Too wide for the page, causes horizontal scrolling
-
-//LINK - notebooks/ch1_language_of_logic.py:240
-Too wide for the page
-
-//LINK - notebooks/ch1_language_of_logic.py:251
-Too wide for the page
-
-//LINK - notebooks/ch1_language_of_logic.py:494
-Generated markdown does not adapt to darkmode and becomes impossible to read
-
-//LINK - notebooks/ch1_language_of_logic.py:593
-Too wide for the page
-
-//LINK - notebooks/ch1_language_of_logic.py:612
-Too wide for the page
+//LINK - notebooks/introduction.py:1473  
+The purpose of Part 1 should be to show that setting the gain equal to $\alpha = \frac{\sigma_{\hat x^-}^2}{\sigma_{\hat x^-}^2 + \sigma_{z}^2}$ is the optimal value for minimizing the variance (and therefore expected noise) of $\operatorname{Var}(\hat x^- + \alpha(z - \hat x^-))$. However, the wording here is making it sound like the purpose is to show that $\alpha = \frac 1k$ is the optimal gain (is this even still true when we stop using first measurement initialization? Am I just misinterpereting something here or do we need to double check the chapters in this section to make sure the purpose of part 1 is being made clear?).
 
 ### Chapter 2
 
@@ -47,13 +22,3 @@ Too wide for the page
 
 ### Chapter 4
 
-## Tooling
-
-### marimo: inconsistent escaping of `"""` in markdown cells
-
-Inspect this bug and decide whether it's worth reporting to marimo, or whether a newer version has already fixed it (found in marimo 0.25.1).
-
-- The marimo editor saves `"""` typed inside a markdown cell as `"\"\"` in the `.py` file.
-- `marimo check` compares markdown cells with `format_markdown` in `marimo/_ast/codegen.py`, which replaces every `""` with `"\"` and so expects `"\""`. As a result, every fenced code copy containing a docstring gets `warning[markdown-indentation]` (MF007), and `marimo check --fix` rewrites `"\"\"` to `"\""`.
-- In an `r"""` string, the same replacement is wrong: `"\""` keeps its backslash and shows on the page.
-- The workaround is documented in STYLEGUIDE §3 (format of a fenced copy) and §11 (MF007 exception). If marimo fixes this, remove the §11 exception.

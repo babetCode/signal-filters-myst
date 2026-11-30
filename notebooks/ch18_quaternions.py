@@ -73,7 +73,7 @@ def _(mo):
     [Chapter 17](#ch17-thm-no-global-three-parameter-description) ended with a negative result: no description of every rotation by three numbers is free of jumps and singularities. Quaternions get around it with one extra number. A unit quaternion is a point on the unit sphere in $\mathbb R^4$; multiplying quaternions composes rotations; and the attitude kinematics become the *linear* equation $\dot q = \tfrac12 q\otimes[0, \boldsymbol\omega^b]$, whose coefficients never blow up. Quaternions are also cheap: four numbers instead of nine, and restoring unit length after rounding is a single division. Every attitude filter in the rest of this book stores the attitude as a unit quaternion.
 
     /// attention | 🗝️ **Key Idea**
-    The unit quaternion $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ represents the rotation by $\vartheta$ about $\mathbf u$. Vectors rotate as $q\otimes[0, \mathbf v]\otimes q^*$, rotations compose by the Hamilton product $\otimes$, and attitude evolves by the singularity-free linear equation $\dot q = \tfrac12 q\otimes[0, \boldsymbol\omega^b]$. The one price is that $q$ and $-q$ represent the same rotation.
+    The {term}`unit quaternion` $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ represents the rotation by $\vartheta$ about $\mathbf u$. {term}`Vectors <vector>` rotate as $q\otimes[0, \mathbf v]\otimes q^*$, rotations compose by the {term}`Hamilton product <hamilton product>` $\otimes$, and {term}`attitude` evolves by the singularity-free linear equation $\dot q = \tfrac12 q\otimes[0, \boldsymbol\omega^b]$. The one price is that $q$ and $-q$ represent the same rotation.
     ///
     """)
     return
@@ -90,7 +90,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Quaternion**</u>
 
-    A quaternion is an element $q = [q_w, q_x, q_y, q_z]$ of $\mathbb H := \mathbb R^4$, also written $q = q_w + q_x\,i + q_y\,j + q_z\,k$. Its *scalar part* is $q_w$ and its *vector part* is $\mathbf q_v := [q_x, q_y, q_z]^\top \in \mathbb R^3$; we write $q = [q_w, \mathbf q_v]$. Quaternions are added and multiplied by real numbers as vectors of $\mathbb R^4$, and multiplied with each other by the Hamilton product.
+    A quaternion is an element $q = [q_w, q_x, q_y, q_z]$ of $\mathbb H := \mathbb R^4$, also written $q = q_w + q_x\,i + q_y\,j + q_z\,k$. Its *scalar part* is $q_w$ and its *vector part* is $\mathbf q_v := [q_x, q_y, q_z]^\top \in \mathbb R^3$; we write $q = [q_w, \mathbf q_v]$. Quaternions are added and multiplied by real numbers as vectors of $\mathbb R^4$, and multiplied with each other by the {term}`Hamilton product <hamilton product>`.
     ///
 
     We identify a real number $a$ with the quaternion $[a, \mathbf 0]$ and a vector $\mathbf v \in \mathbb R^3$ with the *pure* quaternion $[0, \mathbf v]$; in particular $i$, $j$, $k$ are $[0, \mathbf e_x]$, $[0, \mathbf e_y]$, $[0, \mathbf e_z]$. Quaternions are plain (not bold) because they are not elements of $\mathbb R^3$.
@@ -98,7 +98,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Hamilton product**</u>
 
-    The Hamilton product of quaternions $p = [p_w, \mathbf p_v]$ and $q = [q_w, \mathbf q_v]$ is
+    The Hamilton product of {term}`quaternions <quaternion>` $p = [p_w, \mathbf p_v]$ and $q = [q_w, \mathbf q_v]$ is
     $$p\otimes q := \big[\,p_wq_w - \mathbf p_v\cdot\mathbf q_v,\ \ p_w\mathbf q_v + q_w\mathbf p_v + \mathbf p_v\times\mathbf q_v\,\big].$$
     ///
 
@@ -122,7 +122,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Associativity)**
         attrs: {class: theorem, id: ch18-thm-associativity}
-    For all quaternions $p, q, r$: $(p\otimes q)\otimes r = p\otimes(q\otimes r)$.
+    For all {term}`quaternions <quaternion>` $p, q, r$: $(p\otimes q)\otimes r = p\otimes(q\otimes r)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -136,7 +136,7 @@ def _(mo):
     p\otimes(q\otimes r) = \big[&abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - \mathbf u\cdot(\mathbf v\times\mathbf w),\\
     &\mathbf s - (\mathbf v\cdot\mathbf w)\mathbf u + \mathbf u\times(\mathbf v\times\mathbf w)\big],
     \end{aligned}$$
-    where $\mathbf s := ab\,\mathbf w + ac\,\mathbf v + bc\,\mathbf u + a\,\mathbf v\times\mathbf w + b\,\mathbf u\times\mathbf w + c\,\mathbf u\times\mathbf v$ collects the terms the two expansions share. The scalar parts agree because $(\mathbf u\times\mathbf v)\cdot\mathbf w = \mathbf u\cdot(\mathbf v\times\mathbf w)$. For the vector parts, the triple-product expansion gives
+    where $\mathbf s := ab\,\mathbf w + ac\,\mathbf v + bc\,\mathbf u + a\,\mathbf v\times\mathbf w + b\,\mathbf u\times\mathbf w + c\,\mathbf u\times\mathbf v$ collects the terms the two expansions share. The scalar parts agree because $(\mathbf u\times\mathbf v)\cdot\mathbf w = \mathbf u\cdot(\mathbf v\times\mathbf w)$. For the {term}`vector` parts, the triple-product expansion gives
     $$\begin{aligned}
     (\mathbf u\times\mathbf v)\times\mathbf w &= -\mathbf w\times(\mathbf u\times\mathbf v) = \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf u(\mathbf v\cdot\mathbf w),\\
     \mathbf u\times(\mathbf v\times\mathbf w) &= \mathbf v(\mathbf u\cdot\mathbf w) - \mathbf w(\mathbf u\cdot\mathbf v),
@@ -163,14 +163,14 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Quaternion conjugate**</u>
 
-    The conjugate of a quaternion $q = [q_w, \mathbf q_v]$ is $q^* := [q_w, -\mathbf q_v]$.
+    The conjugate of a {term}`quaternion` $q = [q_w, \mathbf q_v]$ is $q^* := [q_w, -\mathbf q_v]$.
     ///
 
     The *norm* of a quaternion is its Euclidean norm as a vector of $\mathbb R^4$, $\|q\| := \sqrt{q_w^2 + q_x^2 + q_y^2 + q_z^2} = \sqrt{q_w^2 + \|\mathbf q_v\|^2}$.
 
     /// admonition | 📐 **Lemma (Conjugates)**
         attrs: {class: lemma, id: ch18-lem-conjugates}
-    For all quaternions $p, q$: (1) $(q^*)^* = q$; (2) $(p\otimes q)^* = q^*\otimes p^*$; (3) $q\otimes q^* = q^*\otimes q = \|q\|^2$.
+    For all {term}`quaternions <quaternion>` $p, q$: (1) $(q^*)^* = q$; (2) $(p\otimes q)^* = q^*\otimes p^*$; (3) $q\otimes q^* = q^*\otimes q = \|q\|^2$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -180,7 +180,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Norm Is Multiplicative)**
         attrs: {class: theorem, id: ch18-thm-the-norm-is-multiplicative}
-    For all quaternions $p, q$: $\ \|p\otimes q\| = \|p\|\,\|q\|$.
+    For all {term}`quaternions <quaternion>` $p, q$: $\ \|p\otimes q\| = \|p\|\,\|q\|$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -198,7 +198,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Unit quaternion**</u>
 
-    A unit quaternion is a quaternion $q$ with $\|q\| = 1$.
+    A unit quaternion is a {term}`quaternion` $q$ with $\|q\| = 1$.
     ///
 
     For a unit quaternion, $q^{-1} = q^*$. By multiplicativity of the norm, products and conjugates of unit quaternions are again unit quaternions. Geometrically, the unit quaternions form the unit sphere in $\mathbb R^4$.
@@ -224,17 +224,17 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Quaternion Rotation)**
         attrs: {class: theorem, id: ch18-thm-quaternion-rotation}
-    Let $q = [s, \mathbf w]$ be a unit quaternion. For every $\mathbf v \in \mathbb R^3$,
+    Let $q = [s, \mathbf w]$ be a {term}`unit quaternion`. For every $\mathbf v \in \mathbb R^3$,
     $$\begin{aligned}
     q\otimes[0, \mathbf v]\otimes q^* &= [0,\ \mathbf R(q)\mathbf v],\\
     \mathbf R(q) &:= (s^2 - \|\mathbf w\|^2)\,\mathbf I + 2\,\mathbf w\mathbf w^\top + 2s\,[\mathbf w]_\times.
     \end{aligned}$$
-    Every unit quaternion can be written $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ with $\mathbf u$ a unit vector and $\vartheta \in [0, 2\pi]$, and then $\mathbf R(q) = \mathbf R(\mathbf u, \vartheta) = \operatorname{Exp}(\vartheta\mathbf u)$. In particular, $\mathbf R(q) \in SO(3)$.
+    Every unit quaternion can be written $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ with $\mathbf u$ a unit {term}`vector` and $\vartheta \in [0, 2\pi]$, and then $\mathbf R(q) = \mathbf R(\mathbf u, \vartheta) = \operatorname{Exp}(\vartheta\mathbf u)$. In particular, $\mathbf R(q) \in SO(3)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    First, $q\otimes[0, \mathbf v] = [-\mathbf w\cdot\mathbf v,\ s\mathbf v + \mathbf w\times\mathbf v]$. Multiplying on the right by $q^* = [s, -\mathbf w]$, the scalar part is $-s\,\mathbf w\cdot\mathbf v + (s\mathbf v + \mathbf w\times\mathbf v)\cdot\mathbf w = 0$ (because $(\mathbf w\times\mathbf v)\cdot\mathbf w = 0$), and the vector part is
+    First, $q\otimes[0, \mathbf v] = [-\mathbf w\cdot\mathbf v,\ s\mathbf v + \mathbf w\times\mathbf v]$. Multiplying on the right by $q^* = [s, -\mathbf w]$, the scalar part is $-s\,\mathbf w\cdot\mathbf v + (s\mathbf v + \mathbf w\times\mathbf v)\cdot\mathbf w = 0$ (because $(\mathbf w\times\mathbf v)\cdot\mathbf w = 0$), and the {term}`vector` part is
     $$\begin{aligned}
     &(\mathbf w\cdot\mathbf v)\mathbf w + s(s\mathbf v + \mathbf w\times\mathbf v) - (s\mathbf v + \mathbf w\times\mathbf v)\times\mathbf w\\
     &\quad= (\mathbf w\cdot\mathbf v)\mathbf w + s^2\mathbf v + 2s\,\mathbf w\times\mathbf v - (\mathbf w\times\mathbf v)\times\mathbf w.
@@ -254,7 +254,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Composition)**
         attrs: {class: theorem, id: ch18-thm-composition}
-    For unit quaternions $p, q$: $\ \mathbf R(p\otimes q) = \mathbf R(p)\,\mathbf R(q)$ and $\mathbf R(q^*) = \mathbf R(q)^\top$. Hence $q^n_c = q^n_b\otimes q^b_c$, in the same order as $\mathbf R^n_c = \mathbf R^n_b\mathbf R^b_c$.
+    For {term}`unit quaternions <unit quaternion>` $p, q$: $\ \mathbf R(p\otimes q) = \mathbf R(p)\,\mathbf R(q)$ and $\mathbf R(q^*) = \mathbf R(q)^\top$. Hence $q^n_c = q^n_b\otimes q^b_c$, in the same order as $\mathbf R^n_c = \mathbf R^n_b\mathbf R^b_c$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -277,19 +277,19 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Two Quaternions per Rotation)**
         attrs: {class: theorem, id: ch18-thm-two-quaternions-per-rotation}
-    For unit quaternions $p, q$: $\ \mathbf R(p) = \mathbf R(q)$ if and only if $p = q$ or $p = -q$.
+    For {term}`unit quaternions <unit quaternion>` $p, q$: $\ \mathbf R(p) = \mathbf R(q)$ if and only if $p = q$ or $p = -q$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    "If" was just shown. Conversely, suppose $\mathbf R(p) = \mathbf R(q)$, and let $r := q^*\otimes p = [s, \mathbf w]$, a unit quaternion with $\mathbf R(r) = \mathbf R(q)^\top\mathbf R(p) = \mathbf I$. Suppose $\mathbf w \ne \mathbf 0$ and pick a unit vector $\mathbf v \perp \mathbf w$. Then $\mathbf v = \mathbf R(r)\mathbf v = (s^2 - \|\mathbf w\|^2)\mathbf v + 2s\,\mathbf w\times\mathbf v$. The vector $\mathbf w\times\mathbf v$ is nonzero and perpendicular to $\mathbf v$, so comparing components gives $s = 0$ and then $-\|\mathbf w\|^2 = 1$, which is impossible. Hence $\mathbf w = \mathbf 0$, $s = \pm 1$, and $p = q\otimes r = \pm q$. $\blacksquare$
+    "If" was just shown. Conversely, suppose $\mathbf R(p) = \mathbf R(q)$, and let $r := q^*\otimes p = [s, \mathbf w]$, a {term}`unit quaternion` with $\mathbf R(r) = \mathbf R(q)^\top\mathbf R(p) = \mathbf I$. Suppose $\mathbf w \ne \mathbf 0$ and pick a unit {term}`vector` $\mathbf v \perp \mathbf w$. Then $\mathbf v = \mathbf R(r)\mathbf v = (s^2 - \|\mathbf w\|^2)\mathbf v + 2s\,\mathbf w\times\mathbf v$. The vector $\mathbf w\times\mathbf v$ is nonzero and perpendicular to $\mathbf v$, so comparing components gives $s = 0$ and then $-\|\mathbf w\|^2 = 1$, which is impossible. Hence $\mathbf w = \mathbf 0$, $s = \pm 1$, and $p = q\otimes r = \pm q$. $\blacksquare$
     ///
 
     In practice we also need to go back from a matrix to its two quaternions.
 
     /// admonition | 📐 **Theorem (Quaternion from a Rotation Matrix)**
         attrs: {class: theorem, id: ch18-thm-quaternion-from-a-rotation-matrix}
-    If $q$ is a unit quaternion and $\mathbf R(q) = \mathbf R$ has entries $r_{ij}$, then
+    If $q$ is a {term}`unit quaternion` and $\mathbf R(q) = \mathbf R$ has entries $r_{ij}$, then
     $$\begin{aligned}
     4q_w^2 &= 1 + r_{11} + r_{22} + r_{33}, & 4q_x^2 &= 1 + r_{11} - r_{22} - r_{33},\\
     4q_y^2 &= 1 - r_{11} + r_{22} - r_{33}, & 4q_z^2 &= 1 - r_{11} - r_{22} + r_{33},
@@ -313,17 +313,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Double cover**</u>
 
-    A continuous surjective function $f: X \to Y$ between subsets of Euclidean spaces is a double cover if every $y \in Y$ has exactly two preimages, and every $y \in Y$ has an open ball $B$ around it such that $f^{-1}[B\cap Y]$ is the union of two disjoint sets, on each of which $f$ is a bijection onto $B\cap Y$ with a continuous inverse.
+    A {term}`continuous` {term}`surjective` {term}`function` $f: X \to Y$ between {term}`subsets <subset>` of Euclidean spaces is a double cover if every $y \in Y$ has exactly two {term}`preimages <preimage>`, and every $y \in Y$ has an open ball $B$ around it such that $f^{-1}[B\cap Y]$ is the {term}`union` of two {term}`disjoint` sets, on each of which $f$ is a bijection onto $B\cap Y$ with a continuous inverse.
     ///
 
     /// admonition | 📐 **Theorem (Unit Quaternions Doubly Cover the Rotations)**
         attrs: {class: theorem, id: ch18-thm-unit-quaternions-doubly-cover-the-rotations}
-    The function $q \mapsto \mathbf R(q)$ from the unit quaternions to $SO(3)$ is a double cover.
+    The {term}`function` $q \mapsto \mathbf R(q)$ from the {term}`unit quaternions <unit quaternion>` to $SO(3)$ is a {term}`double cover`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The entries of $\mathbf R(q)$ are polynomials in $q$, so the map is continuous. It is surjective by Euler's rotation theorem and the quaternion-rotation theorem ($\mathbf R(\mathbf u, \vartheta) = \mathbf R([\cos\tfrac\vartheta2, \sin\tfrac\vartheta2\mathbf u])$). Each rotation has exactly the two preimages $\pm q$, which are distinct because $q \ne 0$. For the local condition, fix $\mathbf R_0 \in SO(3)$ and let $i$ be the index of the largest of the four expressions $1 + r_{11} + r_{22} + r_{33}$, $1 + r_{11} - r_{22} - r_{33}$, ... at $\mathbf R_0$, which is at least $1$. These expressions are continuous in the entries, so on a small enough ball $B$ around $\mathbf R_0$ the $i$-th one stays positive. On $B\cap SO(3)$ the algorithm above with index $i$ defines a continuous $g_+$ with $\mathbf R(g_+(\mathbf R)) = \mathbf R$ and $i$-th component positive; $g_- := -g_+$ is a second one. Every preimage of $\mathbf R \in B$ is $\pm g_+(\mathbf R)$, so $f^{-1}[B\cap SO(3)]$ is the union of the images of $g_+$ and $g_-$, which are disjoint (the sign of the $i$-th component differs), and $f$ is a bijection from each onto $B\cap SO(3)$ with continuous inverse $g_\pm$. $\blacksquare$
+    The entries of $\mathbf R(q)$ are polynomials in $q$, so the map is {term}`continuous`. It is {term}`surjective` by Euler's rotation theorem and the quaternion-rotation theorem ($\mathbf R(\mathbf u, \vartheta) = \mathbf R([\cos\tfrac\vartheta2, \sin\tfrac\vartheta2\mathbf u])$). Each rotation has exactly the two {term}`preimages <preimage>` $\pm q$, which are distinct because $q \ne 0$. For the local condition, fix $\mathbf R_0 \in SO(3)$ and let $i$ be the index of the largest of the four expressions $1 + r_{11} + r_{22} + r_{33}$, $1 + r_{11} - r_{22} - r_{33}$, ... at $\mathbf R_0$, which is at least $1$. These expressions are continuous in the entries, so on a small enough ball $B$ around $\mathbf R_0$ the $i$-th one stays positive. On $B\cap SO(3)$ the algorithm above with index $i$ defines a continuous $g_+$ with $\mathbf R(g_+(\mathbf R)) = \mathbf R$ and $i$-th component positive; $g_- := -g_+$ is a second one. Every preimage of $\mathbf R \in B$ is $\pm g_+(\mathbf R)$, so $f^{-1}[B\cap SO(3)]$ is the {term}`union` of the {term}`images <image>` of $g_+$ and $g_-$, which are {term}`disjoint` (the sign of the $i$-th component differs), and $f$ is a bijection from each onto $B\cap SO(3)$ with continuous inverse $g_\pm$. $\blacksquare$
     ///
     """)
     return
@@ -683,7 +683,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Quaternion Kinematics)**
         attrs: {class: theorem, id: ch18-thm-quaternion-kinematics}
-    Let $t \mapsto q(t)$ be a differentiable path of unit quaternions with $\mathbf R(q(t)) = \mathbf R^n_b(t)$, and let $\boldsymbol\omega^b$ be the body's angular velocity. Then
+    Let $t \mapsto q(t)$ be a {term}`differentiable` path of {term}`unit quaternions <unit quaternion>` with $\mathbf R(q(t)) = \mathbf R^n_b(t)$, and let $\boldsymbol\omega^b$ be the body's {term}`angular velocity`. Then
     $$\dot q = \tfrac12\,q\otimes[0, \boldsymbol\omega^b] = \tfrac12\,[0, \boldsymbol\omega^n]\otimes q.$$
     ///
 
@@ -697,7 +697,7 @@ def _(mo):
     &= q\otimes(\Omega\otimes v + v\otimes\Omega^*)\otimes q^*\\
     &= q\otimes(\Omega\otimes v - v\otimes\Omega)\otimes q^*.
     \end{aligned}$$
-    By the commutator formula, $\Omega\otimes v - v\otimes\Omega = [0, 2\,\mathbf a\times\mathbf v]$, so $\dot{\mathbf R}\mathbf v = \mathbf R\,(2\mathbf a\times\mathbf v) = \mathbf R[2\mathbf a]_\times\mathbf v$ for every $\mathbf v$. Hence $\dot{\mathbf R} = \mathbf R[2\mathbf a]_\times$, and since the angular velocity is the *unique* vector with this property, $2\mathbf a = \boldsymbol\omega^b$. Therefore $\dot q = q\otimes[0, \tfrac12\boldsymbol\omega^b]$.
+    By the commutator formula, $\Omega\otimes v - v\otimes\Omega = [0, 2\,\mathbf a\times\mathbf v]$, so $\dot{\mathbf R}\mathbf v = \mathbf R\,(2\mathbf a\times\mathbf v) = \mathbf R[2\mathbf a]_\times\mathbf v$ for every $\mathbf v$. Hence $\dot{\mathbf R} = \mathbf R[2\mathbf a]_\times$, and since the {term}`angular velocity` is the *unique* {term}`vector` with this property, $2\mathbf a = \boldsymbol\omega^b$. Therefore $\dot q = q\otimes[0, \tfrac12\boldsymbol\omega^b]$.
 
     *Step 3: navigation form.* $q\otimes[0, \boldsymbol\omega^b] = (q\otimes[0, \boldsymbol\omega^b]\otimes q^*)\otimes q = [0, \mathbf R^n_b\boldsymbol\omega^b]\otimes q = [0, \boldsymbol\omega^n]\otimes q$. $\blacksquare$
     ///
@@ -756,7 +756,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The norm is multiplicative and $\|[1, \tfrac12\boldsymbol\omega_k\Delta t]\|^2 = 1 + \tfrac14\|\boldsymbol\omega_k\|^2\Delta t^2$. $\blacksquare$
+    The {term}`norm` is multiplicative and $\|[1, \tfrac12\boldsymbol\omega_k\Delta t]\|^2 = 1 + \tfrac14\|\boldsymbol\omega_k\|^2\Delta t^2$. $\blacksquare$
     ///
 
     So the norm grows geometrically, without bound. With a turn rate of 2 rad/s at 100 Hz, $\|q\|$ grows by $35\%$ in one minute. A non-unit $q$ is not just "slightly off": the general formula $\mathbf R(q) = (s^2 - \|\mathbf w\|^2)\mathbf I + 2\mathbf w\mathbf w^\top + 2s[\mathbf w]_\times$ scales every vector by $\|q\|^2$, and the simplified component formula (which assumed $\|q\| = 1$) is not even orthogonal. Normalizing after every Euler step fixes the norm, but not the direction: the normalized increment $[1, \tfrac12\boldsymbol\omega\Delta t]/\|\cdot\|$ is a rotation by $2\arctan(\tfrac12\|\boldsymbol\omega\|\Delta t) = \|\boldsymbol\omega\|\Delta t - \tfrac1{12}(\|\boldsymbol\omega\|\Delta t)^3 + \dots$ instead of $\|\boldsymbol\omega\|\Delta t$, a systematic under-rotation that accumulates.
@@ -875,8 +875,8 @@ def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The rate is held constant over each sample.** The exact update is exact only for a zero-order-hold rate. If the axis of rotation changes within a sample (vibration, fast oscillation), the true increment differs from $\operatorname{Exp}_q(\boldsymbol\omega_k\Delta t)$ at second order; high-end systems add *coning* corrections that use several consecutive samples.
-    - **The gyroscope measures $\boldsymbol\omega^b$ perfectly.** It does not: bias and noise are integrated along with the motion. No integrator can remove them, which is why [Chapter 19](#ch19) fuses other sensors.
-    - **Unit norm.** Formulas such as the component form of $\mathbf R(q)$ and the Euler-angle extraction assume $\|q\| = 1$. Normalize before using them.
+    - **The {term}`gyroscope` measures $\boldsymbol\omega^b$ perfectly.** It does not: bias and {term}`noise` are integrated along with the motion. No integrator can remove them, which is why [Chapter 19](#ch19) fuses other sensors.
+    - **Unit {term}`norm`.** Formulas such as the component form of $\mathbf R(q)$ and the Euler-angle extraction assume $\|q\| = 1$. Normalize before using them.
     ///
     """)
     return
@@ -1037,7 +1037,7 @@ def _(mo):
     Flipping the sign of $i\otimes j$ flips the sign of the cross-product term in the product, so the JPL product of $p$ and $q$ equals the Hamilton product $q\otimes p$ of the same four numbers in the opposite order. As a consequence, the same four numbers that represent $\mathbf R$ in the Hamilton sandwich formula represent $\mathbf R^\top$ in the JPL one. @sommer2018 explain the history and argue for Hamilton; @sola2017 uses Hamilton and tabulates the differences. Storage order is a separate trap: SciPy's `Rotation.from_quat`, for instance, expects scalar-last order by default even though its product is Hamilton's.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    Before using a quaternion formula, data file, or library from elsewhere, check four things: the product rule ($i\otimes j = \pm k$), the storage order (scalar first or last), the direction of the attitude quaternion (body-to-navigation or the reverse), and the frame conventions (ENU/FLU here; NED/forward-right-down is common). Getting any one of them wrong typically produces attitudes that look plausible at rest and go wrong as soon as the body turns.
+    Before using a {term}`quaternion` formula, data file, or library from elsewhere, check four things: the product rule ($i\otimes j = \pm k$), the storage order (scalar first or last), the direction of the {term}`attitude` quaternion (body-to-navigation or the reverse), and the frame conventions (ENU/FLU here; NED/forward-right-down is common). Getting any one of them wrong typically produces attitudes that look plausible at rest and go wrong as soon as the body turns.
     ///
     """)
     return

@@ -131,7 +131,7 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Introduction](#intro): {term}`signals <signal>`, {term}`filters <filter>`, and the {term}`exponential moving average`.
-    - [Chapter 4](#ch4-thm-discrete-probability-measures): probability measures on a finite sample space, for the rank-sum and sign tests.
+    - [Chapter 4](#ch4-thm-discrete-probability-measures): {term}`probability measures <probability measure>` on a {term}`finite` {term}`sample space`, for the rank-sum and sign tests.
     - [Chapter 6](#ch6): the {term}`sample mean` and the {term}`standard deviation`.
     - [Appendix C](#appc): the [Finite Geometric Sum lemma](#appc-lem-finite-geometric-sum), [sine and cosine](#appc-sec-sine-and-cosine), [the exponential function](#appc-sec-exponential-and-logarithm), [monotonicity from the sign of the derivative](#appc-cor-monotonicity-and-constant-functions), [Riemann sums](#appc-sec-the-riemann-integral), [integration by substitution](#appc-thm-integration-by-substitution), and [improper integrals](#appc-sec-improper-integrals) with [the comparison test](#appc-thm-comparison-test-for-integrals).
     - [Appendix D: Complex numbers (just enough)](#appd-sec-complex-numbers-just-enough): complex numbers and their conjugates.
@@ -147,7 +147,7 @@ def _(mo):
     The filters of the main path estimate the value of a signal at each moment. This special-topics chapter asks a different question of a signal: how strong is each of its rhythms, and when? A mouse's core body temperature rises every night and falls every day; it also rises and falls every one to three hours; and in females it changes over the four days of the reproductive cycle. A moving average blurs these rhythms together. A *wavelet transform* separates them. It is a bank of band-pass filters, one for each period, and each filter keeps the part of the signal that oscillates near its period and reports that part's amplitude at every moment. We build the transform from the discrete Fourier transform and prove what its outputs mean. Then we use it to recreate two studies of sex differences in mouse temperature and activity [@smarr2017; @smarr2022]. No other page depends on this one.
 
     /// attention | 🗝️ **Key Idea**
-    A wavelet coefficient at period $P$ is the output of a band-pass filter centered on period $P$. Its modulus is the amplitude, at that moment, of the part of the signal whose period is near $P$, in the signal's own units.
+    A wavelet coefficient at period $P$ is the output of a band-pass filter centered on period $P$. Its modulus is the amplitude, at that moment, of the part of the {term}`signal` whose period is near $P$, in the signal's own units.
     ///
     """)
     return
@@ -516,7 +516,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sinusoid**</u>
 
-    A sinusoid is a sequence of the form $z_k = A\cos(2\pi k/P + \varphi)$, $k \in \mathbb Z$, with *amplitude* $A > 0$, *period* $P > 0$ (in samples), and *phase* $\varphi \in \mathbb R$. Its *angular frequency* is $\omega := 2\pi/P$, in radians per sample.
+    A sinusoid is a {term}`sequence` of the form $z_k = A\cos(2\pi k/P + \varphi)$, $k \in \mathbb Z$, with *amplitude* $A > 0$, *period* $P > 0$ (in samples), and *phase* $\varphi \in \mathbb R$. Its *angular frequency* is $\omega := 2\pi/P$, in radians per sample.
     ///
 
     Sinusoids are easiest to compute with when written in terms of complex numbers ([Appendix D](#appd-sec-complex-numbers-just-enough)). For $z = a + bi \in \mathbb C$ with $a, b \in \mathbb R$, write $\operatorname{Re} z := a$ and $\operatorname{Im} z := b$ for its real and imaginary parts, and $|z| := \sqrt{z\bar z} = \sqrt{a^2 + b^2}$ for its *modulus*. Since $\overline{zw} = \bar z\,\bar w$, the modulus is multiplicative: $|zw|^2 = zw\,\bar z\,\bar w = |z|^2|w|^2$.
@@ -542,8 +542,8 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof dropdown}
     1. $|e^{i\theta}|^2 = \cos^2\theta + \sin^2\theta = 1$, and $\overline{e^{i\theta}} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$, both by the [Properties of Sine and Cosine theorem](#appc-thm-properties-of-sine-and-cosine).
-    2. Multiplying out, $(\cos\theta + i\sin\theta)(\cos\theta' + i\sin\theta') = (\cos\theta\cos\theta' - \sin\theta\sin\theta') + i(\sin\theta\cos\theta' + \cos\theta\sin\theta')$. The angle-addition formulas, which follow from the series definitions [@rudin1976, Ch. 8], identify the two parts as $\cos(\theta + \theta')$ and $\sin(\theta + \theta')$.
-    3. Let $n$ be the integer with $\theta - 2\pi n \in [0, 2\pi)$. Sine and cosine have period $2\pi$, and $\vartheta \mapsto (\cos\vartheta, \sin\vartheta)$ maps $[0, 2\pi)$ bijectively onto the unit circle (both cited in [Appendix C: Sine and Cosine](#appc-sec-sine-and-cosine)). So $e^{i\theta} = 1$, that is, $(\cos(\theta - 2\pi n), \sin(\theta - 2\pi n)) = (1, 0) = (\cos 0, \sin 0)$, holds exactly when $\theta - 2\pi n = 0$.
+    2. Multiplying out, $(\cos\theta + i\sin\theta)(\cos\theta' + i\sin\theta') = (\cos\theta\cos\theta' - \sin\theta\sin\theta') + i(\sin\theta\cos\theta' + \cos\theta\sin\theta')$. The angle-addition formulas, which follow from the {term}`series` definitions [@rudin1976, Ch. 8], identify the two parts as $\cos(\theta + \theta')$ and $\sin(\theta + \theta')$.
+    3. Let $n$ be the {term}`integer <integers>` with $\theta - 2\pi n \in [0, 2\pi)$. Sine and cosine have period $2\pi$, and $\vartheta \mapsto (\cos\vartheta, \sin\vartheta)$ maps $[0, 2\pi)$ bijectively onto the unit circle (both cited in [Appendix C: Sine and Cosine](#appc-sec-sine-and-cosine)). So $e^{i\theta} = 1$, that is, $(\cos(\theta - 2\pi n), \sin(\theta - 2\pi n)) = (1, 0) = (\cos 0, \sin 0)$, holds exactly when $\theta - 2\pi n = 0$.
     4. Add $e^{i\theta} = \cos\theta + i\sin\theta$ and $e^{-i\theta} = \cos\theta - i\sin\theta$ (part 1) and divide by $2$.
     5. $w := z/|z|$ has $|w| = 1$, so $(\operatorname{Re} w, \operatorname{Im} w)$ lies on the unit circle, and the bijection in part 3 gives $\theta \in [0, 2\pi)$ with $w = \cos\theta + i\sin\theta$. $\blacksquare$
     ///
@@ -564,7 +564,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Discrete Fourier transform**</u>
 
-    The discrete Fourier transform (DFT) of a sequence $z_0, \ldots, z_{N-1}$ of complex numbers is the sequence $Z_0, \ldots, Z_{N-1}$ with
+    The discrete Fourier transform (DFT) of a {term}`sequence` $z_0, \ldots, z_{N-1}$ of complex numbers is the sequence $Z_0, \ldots, Z_{N-1}$ with
     $$Z_m := \sum_{k=0}^{N-1} z_k\,e^{-2\pi i mk/N}.$$
     For $1 \le m \le N - 1$, the number $N/m$ is the *period of component $m$*.
     ///
@@ -573,18 +573,18 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Orthogonality of Complex Exponentials)**
         attrs: {class: lemma, id: ch22-lem-orthogonality-of-complex-exponentials}
-    For every integer $N \ge 1$ and all integers $m, m'$,
+    For every {term}`integer <integers>` $N \ge 1$ and all integers $m, m'$,
     $$\sum_{k=0}^{N-1} e^{2\pi i(m - m')k/N} = \begin{cases} N & \text{if } N \text{ divides } m - m', \\ 0 & \text{otherwise.}\end{cases}$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $q := e^{2\pi i(m-m')/N}$, so that the $k$-th term is $q^k$ (part 2 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential), by induction on $k$). If $N$ divides $m - m'$, then $q = 1$ by part 3, so every term is $1$ and the sum is $N$. Otherwise $q \ne 1$ by part 3, while $q^N = e^{2\pi i(m - m')} = 1$. The proof of the [Finite Geometric Sum lemma](#appc-lem-finite-geometric-sum) uses only the field axioms, so it holds verbatim over $\mathbb C$ and gives $\sum_{k=0}^{N-1}q^k = \frac{1 - q^N}{1 - q} = 0$. $\blacksquare$
+    Let $q := e^{2\pi i(m-m')/N}$, so that the $k$-th term is $q^k$ (part 2 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential), by induction on $k$). If $N$ divides $m - m'$, then $q = 1$ by part 3, so every term is $1$ and the sum is $N$. Otherwise $q \ne 1$ by part 3, while $q^N = e^{2\pi i(m - m')} = 1$. The proof of the [Finite Geometric Sum lemma](#appc-lem-finite-geometric-sum) uses only the {term}`field` axioms, so it holds verbatim over $\mathbb C$ and gives $\sum_{k=0}^{N-1}q^k = \frac{1 - q^N}{1 - q} = 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (DFT Inversion)**
         attrs: {class: theorem, id: ch22-thm-dft-inversion}
-    Every sequence $z_0, \ldots, z_{N-1}$ is recovered from its DFT by
+    Every {term}`sequence` $z_0, \ldots, z_{N-1}$ is recovered from its DFT by
     $$z_k = \frac1N\sum_{m=0}^{N-1} Z_m\,e^{2\pi i mk/N}, \qquad k = 0, \ldots, N - 1.$$
     Conversely, for every sequence $Y_0, \ldots, Y_{N-1}$, the sequence $y_k := \frac1N\sum_m Y_m e^{2\pi i mk/N}$ has DFT $Y$. So the DFT is a bijection of $\mathbb C^N$ onto itself, and this formula, the *inverse DFT*, is its inverse.
     ///
@@ -598,7 +598,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Real Records)**
         attrs: {class: lemma, id: ch22-lem-real-records}
-    A sequence $z_0, \ldots, z_{N-1}$ is real (every $z_k \in \mathbb R$) if and only if its DFT satisfies $Z_{(N - m) \bmod N} = \overline{Z_m}$ for every $m$. In particular, for a real record $Z_0 = \sum_k z_k = N\bar z$ is real, where $\bar z$ is the {term}`sample mean` of the record.
+    A {term}`sequence` $z_0, \ldots, z_{N-1}$ is real (every $z_k \in \mathbb R$) if and only if its DFT satisfies $Z_{(N - m) \bmod N} = \overline{Z_m}$ for every $m$. In particular, for a real record $Z_0 = \sum_k z_k = N\bar z$ is real, where $\bar z$ is the {term}`sample mean` of the record.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -623,7 +623,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (DFT of a Sinusoid)**
         attrs: {class: lemma, id: ch22-lem-dft-of-a-sinusoid}
-    Let $m$ be an integer with $0 < m < N/2$, and $z_k = A\cos(2\pi mk/N + \varphi)$. Then $Z_m = \frac{AN}{2}e^{i\varphi}$, $Z_{N-m} = \frac{AN}{2}e^{-i\varphi}$, and $Z_{m'} = 0$ for every other $m' \in \{0, \ldots, N - 1\}$.
+    Let $m$ be an {term}`integer <integers>` with $0 < m < N/2$, and $z_k = A\cos(2\pi mk/N + \varphi)$. Then $Z_m = \frac{AN}{2}e^{i\varphi}$, $Z_{N-m} = \frac{AN}{2}e^{-i\varphi}$, and $Z_{m'} = 0$ for every other $m' \in \{0, \ldots, N - 1\}$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -635,7 +635,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Parseval)**
         attrs: {class: theorem, id: ch22-thm-parseval}
-    For every sequence $z_0, \ldots, z_{N-1}$, $\sum_k |z_k|^2 = \frac1N\sum_m |Z_m|^2$. For a real record,
+    For every {term}`sequence` $z_0, \ldots, z_{N-1}$, $\sum_k |z_k|^2 = \frac1N\sum_m |Z_m|^2$. For a real record,
     $$\operatorname{var}(z) = \frac{1}{N^2}\sum_{m=1}^{N-1}|Z_m|^2.$$
     ///
 
@@ -754,7 +754,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Circular convolution**</u>
 
-    The circular convolution of two sequences $h_0, \ldots, h_{N-1}$ and $z_0, \ldots, z_{N-1}$ is the sequence
+    The circular convolution of two {term}`sequences <sequence>` $h_0, \ldots, h_{N-1}$ and $z_0, \ldots, z_{N-1}$ is the sequence
     $$(h \circledast z)_k := \sum_{j=0}^{N-1} h_j\,z_{(k - j) \bmod N}, \qquad k = 0, \ldots, N-1.$$
     The filter $z \mapsto h \circledast z$ is the *circular convolution filter with kernel $h$*.
     ///
@@ -763,7 +763,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Convolution Theorem)**
         attrs: {class: theorem, id: ch22-thm-convolution-theorem}
-    For all sequences $h$ and $z$ of length $N$, the DFT of $h \circledast z$ is the product of the DFTs: $(h \circledast z)^\wedge_m = H_m Z_m$ for every $m$, where $(\cdot)^\wedge$ denotes the DFT.
+    For all {term}`sequences <sequence>` $h$ and $z$ of length $N$, the DFT of $h \circledast z$ is the product of the DFTs: $(h \circledast z)^\wedge_m = H_m Z_m$ for every $m$, where $(\cdot)^\wedge$ denotes the DFT.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -781,12 +781,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Frequency response**</u>
 
-    The frequency response of the circular convolution filter with kernel $h$ is the DFT $H_0, \ldots, H_{N-1}$ of its kernel. The number $|H_m|$ is the filter's *gain* for component $m$, that is, at the period $N/m$.
+    The frequency response of the {term}`circular convolution` filter with kernel $h$ is the DFT $H_0, \ldots, H_{N-1}$ of its kernel. The number $|H_m|$ is the filter's *gain* for component $m$, that is, at the period $N/m$.
     ///
 
     /// admonition | 📐 **Corollary (A Sinusoid Through a Filter)**
         attrs: {class: corollary, id: ch22-cor-a-sinusoid-through-a-filter}
-    Suppose a filter's frequency response is real and symmetric: $H_m \in \mathbb R$ and $H_{(N-m) \bmod N} = H_m$ for every $m$. Then its kernel is real, and for every integer $m$ with $0 < m < N/2$ it maps the sinusoid $z_k = A\cos(2\pi mk/N + \varphi)$ to $(h \circledast z)_k = H_m A\cos(2\pi mk/N + \varphi)$.
+    Suppose a filter's {term}`frequency response` is real and symmetric: $H_m \in \mathbb R$ and $H_{(N-m) \bmod N} = H_m$ for every $m$. Then its kernel is real, and for every {term}`integer <integers>` $m$ with $0 < m < N/2$ it maps the {term}`sinusoid` $z_k = A\cos(2\pi mk/N + \varphi)$ to $(h \circledast z)_k = H_m A\cos(2\pi mk/N + \varphi)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -813,7 +813,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Morse wavelet**</u>
 
-    For parameters $\beta > 0$ and $\gamma > 0$, the generalized Morse wavelet is the function $\Psi_{\beta,\gamma} : \mathbb R \to [0, \infty)$ with
+    For parameters $\beta > 0$ and $\gamma > 0$, the generalized Morse wavelet is the {term}`function` $\Psi_{\beta,\gamma} : \mathbb R \to [0, \infty)$ with
     $$\begin{aligned}
     \Psi_{\beta,\gamma}(\omega) &:= \begin{cases} a_{\beta,\gamma}\,\omega^\beta e^{-\omega^\gamma} & \text{for } \omega > 0, \\ 0 & \text{for } \omega \le 0,\end{cases}\\
     a_{\beta,\gamma} &:= 2\Big(\frac{e\gamma}{\beta}\Big)^{\beta/\gamma}.
@@ -829,7 +829,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For $\omega > 0$, $\Psi(\omega) > 0$ and $\ln\Psi(\omega) = \ln a_{\beta,\gamma} + \beta\ln\omega - \omega^\gamma$, whose derivative is $\frac\beta\omega - \gamma\omega^{\gamma-1} = \frac{\beta - \gamma\omega^\gamma}{\omega}$. It is positive for $\omega < \omega_p$ and negative for $\omega > \omega_p$, so $\ln\Psi$, and with it $\Psi = \exp(\ln\Psi)$, is strictly increasing on $(0, \omega_p]$ and strictly decreasing on $[\omega_p, \infty)$ ([Appendix C](#appc-cor-monotonicity-and-constant-functions)). Finally, $\omega_p^\beta = (\beta/\gamma)^{\beta/\gamma}$ and $\omega_p^\gamma = \beta/\gamma$, so $\Psi(\omega_p) = 2\big(\frac{e\gamma}{\beta}\big)^{\beta/\gamma}\big(\frac\beta\gamma\big)^{\beta/\gamma}e^{-\beta/\gamma} = 2$. $\blacksquare$
+    For $\omega > 0$, $\Psi(\omega) > 0$ and $\ln\Psi(\omega) = \ln a_{\beta,\gamma} + \beta\ln\omega - \omega^\gamma$, whose {term}`derivative` is $\frac\beta\omega - \gamma\omega^{\gamma-1} = \frac{\beta - \gamma\omega^\gamma}{\omega}$. It is positive for $\omega < \omega_p$ and negative for $\omega > \omega_p$, so $\ln\Psi$, and with it $\Psi = \exp(\ln\Psi)$, is strictly increasing on $(0, \omega_p]$ and strictly decreasing on $[\omega_p, \infty)$ ([Appendix C](#appc-cor-monotonicity-and-constant-functions)). Finally, $\omega_p^\beta = (\beta/\gamma)^{\beta/\gamma}$ and $\omega_p^\gamma = \beta/\gamma$, so $\Psi(\omega_p) = 2\big(\frac{e\gamma}{\beta}\big)^{\beta/\gamma}\big(\frac\beta\gamma\big)^{\beta/\gamma}e^{-\beta/\gamma} = 2$. $\blacksquare$
     ///
 
     To detect a rhythm of period $P$ (in samples), we stretch $\Psi$ so that its peak falls on the angular frequency $2\pi/P$: component $m$, whose period is $P_m := N/m$ and whose angular frequency is $2\pi m/N$, gets the response
@@ -932,16 +932,16 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Wavelet transform**</u>
 
-    Let $z_0, \ldots, z_{N-1}$ be a real record with DFT $Z$, let $\Psi$ be a Morse wavelet with peak $\omega_p$, and let $P > 0$ be a period in samples. The *wavelet coefficients* of $z$ at period $P$ are, for $k = 0, \ldots, N-1$,
+    Let $z_0, \ldots, z_{N-1}$ be a real record with DFT $Z$, let $\Psi$ be a {term}`Morse wavelet <morse wavelet>` with peak $\omega_p$, and let $P > 0$ be a period in samples. The *wavelet coefficients* of $z$ at period $P$ are, for $k = 0, \ldots, N-1$,
     $$W_P[k] := \frac1N\sum_{0 < m < N/2}\Psi\Big(\omega_p\frac{Pm}{N}\Big)Z_m\,e^{2\pi i mk/N}.$$
-    The wavelet transform of $z$ on a set of periods is the family of sequences $W_P$, one for each period $P$ in the set.
+    The wavelet transform of $z$ on a set of periods is the family of {term}`sequences <sequence>` $W_P$, one for each period $P$ in the set.
     ///
 
     By [DFT Inversion](#ch22-thm-dft-inversion), $W_P$ is the inverse DFT of the sequence that equals $\Psi(\omega_p Pm/N)Z_m$ for $0 < m < N/2$ and $0$ for the other $m$, so the [Convolution Theorem](#ch22-thm-convolution-theorem) makes it a circular convolution of $z$ with a complex kernel. That kernel is the wavelet in time drawn above. The coefficient $W_P[k]$ is complex. The [Band-Pass Filter Outputs theorem](#ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs) says what its real part means, and the [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery) what its modulus means.
 
     /// admonition | 📐 **Theorem (Wavelet Coefficients Are Band-Pass Filter Outputs)**
         attrs: {class: theorem, id: ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs}
-    For every real record $z$ and every period $P > 0$, $\operatorname{Re} W_P = g \circledast z$ for a real kernel $g$ whose frequency response is real and symmetric, with
+    For every real record $z$ and every period $P > 0$, $\operatorname{Re} W_P = g \circledast z$ for a real kernel $g$ whose {term}`frequency response` is real and symmetric, with
     $$\begin{aligned}
     G_m = G_{N-m} &= \tfrac12\Psi\Big(\omega_p\frac{P}{P_m}\Big) \text{ for } 0 < m < N/2,\\
     G_0 &= 0, \qquad G_{N/2} = 0 \text{ (if } N \text{ is even)}.
@@ -964,7 +964,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Amplitude Recovery)**
         attrs: {class: theorem, id: ch22-thm-amplitude-recovery}
-    Let $z_k = c + A\cos(2\pi mk/N + \varphi)$ with a constant $c$, an amplitude $A > 0$, and an integer $m$ with $0 < m < N/2$. Then for every $P > 0$ and every $k$,
+    Let $z_k = c + A\cos(2\pi mk/N + \varphi)$ with a constant $c$, an amplitude $A > 0$, and an {term}`integer <integers>` $m$ with $0 < m < N/2$. Then for every $P > 0$ and every $k$,
     $$\begin{aligned}
     W_P[k] &= \frac A2\Psi\Big(\omega_p\frac{Pm}{N}\Big)e^{i(2\pi mk/N + \varphi)}, \qquad\text{so}\\
     |W_P[k]| &= \frac A2\Psi\Big(\omega_p\frac{P}{P_m}\Big).
@@ -980,7 +980,7 @@ def _(mo):
     The bandpass normalization is what makes the wavelet coefficients come out in the units of the signal. For a rhythm of period near $P$, $|W_P[k]|$ estimates the rhythm's amplitude at time $k$ in $^\circ$C or counts/min, and $\operatorname{Re} W_P[k]$ estimates the rhythm itself.
 
     /// tip | **Wavelet Transforms in Other Texts**
-    Most texts define the continuous wavelet transform of a function of time as the integral of the function against shifted and stretched copies of a wavelet $\psi$, indexed by a *scale* $s$ rather than a period. For a Morse wavelet the two are related by $s = \omega_pP/(2\pi)$, and the peak of the stretched response $\Psi(s\omega)$ falls at the period $P$ [@lilly2009]. Our definition is the discrete version of that integral: a sum over the samples of a record that repeats every $N$ samples, evaluated at the sample times. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the sum can be computed through the DFT, which is the standard method [@torrence1998].
+    Most texts define the continuous {term}`wavelet transform` of a {term}`function` of time as the integral of the function against shifted and stretched copies of a wavelet $\psi$, indexed by a *scale* $s$ rather than a period. For a {term}`Morse wavelet <morse wavelet>` the two are related by $s = \omega_pP/(2\pi)$, and the peak of the stretched response $\Psi(s\omega)$ falls at the period $P$ [@lilly2009]. Our definition is the discrete version of that integral: a sum over the samples of a record that repeats every $N$ samples, evaluated at the sample times. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the sum can be computed through the DFT, which is the standard method [@torrence1998].
     ///
 
     The code computes the transform exactly as defined. It uses the grid of periods introduced in [The Scalogram](#ch22-sec-the-scalogram-and-the-cone-of-influence) below: $P_j = 2^{j/16}$ h for $j = 0, \ldots, 84$.
@@ -1111,8 +1111,8 @@ def _(mo):
     - **A whole number of cycles.** The [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery) is exact for periods $N/m$. A rhythm whose period does not divide the record into whole cycles spreads over neighboring DFT components, and $|W_P|$ then ripples slightly, most near the ends of the record. (In the editable code, try `m = N / (60 * period_h) + 0.5`.)
     - **Finite resolution in period.** The gain falls off gradually, from $1$ at $P$ to $\frac12$ at $0.77P$ and $1.43P$. A rhythm with period $P'$ near $P$ contributes about $\frac A2\Psi(\omega_pP/P')$ to $|W_P|$, so two rhythms whose periods differ by less than this width are not separated, and a single rhythm also shows up at neighboring periods.
     - **Finite resolution in time.** The kernel lasts about $1.25P$ on either side of its center. A rhythm whose amplitude changes slowly compared with that duration has $|W_P[k]|$ close to its current amplitude; faster changes are smeared over the kernel's duration.
-    - **Rhythms that are not sinusoids.** A rhythm that repeats every 24 h but is not a cosine, such as a sharp rise at lights-off, is a sum of components with periods 24 h, 12 h, 8 h, 6 h, and so on (24 h divided by each whole number), by the [Real Records Are Sums of Sinusoids theorem](#ch22-thm-real-records-are-sums-of-sinusoids). Its wavelet transform shows amplitude at all of those periods, down into the 1–3 h band.
-    - **The record repeats.** The DFT treats the record as one period of a signal that repeats forever, so near the start and the end the coefficients mix the two ends of the record. The cone of influence below marks where.
+    - **Rhythms that are not {term}`sinusoids <sinusoid>`.** A rhythm that repeats every 24 h but is not a cosine, such as a sharp rise at lights-off, is a sum of components with periods 24 h, 12 h, 8 h, 6 h, and so on (24 h divided by each whole number), by the [Real Records Are Sums of Sinusoids theorem](#ch22-thm-real-records-are-sums-of-sinusoids). Its {term}`wavelet transform` shows amplitude at all of those periods, down into the 1–3 h band.
+    - **The record repeats.** The DFT treats the record as one period of a {term}`signal` that repeats forever, so near the start and the end the coefficients mix the two ends of the record. The {term}`cone of influence` below marks where.
     ///
     """)
     return
@@ -1137,7 +1137,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cone of influence**</u>
 
-    For a period $P$, let $w_P$ be the largest circular distance $\min(k, N - k)$ from index $0$ at which the kernel of $W_P$ has modulus at least $e^{-2}$ times its maximum. The cone of influence of the scalogram is the set of pairs $(k, P_j)$ with $k < w_{P_j}$ or $k \ge N - w_{P_j}$.
+    For a period $P$, let $w_P$ be the largest circular distance $\min(k, N - k)$ from index $0$ at which the kernel of $W_P$ has modulus at least $e^{-2}$ times its maximum. The cone of influence of the {term}`scalogram` is the set of pairs $(k, P_j)$ with $k < w_{P_j}$ or $k \ge N - w_{P_j}$.
     ///
 
     For $\beta = 5$ and $\gamma = 3$, $w_P \approx 1.25P$, so the cone of influence covers 1.25 h at each end of the record for $P = 1$ h and 30 h for $P = 24$ h. Inside the cone, a coefficient rests on the assumption that the record repeats. For the mouse records that assumption is milder than it sounds. The wrap-around joins the end of day 8, the end of a light phase, to the start of day 1, a lights-off, which is where day 9 would have begun. For the females, day 9 would also have been the next estrus, because the records span exactly two four-day cycles. Still, the animals did not literally repeat their first day, so we shade the cone of influence in every scalogram.
@@ -1277,13 +1277,13 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Scale Integral)**
         attrs: {class: lemma, id: ch22-lem-scale-integral}
-    Let $\beta \ge 1$ and $\gamma > 0$. The improper integral $C_\Psi := \int_0^\infty \frac{\Psi(\xi)}{\xi}\,d\xi$ converges and is positive, and for every $\omega > 0$,
+    Let $\beta \ge 1$ and $\gamma > 0$. The {term}`improper integral` $C_\Psi := \int_0^\infty \frac{\Psi(\xi)}{\xi}\,d\xi$ converges and is positive, and for every $\omega > 0$,
     $$\lim_{U \to \infty}\int_{-U}^{U}\Psi(e^u\omega)\,du = C_\Psi.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For $\xi > 0$ the integrand is $a_{\beta,\gamma}\,\xi^{\beta - 1}e^{-\xi^\gamma} > 0$. On $[0, 1]$ it extends continuously to $\xi = 0$ (with value $0$ if $\beta > 1$ and $a_{\beta,\gamma}$ if $\beta = 1$), so it is integrable there ([Appendix C](#appc-thm-continuous-functions-are-integrable)). On $[1, \infty)$, choose an integer $n$ with $\gamma n \ge \beta + 1$. Every term of the exponential series is nonnegative, so $e^t \ge t^n/n!$ for $t \ge 0$, and with $t = \xi^\gamma$ the integrand is at most $a_{\beta,\gamma}\,n!\,\xi^{\beta - 1 - \gamma n} \le a_{\beta,\gamma}\,n!\,\xi^{-2}$. Since $\int_1^\infty \xi^{-2}\,d\xi = 1$, the [comparison test for integrals](#appc-thm-comparison-test-for-integrals) gives convergence. For the limit, substitute $\xi = e^u\omega$, which is differentiable and increasing with $d\xi = \xi\,du$ ([integration by substitution](#appc-thm-integration-by-substitution)): $\int_{-U}^{U}\Psi(e^u\omega)\,du = \int_{e^{-U}\omega}^{e^U\omega}\frac{\Psi(\xi)}{\xi}\,d\xi$, which tends to $C_\Psi$ as $U \to \infty$. $\blacksquare$
+    For $\xi > 0$ the integrand is $a_{\beta,\gamma}\,\xi^{\beta - 1}e^{-\xi^\gamma} > 0$. On $[0, 1]$ it extends continuously to $\xi = 0$ (with value $0$ if $\beta > 1$ and $a_{\beta,\gamma}$ if $\beta = 1$), so it is integrable there ([Appendix C](#appc-thm-continuous-functions-are-integrable)). On $[1, \infty)$, choose an {term}`integer <integers>` $n$ with $\gamma n \ge \beta + 1$. Every term of the exponential {term}`series` is nonnegative, so $e^t \ge t^n/n!$ for $t \ge 0$, and with $t = \xi^\gamma$ the integrand is at most $a_{\beta,\gamma}\,n!\,\xi^{\beta - 1 - \gamma n} \le a_{\beta,\gamma}\,n!\,\xi^{-2}$. Since $\int_1^\infty \xi^{-2}\,d\xi = 1$, the [comparison test for integrals](#appc-thm-comparison-test-for-integrals) gives convergence. For the limit, substitute $\xi = e^u\omega$, which is {term}`differentiable` and increasing with $d\xi = \xi\,du$ ([integration by substitution](#appc-thm-integration-by-substitution)): $\int_{-U}^{U}\Psi(e^u\omega)\,du = \int_{e^{-U}\omega}^{e^U\omega}\frac{\Psi(\xi)}{\xi}\,d\xi$, which tends to $C_\Psi$ as $U \to \infty$. $\blacksquare$
     ///
 
     For $\beta = 5$ and $\gamma = 3$, a Riemann sum gives $C_\Psi = 1.3600$.[^gamma-function] On the grid $P_j = 2^{j/V}$ h, the numbers $u_j := \ln P_j$ are equally spaced by $\Delta := (\ln 2)/V$, and the response of $W_{P_j}$ to component $m$ is $\Psi(\omega_p P_j/P_m) = \Psi(e^{u_j}\omega_p/P_m)$ (with periods in the same units). So $\Delta\sum_j\Psi(\omega_pP_j/P_m)$ is a Riemann sum ([Appendix C](#appc-sec-the-riemann-integral)) for $\int\Psi(e^u\omega_p/P_m)\,du$ over the range of the $u_j$. When that range extends well beyond $\ln P_m$ on both sides, the [Scale Integral lemma](#ch22-lem-scale-integral) makes the sum close to $C_\Psi$.
@@ -1292,9 +1292,9 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Wavelet Band Filter)**
         attrs: {class: theorem, id: ch22-thm-wavelet-band-filter}
-    Let $\mathcal J$ be a set of indices of grid periods, and let $\Delta := (\ln 2)/V$. For every real record $z$, the sequence
+    Let $\mathcal J$ be a set of indices of grid periods, and let $\Delta := (\ln 2)/V$. For every real record $z$, the {term}`sequence`
     $$y_k := \frac{2\Delta}{C_\Psi}\sum_{j \in \mathcal J}\operatorname{Re} W_{P_j}[k]$$
-    is the output of a circular convolution filter whose frequency response is real and symmetric, with
+    is the output of a {term}`circular convolution` filter whose {term}`frequency response` is real and symmetric, with
     $$\begin{aligned}
     G^{\mathcal J}_m = G^{\mathcal J}_{N-m} &= \frac{\Delta}{C_\Psi}\sum_{j \in \mathcal J}\Psi\Big(\omega_p\frac{P_j}{P_m}\Big)\\
     &\qquad \text{for } 0 < m < N/2,\\
@@ -1304,7 +1304,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [Band-Pass Filter Outputs theorem](#ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs), $\operatorname{Re} W_{P_j} = g^{(j)} \circledast z$ with real kernels $g^{(j)}$ whose responses are $\frac12\Psi(\omega_pP_j/P_m)$ for $0 < m < N/2$, extended symmetrically and with $0$ at $m = 0$ and $m = N/2$. Circular convolution is linear in the kernel, $(cg + c'g') \circledast z = c(g \circledast z) + c'(g' \circledast z)$, and so is the DFT. Therefore $y = g \circledast z$ with $g := \frac{2\Delta}{C_\Psi}\sum_{j \in \mathcal J}g^{(j)}$, whose response is $\frac{2\Delta}{C_\Psi}\sum_{j\in\mathcal J}\frac12\Psi(\omega_pP_j/P_m)$. $\blacksquare$
+    By the [Band-Pass Filter Outputs theorem](#ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs), $\operatorname{Re} W_{P_j} = g^{(j)} \circledast z$ with real kernels $g^{(j)}$ whose responses are $\frac12\Psi(\omega_pP_j/P_m)$ for $0 < m < N/2$, extended symmetrically and with $0$ at $m = 0$ and $m = N/2$. {term}`Circular convolution <circular convolution>` is linear in the kernel, $(cg + c'g') \circledast z = c(g \circledast z) + c'(g' \circledast z)$, and so is the DFT. Therefore $y = g \circledast z$ with $g := \frac{2\Delta}{C_\Psi}\sum_{j \in \mathcal J}g^{(j)}$, whose response is $\frac{2\Delta}{C_\Psi}\sum_{j\in\mathcal J}\frac12\Psi(\omega_pP_j/P_m)$. $\blacksquare$
     ///
 
     By the Riemann-sum argument, $G^{\mathcal J}_m$ is close to $1$ for components whose period lies well inside the band of periods $\{P_j : j \in \mathcal J\}$, and close to $0$ for components far outside it. With every grid period included, $G_m$ is above $0.96$ for all periods from 2 h to 24 h, so $y$ is the record without its mean and without its components slower than about 38 h or faster than about 1 h: an approximate *reconstruction* of the record from its wavelet transform. A band narrower than the response of a single wavelet cannot be isolated this way. The circadian band from 23 h to 25 h contains only two grid periods, and its band filter has a gain of at most 0.13, because the response of a single wavelet (half gain from $0.77P$ to $1.43P$) is far wider than the band. The code computes $C_\Psi$ and applies the band filter.
@@ -1469,9 +1469,9 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Band amplitude**</u>
 
-    The band amplitude of a record for a band $[P_{\text{lo}}, P_{\text{hi}}]$ of periods is the sequence defined, for $k = 0, \ldots, N-1$, by
+    The band amplitude of a record for a band $[P_{\text{lo}}, P_{\text{hi}}]$ of periods is the {term}`sequence` defined, for $k = 0, \ldots, N-1$, by
     $$A_{\text{band}}[k] := \max\big\{|W_{P_j}[k]| : P_{\text{lo}} \le P_j \le P_{\text{hi}}\big\},$$
-    the largest scalogram value at time $k$ among the grid periods in the band.
+    the largest {term}`scalogram` value at time $k$ among the grid periods in the band.
     ///
 
     The papers call this quantity "power" and do not state whether it is $|W|$ or $|W|^2$. The two choices give band maxima that are squares of each other, a strictly increasing transformation, so every rank-sum p-value is the same either way ([Comparing Two Groups](#ch22-sec-comparing-two-groups)). We report $|W|$, which by the [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery) is in the units of the signal. Our records have no buffer days, so near the two ends we rely on the wrap-around discussed with the cone of influence.
@@ -1802,7 +1802,7 @@ def _(mo):
     The ultradian CBT amplitude is larger in the light phase, when the mice rest, than in the dark phase, and the males' change is about twice the females'. That is the paper's ratio. For LA the change has the opposite sign and is small in both sexes.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The bands are wider than they look.** A band amplitude is a maximum of $|W_P|$ over the grid periods in the band, and each $|W_P|$ responds to periods from about $0.77P$ to $1.43P$ at half gain. So the circadian band amplitude, a maximum over the two grid periods $23.6$ h and $24.7$ h, measures rhythms with periods from about 18 h to 35 h, and the ultradian band amplitude measures rhythms from about 0.8 h to 4 h.
+    - **The bands are wider than they look.** A {term}`band amplitude` is a maximum of $|W_P|$ over the grid periods in the band, and each $|W_P|$ responds to periods from about $0.77P$ to $1.43P$ at half gain. So the circadian band amplitude, a maximum over the two grid periods $23.6$ h and $24.7$ h, measures rhythms with periods from about 18 h to 35 h, and the ultradian band amplitude measures rhythms from about 0.8 h to 4 h.
     - **Harmonics are counted as rhythms.** By the [Real Records Are Sums of Sinusoids theorem](#ch22-thm-real-records-are-sums-of-sinusoids), a daily rhythm with sharp edges has components at 24 h divided by every whole number, including periods inside the 1–3 h band. A burst of activity that starts sharply at lights-off raises the ultradian band amplitude at that moment, even if nothing oscillates every 1–3 h.
     - **One number per animal.** We test per-animal medians, so each test sees 14 and 6 numbers. Treating every minute as an independent observation would overstate the evidence enormously, because consecutive band amplitudes are nearly equal.
     - **Many tests, few males.** This chapter reports more than a dozen p-values on the same 20 animals. With six males, a single unusual male moves a median, and some small p-values are expected by chance alone among so many tests.
@@ -1963,10 +1963,10 @@ def _(mo):
     The females' total variance is about 70% of the males' in CBT and about half in LA, and their residual variance is under 60% of the males' in both signals, all with small p-values. The first half of the paper's conclusion, less overall variance in females, holds in our records. For the second half, the females' daily-structured fraction of CBT is higher than the males' (about 0.67 against 0.62), as the paper found, but with six males the rank-sum test cannot distinguish that difference from chance; for LA the fractions are equal. By the [Structured Variance corollary](#ch22-cor-structured-variance), the females' lower residual variance means that their records carry less variance outside the daily harmonics.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Chance structure.** Even a record of pure white noise has a positive daily-structured fraction: white noise spreads its variance evenly over the components $0 < m < N$, and the comb keeps a fraction $(N/D - 1)/(N - 1) \approx 1/D = 1/8$ of them. The fraction therefore overstates the true daily structure, by the same amount for both sexes, since every record spans eight days.
+    - **Chance structure.** Even a record of pure {term}`white noise` has a positive daily-structured fraction: white noise spreads its {term}`variance` evenly over the components $0 < m < N$, and the comb keeps a fraction $(N/D - 1)/(N - 1) \approx 1/D = 1/8$ of them. The fraction therefore overstates the true daily structure, by the same amount for both sexes, since every record spans eight days.
     - **The comb includes part of the ultradian band.** The daily harmonics with periods 24 h$/r$ for $r = 8, \ldots, 24$ lie between 1 h and 3 h. Ultradian rhythms that recur at the same time every day count as structured; those that drift from day to day do not.
     - **Other cycles.** The comb keeps only the daily harmonics. The females' four-day estrous cycle is not daily, so its effects land in the residual. A comb with $D = 2$ four-day "days" would keep it, but with only two repetitions it would also keep about half of the white noise.
-    - **Whole days.** The [comb filter theorem](#ch22-thm-the-mean-day-is-a-comb-filter) requires the record to consist of exactly $D$ whole days; for other lengths the profile is no longer a circular convolution with a periodic kernel.
+    - **Whole days.** The [comb filter theorem](#ch22-thm-the-mean-day-is-a-comb-filter) requires the record to consist of exactly $D$ whole days; for other lengths the profile is no longer a {term}`circular convolution` with a periodic kernel.
     ///
     """)
     return

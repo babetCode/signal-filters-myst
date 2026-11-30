@@ -78,7 +78,7 @@ def _(mo):
     [Chapter 13](#ch13-sec-the-optimal-gain) proved that the Kalman filter is optimal, *given* its model: known noise covariances $\mathbf Q$ and $\mathbf R$, a known initial mean and covariance, a measurement at every step, and exact arithmetic. None of these is given in practice. This chapter is about the engineering between the theorem and a working filter: how to choose what the theorem takes as given, how to handle data that arrive late, at different rates, or not at all, how to combine different sensors, and, most importantly, how to *test* whether a filter's reported uncertainty is honest. Everything is demonstrated on one running example, a cart on a track, which is a one-dimensional rehearsal of the foot-mounted inertial navigation of Part VI.
 
     /// attention | 🗝️ **Key Idea**
-    A Kalman filter is only as good as its model. Tune $\mathbf Q$, $\mathbf R$, and $\mathbf P_0$ from physical reasoning, then *check* them: when the model is right, the normalized errors $\mathbf e^\top\mathbf P^{-1}\mathbf e$ and normalized innovations $\tilde{\mathbf y}^\top\mathbf S^{-1}\tilde{\mathbf y}$ follow known chi-squared distributions, and departures from those distributions reveal what is wrong.
+    A {term}`Kalman filter <kalman filter>` is only as good as its model. Tune $\mathbf Q$, $\mathbf R$, and $\mathbf P_0$ from physical reasoning, then *check* them: when the model is right, the normalized errors $\mathbf e^\top\mathbf P^{-1}\mathbf e$ and normalized {term}`innovations <innovation>` $\tilde{\mathbf y}^\top\mathbf S^{-1}\tilde{\mathbf y}$ follow known {term}`chi-squared distributions <chi-squared distribution>`, and departures from those {term}`distributions <distribution>` reveal what is wrong.
     ///
     """)
     return
@@ -331,7 +331,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Diffuse Initialization, Scalar Case)**
         attrs: {class: theorem, id: ch14-thm-diffuse-initialization-scalar-case}
-    For the scalar filter with $\hat x_1^- = a\hat x_0 + bu_1$, $P_1^- = a^2P_0 + Q$, and $R > 0$, $a \ne 0$: as $P_0 \to \infty$, the first estimate $\hat x_1 \to z_1$ and $P_1 \to R$, whatever $\hat x_0$ is.
+    For the scalar {term}`filter` with $\hat x_1^- = a\hat x_0 + bu_1$, $P_1^- = a^2P_0 + Q$, and $R > 0$, $a \ne 0$: as $P_0 \to \infty$, the first {term}`estimate` $\hat x_1 \to z_1$ and $P_1 \to R$, whatever $\hat x_0$ is.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -343,13 +343,13 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Two-Point Initialization)**
         attrs: {class: lemma, id: ch14-lem-two-point-initialization}
-    Let $z_j = p_j + v_j$ for $j = 1, 2$, where the measurement noises $v_1, v_2$ are uncorrelated with variance $R$, and suppose the true velocity is constant between the two readings: $p_2 = p_1 + \Delta t\,\dot p$. Then the estimate $\hat{\mathbf x}_2 := [z_2,\ (z_2 - z_1)/\Delta t]^\top$ of $[p_2, \dot p]^\top$ is unbiased with error covariance
+    Let $z_j = p_j + v_j$ for $j = 1, 2$, where the {term}`measurement noises <measurement noise>` $v_1, v_2$ are {term}`uncorrelated` with {term}`variance` $R$, and suppose the true velocity is constant between the two readings: $p_2 = p_1 + \Delta t\,\dot p$. Then the {term}`estimate` $\hat{\mathbf x}_2 := [z_2,\ (z_2 - z_1)/\Delta t]^\top$ of $[p_2, \dot p]^\top$ is {term}`unbiased` with error {term}`covariance`
     $$\mathbf P_2 = R\begin{bmatrix}1 & 1/\Delta t \\ 1/\Delta t & 2/\Delta t^2\end{bmatrix}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The error is $\hat{\mathbf x}_2 - [p_2, \dot p]^\top = [v_2,\ (v_2 - v_1)/\Delta t]^\top$, which has mean $\mathbf 0$. Its entries have variances $R$ and $2R/\Delta t^2$ and covariance $\operatorname{Cov}(v_2, (v_2 - v_1)/\Delta t) = R/\Delta t$ (Chapter 13's Covariance Rules, using $\operatorname{Cov}(v_1, v_2) = 0$). $\blacksquare$
+    The error is $\hat{\mathbf x}_2 - [p_2, \dot p]^\top = [v_2,\ (v_2 - v_1)/\Delta t]^\top$, which has mean $\mathbf 0$. Its entries have {term}`variances <variance>` $R$ and $2R/\Delta t^2$ and {term}`covariance` $\operatorname{Cov}(v_2, (v_2 - v_1)/\Delta t) = R/\Delta t$ (Chapter 13's Covariance Rules, using $\operatorname{Cov}(v_1, v_2) = 0$). $\blacksquare$
     ///
 
     The table runs the Kalman filter on the cart's first two position readings (10 Hz, $R = 0.25\ \text{m}^2$, $\mathbf Q = \mathbf 0$, $\hat{\mathbf x}_0 = \mathbf 0$) with $\mathbf P_0 = \lambda\mathbf I$ for growing $\lambda$. Its estimate after the second reading approaches the two-point initialization.
@@ -398,8 +398,8 @@ def _(mo):
     For the cart we know more than this: it starts at rest near the origin. The filters below use $\hat{\mathbf x}_0 = \mathbf 0$ and $\mathbf P_0 = \operatorname{diag}(1\ \text{m}^2,\ 0.25\ \text{m}^2/\text{s}^2)$, honest but not tight.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The theorem and the lemma assume the first readings are valid.** If the first reading is an outlier, a diffuse prior hands the filter that outlier as its estimate. Gating (below) cannot help, because with a huge $\mathbf P^-$ every reading looks plausible. Robust start-ups use the median of a few readings.
-    - **The two-point lemma assumes constant velocity between the readings.** If the object accelerates, add the process noise accumulated over $\Delta t$ to $\mathbf P_2$.
+    - **The theorem and the lemma assume the first readings are valid.** If the first reading is an outlier, a diffuse {term}`prior` hands the {term}`filter` that outlier as its {term}`estimate`. {term}`Gating <gating>` (below) cannot help, because with a huge $\mathbf P^-$ every reading looks plausible. Robust start-ups use the median of a few readings.
+    - **The two-point lemma assumes constant velocity between the readings.** If the object accelerates, add the {term}`process noise` accumulated over $\Delta t$ to $\mathbf P_2$.
     - **Unobservable states are not initialized by data.** Their initial uncertainty persists (Chapter 13, Observability), so $\mathbf P_0$ for them must be honest.
     ///
     """)
@@ -435,23 +435,23 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Discretized Continuous White-Noise Acceleration)**
         attrs: {class: theorem, id: ch14-thm-discretized-continuous-white-noise-acceleration}
-    Let $\ddot p = a(t)$, with $a$ satisfying (W), be sampled at $t_k = k\Delta t$. Then $\mathbf x_k = [p(t_k), \dot p(t_k)]^\top$ satisfies $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf F = \begin{bmatrix}1 & \Delta t \\ 0 & 1\end{bmatrix}$ and white $\mathbf w_k$ with covariance
+    Let $\ddot p = a(t)$, with $a$ satisfying (W), be sampled at $t_k = k\Delta t$. Then $\mathbf x_k = [p(t_k), \dot p(t_k)]^\top$ satisfies $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf F = \begin{bmatrix}1 & \Delta t \\ 0 & 1\end{bmatrix}$ and white $\mathbf w_k$ with {term}`covariance`
     $$\mathbf Q_{\text{cw}} = q\begin{bmatrix}\tfrac13\Delta t^3 & \tfrac12\Delta t^2 \\ \tfrac12\Delta t^2 & \Delta t\end{bmatrix}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For a continuous input $a$, integrating $\ddot p = a$ from $t_{k-1}$ gives $\dot p(t) = \dot p(t_{k-1}) + \int_{t_{k-1}}^t a(s)\,ds$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)). Integrating once more and exchanging the order of integration over the triangle $t_{k-1} \le s \le t \le t_k$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
+    For a {term}`continuous` input $a$, integrating $\ddot p = a$ from $t_{k-1}$ gives $\dot p(t) = \dot p(t_{k-1}) + \int_{t_{k-1}}^t a(s)\,ds$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)). Integrating once more and exchanging the order of integration over the triangle $t_{k-1} \le s \le t \le t_k$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
     $$\begin{aligned}
     p(t_k) &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}\int_{t_{k-1}}^{t}a(s)\,ds\,dt\\
     &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}(t_k - s)\,a(s)\,ds.
     \end{aligned}$$
-    For white noise these formulas are taken as the definition of the solution. So $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf w_k = \int_{t_{k-1}}^{t_k}\mathbf g(s)a(s)\,ds$ and $\mathbf g(s) := [t_k - s,\ 1]^\top$. By (W), applied entry by entry, and the substitution $\tau = t_k - s$,
+    For {term}`white noise` these formulas are taken as the definition of the solution. So $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf w_k = \int_{t_{k-1}}^{t_k}\mathbf g(s)a(s)\,ds$ and $\mathbf g(s) := [t_k - s,\ 1]^\top$. By (W), applied entry by entry, and the substitution $\tau = t_k - s$,
     $$\begin{aligned}
     \mathbf Q_{\text{cw}} &= q\int_{t_{k-1}}^{t_k}\mathbf g(s)\mathbf g(s)^\top ds = q\int_0^{\Delta t}\begin{bmatrix}\tau^2 & \tau \\ \tau & 1\end{bmatrix}d\tau\\
     &= q\begin{bmatrix}\tfrac13\Delta t^3 & \tfrac12\Delta t^2 \\ \tfrac12\Delta t^2 & \Delta t\end{bmatrix}.
     \end{aligned}$$
-    For $j \ne k$, $\mathbf w_j$ and $\mathbf w_k$ are integrals over disjoint intervals, hence uncorrelated by (W): the sequence is white. $\blacksquare$
+    For $j \ne k$, $\mathbf w_j$ and $\mathbf w_k$ are integrals over {term}`disjoint` {term}`intervals <interval>`, hence {term}`uncorrelated` by (W): the {term}`sequence` is white. $\blacksquare$
     ///
 
     The same argument works for any linear model $\dot{\mathbf x} = \mathbf A\mathbf x + \mathbf G a(t)$: the transition matrix is the {term}`matrix exponential` $\mathbf F = e^{\mathbf A\Delta t}$ ([Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential)) and
@@ -527,7 +527,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Information Form of the Update)**
         attrs: {class: lemma, id: ch14-lem-information-form-of-the-update}
-    Let $\mathbf P^-$ and $\mathbf R$ be positive definite, $\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$, $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$, $\hat{\mathbf x} = \hat{\mathbf x}^- + \mathbf K(\mathbf z - \mathbf H\hat{\mathbf x}^-)$, and $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf P^-$. Then $\mathbf P$ is invertible, $\mathbf K = \mathbf P\mathbf H^\top\mathbf R^{-1}$, and
+    Let $\mathbf P^-$ and $\mathbf R$ be {term}`positive definite`, $\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$, $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$, $\hat{\mathbf x} = \hat{\mathbf x}^- + \mathbf K(\mathbf z - \mathbf H\hat{\mathbf x}^-)$, and $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf P^-$. Then $\mathbf P$ is invertible, $\mathbf K = \mathbf P\mathbf H^\top\mathbf R^{-1}$, and
     $$\mathbf P^{-1} = (\mathbf P^-)^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H, \qquad \mathbf P^{-1}\hat{\mathbf x} = (\mathbf P^-)^{-1}\hat{\mathbf x}^- + \mathbf H^\top\mathbf R^{-1}\mathbf z.$$
     ///
 
@@ -538,7 +538,7 @@ def _(mo):
     &\mathbf P\big(\mathbf A^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H\big)\\
     &\quad= \mathbf I + \mathbf A\mathbf H^\top\Big[\mathbf R^{-1} - \mathbf S^{-1} - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\mathbf R^{-1}\Big]\mathbf H.
     \end{aligned}$$
-    The bracket is $\mathbf R^{-1} - \mathbf S^{-1}(\mathbf R + \mathbf H\mathbf A\mathbf H^\top)\mathbf R^{-1} = \mathbf R^{-1} - \mathbf S^{-1}\mathbf S\mathbf R^{-1} = \mathbf 0$, so the product is $\mathbf I$. For square matrices a one-sided inverse is two-sided (the Invertible Matrix Theorem in [Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), which proves the first formula. Next,
+    The bracket is $\mathbf R^{-1} - \mathbf S^{-1}(\mathbf R + \mathbf H\mathbf A\mathbf H^\top)\mathbf R^{-1} = \mathbf R^{-1} - \mathbf S^{-1}\mathbf S\mathbf R^{-1} = \mathbf 0$, so the product is $\mathbf I$. For square {term}`matrices <matrix>` a one-sided inverse is two-sided (the Invertible Matrix Theorem in [Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), which proves the first formula. Next,
     $$\begin{aligned}
     \mathbf P\mathbf H^\top\mathbf R^{-1} &= \mathbf A\mathbf H^\top\big(\mathbf I - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1}\\
     &= \mathbf A\mathbf H^\top\mathbf S^{-1}\big(\mathbf S - \mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1} = \mathbf A\mathbf H^\top\mathbf S^{-1} = \mathbf K.
@@ -550,23 +550,23 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Sequential Update)**
         attrs: {class: theorem, id: ch14-thm-sequential-update}
-    Let $\mathbf P^-$ be positive definite, and split the measurement as $\mathbf z = \begin{bmatrix}\mathbf z_a \\ \mathbf z_b\end{bmatrix}$, $\mathbf H = \begin{bmatrix}\mathbf H_a \\ \mathbf H_b\end{bmatrix}$, $\mathbf R = \begin{bmatrix}\mathbf R_a & \mathbf 0 \\ \mathbf 0 & \mathbf R_b\end{bmatrix}$ with $\mathbf R_a, \mathbf R_b$ positive definite. Updating $(\hat{\mathbf x}^-, \mathbf P^-)$ with $(\mathbf z_a, \mathbf H_a, \mathbf R_a)$, and then updating the result with $(\mathbf z_b, \mathbf H_b, \mathbf R_b)$, with no prediction in between, gives the same estimate and covariance as one update with $(\mathbf z, \mathbf H, \mathbf R)$. By induction, the same holds for any number of blocks.
+    Let $\mathbf P^-$ be {term}`positive definite`, and split the measurement as $\mathbf z = \begin{bmatrix}\mathbf z_a \\ \mathbf z_b\end{bmatrix}$, $\mathbf H = \begin{bmatrix}\mathbf H_a \\ \mathbf H_b\end{bmatrix}$, $\mathbf R = \begin{bmatrix}\mathbf R_a & \mathbf 0 \\ \mathbf 0 & \mathbf R_b\end{bmatrix}$ with $\mathbf R_a, \mathbf R_b$ positive definite. Updating $(\hat{\mathbf x}^-, \mathbf P^-)$ with $(\mathbf z_a, \mathbf H_a, \mathbf R_a)$, and then updating the result with $(\mathbf z_b, \mathbf H_b, \mathbf R_b)$, with no {term}`prediction` in between, gives the same {term}`estimate` and {term}`covariance` as one update with $(\mathbf z, \mathbf H, \mathbf R)$. By induction, the same holds for any number of blocks.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Because $\mathbf R^{-1} = \operatorname{diag}(\mathbf R_a^{-1}, \mathbf R_b^{-1})$, block multiplication gives $\mathbf H^\top\mathbf R^{-1}\mathbf H = \mathbf H_a^\top\mathbf R_a^{-1}\mathbf H_a + \mathbf H_b^\top\mathbf R_b^{-1}\mathbf H_b$ and $\mathbf H^\top\mathbf R^{-1}\mathbf z = \mathbf H_a^\top\mathbf R_a^{-1}\mathbf z_a + \mathbf H_b^\top\mathbf R_b^{-1}\mathbf z_b$. By the [Information Form of the Update lemma](#ch14-lem-information-form-of-the-update), the first update produces $\mathbf P_a$ with $\mathbf P_a^{-1} = (\mathbf P^-)^{-1} + \mathbf H_a^\top\mathbf R_a^{-1}\mathbf H_a$, which is positive definite, and $\mathbf P_a^{-1}\hat{\mathbf x}_a = (\mathbf P^-)^{-1}\hat{\mathbf x}^- + \mathbf H_a^\top\mathbf R_a^{-1}\mathbf z_a$. Applying the Lemma again with $(\hat{\mathbf x}_a, \mathbf P_a)$ as the prediction adds the $b$ terms, so the final $\mathbf P^{-1}$ and $\mathbf P^{-1}\hat{\mathbf x}$ equal those of the single update. These two quantities determine $\mathbf P$ and $\hat{\mathbf x}$. $\blacksquare$
+    Because $\mathbf R^{-1} = \operatorname{diag}(\mathbf R_a^{-1}, \mathbf R_b^{-1})$, block multiplication gives $\mathbf H^\top\mathbf R^{-1}\mathbf H = \mathbf H_a^\top\mathbf R_a^{-1}\mathbf H_a + \mathbf H_b^\top\mathbf R_b^{-1}\mathbf H_b$ and $\mathbf H^\top\mathbf R^{-1}\mathbf z = \mathbf H_a^\top\mathbf R_a^{-1}\mathbf z_a + \mathbf H_b^\top\mathbf R_b^{-1}\mathbf z_b$. By the [Information Form of the Update lemma](#ch14-lem-information-form-of-the-update), the first update produces $\mathbf P_a$ with $\mathbf P_a^{-1} = (\mathbf P^-)^{-1} + \mathbf H_a^\top\mathbf R_a^{-1}\mathbf H_a$, which is {term}`positive definite`, and $\mathbf P_a^{-1}\hat{\mathbf x}_a = (\mathbf P^-)^{-1}\hat{\mathbf x}^- + \mathbf H_a^\top\mathbf R_a^{-1}\mathbf z_a$. Applying the Lemma again with $(\hat{\mathbf x}_a, \mathbf P_a)$ as the {term}`prediction` adds the $b$ terms, so the final $\mathbf P^{-1}$ and $\mathbf P^{-1}\hat{\mathbf x}$ equal those of the single update. These two quantities determine $\mathbf P$ and $\hat{\mathbf x}$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Sequential update**</u>
 
-    The processing of a measurement $\mathbf z_k = [\mathbf z_k^{(1)}; \ldots; \mathbf z_k^{(p)}]$ whose noise covariance is block diagonal, $\mathbf R_k = \operatorname{diag}(\mathbf R_k^{(1)}, \ldots, \mathbf R_k^{(p)})$, as $p$ successive Kalman updates, the $i$-th using $(\mathbf z_k^{(i)}, \mathbf H_k^{(i)}, \mathbf R_k^{(i)})$ and starting from the result of the $(i-1)$-th, with no prediction in between.
+    The processing of a measurement $\mathbf z_k = [\mathbf z_k^{(1)}; \ldots; \mathbf z_k^{(p)}]$ whose {term}`noise` {term}`covariance` is block diagonal, $\mathbf R_k = \operatorname{diag}(\mathbf R_k^{(1)}, \ldots, \mathbf R_k^{(p)})$, as $p$ successive Kalman updates, the $i$-th using $(\mathbf z_k^{(i)}, \mathbf H_k^{(i)}, \mathbf R_k^{(i)})$ and starting from the result of the $(i-1)$-th, with no {term}`prediction` in between.
     ///
 
     /// admonition | 📐 **Corollary (Decorrelating the Noise)**
         attrs: {class: corollary, id: ch14-cor-decorrelating-the-noise}
-    Let $\mathbf R = \mathbf L\mathbf L^\top$ be the {term}`Cholesky decomposition` of a positive definite $\mathbf R$. The transformed measurement $\mathbf z' := \mathbf L^{-1}\mathbf z = (\mathbf L^{-1}\mathbf H)\mathbf x + \mathbf L^{-1}\mathbf v$ has noise covariance $\mathbf I$, and updating with $(\mathbf z', \mathbf L^{-1}\mathbf H, \mathbf I)$ gives the same result as updating with $(\mathbf z, \mathbf H, \mathbf R)$. So any measurement can be processed one scalar at a time.
+    Let $\mathbf R = \mathbf L\mathbf L^\top$ be the {term}`Cholesky decomposition` of a {term}`positive definite` $\mathbf R$. The transformed measurement $\mathbf z' := \mathbf L^{-1}\mathbf z = (\mathbf L^{-1}\mathbf H)\mathbf x + \mathbf L^{-1}\mathbf v$ has {term}`noise` {term}`covariance` $\mathbf I$, and updating with $(\mathbf z', \mathbf L^{-1}\mathbf H, \mathbf I)$ gives the same result as updating with $(\mathbf z, \mathbf H, \mathbf R)$. So any measurement can be processed one scalar at a time.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -631,8 +631,8 @@ def _(mo):
     - **Multi-rate data.** Different sensors report at different rates. Predict at the fastest rate and update with each sensor when, and only when, it reports. If several report at the same instant, process them with sequential updates. The cart does exactly this: it predicts at 100 Hz with each accelerometer sample and updates at 10 Hz with each position reading.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Missing must not mean informative.** Skipping is correct when *whether* a reading arrives does not depend on its value. A sensor that drops out exactly when its reading would be extreme (for example, a range sensor that loses its target when the target is far) removes the large values selectively, and skipping then biases the estimate.
-    - **Timestamps must be right.** Multi-rate filtering assumes each reading is applied at the step when it was *taken*. A reading that arrives late must either be applied at its true time (by re-running the filter from that time) or have its delay modeled.
+    - **Missing must not mean informative.** Skipping is correct when *whether* a reading arrives does not depend on its value. A sensor that drops out exactly when its reading would be extreme (for example, a range sensor that loses its target when the target is far) removes the large values selectively, and skipping then biases the {term}`estimate`.
+    - **Timestamps must be right.** Multi-rate filtering assumes each reading is applied at the step when it was *taken*. A reading that arrives late must either be applied at its true time (by re-running the {term}`filter` from that time) or have its delay modeled.
     ///
     """)
     return
@@ -647,7 +647,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sensor fusion**</u>
 
-    The combination of measurements from two or more sensors into a single estimate of a state.
+    The combination of measurements from two or more sensors into a single {term}`estimate` of a state.
     ///
 
     The cart's two sensors have complementary flaws. The position sensor is noisy, but its errors do not accumulate. The accelerometer is precise from moment to moment, but integrating it twice to get position, which is *dead reckoning*, accumulates every one of its errors: white noise grows into a position error that keeps growing with time, and any bias grows quadratically. A Kalman filter fuses them without any special machinery. The accelerometer drives the prediction at 100 Hz as a control input, with $\mathbf Q = \sigma_{\text{acc}}^2\mathbf B\mathbf B^\top$, and the position readings correct it at 10 Hz with $R = \sigma_p^2$.
@@ -923,25 +923,25 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Normalized Quadratic Forms Are Chi-Squared)**
         attrs: {class: lemma, id: ch14-lem-normalized-quadratic-forms-are-chi-squared}
-    If $\mathbf y \sim \mathcal N(\mathbf 0, \boldsymbol\Sigma)$ with $\boldsymbol\Sigma \in \mathbb R^{d\times d}$ positive definite, then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y \sim \chi^2_{d}$. In particular, under (A1)–(A6), the normalized innovation squared $\tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k$ of a Kalman filter has distribution $\chi^2_{m}$.
+    If $\mathbf y \sim \mathcal N(\mathbf 0, \boldsymbol\Sigma)$ with $\boldsymbol\Sigma \in \mathbb R^{d\times d}$ {term}`positive definite`, then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y \sim \chi^2_{d}$. In particular, under (A1)–(A6), the {term}`normalized innovation squared` $\tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k$ of a {term}`Kalman filter <kalman filter>` has {term}`distribution` $\chi^2_{m}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\boldsymbol\Sigma = \mathbf L\mathbf L^\top$ be the Cholesky decomposition and $\mathbf u := \mathbf L^{-1}\mathbf y$. Since $\mathbf L^{-1}$ is invertible, $\mathbf u$ is normal with mean $\mathbf 0$ and covariance $\mathbf L^{-1}\boldsymbol\Sigma\mathbf L^{-\top} = \mathbf I$ (Chapter 12, Theorem: Invertible Affine Maps Preserve Normality). Its density is therefore a product of $d$ standard normal densities, so its components are independent standard normals ([Chapter 5](#ch5-thm-factorization-criteria)). Then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y = \mathbf y^\top\mathbf L^{-\top}\mathbf L^{-1}\mathbf y = \mathbf u^\top\mathbf u = \sum_i u_i^2 \sim \chi^2_{d}$.
+    Let $\boldsymbol\Sigma = \mathbf L\mathbf L^\top$ be the {term}`Cholesky decomposition <cholesky decomposition>` and $\mathbf u := \mathbf L^{-1}\mathbf y$. Since $\mathbf L^{-1}$ is invertible, $\mathbf u$ is normal with mean $\mathbf 0$ and {term}`covariance` $\mathbf L^{-1}\boldsymbol\Sigma\mathbf L^{-\top} = \mathbf I$ (Chapter 12, Theorem: Invertible Affine Maps Preserve Normality). Its density is therefore a product of $d$ standard normal densities, so its components are independent standard normals ([Chapter 5](#ch5-thm-factorization-criteria)). Then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y = \mathbf y^\top\mathbf L^{-\top}\mathbf L^{-1}\mathbf y = \mathbf u^\top\mathbf u = \sum_i u_i^2 \sim \chi^2_{d}$.
 
-    For the innovation: by Chapter 13, $\tilde{\mathbf y}_k$ is a constant matrix $\mathbf A$ times the stacked vector $\boldsymbol\xi$ of the independent normal sources of assumption (A6), and $\boldsymbol\xi$ is multivariate normal (Chapter 12, Corollary: Stacking Independent Normal Vectors). Its covariance $\mathbf A\operatorname{Cov}(\boldsymbol\xi)\mathbf A^\top = \mathbf S_k$ is positive definite, which forces the rows of $\mathbf A$ to be linearly independent (if $\mathbf a^\top\mathbf A = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$). For such $\mathbf A$, Chapter 12 states that $\mathbf A\boldsymbol\xi$ is again normal. So $\tilde{\mathbf y}_k \sim \mathcal N(\mathbf 0, \mathbf S_k)$, and the first part applies. $\blacksquare$
+    For the {term}`innovation`: by Chapter 13, $\tilde{\mathbf y}_k$ is a constant {term}`matrix` $\mathbf A$ times the stacked {term}`vector` $\boldsymbol\xi$ of the independent normal sources of assumption (A6), and $\boldsymbol\xi$ is multivariate normal (Chapter 12, Corollary: Stacking Independent Normal Vectors). Its covariance $\mathbf A\operatorname{Cov}(\boldsymbol\xi)\mathbf A^\top = \mathbf S_k$ is {term}`positive definite`, which forces the rows of $\mathbf A$ to be linearly independent (if $\mathbf a^\top\mathbf A = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$). For such $\mathbf A$, Chapter 12 states that $\mathbf A\boldsymbol\xi$ is again normal. So $\tilde{\mathbf y}_k \sim \mathcal N(\mathbf 0, \mathbf S_k)$, and the first part applies. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Gating**</u>
 
-    The practice of updating a filter with a measurement only if its normalized innovation squared $\tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k$ is at most a chosen threshold $\gamma$, and otherwise discarding the measurement (keeping $\hat{\mathbf x}_k = \hat{\mathbf x}_k^-$, $\mathbf P_k = \mathbf P_k^-$).
+    The practice of updating a {term}`filter` with a measurement only if its {term}`normalized innovation squared` $\tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k$ is at most a chosen threshold $\gamma$, and otherwise discarding the measurement (keeping $\hat{\mathbf x}_k = \hat{\mathbf x}_k^-$, $\mathbf P_k = \mathbf P_k^-$).
     ///
 
     /// admonition | 📐 **Corollary (False Rejection Rate)**
         attrs: {class: corollary, id: ch14-cor-false-rejection-rate}
-    Under (A1)–(A6), a gate with threshold $\gamma$ rejects a valid measurement with probability $1 - F_{\chi^2_{m}}(\gamma)$, where $F_{\chi^2_{m}}$ is the cumulative distribution function of $\chi^2_{m}$.
+    Under (A1)–(A6), a gate with threshold $\gamma$ rejects a valid measurement with probability $1 - F_{\chi^2_{m}}(\gamma)$, where $F_{\chi^2_{m}}$ is the {term}`cumulative distribution function` of $\chi^2_{m}$.
     ///
 
     The threshold is therefore chosen as a quantile: the 99% quantile, $\gamma = 6.63$ for $m = 1$ or $9.21$ for $m = 2$, rejects 1% of valid readings. An outlier is rejected when it moves the innovation by several standard deviations $\sqrt{S}$. For the cart, $\sqrt S \approx 0.5$ m, so a 10 m glitch gives a normalized innovation squared near 400.
@@ -1033,10 +1033,10 @@ def _(gate_counts, gate_gamma, gate_rms, gate_rms_clean, mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Lock-out.** A gate trusts the filter's own $\mathbf S_k$. If the filter has diverged, or its covariance is too small for any other reason, *valid* readings fail the gate, the filter never gets corrected, and it rejects everything from then on. Monitor the rejection rate and re-initialize when it is far above $1 - F_{\chi^2_{m}}(\gamma)$.
-    - **Gating makes the gain data-dependent.** Whether a reading is used depends on its value, so Chapter 13's proofs no longer apply exactly, and $\mathbf P_k$ becomes slightly optimistic. For rare, large outliers the effect is negligible.
-    - **Small outliers pass.** A glitch of one or two $\sqrt S$ is indistinguishable from noise and is used. If such errors are common, the measurement noise is not Gaussian, and $\mathbf R$ or the noise model should change instead.
-    - **The thresholds assume Gaussian innovations**, assumption (A6). Heavy-tailed noise produces more large innovations than $\chi^2$ predicts, and a 99% gate then rejects more than 1% of valid readings.
+    - **Lock-out.** A gate trusts the {term}`filter`'s own $\mathbf S_k$. If the filter has diverged, or its {term}`covariance` is too small for any other reason, *valid* readings fail the gate, the filter never gets corrected, and it rejects everything from then on. Monitor the rejection rate and re-initialize when it is far above $1 - F_{\chi^2_{m}}(\gamma)$.
+    - **{term}`Gating <gating>` makes the {term}`gain` data-dependent.** Whether a reading is used depends on its value, so Chapter 13's proofs no longer apply exactly, and $\mathbf P_k$ becomes slightly optimistic. For rare, large outliers the effect is negligible.
+    - **Small outliers pass.** A glitch of one or two $\sqrt S$ is indistinguishable from {term}`noise` and is used. If such errors are common, the {term}`measurement noise` is not Gaussian, and $\mathbf R$ or the noise model should change instead.
+    - **The thresholds assume Gaussian {term}`innovations <innovation>`**, assumption (A6). Heavy-tailed noise produces more large innovations than $\chi^2$ predicts, and a 99% gate then rejects more than 1% of valid readings.
     ///
     """)
     return
@@ -1053,7 +1053,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Normalized estimation error squared**</u>
 
-    For an estimate $\hat{\mathbf x}_k$ of a state $\mathbf x_k \in \mathbb R^n$ whose reported error covariance $\mathbf P_k$ is positive definite, the number
+    For an {term}`estimate` $\hat{\mathbf x}_k$ of a state $\mathbf x_k \in \mathbb R^n$ whose reported error {term}`covariance` $\mathbf P_k$ is {term}`positive definite`, the number
     $$\epsilon^{\mathbf x}_k := (\hat{\mathbf x}_k - \mathbf x_k)^\top\mathbf P_k^{-1}(\hat{\mathbf x}_k - \mathbf x_k).$$
     ///
 
@@ -1061,24 +1061,24 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (NEES and NIS of a Correct Filter)**
         attrs: {class: theorem, id: ch14-thm-nees-and-nis-of-a-correct-filter}
-    Assume (A1)–(A6), and suppose the filter uses the true $\mathbf F, \mathbf B, \mathbf H, \mathbf Q, \mathbf R$, $\hat{\mathbf x}_0 = \mathbb E\mathbf x_0$, and $\mathbf P_0 = \operatorname{Cov}(\mathbf x_0)$, with $\mathbf P_k$ positive definite. Then $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$ and $\epsilon_k := \tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k \sim \chi^2_{m}$ for every $k$. In particular, their means are $n$ and $m$.
+    Assume (A1)–(A6), and suppose the {term}`filter` uses the true $\mathbf F, \mathbf B, \mathbf H, \mathbf Q, \mathbf R$, $\hat{\mathbf x}_0 = \mathbb E\mathbf x_0$, and $\mathbf P_0 = \operatorname{Cov}(\mathbf x_0)$, with $\mathbf P_k$ {term}`positive definite`. Then $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$ and $\epsilon_k := \tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k \sim \chi^2_{m}$ for every $k$. In particular, their means are $n$ and $m$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Chapter 13, $\mathbf e_k = \hat{\mathbf x}_k - \mathbf x_k$ is a sum of constant matrices times $\mathbf e_0 = \hat{\mathbf x}_0 - \mathbf x_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_k$, so under (A6) it is a constant matrix times the stacked vector of independent normal sources. Its mean is $\mathbf 0$ and its covariance is $\mathbf P_k$ (Chapter 13, because the filter's matrices are the true ones), which is positive definite. Exactly as for the innovation in the proof of the Lemma on normalized quadratic forms, $\mathbf e_k \sim \mathcal N(\mathbf 0, \mathbf P_k)$, and that Lemma gives $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$. The statement for the innovation is part of the same Lemma. $\blacksquare$
+    By Chapter 13, $\mathbf e_k = \hat{\mathbf x}_k - \mathbf x_k$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0 = \hat{\mathbf x}_0 - \mathbf x_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_k$, so under (A6) it is a constant matrix times the stacked {term}`vector` of independent normal sources. Its mean is $\mathbf 0$ and its {term}`covariance` is $\mathbf P_k$ (Chapter 13, because the {term}`filter`'s matrices are the true ones), which is {term}`positive definite`. Exactly as for the {term}`innovation` in the proof of the Lemma on normalized quadratic forms, $\mathbf e_k \sim \mathcal N(\mathbf 0, \mathbf P_k)$, and that Lemma gives $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$. The statement for the innovation is part of the same Lemma. $\blacksquare$
     ///
 
     One run gives one $\epsilon^{\mathbf x}_k$ per step, which scatters widely. Averaging $N$ independent simulated runs sharpens the test.
 
     /// admonition | 📐 **Theorem (Monte Carlo Average)**
         attrs: {class: theorem, id: ch14-thm-monte-carlo-average}
-    If $s^{(1)}, \ldots, s^{(N)}$ are independent and each has distribution $\chi^2_{d}$, then $\sum_{i=1}^N s^{(i)} \sim \chi^2_{Nd}$.
+    If $s^{(1)}, \ldots, s^{(N)}$ are independent and each has {term}`distribution` $\chi^2_{d}$, then $\sum_{i=1}^N s^{(i)} \sim \chi^2_{Nd}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The distribution of a sum of independent random variables is determined by their individual distributions ([Chapter 5](#ch5-sec-sums-of-independent-random-variables)). So we may take $s^{(i)} = \sum_{j=1}^d u_{ij}^2$ with all $Nd$ variables $u_{ij}$ independent standard normal. The total is then a sum of $Nd$ such squares, which has distribution $\chi^2_{Nd}$ by definition. $\blacksquare$
+    The {term}`distribution` of a sum of {term}`independent random variables` is determined by their individual distributions ([Chapter 5](#ch5-sec-sums-of-independent-random-variables)). So we may take $s^{(i)} = \sum_{j=1}^d u_{ij}^2$ with all $Nd$ variables $u_{ij}$ independent standard normal. The total is then a sum of $Nd$ such squares, which has distribution $\chi^2_{Nd}$ by definition. $\blacksquare$
     ///
 
     **The test.** Simulate $N$ independent runs, and at each step $k$ average the NEES over the runs: $\bar\epsilon^{\mathbf x}_k := \frac1N\sum_i\epsilon^{\mathbf x,(i)}_k$, where $\epsilon^{\mathbf x,(i)}_k$ is the NEES of run $i$. For a consistent filter, $N\bar\epsilon^{\mathbf x}_k \sim \chi^2_{Nn}$, so $\bar\epsilon^{\mathbf x}_k$ lies in
@@ -1173,8 +1173,8 @@ def _(mo):
     - **Filter's $\sigma_{\text{acc}}$ too small** (0.2) or **too large** (5): NEES moves clearly out of the band, but NIS barely moves. The reason is in $\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + R$: for this cart, $R = 0.25\ \text{m}^2$ dominates $\mathbf H\mathbf P^-\mathbf H^\top \approx 0.007\ \text{m}^2$, so the innovation's spread hardly depends on $\mathbf Q$. **A passing NIS test does not prove that $\mathbf Q$ is right.** On real data, where NEES is unavailable, a wrong $\mathbf Q$ shows up instead as innovations that are correlated over time (Chapter 10's whiteness test).
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The bands assume Gaussian errors**, assumption (A6). With other noise distributions the NEES and NIS means are still $n$ and $m$ for a correctly tuned filter (the trace of $\mathbf P^{-1}\mathbf P$ is $n$), but the 95% bands are wrong.
-    - **NEES needs the truth.** It tests a filter design in simulation, and the simulation must include the effects the real system has (biases, maneuvers, outliers). A filter that passes on idealized simulated data can fail on real data.
+    - **The bands assume Gaussian errors**, assumption (A6). With other {term}`noise` {term}`distributions <distribution>` the NEES and NIS means are still $n$ and $m$ for a correctly tuned {term}`filter` (the {term}`trace` of $\mathbf P^{-1}\mathbf P$ is $n$), but the 95% bands are wrong.
+    - **NEES needs the truth.** It tests a filter design in simulation, and the simulation must include the effects the real {term}`system` has (biases, maneuvers, outliers). A filter that passes on idealized simulated data can fail on real data.
     - **Averages hide structure.** A filter can be consistent on average and badly inconsistent during maneuvers. Look at the time series, not only the average.
     ///
     """)
@@ -1309,7 +1309,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Filter divergence**</u>
 
-    The failure of a Kalman filter in which its actual estimation errors become, and remain, much larger than its reported error covariance $\mathbf P_k$ allows, so that the filter, trusting its small $\mathbf P_k$, keeps its gains too small for the measurements to correct those errors.
+    The failure of a {term}`Kalman filter <kalman filter>` in which its actual {term}`estimation errors <estimation error>` become, and remain, much larger than its reported error {term}`covariance` $\mathbf P_k$ allows, so that the {term}`filter`, trusting its small $\mathbf P_k$, keeps its {term}`gains <gain>` too small for the measurements to correct those errors.
     ///
 
     Divergence is the dynamic form of overconfidence: the NEES is not just above its band but far above it and growing, and the errors do not shrink as more data arrive. The most common cause is a $\mathbf Q$ that is too small. [Chapter 9](#ch9-thm-no-process-noise) showed the scalar version: with $Q = 0$, the gain falls like $1/k$, and the filter stops listening. A small $\mathbf Q$ makes $\mathbf P_k$ small, the small $\mathbf P_k$ makes the gain small, and the small gain lets the error grow unchecked whenever reality departs from the model.
@@ -1413,8 +1413,8 @@ def _(mo):
     - **Never let $\mathbf P$ collapse.** A floor on the diagonal of $\mathbf P$, or a *fading-memory* factor that multiplies $\mathbf P^-$ by a number slightly above 1, keeps the gains from going to zero.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Divergence is invisible to the filter.** Its own $\mathbf P_k$ says everything is fine. Only external checks, the NIS on real data or the NEES in simulation, reveal it.
-    - **Gating makes divergence permanent.** A diverged filter with a gate rejects the very readings that could rescue it (lock-out, above).
+    - **Divergence is invisible to the {term}`filter`.** Its own $\mathbf P_k$ says everything is fine. Only external checks, the NIS on real data or the NEES in simulation, reveal it.
+    - **{term}`Gating <gating>` makes divergence permanent.** A diverged filter with a gate rejects the very readings that could rescue it (lock-out, above).
     - **Other causes.** Besides a small $\mathbf Q$: unmodeled biases (as in the two-state cart filter above), wrong $\mathbf F$ or $\mathbf H$, a $\mathbf P_0$ that is too small, and numerical loss of positive definiteness.
     ///
     """)

@@ -66,7 +66,7 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 2](#ch2): all of it, especially [induction](#ch2-thm-induction), [the Recursion Theorem](#ch2-thm-recursion), [Equality of Functions](#ch2-lem-equality-of-functions), and the [recursive definitions](#ch2-sec-arithmetic-and-order) of $+$, $\cdot$, and $<$ on $\mathbb N$.
-    - [Chapter 3](#ch3) (optional): the definitions of a {term}`field`, an {term}`ordered field`, an {term}`upper bound`, a {term}`supremum`, a {term}`complete ordered field`, and a {term}`bijective` function. Each is restated here where it is first needed, so this appendix can be read directly after Chapter 2.
+    - [Chapter 3](#ch3) (optional): the definitions of a {term}`field`, an {term}`ordered field`, an {term}`upper bound`, a {term}`supremum`, a {term}`complete ordered field`, and a {term}`bijective` {term}`function`. Each is restated here where it is first needed, so this appendix can be read directly after Chapter 2.
     ///
     """)
     return
@@ -80,7 +80,7 @@ def _(mo):
     This appendix shows that the property is not an extra assumption. Inside ZFC, starting from the natural numbers of [Chapter 2](#ch2-sec-natural-numbers), we construct the integers $\mathbb Z$, the rational numbers $\mathbb Q$, and the real numbers $\mathbb R$, and prove that $\mathbb R$ is a complete ordered field. Along the way we see exactly what is missing from $\mathbb Q$: the rationals have a hole where $\sqrt 2$ should be.
 
     /// attention | 🗝️ **Key Idea**
-    Each number system is built from the previous one by a set-theoretic construction that repairs one defect. Integers are classes of pairs of natural numbers (adding subtraction), rational numbers are classes of pairs of integers (adding division), and real numbers are sets of rational numbers called Dedekind cuts (adding least upper bounds).
+    Each number system is built from the previous one by a set-theoretic construction that repairs one defect. {term}`Integers <integers>` are classes of pairs of {term}`natural numbers` (adding subtraction), {term}`rational numbers` are classes of pairs of integers (adding division), and real numbers are sets of rational numbers called {term}`Dedekind cuts <dedekind cut>` (adding least {term}`upper bounds <upper bound>`).
     ///
     """)
     return
@@ -118,7 +118,7 @@ def _(mo):
     2. Induction on $b$. For $b = 0$: $(a + 1) + 0 = a + 1 = (a + 0) + 1$. If the claim holds for $b$, then $(a + 1) + (b + 1) = \big((a + 1) + b\big) + 1 = \big((a + b) + 1\big) + 1 = \big(a + (b + 1)\big) + 1$.
     3. Induction on $c$. For $c = 0$: $(a + b) + 0 = a + b = a + (b + 0)$. If the claim holds for $c$, then $(a + b) + (c + 1) = \big((a + b) + c\big) + 1 = \big(a + (b + c)\big) + 1 = a + \big((b + c) + 1\big) = a + \big(b + (c + 1)\big)$.
     4. Induction on $b$. For $b = 0$: $a + 0 = a = 0 + a$ by part 1. If $a + b = b + a$, then $a + (b + 1) = (a + b) + 1 = (b + a) + 1 = (b + 1) + a$ by part 2.
-    5. Induction on $c$. For $c = 0$ there is nothing to prove. Suppose the claim holds for $c$, and $a + (c + 1) = b + (c + 1)$. Then $(a + c) + 1 = (b + c) + 1$, so $a + c = b + c$ because the successor is injective, so $a = b$ by the induction hypothesis. $\blacksquare$
+    5. Induction on $c$. For $c = 0$ there is nothing to prove. Suppose the claim holds for $c$, and $a + (c + 1) = b + (c + 1)$. Then $(a + c) + 1 = (b + c) + 1$, so $a + c = b + c$ because the {term}`successor` is {term}`injective`, so $a = b$ by the induction hypothesis. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Multiplication on $\mathbb N$)**
@@ -191,7 +191,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Equivalence relation**</u>
 
-    A relation $\sim$ on a set $X$ is an equivalence relation iff it is reflexive, symmetric, and transitive:
+    A {term}`relation` $\sim$ on a set $X$ is an equivalence relation iff it is reflexive, symmetric, and transitive:
     $$\forallin{x}{X}\,(x \sim x), \qquad \forallin{x}{X}\,\forallin{y}{X}\,(x \sim y \rightarrow y \sim x),$$
     $$\forallin{x}{X}\,\forallin{y}{X}\,\forallin{z}{X}\,\big((x \sim y \land y \sim z) \rightarrow x \sim z\big).$$
     ///
@@ -201,15 +201,15 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Equivalence class**</u>
 
-    For an equivalence relation $\sim$ on $X$ and $x \in X$, the equivalence class of $x$ is
+    For an {term}`equivalence relation` $\sim$ on $X$ and $x \in X$, the equivalence class of $x$ is
     $$[x] := \{y \in X : y \sim x\},$$
-    written $[x]_\sim$ when the relation must be named. Any element of a class is called a representative of it.
+    written $[x]_\sim$ when the {term}`relation` must be named. Any element of a class is called a representative of it.
     ///
 
     /// note | 📖 **Definition**
     <u>**Quotient set**</u>
 
-    For an equivalence relation $\sim$ on $X$, the quotient set is the set of all equivalence classes,
+    For an {term}`equivalence relation` $\sim$ on $X$, the quotient set is the set of all {term}`equivalence classes <equivalence class>`,
     $$X/{\sim} := \{[x] : x \in X\},$$
     which is a set by Replacement.
     ///
@@ -218,7 +218,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Equivalence Classes)**
         attrs: {class: lemma, id: appb-lem-equivalence-classes}
-    Let $\sim$ be an equivalence relation on $X$. For all $x, y \in X$:
+    Let $\sim$ be an {term}`equivalence relation` on $X$. For all $x, y \in X$:
 
     1. $x \in [x]$;
     2. $[x] = [y] \leftrightarrow x \sim y$;
@@ -246,24 +246,24 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Well-Definedness)**
         attrs: {class: lemma, id: appb-lem-well-definedness}
-    Let $\sim$ be an equivalence relation on $X$.
+    Let $\sim$ be an {term}`equivalence relation` on $X$.
 
-    1. Let $\star : X \times X \to X$ be *compatible* with $\sim$, meaning that $x \sim x'$ and $y \sim y'$ imply $x \star y \sim x' \star y'$. Then there is exactly one function $\circledast : (X/{\sim}) \times (X/{\sim}) \to X/{\sim}$ with $[x] \circledast [y] = [x \star y]$ for all $x, y \in X$.
+    1. Let $\star : X \times X \to X$ be *compatible* with $\sim$, meaning that $x \sim x'$ and $y \sim y'$ imply $x \star y \sim x' \star y'$. Then there is exactly one {term}`function` $\circledast : (X/{\sim}) \times (X/{\sim}) \to X/{\sim}$ with $[x] \circledast [y] = [x \star y]$ for all $x, y \in X$.
     2. Let $u : X \to X$ be compatible with $\sim$, meaning that $x \sim x'$ implies $u(x) \sim u(x')$. Then there is exactly one function $\bar u : X/{\sim} \to X/{\sim}$ with $\bar u([x]) = [u(x)]$ for all $x \in X$.
-    3. Let $\rho$ be a relation on $X$ compatible with $\sim$, meaning that $x \sim x'$, $y \sim y'$, and $x \mathrel{\rho} y$ imply $x' \mathrel{\rho} y'$. Then there is exactly one relation $\bar\rho$ on $X/{\sim}$ with $[x] \mathrel{\bar\rho} [y] \leftrightarrow x \mathrel{\rho} y$ for all $x, y \in X$.
+    3. Let $\rho$ be a {term}`relation` on $X$ compatible with $\sim$, meaning that $x \sim x'$, $y \sim y'$, and $x \mathrel{\rho} y$ imply $x' \mathrel{\rho} y'$. Then there is exactly one relation $\bar\rho$ on $X/{\sim}$ with $[x] \mathrel{\bar\rho} [y] \leftrightarrow x \mathrel{\rho} y$ for all $x, y \in X$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. *Existence.* Let $\circledast := \{(([x], [y]), [x \star y]) : (x, y) \in X \times X\}$, a set by Replacement. Every element of $(X/{\sim}) \times (X/{\sim})$ has the form $([x], [y])$, so it is a first coordinate of some element of $\circledast$. Suppose two elements of $\circledast$ have the same first coordinate, $([x], [y]) = ([x'], [y'])$. Then $[x] = [x']$ and $[y] = [y']$ (Characteristic Property of Ordered Pairs), so $x \sim x'$ and $y \sim y'$ (Equivalence Classes, part 2), so $x \star y \sim x' \star y'$ (compatibility), so $[x \star y] = [x' \star y']$. Hence $\circledast$ is a function with the required property. *Uniqueness.* Any function with the property has the same domain as $\circledast$ and the same value at every $([x], [y])$, so it equals $\circledast$ by Equality of Functions.
+    1. *Existence.* Let $\circledast := \{(([x], [y]), [x \star y]) : (x, y) \in X \times X\}$, a set by Replacement. Every element of $(X/{\sim}) \times (X/{\sim})$ has the form $([x], [y])$, so it is a first coordinate of some element of $\circledast$. Suppose two elements of $\circledast$ have the same first coordinate, $([x], [y]) = ([x'], [y'])$. Then $[x] = [x']$ and $[y] = [y']$ (Characteristic Property of Ordered Pairs), so $x \sim x'$ and $y \sim y'$ (Equivalence Classes, part 2), so $x \star y \sim x' \star y'$ (compatibility), so $[x \star y] = [x' \star y']$. Hence $\circledast$ is a {term}`function` with the required property. *Uniqueness.* Any function with the property has the same {term}`domain` as $\circledast$ and the same value at every $([x], [y])$, so it equals $\circledast$ by Equality of Functions.
     2. The same argument with one argument instead of two.
-    3. Let $\bar\rho := \{([x], [y]) : (x, y) \in X \times X \land x \mathrel{\rho} y\}$. If $x \mathrel{\rho} y$, then $[x] \mathrel{\bar\rho} [y]$ by construction. Conversely, if $[x] \mathrel{\bar\rho} [y]$, then $([x], [y]) = ([x'], [y'])$ for some $x', y'$ with $x' \mathrel{\rho} y'$; then $x' \sim x$ and $y' \sim y$, and compatibility gives $x \mathrel{\rho} y$. Two relations on $X/{\sim}$ with the stated property contain exactly the same pairs, so $\bar\rho$ is unique. $\blacksquare$
+    3. Let $\bar\rho := \{([x], [y]) : (x, y) \in X \times X \land x \mathrel{\rho} y\}$. If $x \mathrel{\rho} y$, then $[x] \mathrel{\bar\rho} [y]$ by construction. Conversely, if $[x] \mathrel{\bar\rho} [y]$, then $([x], [y]) = ([x'], [y'])$ for some $x', y'$ with $x' \mathrel{\rho} y'$; then $x' \sim x$ and $y' \sim y$, and compatibility gives $x \mathrel{\rho} y$. Two {term}`relations <relation>` on $X/{\sim}$ with the stated property contain exactly the same pairs, so $\bar\rho$ is unique. $\blacksquare$
     ///
 
     In each construction below, $x \star y = y \star x$ holds literally for representatives. Then compatibility needs checking in one argument only: if $x \sim x'$ always implies $x \star y \sim x' \star y$, then $x \star y \sim x' \star y = y \star x' \sim y' \star x' = x' \star y'$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    Compatibility is essential. On pairs of natural numbers with nonzero second entry, read informally as fractions, let $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$. This is an equivalence relation: reflexivity and symmetry follow from commutativity, and if $ad = bc$ and $cf = de$, then $(af)d = (ad)f = (bc)f = b(cf) = b(de) = (be)d$, so $af = be$ by cancellation ($d \neq 0$; Order on $\mathbb N$, part 6). The rule "numerator plus denominator", $(a, b) \mapsto a + b$, is not compatible: $(1, 2) \approx (2, 4)$, but $1 + 2 = 3$ while $2 + 4 = 6$. So "the numerator plus the denominator of a fraction" is not a function of the fraction; the set built in the proof above would be a relation in which one class has two partners.
+    Compatibility is essential. On pairs of {term}`natural numbers` with nonzero second entry, read informally as fractions, let $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$. This is an {term}`equivalence relation`: reflexivity and symmetry follow from commutativity, and if $ad = bc$ and $cf = de$, then $(af)d = (ad)f = (bc)f = b(cf) = b(de) = (be)d$, so $af = be$ by cancellation ($d \neq 0$; Order on $\mathbb N$, part 6). The rule "numerator plus denominator", $(a, b) \mapsto a + b$, is not compatible: $(1, 2) \approx (2, 4)$, but $1 + 2 = 3$ while $2 + 4 = 6$. So "the numerator plus the denominator of a fraction" is not a {term}`function` of the fraction; the set built in the proof above would be a {term}`relation` in which one class has two partners.
     ///
     """)
     return
@@ -279,7 +279,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Equivalence Relation for $\mathbb Z$)**
         attrs: {class: lemma, id: appb-lem-equivalence-relation-for-z}
-    The relation on $\mathbb N \times \mathbb N$ given by $(a, b) \sim (c, d) :\Longleftrightarrow a + d = b + c$ is an equivalence relation.
+    The {term}`relation` on $\mathbb N \times \mathbb N$ given by $(a, b) \sim (c, d) :\Longleftrightarrow a + d = b + c$ is an {term}`equivalence relation`.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -295,7 +295,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Integers**</u>
 
-    The set of integers is the quotient set
+    The set of integers is the {term}`quotient set`
     $$\mathbb Z := (\mathbb N \times \mathbb N)/{\sim}, \quad\text{where } (a, b) \sim (c, d) :\Longleftrightarrow a + d = b + c.$$
     Its elements are called integers; the class $[(a, b)]$ represents $a - b$.
     ///
@@ -312,7 +312,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Compatibility for $\mathbb Z$)**
         attrs: {class: lemma, id: appb-lem-compatibility-for-z}
-    The functions $\oplus$, $\odot$, $\ominus$ and the relation $\prec$ are compatible with $\sim$.
+    The {term}`functions <function>` $\oplus$, $\odot$, $\ominus$ and the {term}`relation` $\prec$ are compatible with $\sim$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -347,7 +347,7 @@ def _(mo):
     1. For all $x, y, z \in \mathbb Z$: $(x + y) + z = x + (y + z)$, $x + y = y + x$, $x + 0 = x$, $x + (-x) = 0$, $(xy)z = x(yz)$, $xy = yx$, $x \cdot 1 = x$, and $x(y + z) = xy + xz$.
     2. $0 \neq 1$, and if $xy = 0$, then $x = 0$ or $y = 0$.
     3. For all $x, y, z \in \mathbb Z$: exactly one of $x < y$, $x = y$, $y < x$ holds; if $x < y$ and $y < z$, then $x < z$; if $x < y$, then $x + z < y + z$; and if $0 < x$ and $0 < y$, then $0 < xy$.
-    4. $\iota$ is injective, $\iota(m + n) = \iota(m) + \iota(n)$, $\iota(mn) = \iota(m)\iota(n)$, and $m < n \leftrightarrow \iota(m) < \iota(n)$. Every integer equals $\iota(n)$ or $-\iota(n)$ for some $n \in \mathbb N$; the integers $x$ with $0 \le x$ are exactly the $\iota(n)$, and those with $0 < x$ are the $\iota(n)$ with $n \neq 0$.
+    4. $\iota$ is {term}`injective`, $\iota(m + n) = \iota(m) + \iota(n)$, $\iota(mn) = \iota(m)\iota(n)$, and $m < n \leftrightarrow \iota(m) < \iota(n)$. Every {term}`integer <integers>` equals $\iota(n)$ or $-\iota(n)$ for some $n \in \mathbb N$; the integers $x$ with $0 \le x$ are exactly the $\iota(n)$, and those with $0 < x$ are the $\iota(n)$ with $n \neq 0$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -355,7 +355,7 @@ def _(mo):
     Write $x = [(a, b)]$, $y = [(c, d)]$, $z = [(e, f)]$. We prove part 4 before part 3, which uses it.
 
     - *Part 1.* Every identity except $x + (-x) = 0$ holds already for representatives, as an equality of pairs, by the laws of $\mathbb N$. For example, for associativity of multiplication both $\big((a, b) \odot (c, d)\big) \odot (e, f)$ and $(a, b) \odot \big((c, d) \odot (e, f)\big)$ equal $(ace + adf + bcf + bde,\ acf + ade + bce + bdf)$, and $(a, b) \odot (1, 0) = (a, b)$. For the additive inverse, $(a, b) \oplus (b, a) = (a + b, b + a) \sim (0, 0)$, because $(a + b) + 0 = (b + a) + 0$.
-    - *Part 4.* $[(m, 0)] = [(n, 0)]$ iff $m + 0 = 0 + n$ iff $m = n$. Also $(m, 0) \oplus (n, 0) = (m + n, 0)$, $(m, 0) \odot (n, 0) = (mn, 0)$, and $(m, 0) \prec (n, 0)$ iff $m < n$. For $x = [(a, b)]$, trichotomy in $\mathbb N$ gives $b \le a$ or $a \le b$. If $b \le a$, then $a = b + k$ for some $k$ (Order on $\mathbb N$, part 4), so $(a, b) \sim (k, 0)$ and $x = \iota(k)$. If $a \le b$, then $b = a + k$, so $(a, b) \sim (0, k)$ and $x = -\iota(k)$. Finally, $0 < \iota(k)$ iff $0 < k$, while $0 < -\iota(k) = [(0, k)]$ would mean $k < 0$, which is impossible; so the integers $> 0$ are the $\iota(n)$ with $n \neq 0$, and those $\ge 0$ are the $\iota(n)$.
+    - *Part 4.* $[(m, 0)] = [(n, 0)]$ iff $m + 0 = 0 + n$ iff $m = n$. Also $(m, 0) \oplus (n, 0) = (m + n, 0)$, $(m, 0) \odot (n, 0) = (mn, 0)$, and $(m, 0) \prec (n, 0)$ iff $m < n$. For $x = [(a, b)]$, trichotomy in $\mathbb N$ gives $b \le a$ or $a \le b$. If $b \le a$, then $a = b + k$ for some $k$ (Order on $\mathbb N$, part 4), so $(a, b) \sim (k, 0)$ and $x = \iota(k)$. If $a \le b$, then $b = a + k$, so $(a, b) \sim (0, k)$ and $x = -\iota(k)$. Finally, $0 < \iota(k)$ iff $0 < k$, while $0 < -\iota(k) = [(0, k)]$ would mean $k < 0$, which is impossible; so the {term}`integers` $> 0$ are the $\iota(n)$ with $n \neq 0$, and those $\ge 0$ are the $\iota(n)$.
     - *Part 3.* *Trichotomy:* $x < y$, $x = y$, $y < x$ mean $a + d < b + c$, $a + d = b + c$, $b + c < a + d$, and exactly one of these holds in $\mathbb N$. *Transitivity:* from $a + d < b + c$ and $c + f < d + e$, applying Order on $\mathbb N$, part 5, twice gives $(a + d) + (c + f) < (b + c) + (d + e)$, that is, $(a + f) + (c + d) < (b + e) + (c + d)$, and cancelling $c + d$ (part 5) gives $a + f < b + e$. *Addition:* $(a + e) + (d + f) < (b + f) + (c + e)$ iff $a + d < b + c$, by part 5. *Multiplication:* by part 4, $0 < x$ and $0 < y$ give $x = \iota(m)$ and $y = \iota(n)$ with $m, n \neq 0$, so $xy = \iota(mn)$ with $mn \neq 0$ (Order on $\mathbb N$, part 7), and $0 < xy$.
     - *Part 2.* $(0, 0) \sim (1, 0)$ would mean $0 + 0 = 0 + 1$, which is false. Now suppose $x \neq 0$ and $xy = 0$. Then $a \neq b$. If $b < a$, write $a = b + k$ with $k \neq 0$; the equation $xy = 0$ says $ac + bd = ad + bc$, that is, $(b + k)c + bd = (b + k)d + bc$, so $kc = kd$ after cancelling $bc + bd$, and $c = d$ by Order on $\mathbb N$, part 6. So $y = [(c, c)] = 0$. The case $a < b$ is symmetric. $\blacksquare$
     ///
@@ -369,7 +369,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// tip | **Identifying $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$**
-    Strictly speaking, $\mathbb N$ is not a subset of $\mathbb Z$: the integer $\iota(n) = [(n, 0)]$ is a set of ordered pairs, not the von Neumann numeral $n$. But $\iota$ is injective and preserves $+$, $\cdot$, and $<$, so every statement about natural numbers translates into the same statement about their images. We therefore *identify* each $n \in \mathbb N$ with $\iota(n)$ and write $\mathbb N \subseteq \mathbb Z$. (If one insists on a literal inclusion, one can replace $\mathbb Z$ by an isomorphic copy that contains $\mathbb N$ itself; nothing in the theory changes.) The same remark applies to the embeddings $\mathbb Z \to \mathbb Q$ and $\mathbb Q \to \mathbb R$ below. With these identifications, $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, every integer is $m - n$ for some $m, n \in \mathbb N$, and the positive integers are the elements of $\mathbb N \setminus \{0\}$.
+    Strictly speaking, $\mathbb N$ is not a {term}`subset` of $\mathbb Z$: the {term}`integer <integers>` $\iota(n) = [(n, 0)]$ is a set of {term}`ordered pairs <ordered pair>`, not the von Neumann numeral $n$. But $\iota$ is {term}`injective` and preserves $+$, $\cdot$, and $<$, so every statement about {term}`natural numbers` translates into the same statement about their images. We therefore *identify* each $n \in \mathbb N$ with $\iota(n)$ and write $\mathbb N \subseteq \mathbb Z$. (If one insists on a literal inclusion, one can replace $\mathbb Z$ by an isomorphic copy that contains $\mathbb N$ itself; nothing in the theory changes.) The same remark applies to the embeddings $\mathbb Z \to \mathbb Q$ and $\mathbb Q \to \mathbb R$ below. With these identifications, $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, every integer is $m - n$ for some $m, n \in \mathbb N$, and the positive integers are the elements of $\mathbb N \setminus \{0\}$.
     ///
     """)
     return
@@ -397,7 +397,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Inequality Rules)**
         attrs: {class: lemma, id: appb-lem-inequality-rules}
-    Let $R$ be $\mathbb Z$ or an ordered field. For all $x, y, z \in R$:
+    Let $R$ be $\mathbb Z$ or an {term}`ordered field`. For all $x, y, z \in R$:
 
     1. $x < y \leftrightarrow 0 < y - x$.
     2. If $0 < z$, then $x < y \leftrightarrow xz < yz$ and $x \le y \leftrightarrow xz \le yz$.
@@ -427,7 +427,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Equivalence Relation for $\mathbb Q$)**
         attrs: {class: lemma, id: appb-lem-equivalence-relation-for-q}
-    The relation on $\mathbb Z \times \mathbb Z^*$ given by $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$ is an equivalence relation.
+    The {term}`relation` on $\mathbb Z \times \mathbb Z^*$ given by $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$ is an {term}`equivalence relation`.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -440,7 +440,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Rational numbers**</u>
 
-    The set of rational numbers is the quotient set
+    The set of rational numbers is the {term}`quotient set`
     $$\begin{aligned}
     \mathbb Q &:= (\mathbb Z \times \mathbb Z^*)/{\approx}, \quad\text{where } \mathbb Z^* := \mathbb Z \setminus \{0\} \text{ and}\\
     (a, b) \approx (c, d) &:\Longleftrightarrow ad = bc.
@@ -465,14 +465,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Properties of $\mathbb Q$)**
         attrs: {class: theorem, id: appb-thm-properties-of-q}
-    1. $\mathbb Q$, with the operations above, $0 := 0/1$, $1 := 1/1$, and $<$, is an ordered field.
-    2. $\iota : \mathbb Z \to \mathbb Q$, $\iota(a) := a/1$, is injective and preserves $+$, $\cdot$, and $<$.
+    1. $\mathbb Q$, with the operations above, $0 := 0/1$, $1 := 1/1$, and $<$, is an {term}`ordered field`.
+    2. $\iota : \mathbb Z \to \mathbb Q$, $\iota(a) := a/1$, is {term}`injective` and preserves $+$, $\cdot$, and $<$.
     3. (Density) If $p < q$ in $\mathbb Q$, then $p < \tfrac{p + q}{2} < q$, where $2 := 1 + 1$ and $\tfrac{x}{2} := x \cdot 2^{-1}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Each field axiom reduces to the laws of $\mathbb Z$. Some hold already for representatives: for instance, both $(a/b + c/d) + e/f$ and $a/b + (c/d + e/f)$ have the representative $(adf + bcf + bde,\ bdf)$. The others hold up to $\approx$, using $(bu)/(bv) = u/v$ for $b \neq 0$ (because $(bu)v = (bv)u$). For example, $a/b + (-a)/b = 0/b^2 = 0/1$; $(a/b)(b/a) = (ab)/(ba) = 1/1$; and both sides of the distributive law reduce to $(acf + ade)/(bdf)$. Also $0/1 \neq 1/1$ because $0 \cdot 1 \neq 1 \cdot 1$. For the order axioms, take positive denominators $b, d, f$. *Trichotomy* comes from trichotomy in $\mathbb Z$, since $a/b = c/d$ iff $ad = bc$. *Transitivity:* from $ad < bc$ and $cf < de$, multiplying by $f$ and by $b$ gives $adf < bcf < bde$, so $(af)d < (be)d$, and cancelling $d$ gives $af < be$. *Addition:* $a/b + e/f < c/d + e/f$ means $(af + be)(df) < (cf + de)(bf)$, that is, $adf^2 < bcf^2$, which holds iff $ad < bc$ because $f^2 > 0$. *Multiplication:* $0 < a/b$ iff $0 < a$, so $0 < a/b$ and $0 < c/d$ give $0 < ac$, that is, $0 < (ac)/(bd)$.
+    1. Each {term}`field` axiom reduces to the laws of $\mathbb Z$. Some hold already for representatives: for instance, both $(a/b + c/d) + e/f$ and $a/b + (c/d + e/f)$ have the representative $(adf + bcf + bde,\ bdf)$. The others hold up to $\approx$, using $(bu)/(bv) = u/v$ for $b \neq 0$ (because $(bu)v = (bv)u$). For example, $a/b + (-a)/b = 0/b^2 = 0/1$; $(a/b)(b/a) = (ab)/(ba) = 1/1$; and both sides of the distributive law reduce to $(acf + ade)/(bdf)$. Also $0/1 \neq 1/1$ because $0 \cdot 1 \neq 1 \cdot 1$. For the order axioms, take positive denominators $b, d, f$. *Trichotomy* comes from trichotomy in $\mathbb Z$, since $a/b = c/d$ iff $ad = bc$. *Transitivity:* from $ad < bc$ and $cf < de$, multiplying by $f$ and by $b$ gives $adf < bcf < bde$, so $(af)d < (be)d$, and cancelling $d$ gives $af < be$. *Addition:* $a/b + e/f < c/d + e/f$ means $(af + be)(df) < (cf + de)(bf)$, that is, $adf^2 < bcf^2$, which holds iff $ad < bc$ because $f^2 > 0$. *Multiplication:* $0 < a/b$ iff $0 < a$, so $0 < a/b$ and $0 < c/d$ give $0 < ac$, that is, $0 < (ac)/(bd)$.
     2. $a/1 = c/1$ iff $a = c$; $a/1 + c/1 = (a + c)/1$; $(a/1)(c/1) = (ac)/1$; and $a/1 < c/1$ iff $a < c$.
     3. From $p < q$, the addition axiom gives $p + p < p + q$, that is, $2p < p + q$. Also $0 < 1$ gives $1 < 2$, so $0 < 2$ and $0 < 2^{-1}$ (Inequality Rules, parts 3 and 4). Multiplying by $2^{-1}$ gives $p < \tfrac{p + q}{2}$. Likewise $p + q < 2q$ gives $\tfrac{p + q}{2} < q$. $\blacksquare$
     ///
@@ -524,16 +524,16 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Incompleteness of $\mathbb Q$)**
         attrs: {class: theorem, id: appb-thm-incompleteness-of-q}
-    The set $S := \{q \in \mathbb Q : q < 0 \lor q^2 < 2\}$ is nonempty and bounded above in $\mathbb Q$, but it has no supremum in $\mathbb Q$.
+    The set $S := \{q \in \mathbb Q : q < 0 \lor q^2 < 2\}$ is nonempty and bounded above in $\mathbb Q$, but it has no {term}`supremum` in $\mathbb Q$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     *Nonempty:* $0 \in S$. *Bounded above by 2:* if $q \in S$ and $2 < q$, then $q > 0$, and $4 < q^2$ by Inequality Rules, part 5, so $q \notin S$, a contradiction. Hence $q \le 2$ for every $q \in S$.
 
-    *No supremum.* Suppose $\sigma \in \mathbb Q$ is a supremum of $S$. Since $1 \in S$, $\sigma \ge 1 > 0$. By the [No Rational Square Root of 2 lemma](#appb-lem-no-rational-square-root-of-2), $\sigma^2 \neq 2$, so there are two cases.
+    *No {term}`supremum`.* Suppose $\sigma \in \mathbb Q$ is a supremum of $S$. Since $1 \in S$, $\sigma \ge 1 > 0$. By the [No Rational Square Root of 2 lemma](#appb-lem-no-rational-square-root-of-2), $\sigma^2 \neq 2$, so there are two cases.
 
-    - If $\sigma^2 < 2$, then $\varphi(\sigma) \in S$ and $\varphi(\sigma) > \sigma$, so $\sigma$ is not an upper bound of $S$.
+    - If $\sigma^2 < 2$, then $\varphi(\sigma) \in S$ and $\varphi(\sigma) > \sigma$, so $\sigma$ is not an {term}`upper bound` of $S$.
     - If $\sigma^2 > 2$, then $\varphi(\sigma) < \sigma$, and $\varphi(\sigma)$ is an upper bound of $S$: if some $q \in S$ had $q > \varphi(\sigma) > 0$, then $q^2 > \varphi(\sigma)^2 > 2$ and $q > 0$, so $q \notin S$. So $\sigma$ is not the *least* upper bound.
 
     Both cases contradict the assumption. $\blacksquare$
@@ -631,7 +631,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Rational Cuts)**
         attrs: {class: lemma, id: appb-lem-rational-cuts}
-    For $r \in \mathbb Q$, the set $r^* := \{q \in \mathbb Q : q < r\}$ is a Dedekind cut, and $r^* = s^*$ implies $r = s$.
+    For $r \in \mathbb Q$, the set $r^* := \{q \in \mathbb Q : q < r\}$ is a {term}`Dedekind cut <dedekind cut>`, and $r^* = s^*$ implies $r = s$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -641,12 +641,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Cut at $\sqrt 2$)**
         attrs: {class: theorem, id: appb-thm-the-cut-at-sqrt-2}
-    The set $S = \{q \in \mathbb Q : q < 0 \lor q^2 < 2\}$ is a Dedekind cut, and $S \neq r^*$ for every $r \in \mathbb Q$.
+    The set $S = \{q \in \mathbb Q : q < 0 \lor q^2 < 2\}$ is a {term}`Dedekind cut <dedekind cut>`, and $S \neq r^*$ for every $r \in \mathbb Q$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $0 \in S$ and $2 \notin S$. *Downward closed:* let $p \in S$ and $q < p$. If $q < 0$, then $q \in S$. Otherwise $0 \le q < p$, so $p > 0$, hence $p^2 < 2$, and $q^2 < p^2 < 2$ (Inequality Rules, part 5), so $q \in S$. *No greatest element:* if $p < 0$, then $0 \in S$ is larger; if $p = 0$, then $1 \in S$ is larger; if $p > 0$, then $\varphi(p) \in S$ is larger. *Not rational:* $r$ is a supremum of $r^*$ in $\mathbb Q$. Indeed, $r$ is an upper bound of $r^*$, and if $u < r$, then $\tfrac{u + r}{2} \in r^*$ exceeds $u$, so $u$ is not an upper bound; hence every upper bound is $\ge r$. Since $S$ has no supremum in $\mathbb Q$, $S \neq r^*$. $\blacksquare$
+    $0 \in S$ and $2 \notin S$. *Downward closed:* let $p \in S$ and $q < p$. If $q < 0$, then $q \in S$. Otherwise $0 \le q < p$, so $p > 0$, hence $p^2 < 2$, and $q^2 < p^2 < 2$ (Inequality Rules, part 5), so $q \in S$. *No greatest element:* if $p < 0$, then $0 \in S$ is larger; if $p = 0$, then $1 \in S$ is larger; if $p > 0$, then $\varphi(p) \in S$ is larger. *Not rational:* $r$ is a {term}`supremum` of $r^*$ in $\mathbb Q$. Indeed, $r$ is an {term}`upper bound` of $r^*$, and if $u < r$, then $\tfrac{u + r}{2} \in r^*$ exceeds $u$, so $u$ is not an upper bound; hence every upper bound is $\ge r$. Since $S$ has no supremum in $\mathbb Q$, $S \neq r^*$. $\blacksquare$
     ///
 
     This cut is the real number $\sqrt 2$.
@@ -675,12 +675,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Least-Upper-Bound Property)**
         attrs: {class: theorem, id: appb-thm-least-upper-bound-property}
-    Every nonempty set $\mathcal A \subseteq \mathbb R$ that is bounded above has a supremum in $\mathbb R$, namely $\bigcup \mathcal A$.
+    Every nonempty set $\mathcal A \subseteq \mathbb R$ that is bounded above has a {term}`supremum` in $\mathbb R$, namely $\bigcup \mathcal A$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\beta$ be an upper bound of $\mathcal A$, and let $\sigma := \bigcup \mathcal A$, a set by the Axiom of Union. First, $\sigma$ is a cut:
+    Let $\beta$ be an {term}`upper bound` of $\mathcal A$, and let $\sigma := \bigcup \mathcal A$, a set by the Axiom of Union. First, $\sigma$ is a cut:
 
     - $\sigma \neq \emptyset$, because $\mathcal A$ has an element $\alpha$, and $\alpha \neq \emptyset$.
     - $\sigma \neq \mathbb Q$, because every $\alpha \in \mathcal A$ satisfies $\alpha \subseteq \beta$, so $\sigma \subseteq \beta \neq \mathbb Q$.
@@ -691,8 +691,8 @@ def _(mo):
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **$\mathcal A$ must be nonempty.** For $\mathcal A = \emptyset$, the union $\bigcup \emptyset = \emptyset$ is not a cut.
-    - **$\mathcal A$ must be bounded above.** For $\mathcal A = \{r^* : r \in \mathbb Q\}$, every rational $q$ lies in $(q + 1)^*$, so $\bigcup \mathcal A = \mathbb Q$, which is not a cut; correspondingly, $\mathcal A$ has no upper bound in $\mathbb R$.
+    - **$\mathcal A$ must be nonempty.** For $\mathcal A = \emptyset$, the {term}`union` $\bigcup \emptyset = \emptyset$ is not a cut.
+    - **$\mathcal A$ must be bounded above.** For $\mathcal A = \{r^* : r \in \mathbb Q\}$, every rational $q$ lies in $(q + 1)^*$, so $\bigcup \mathcal A = \mathbb Q$, which is not a cut; correspondingly, $\mathcal A$ has no {term}`upper bound` in $\mathbb R$.
     - **The property is about $\mathbb R$, not $\mathbb Q$.** The Incompleteness theorem shows that it fails in $\mathbb Q$. The difference is that a union of cuts is again a cut, while nothing in $\mathbb Q$ plays the role of the union.
     ///
 
@@ -733,12 +733,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem ($\mathbb R$ Is a Complete Ordered Field)**
         attrs: {class: theorem, id: appb-thm-r-is-a-complete-ordered-field}
-    $(\mathbb R, +, \cdot, 0^*, 1^*, <)$ is a {term}`complete ordered field`: an ordered field in which every nonempty subset that is bounded above has a supremum. The map $\iota : \mathbb Q \to \mathbb R$, $\iota(r) := r^*$, is injective and preserves $+$, $\cdot$, and $<$.
+    $(\mathbb R, +, \cdot, 0^*, 1^*, <)$ is a {term}`complete ordered field`: an {term}`ordered field` in which every nonempty {term}`subset` that is bounded above has a {term}`supremum`. The map $\iota : \mathbb Q \to \mathbb R$, $\iota(r) := r^*$, is {term}`injective` and preserves $+$, $\cdot$, and $<$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Proved above: $<$ satisfies trichotomy and transitivity, the least-upper-bound property holds, $\alpha + \beta$ is a cut, $0^*$ is an additive identity, and $\iota$ is injective and preserves $<$ and $+$. The remaining verifications (that $-\alpha$, $\alpha\beta$, and $\alpha^{-1}$ are cuts, and that the other field and order axioms hold) each reduce to the corresponding property of $\mathbb Q$, but they are long, and we do not repeat them. Complete proofs are in @rudin1976 [appendix to Chapter 1], and in @enderton1977 [Chapter 5]. The one step that needs more than the ordered-field axioms of $\mathbb Q$ is $\alpha + (-\alpha) = 0^*$, which uses the Archimedean property of $\mathbb Q$: for rationals $w > 0$ and $p$, some natural number $n$ has $nw > p$.
+    Proved above: $<$ satisfies trichotomy and transitivity, the least-upper-bound property holds, $\alpha + \beta$ is a cut, $0^*$ is an additive identity, and $\iota$ is {term}`injective` and preserves $<$ and $+$. The remaining verifications (that $-\alpha$, $\alpha\beta$, and $\alpha^{-1}$ are cuts, and that the other {term}`field` and order axioms hold) each reduce to the corresponding property of $\mathbb Q$, but they are long, and we do not repeat them. Complete proofs are in @rudin1976 [appendix to Chapter 1], and in @enderton1977 [Chapter 5]. The one step that needs more than the ordered-field axioms of $\mathbb Q$ is $\alpha + (-\alpha) = 0^*$, which uses the Archimedean property of $\mathbb Q$: for rationals $w > 0$ and $p$, some {term}`natural number <natural numbers>` $n$ has $nw > p$.
     ///
 
     Following the identification remark, we identify each $r \in \mathbb Q$ with $r^*$, so that $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, and the cut $S$ is the real number $\sqrt 2$, which is not rational.
@@ -756,7 +756,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Uniqueness of the Real Numbers)**
         attrs: {class: theorem, id: appb-thm-uniqueness-of-the-real-numbers}
-    Let $F$ be any complete ordered field. There is exactly one {term}`bijective` function $\phi : \mathbb R \to F$ such that, for all $x, y \in \mathbb R$,
+    Let $F$ be any {term}`complete ordered field`. There is exactly one {term}`bijective` {term}`function` $\phi : \mathbb R \to F$ such that, for all $x, y \in \mathbb R$,
     $$\begin{aligned}
     \phi(x + y) &= \phi(x) + \phi(y),\\
     \phi(xy) &= \phi(x)\,\phi(y),\\
@@ -766,7 +766,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proved here; see Spivak, *Calculus*, Chapters 29–30, or [Real number: Axiomatic approach](https://en.wikipedia.org/wiki/Real_number). The idea: $\phi$ is forced on $\mathbb N$ by $\phi(1) = 1$ and additivity, then on $\mathbb Z$ by $\phi(-x) = -\phi(x)$, and on $\mathbb Q$ by $\phi(x^{-1}) = \phi(x)^{-1}$. For a general $x$, order preservation forces $\phi(x) = \sup\{\phi(q) : q \in \mathbb Q,\ q < x\}$, and completeness of $F$ guarantees that this supremum exists. One then checks that this $\phi$ is a bijection that preserves $+$, $\cdot$, and $<$.
+    Not proved here; see Spivak, *Calculus*, Chapters 29–30, or [Real number: Axiomatic approach](https://en.wikipedia.org/wiki/Real_number). The idea: $\phi$ is forced on $\mathbb N$ by $\phi(1) = 1$ and additivity, then on $\mathbb Z$ by $\phi(-x) = -\phi(x)$, and on $\mathbb Q$ by $\phi(x^{-1}) = \phi(x)^{-1}$. For a general $x$, order preservation forces $\phi(x) = \sup\{\phi(q) : q \in \mathbb Q,\ q < x\}$, and completeness of $F$ guarantees that this {term}`supremum` exists. One then checks that this $\phi$ is a bijection that preserves $+$, $\cdot$, and $<$.
     ///
 
     So, up to renaming elements by $\phi$, there is only one complete ordered field. Every construction (Dedekind cuts, Cauchy sequences, infinite decimals) produces "the same" $\mathbb R$, and any theorem proved from the complete-ordered-field axioms alone holds for all of them. This is why [Chapter 3](#ch3) and the rest of the book work from those axioms and never mention cuts again.

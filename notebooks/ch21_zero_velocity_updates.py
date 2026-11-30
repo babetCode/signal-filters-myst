@@ -58,7 +58,7 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 20](#ch20): [the navigation equations](#ch20-sec-the-navigation-equations) and their [discrete mechanization](#ch20-sec-discrete-implementation-at-100-hz), [the drift laws](#ch20-thm-drift-laws), the {term}`gait cycle`, [the gait simulator](#ch20-sec-a-synthetic-gait-simulator), and [the SHOE detector](#ch20-thm-glrt-for-a-stationary-imu).
-    - [Chapter 19](#ch19): the {term}`error-state Kalman filter` with the right (body-frame) attitude perturbation $q = \hat q\otimes\delta q(\delta\boldsymbol\theta)$, [its injection and reset steps](#ch19-sec-injection-and-reset), and the {term}`magnetometer`.
+    - [Chapter 19](#ch19): the {term}`error-state Kalman filter` with the right (body-frame) {term}`attitude` perturbation $q = \hat q\otimes\delta q(\delta\boldsymbol\theta)$, [its injection and reset steps](#ch19-sec-injection-and-reset), and the {term}`magnetometer`.
     - [Chapter 13](#ch13): [the Kalman filter](#ch13-sec-the-algorithm), the {term}`Joseph form`, [observability](#ch13-sec-observability), and [the rank test](#ch13-thm-rank-test-for-observability).
     - [Chapter 15](#ch15): [linearization](#ch15-sec-linearization) and the {term}`extended Kalman filter`.
     - [Chapter 10](#ch10): [discretization of continuous-time models](#ch10-sec-continuous-time-models-and-discretization).
@@ -77,7 +77,7 @@ def _(mo):
     The payoff is larger than it looks. A velocity measurement corrects more than the velocity, because the filter's covariance matrix records how attitude errors and sensor biases *produced* the velocity error during the preceding swing. One update therefore corrects all of them. The result is a trajectory accurate to millimeters per stride, from which we compute the quantities a clinician wants: stride length, stride time, cadence, gait speed, foot clearance, and turning angle. We will also meet a hard limit: no number of zero-velocity updates can tell the filter which way it is facing.
 
     /// attention | 🗝️ **Key Idea**
-    "The foot is not moving" is a measurement. Fed to an error-state Kalman filter once per stride, it bounds the velocity error and, through the filter's cross-covariances, corrects position, tilt, and sensor biases too. Heading is the exception: it is unobservable from zero-velocity information.
+    "The foot is not moving" is a measurement. Fed to an {term}`error-state Kalman filter <error-state kalman filter>` once per {term}`stride`, it bounds the velocity error and, through the {term}`filter`'s cross-covariances, corrects position, tilt, and {term}`sensor biases <sensor bias>` too. {term}`Heading <heading>` is the exception: it is unobservable from zero-velocity information.
     ///
     """)
     return
@@ -384,7 +384,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Pseudo-measurement**</u>
 
-    A measurement $\mathbf z_k$ used in a filter's update step whose value is not produced by a sensor reading of $h(\mathbf x_k)$ but is known from a constraint on the system, together with a measurement model $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ whose noise $\mathbf v_k$ represents how well the constraint holds.
+    A measurement $\mathbf z_k$ used in a {term}`filter`'s update step whose value is not produced by a sensor reading of $h(\mathbf x_k)$ but is known from a constraint on the {term}`system`, together with a {term}`measurement model` $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ whose {term}`noise` $\mathbf v_k$ represents how well the constraint holds.
     ///
 
     During foot flat the true velocity is zero. So at every sample $k$ that the detector declares stationary we may "measure" $\mathbf z_k := \mathbf 0 \in \mathbb R^3$ with the model
@@ -394,7 +394,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Zero-velocity update**</u>
 
-    The update step of a navigation filter that uses the pseudo-measurement $\mathbf z_k = \mathbf 0$ of the IMU's velocity, with model $\mathbf z_k = \mathbf v_k + \mathbf n_{z,k}$, at the samples $k$ that a zero-velocity detector declares stationary.
+    The update step of a navigation {term}`filter` that uses the {term}`pseudo-measurement` $\mathbf z_k = \mathbf 0$ of the IMU's velocity, with model $\mathbf z_k = \mathbf v_k + \mathbf n_{z,k}$, at the samples $k$ that a {term}`zero-velocity detector` declares stationary.
     ///
 
     This measurement model is linear in the state, but the process model is not: the attitude enters the velocity equation through $\mathbf R(q)\mathbf f$. So we use an extended Kalman filter ([Chapter 15](#ch15-sec-the-extended-kalman-filter)) in the error-state form of [Chapter 19](#ch19-sec-an-error-state-kalman-filter).
@@ -706,12 +706,12 @@ def _(mo):
     and the predict step of [Chapter 13](#ch13-thm-predict) becomes $\mathbf P_k^- = \boldsymbol\Phi_k\mathbf P_{k-1}\boldsymbol\Phi_k^\top + \mathbf Q$. Only the covariance needs predicting: after every update the error estimate is reset to zero (below), and $\boldsymbol\Phi_k\mathbf 0 = \mathbf 0$. We use $\sigma_a = 0.05\ \text{m/s}^2$ and $\sigma_g = 0.01$ rad/s as in the IMU model. Our simulated biases are constant, so we choose small bias random walks, $\sigma_{ba} = 10^{-4}\ \text{m/s}^2/\sqrt{\text{s}}$ and $\sigma_{bg} = 10^{-5}\ \text{rad/s}/\sqrt{\text{s}}$, which still let the filter follow a slowly changing bias.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The error model and its discretization assume:
+    The error model and its {term}`discretization` assume:
 
-    1. **Small errors.** Every product of two error terms was dropped. Frequent updates and resets keep the attitude error at milliradians; after a long gap without updates, or a poor initial alignment, tilt errors of several degrees make the linearization, and with it the gain, wrong ([Chapter 15](#ch15-sec-large-initial-error)).
-    2. **An IMU with only biases and white noise.** Real sensors also have scale-factor errors, misaligned axes, and temperature-dependent biases. Unmodeled, they act like extra process noise that $\mathbf Q$ does not contain, and the filter becomes overconfident; adding them as states, or inflating $\mathbf Q$ ([Chapter 14](#ch14-sec-an-unmodeled-bias)), are the remedies.
-    3. **Noise that is white at the sample rate.** Many IMUs low-pass filter internally, which correlates consecutive noise samples and changes the effective $\mathbf Q$.
-    4. **A short sample period.** $\boldsymbol\Phi_k = \mathbf I + \mathbf F_k\Delta t$ is accurate when the entries of $\mathbf F_k\Delta t$ are small. During a swing they reach about $0.2$ (specific forces of $2g$ times $\Delta t = 0.01$ s); faster motions or lower sample rates call for the next term of the series.
+    1. **Small errors.** Every product of two error terms was dropped. Frequent updates and resets keep the {term}`attitude` error at milliradians; after a long gap without updates, or a poor initial alignment, tilt errors of several degrees make the {term}`linearization`, and with it the {term}`gain`, wrong ([Chapter 15](#ch15-sec-large-initial-error)).
+    2. **An IMU with only biases and {term}`white noise`.** Real sensors also have scale-factor errors, misaligned axes, and temperature-dependent biases. Unmodeled, they act like extra {term}`process noise` that $\mathbf Q$ does not contain, and the {term}`filter` becomes overconfident; adding them as states, or inflating $\mathbf Q$ ([Chapter 14](#ch14-sec-an-unmodeled-bias)), are the remedies.
+    3. **{term}`Noise <noise>` that is white at the sample rate.** Many IMUs low-pass filter internally, which correlates consecutive noise samples and changes the effective $\mathbf Q$.
+    4. **A short sample period.** $\boldsymbol\Phi_k = \mathbf I + \mathbf F_k\Delta t$ is accurate when the entries of $\mathbf F_k\Delta t$ are small. During a swing they reach about $0.2$ ({term}`specific forces <specific force>` of $2g$ times $\Delta t = 0.01$ s); faster motions or lower sample rates call for the next term of the {term}`series`.
     5. **The navigation equations of Chapter 20,** including a non-rotating Earth.
     ///
     """)
@@ -739,7 +739,7 @@ def _(mo):
     /// tip | **The filter, one sample at a time**
     1. Build $\boldsymbol\Phi_k = \mathbf I + \mathbf F_k\Delta t$ from the nominal state and the bias-corrected readings at the start of the period.
     2. Propagate the nominal state with Chapter 20's mechanization.
-    3. Predict the covariance: $\mathbf P \leftarrow \boldsymbol\Phi_k\mathbf P\boldsymbol\Phi_k^\top + \mathbf Q$.
+    3. Predict the {term}`covariance`: $\mathbf P \leftarrow \boldsymbol\Phi_k\mathbf P\boldsymbol\Phi_k^\top + \mathbf Q$.
     4. If the detector declares sample $k$ stationary: update, inject, and reset.
     ///
     """)
@@ -1031,12 +1031,12 @@ def _(mo):
         attrs: {class: theorem, id: ch21-thm-heading-and-position-are-unobservable}
     Let $(\mathbf p(t), \mathbf v(t), \mathbf R(t), \mathbf b_a, \mathbf b_g)$ be a trajectory of the true-state model, let $\varepsilon \in \mathbb R$, $\mathbf c \in \mathbb R^3$, and let $\mathbf R_\varepsilon := \mathbf R_z(\varepsilon)$. Then the rotated and translated trajectory
     $$\big(\mathbf R_\varepsilon\mathbf p(t) + \mathbf c,\ \ \mathbf R_\varepsilon\mathbf v(t),\ \ \mathbf R_\varepsilon\mathbf R(t),\ \ \mathbf b_a,\ \ \mathbf b_g\big)$$
-    produces exactly the same IMU measurements and the same zero-velocity pseudo-measurements, for the same noise. Consequently these data cannot distinguish a trajectory from its copies rotated about the vertical or translated: heading and horizontal position are known only through the initial condition and the integrated gyroscope readings, and the uncertainty that gyroscope noise adds to the heading is never removed by later measurements.
+    produces exactly the same IMU measurements and the same zero-velocity {term}`pseudo-measurements <pseudo-measurement>`, for the same {term}`noise`. Consequently these data cannot distinguish a trajectory from its copies rotated about the vertical or translated: {term}`heading` and horizontal position are known only through the initial condition and the integrated {term}`gyroscope` readings, and the uncertainty that gyroscope noise adds to the heading is never removed by later measurements.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $\mathbf R' := \mathbf R_\varepsilon\mathbf R$ and $\mathbf a' := \mathbf R_\varepsilon\mathbf a^n$ (the second derivative of the new position, since $\mathbf R_\varepsilon$ and $\mathbf c$ are constant). *Angular rate:* $\mathbf R'^\top\dot{\mathbf R}' = \mathbf R^\top\mathbf R_\varepsilon^\top\mathbf R_\varepsilon\dot{\mathbf R} = \mathbf R^\top\dot{\mathbf R} = [\boldsymbol\omega]_\times$, so the true body rate, and hence $\boldsymbol\omega_m$, is unchanged. *Specific force:* $\mathbf R'^\top(\mathbf a' - \mathbf g^n) = \mathbf R^\top(\mathbf a^n - \mathbf R_\varepsilon^\top\mathbf g^n) = \mathbf R^\top(\mathbf a^n - \mathbf g^n) = \mathbf f$, because a rotation about the vertical leaves $\mathbf g^n = [0, 0, -g]^\top$ fixed. So $\mathbf f_m$ is unchanged. *Zero velocity:* $\mathbf R_\varepsilon\mathbf v = \mathbf 0$ exactly when $\mathbf v = \mathbf 0$, so the stationary samples and the pseudo-measurements $\mathbf z_k = \mathbf 0$ are the same. Two different states thus produce identical measurements, which is exactly what [Chapter 13](#ch13-sec-observability)'s definition of {term}`observability` rules out. $\blacksquare$
+    Write $\mathbf R' := \mathbf R_\varepsilon\mathbf R$ and $\mathbf a' := \mathbf R_\varepsilon\mathbf a^n$ (the second {term}`derivative` of the new position, since $\mathbf R_\varepsilon$ and $\mathbf c$ are constant). *Angular rate:* $\mathbf R'^\top\dot{\mathbf R}' = \mathbf R^\top\mathbf R_\varepsilon^\top\mathbf R_\varepsilon\dot{\mathbf R} = \mathbf R^\top\dot{\mathbf R} = [\boldsymbol\omega]_\times$, so the true body rate, and hence $\boldsymbol\omega_m$, is unchanged. *Specific force:* $\mathbf R'^\top(\mathbf a' - \mathbf g^n) = \mathbf R^\top(\mathbf a^n - \mathbf R_\varepsilon^\top\mathbf g^n) = \mathbf R^\top(\mathbf a^n - \mathbf g^n) = \mathbf f$, because a rotation about the vertical leaves $\mathbf g^n = [0, 0, -g]^\top$ fixed. So $\mathbf f_m$ is unchanged. *Zero velocity:* $\mathbf R_\varepsilon\mathbf v = \mathbf 0$ exactly when $\mathbf v = \mathbf 0$, so the stationary samples and the {term}`pseudo-measurements <pseudo-measurement>` $\mathbf z_k = \mathbf 0$ are the same. Two different states thus produce identical measurements, which is exactly what [Chapter 13](#ch13-sec-observability)'s definition of {term}`observability` rules out. $\blacksquare$
     ///
 
     The proof uses only that gravity is vertical and that "zero" looks the same in every direction. Gravity defines *down*, so tilt can be observed; nothing in the data defines *North*.
@@ -1139,7 +1139,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Zero angular rate update**</u>
 
-    The update step of a navigation filter that, at the samples a zero-velocity detector declares stationary, uses the gyroscope reading $\mathbf z_k := \boldsymbol\omega_{m,k}$ as a pseudo-measurement of the gyroscope bias, with model $\mathbf z_k = \mathbf b_g + \mathbf n_{g,k}$, which follows from the IMU model with the true angular rate $\boldsymbol\omega_k = \mathbf 0$.
+    The update step of a navigation {term}`filter` that, at the samples a {term}`zero-velocity detector` declares stationary, uses the {term}`gyroscope` reading $\mathbf z_k := \boldsymbol\omega_{m,k}$ as a {term}`pseudo-measurement` of the gyroscope bias, with model $\mathbf z_k = \mathbf b_g + \mathbf n_{g,k}$, which follows from the IMU model with the true angular rate $\boldsymbol\omega_k = \mathbf 0$.
     ///
 
     With $\mathbf b_g = \hat{\mathbf b}_g + \delta\mathbf b_g$, the innovation is $\tilde{\mathbf y}_k = \boldsymbol\omega_{m,k} - \hat{\mathbf b}_g = \delta\mathbf b_g + \mathbf n_{g,k}$, so $\mathbf H = [\mathbf 0\ \mathbf 0\ \mathbf 0\ \mathbf 0\ \mathbf I]$ with noise covariance $\sigma_g^2\mathbf I$. Stacked under the zero-velocity rows, it makes all three gyroscope biases directly observable at rest; the rank rises from 8 to 9 because $\delta b_{g,z}$ leaves the null space. The ZARU limits the *rate* at which the heading drifts, not the heading itself. Averaging $N$ stationary gyroscope samples determines each bias component to a standard deviation of about $\sigma_g/\sqrt N$ ([Chapter 6](#ch6-thm-mean-and-variance-of-the-sample-mean)), so after it the heading uncertainty grows only through that small residual bias uncertainty and the random walk of gyroscope noise, with standard deviation $\sigma_g\sqrt{\Delta t\,t}$.[^zaru-noise]
@@ -1259,7 +1259,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Stride length**</u>
 
-    The horizontal distance between the positions of a specified point on a foot during the foot-flat periods of two consecutive stance phases of that foot.
+    The horizontal distance between the positions of a specified point on a foot during the foot-flat periods of two consecutive {term}`stance phases <stance phase>` of that foot.
     ///
 
     We estimate it as $\lVert(\hat{\mathbf P}_i - \hat{\mathbf P}_{i-1})_{xy}\rVert$, the horizontal part of the displacement between stance positions. The **stride time** is the duration of the stride. A foot-mounted IMU cannot see heel strike precisely, but it sees the start of each detected stance (foot flat) with a nearly constant delay, so we measure stride time between consecutive stance onsets. The first stride starts from standing and has no previous onset, so time-based parameters start with the second stride; clinical protocols usually discard the first strides of a walk anyway, as the walker is still accelerating.
@@ -1283,7 +1283,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Foot clearance**</u>
 
-    For a stride and a specified point on the foot, the maximum height of that point during the swing phase above its height during the foot-flat period of the preceding stance phase.
+    For a {term}`stride` and a specified point on the foot, the maximum height of that point during the {term}`swing phase` above its height during the foot-flat period of the preceding {term}`stance phase`.
     ///
 
     Our specified point is the IMU on the top of the foot. Clinicians are often interested in a different quantity, the *minimum toe clearance* in mid-swing, which needs the position of the toe and therefore a model of the foot's geometry relative to the sensor. Finally, the **turning angle** of stride $i$ is the change of heading between its two stances, $\hat\psi_i - \hat\psi_{i-1}$.
@@ -1531,12 +1531,12 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     Zero-velocity-aided inertial navigation rests on these assumptions:
 
-    1. **The foot is truly still during every detected stance, and every stance is detected.** False detections inject false zero-velocity measurements; missed detections leave the INS free-running for longer. Both depend on the threshold, the sensor noise, and the gait.
+    1. **The foot is truly still during every detected stance, and every stance is detected.** False detections inject false zero-velocity measurements; missed detections leave the INS free-running for longer. Both depend on the threshold, the sensor {term}`noise`, and the gait.
     2. **Stances are long enough and frequent enough.** The error grows like $t^3$ between updates (Chapter 20). In running, foot flat can be shorter than the detector's window.
-    3. **The ground is level, flat, and stationary.** Foot clearance as defined above assumes level ground, and a foot standing in a moving elevator or vehicle is not at zero velocity relative to the Earth.
-    4. **The sensors stay within range.** Saturated readings corrupt the swing, and the filter then attributes the resulting velocity error to the wrong causes.
-    5. **Errors stay small.** The error model is linear in $\delta\mathbf x$. Long gaps between updates, or a bad initialization, can make the errors large enough that the linearization fails ([Chapter 15](#ch15-sec-large-initial-error)).
-    6. **Heading is not observable** from zero velocity alone, so long walks need a heading aid.
+    3. **The ground is level, flat, and stationary.** {term}`Foot clearance <foot clearance>` as defined above assumes level ground, and a foot standing in a moving elevator or vehicle is not at zero velocity relative to the Earth.
+    4. **The sensors stay within range.** Saturated readings corrupt the swing, and the {term}`filter` then attributes the resulting velocity error to the wrong causes.
+    5. **Errors stay small.** The error model is linear in $\delta\mathbf x$. Long gaps between updates, or a bad initialization, can make the errors large enough that the {term}`linearization` fails ([Chapter 15](#ch15-sec-large-initial-error)).
+    6. **{term}`Heading <heading>` is not observable** from zero velocity alone, so long walks need a heading aid.
     ///
 
     The table runs the same filter (ZUPT and ZARU) on scenarios that break the first four assumptions. Running is simulated with a stride time of 0.75 s, a stride length of 2.6 m (3.5 m/s), stance at $35\%$ and foot flat at $6\%$ of the cycle; stairs with strides of 0.6 m that climb 0.34 m (two 17 cm steps per stride) and a 10 cm clearance bump; saturation by clipping the gyroscope at $\pm250^\circ/\text{s}$ ($4.36$ rad/s), a common factory default range, below the $6.5$ rad/s peak of our walk.

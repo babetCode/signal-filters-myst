@@ -59,12 +59,12 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 12](#ch12): [bold lowercase vectors and bold uppercase matrices](#ch12-sec-notation-and-linear-algebra-toolkit).
-    - [Appendix D: Matrix Multiplication](#appd-sec-matrix-multiplication), [Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse), and [Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank): a matrix is determined by its action on a basis, and [a square matrix with a left inverse is invertible](#appd-thm-invertible-matrix-theorem).
-    - [Appendix D: Determinants](#appd-sec-determinants): $\det(\mathbf A\mathbf B) = \det\mathbf A\det\mathbf B$, $\det\mathbf A^\top = \det\mathbf A$, and cofactor expansion of a $3\times 3$ determinant.
+    - [Appendix D: Matrix Multiplication](#appd-sec-matrix-multiplication), [Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse), and [Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank): a {term}`matrix` is determined by its action on a {term}`basis`, and [a square matrix with a left inverse is invertible](#appd-thm-invertible-matrix-theorem).
+    - [Appendix D: Determinants](#appd-sec-determinants): $\det(\mathbf A\mathbf B) = \det\mathbf A\det\mathbf B$, $\det\mathbf A^\top = \det\mathbf A$, and cofactor expansion of a $3\times 3$ {term}`determinant`.
     - [Appendix D: Trace](#appd-sec-trace), [Orthogonal Matrices](#appd-sec-orthogonal-matrices), and [Eigenvalues and Eigenvectors](#appd-sec-eigenvalues-and-eigenvectors).
-    - [Appendix D: Cross Products and Skew-Symmetric Matrices](#appd-sec-cross-products-and-skew-symmetric-matrices): $[\mathbf a]_\times\mathbf b = \mathbf a\times\mathbf b$, every $3\times 3$ skew-symmetric matrix is $[\mathbf a]_\times$ for exactly one $\mathbf a$, and [the triple-product expansion](#appd-thm-cross-product-identities) $\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b(\mathbf a\cdot\mathbf c) - \mathbf c(\mathbf a\cdot\mathbf b)$.
+    - [Appendix D: Cross Products and Skew-Symmetric Matrices](#appd-sec-cross-products-and-skew-symmetric-matrices): $[\mathbf a]_\times\mathbf b = \mathbf a\times\mathbf b$, every $3\times 3$ {term}`skew-symmetric matrix` is $[\mathbf a]_\times$ for exactly one $\mathbf a$, and [the triple-product expansion](#appd-thm-cross-product-identities) $\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b(\mathbf a\cdot\mathbf c) - \mathbf c(\mathbf a\cdot\mathbf b)$.
     - [Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential): $\exp(\mathbf A) = \sum_{m\ge 0}\mathbf A^m/m!$, $\tfrac{d}{dt}\exp(t\mathbf A) = \mathbf A\exp(t\mathbf A) = \exp(t\mathbf A)\mathbf A$, and $\exp(\mathbf A + \mathbf B) = \exp(\mathbf A)\exp(\mathbf B)$ when $\mathbf A\mathbf B = \mathbf B\mathbf A$.
-    - [Appendix C: Derivatives](#appc-sec-derivatives) ([the product rule](#appc-thm-differentiation-rules), applied entrywise to matrices) and [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm) (the power series and remainder bounds of $\sin$ and $\cos$).
+    - [Appendix C: Derivatives](#appc-sec-derivatives) ([the product rule](#appc-thm-differentiation-rules), applied entrywise to matrices) and [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm) (the power {term}`series` and remainder bounds of $\sin$ and $\cos$).
     ///
     """)
     return
@@ -76,7 +76,7 @@ def _(mo):
     A sensor strapped to a shoe measures angular rate and acceleration along its *own* axes, and those axes tumble with every step. Gravity, the Earth's magnetic field, and the path walked are described in axes fixed to the ground. Every orientation filter in Parts V and VI therefore needs three things: a precise way to convert vectors between the two sets of axes, an equation for how that conversion changes as the body turns, and a map of where each description of orientation breaks down. This chapter supplies all three. Rotation matrices do the conversion, the angular-velocity equation $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ describes its evolution, and gimbal lock is the breakdown that motivates quaternions in [Chapter 18](#ch18).
 
     /// attention | 🗝️ **Key Idea**
-    The orientation of a body is a rotation matrix $\mathbf R^n_b$ that converts body coordinates into navigation coordinates. It evolves according to $\dot{\mathbf R}^n_b = \mathbf R^n_b[\boldsymbol\omega^b]_\times$, where $\boldsymbol\omega^b$ is what a gyroscope measures. Every description of orientation by only three numbers, such as yaw, pitch, and roll, is singular somewhere.
+    The orientation of a body is a {term}`rotation matrix` $\mathbf R^n_b$ that converts body coordinates into navigation coordinates. It evolves according to $\dot{\mathbf R}^n_b = \mathbf R^n_b[\boldsymbol\omega^b]_\times$, where $\boldsymbol\omega^b$ is what a {term}`gyroscope` measures. Every description of orientation by only three numbers, such as yaw, pitch, and roll, is singular somewhere.
     ///
     """)
     return
@@ -93,7 +93,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Reference frame**</u>
 
-    A reference frame $a$ is a point $O_a$ (its *origin*) together with an ordered triple $(\mathbf a_1, \mathbf a_2, \mathbf a_3)$ of mutually perpendicular unit vectors (its *axes*) that is right-handed: $\mathbf a_1\times\mathbf a_2 = \mathbf a_3$.
+    A reference frame $a$ is a point $O_a$ (its *origin*) together with an ordered triple $(\mathbf a_1, \mathbf a_2, \mathbf a_3)$ of mutually perpendicular unit {term}`vectors <vector>` (its *axes*) that is right-handed: $\mathbf a_1\times\mathbf a_2 = \mathbf a_3$.
     ///
 
     Because the axes are perpendicular unit vectors, every vector $\mathbf v$ in space can be written in exactly one way as $\mathbf v = v_1\mathbf a_1 + v_2\mathbf a_2 + v_3\mathbf a_3$, with $v_i = \mathbf v\cdot\mathbf a_i$ (take the dot product of both sides with $\mathbf a_i$). The column $\mathbf v^a := [v_1, v_2, v_3]^\top \in \mathbb R^3$ is the **coordinate vector of $\mathbf v$ in frame $a$**. A superscript always names the frame. The arrow $\mathbf v$ is the same physical object in every frame; only its coordinates change. Dot and cross products of arrows can be computed from coordinates in any right-handed frame with the usual formulas of [Appendix D](#appd), so we use the two interchangeably.
@@ -120,7 +120,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The navigation frame is treated as non-rotating.** In reality an ENU frame turns with the Earth at $7.29\times 10^{-5}$ rad/s (about 15$^\circ$/h). Gyroscopes measure rotation relative to non-rotating space, so we are ignoring a rate roughly 140 times smaller than the gyroscope bias we assume in [Chapter 19](#ch19-sec-measurement-models). Navigation-grade systems cannot ignore it.
+    - **The navigation frame is treated as non-rotating.** In reality an ENU frame turns with the Earth at $7.29\times 10^{-5}$ rad/s (about 15$^\circ$/h). {term}`Gyroscopes <gyroscope>` measure rotation relative to non-rotating space, so we are ignoring a rate roughly 140 times smaller than the gyroscope bias we assume in [Chapter 19](#ch19-sec-measurement-models). Navigation-grade systems cannot ignore it.
     - **The navigation frame is treated as flat.** Over the few hundred meters of a walk, the Earth's curvature changes the direction of "up" by less than 0.01$^\circ$.
     - **Conventions differ between texts.** Aerospace texts often use north-east-down (NED) and forward-right-down axes. Mixing conventions silently flips signs, so every formula in Chapters 17–21 uses exactly the conventions above.
     ///
@@ -146,15 +146,15 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Rotation matrix**</u>
 
-    A rotation matrix is a real $3\times 3$ matrix $\mathbf R$ with $\mathbf R^\top\mathbf R = \mathbf I$ and $\det\mathbf R = +1$.
+    A rotation matrix is a real $3\times 3$ {term}`matrix` $\mathbf R$ with $\mathbf R^\top\mathbf R = \mathbf I$ and $\det\mathbf R = +1$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Special orthogonal group**</u>
 
-    The special orthogonal group is the set of all rotation matrices,
+    The special orthogonal group is the set of all {term}`rotation matrices <rotation matrix>`,
     $$SO(3) := \{\mathbf R \in \mathbb R^{3\times 3} : \mathbf R^\top\mathbf R = \mathbf I,\ \det\mathbf R = 1\},$$
-    together with matrix multiplication as its operation.
+    together with {term}`matrix` multiplication as its operation.
     ///
 
     The name says that $SO(3)$ is a *group*[^group]; the theorem below proves it. Conversely, every rotation matrix comes from a frame: its columns $\mathbf r_1, \mathbf r_2, \mathbf r_3$ are perpendicular unit vectors (because $\mathbf R^\top\mathbf R = \mathbf I$), so $\mathbf r_1\times\mathbf r_2$ is a unit vector perpendicular to both, hence $\pm\mathbf r_3$, and $\det\mathbf R = (\mathbf r_1\times\mathbf r_2)\cdot\mathbf r_3 = 1$ forces the plus sign. So rotation matrices and orientations of a right-handed frame relative to $n$ are the same thing.
@@ -180,17 +180,17 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. $\mathbf R^\top\mathbf R = \mathbf I$ says $\mathbf R^\top$ is a left inverse of the square matrix $\mathbf R$, hence its inverse ([Appendix D: Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse)), so $\mathbf R\mathbf R^\top = \mathbf I$ as well. Then $(\mathbf R^\top)^\top\mathbf R^\top = \mathbf R\mathbf R^\top = \mathbf I$ and $\det\mathbf R^\top = \det\mathbf R = 1$.
+    1. $\mathbf R^\top\mathbf R = \mathbf I$ says $\mathbf R^\top$ is a left inverse of the square {term}`matrix` $\mathbf R$, hence its inverse ([Appendix D: Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse)), so $\mathbf R\mathbf R^\top = \mathbf I$ as well. Then $(\mathbf R^\top)^\top\mathbf R^\top = \mathbf R\mathbf R^\top = \mathbf I$ and $\det\mathbf R^\top = \det\mathbf R = 1$.
     2. $\mathbf I^\top\mathbf I = \mathbf I$ and $\det\mathbf I = 1$. Also $(\mathbf R_1\mathbf R_2)^\top\mathbf R_1\mathbf R_2 = \mathbf R_2^\top(\mathbf R_1^\top\mathbf R_1)\mathbf R_2 = \mathbf I$ and $\det(\mathbf R_1\mathbf R_2) = \det\mathbf R_1\det\mathbf R_2 = 1$.
-    3. $(\mathbf R\mathbf u)\cdot(\mathbf R\mathbf v) = \mathbf u^\top\mathbf R^\top\mathbf R\mathbf v = \mathbf u^\top\mathbf v$. Take $\mathbf u = \mathbf v$ for the norm.
-    4. For every $\mathbf c \in \mathbb R^3$, using the determinant formula above twice and item 3,
+    3. $(\mathbf R\mathbf u)\cdot(\mathbf R\mathbf v) = \mathbf u^\top\mathbf R^\top\mathbf R\mathbf v = \mathbf u^\top\mathbf v$. Take $\mathbf u = \mathbf v$ for the {term}`norm`.
+    4. For every $\mathbf c \in \mathbb R^3$, using the {term}`determinant` formula above twice and item 3,
     $$\begin{aligned}
     \big((\mathbf R\mathbf u)\times(\mathbf R\mathbf v)\big)\cdot(\mathbf R\mathbf c) &= \det\big(\mathbf R\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix}\big)\\
     &= \det\mathbf R\,\det\begin{bmatrix}\mathbf u & \mathbf v & \mathbf c\end{bmatrix} = (\mathbf u\times\mathbf v)\cdot\mathbf c\\
     &= \big(\mathbf R(\mathbf u\times\mathbf v)\big)\cdot(\mathbf R\mathbf c).
     \end{aligned}$$
     So $\mathbf d := (\mathbf R\mathbf u)\times(\mathbf R\mathbf v) - \mathbf R(\mathbf u\times\mathbf v)$ satisfies $\mathbf d\cdot\mathbf R\mathbf c = 0$ for every $\mathbf c$. Choosing $\mathbf c = \mathbf R^\top\mathbf d$ gives $\|\mathbf d\|^2 = 0$.
-    5. For every $\mathbf b$, items 4 and 1 give $\mathbf R[\mathbf a]_\times\mathbf R^\top\mathbf b = \mathbf R(\mathbf a\times\mathbf R^\top\mathbf b) = (\mathbf R\mathbf a)\times(\mathbf R\mathbf R^\top\mathbf b) = [\mathbf R\mathbf a]_\times\mathbf b$. Matrices that agree on every vector are equal. $\blacksquare$
+    5. For every $\mathbf b$, items 4 and 1 give $\mathbf R[\mathbf a]_\times\mathbf R^\top\mathbf b = \mathbf R(\mathbf a\times\mathbf R^\top\mathbf b) = (\mathbf R\mathbf a)\times(\mathbf R\mathbf R^\top\mathbf b) = [\mathbf R\mathbf a]_\times\mathbf b$. Matrices that agree on every {term}`vector` are equal. $\blacksquare$
     ///
 
     Item 3 says rotations preserve lengths and angles; item 4 says they preserve handedness. Item 5 is the identity we use most: rotating a cross-product matrix is the same as rotating its vector.
@@ -216,7 +216,7 @@ def _(mo):
     Adjacent matching indices "cancel". The order matters, because matrix multiplication is not commutative; we will see a concrete example once we have elementary rotations.
 
     /// tip | **Notation in other texts**
-    Other common names for $\mathbf R^n_b$ are the *direction cosine matrix* $\mathbf C^n_b$ and $\mathbf R_{nb}$. Some texts write $\mathbf R$ for our $\mathbf R^b_n$. Always check which way a matrix converts before using a formula from another source.
+    Other common names for $\mathbf R^n_b$ are the *direction cosine {term}`matrix`* $\mathbf C^n_b$ and $\mathbf R_{nb}$. Some texts write $\mathbf R$ for our $\mathbf R^b_n$. Always check which way a matrix converts before using a formula from another source.
     ///
     """)
     return
@@ -241,7 +241,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Euler angles**</u>
 
-    The (ZYX, or yaw-pitch-roll) Euler angles of a rotation matrix $\mathbf R$ are any triple $(\phi, \theta, \psi) \in \mathbb R^3$ with
+    The (ZYX, or yaw-pitch-roll) Euler angles of a {term}`rotation matrix` $\mathbf R$ are any triple $(\phi, \theta, \psi) \in \mathbb R^3$ with
     $$\mathbf R = \mathbf R_z(\psi)\,\mathbf R_y(\theta)\,\mathbf R_x(\phi).$$
     $\phi$ is the *roll*, $\theta$ the *pitch*, and $\psi$ the *yaw*. We collect them as $\boldsymbol\Theta := [\phi, \theta, \psi]^\top$.
     ///
@@ -259,12 +259,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Rotating About a Body Axis)**
         attrs: {class: lemma, id: ch17-lem-rotating-about-a-body-axis}
-    If a frame $a$ has attitude $\mathbf R^n_a = \mathbf R_1$ and is then rotated by an angle $\gamma$ about its *own* $i$-th axis, the new frame $a'$ has attitude $\mathbf R^n_{a'} = \mathbf R_1\,\mathbf R_i(\gamma)$.
+    If a frame $a$ has {term}`attitude` $\mathbf R^n_a = \mathbf R_1$ and is then rotated by an angle $\gamma$ about its *own* $i$-th axis, the new frame $a'$ has attitude $\mathbf R^n_{a'} = \mathbf R_1\,\mathbf R_i(\gamma)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Relative to $a$, the frame $a'$ is obtained by an elementary rotation about $a$'s $i$-th axis, so by the same construction as above (with $a$ in place of $n$) $\mathbf R^a_{a'} = \mathbf R_i(\gamma)$. The composition rule gives $\mathbf R^n_{a'} = \mathbf R^n_a\mathbf R^a_{a'} = \mathbf R_1\mathbf R_i(\gamma)$. $\blacksquare$
+    Relative to $a$, the frame $a'$ is obtained by an elementary rotation about $a$'s $i$-th axis, so by the same construction as above (with $a$ in place of $n$) $\mathbf R^a_{a'} = \mathbf R_i(\gamma)$. The {term}`composition` rule gives $\mathbf R^n_{a'} = \mathbf R^n_a\mathbf R^a_{a'} = \mathbf R_1\mathbf R_i(\gamma)$. $\blacksquare$
     ///
 
     Starting from zero attitude ($\mathbf I$), the lemma applied three times shows that $\mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$ is the attitude reached by
@@ -322,7 +322,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $\mathbf e_z^\top\mathbf R_z(\psi) = \mathbf e_z^\top$, so the third row is $\mathbf e_z^\top\mathbf R_y(\theta)\mathbf R_x(\phi) = [-s_\theta, 0, c_\theta]\,\mathbf R_x(\phi) = [-s_\theta,\ c_\theta s_\phi,\ c_\theta c_\phi]$. Similarly $\mathbf R_x(\phi)\mathbf e_x = \mathbf e_x$, so the first column is $\mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf e_x = \mathbf R_z(\psi)[c_\theta, 0, -s_\theta]^\top = [c_\psi c_\theta,\ s_\psi c_\theta,\ -s_\theta]^\top$.
-    2. *Existence.* With $\theta$ as defined, $c_\theta = \sqrt{1 - r_{31}^2} > 0$. The rows of $\mathbf R$ are unit vectors (because $\mathbf R\mathbf R^\top = \mathbf I$), so $r_{32}^2 + r_{33}^2 = 1 - r_{31}^2 = c_\theta^2$, and therefore $(r_{33}, r_{32}) = c_\theta(\cos\phi, \sin\phi)$ with $\phi = \operatorname{atan2}(r_{32}, r_{33})$. The columns are unit vectors too, so in the same way $(r_{11}, r_{21}) = c_\theta(\cos\psi, \sin\psi)$. By item 1, $\mathbf R' := \mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$ has the same third row and first column as $\mathbf R$.
+    2. *Existence.* With $\theta$ as defined, $c_\theta = \sqrt{1 - r_{31}^2} > 0$. The rows of $\mathbf R$ are unit {term}`vectors <vector>` (because $\mathbf R\mathbf R^\top = \mathbf I$), so $r_{32}^2 + r_{33}^2 = 1 - r_{31}^2 = c_\theta^2$, and therefore $(r_{33}, r_{32}) = c_\theta(\cos\phi, \sin\phi)$ with $\phi = \operatorname{atan2}(r_{32}, r_{33})$. The columns are unit vectors too, so in the same way $(r_{11}, r_{21}) = c_\theta(\cos\psi, \sin\psi)$. By item 1, $\mathbf R' := \mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$ has the same third row and first column as $\mathbf R$.
     Let $\mathbf M := \mathbf R'^\top\mathbf R \in SO(3)$. Equal first columns give $\mathbf M\mathbf e_x = \mathbf R'^\top\mathbf R'\mathbf e_x = \mathbf e_x$. Equal third rows give $\mathbf R^\top\mathbf e_z = \mathbf R'^\top\mathbf e_z =: \mathbf w$, so $\mathbf M^\top\mathbf w = \mathbf R^\top\mathbf R'\mathbf R'^\top\mathbf e_z = \mathbf w$ and hence $\mathbf M\mathbf w = \mathbf w$. Now $\mathbf w = [-s_\theta, c_\theta s_\phi, c_\theta c_\phi]^\top$ is not parallel to $\mathbf e_x$ because $c_\theta \ne 0$, so $\mathbf e_x\times\mathbf w \ne \mathbf 0$, and by property 4, $\mathbf M(\mathbf e_x\times\mathbf w) = \mathbf M\mathbf e_x\times\mathbf M\mathbf w = \mathbf e_x\times\mathbf w$. The vectors $\mathbf e_x$, $\mathbf w$, $\mathbf e_x\times\mathbf w$ are linearly independent (the third is nonzero and perpendicular to the first two, which are independent), and $\mathbf M$ fixes all three, so $\mathbf M = \mathbf I$ and $\mathbf R = \mathbf R'$.
     *Uniqueness.* Any triple with $\mathbf R = \mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)$ has $\sin\theta = -r_{31}$ by item 1, which fixes $\theta$ in $(-\tfrac\pi2, \tfrac\pi2)$. Then $c_\theta > 0$, and $(r_{33}, r_{32}) = c_\theta(\cos\phi, \sin\phi)$ fixes $\phi \in (-\pi, \pi]$ by the definition of $\operatorname{atan2}$; likewise for $\psi$.
     3. Multiplying out with $\theta = \tfrac\pi2$ gives
@@ -333,8 +333,8 @@ def _(mo):
     Item 2 shows every rotation matrix has Euler angles (item 3 covers the remaining cases), and that restricting $\theta$ to $[-\tfrac\pi2, \tfrac\pi2]$ removes most ambiguity; without that restriction $(\phi + \pi,\ \pi - \theta,\ \psi + \pi)$ always gives the same matrix as $(\phi, \theta, \psi)$. Item 3 is the troublesome case: at $\theta = \pm 90^\circ$ infinitely many triples give the same matrix. That is our first sighting of gimbal lock.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - The formulas assume $\mathbf R$ is exactly orthogonal. A matrix that has drifted from orthogonality (for example after many numerical integration steps) can give $|r_{31}| > 1$, where $\arcsin$ is undefined; clip $r_{31}$ to $[-1, 1]$ or re-orthonormalize first.
-    - Near $\theta = \pm 90^\circ$, $(r_{32}, r_{33})$ and $(r_{11}, r_{21})$ are both tiny, so $\phi$ and $\psi$ individually become extremely sensitive to rounding and noise, even though the matrix itself is perfectly well behaved.
+    - The formulas assume $\mathbf R$ is exactly orthogonal. A {term}`matrix` that has drifted from orthogonality (for example after many numerical integration steps) can give $|r_{31}| > 1$, where $\arcsin$ is undefined; clip $r_{31}$ to $[-1, 1]$ or re-orthonormalize first.
+    - Near $\theta = \pm 90^\circ$, $(r_{32}, r_{33})$ and $(r_{11}, r_{21})$ are both tiny, so $\phi$ and $\psi$ individually become extremely sensitive to rounding and {term}`noise`, even though the matrix itself is perfectly well behaved.
     - $\phi$ and $\psi$ jump by $360^\circ$ when they cross $\pm 180^\circ$. Never difference or average angles without wrapping the result back into $(-\pi, \pi]$.
     ///
     """)
@@ -550,7 +550,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (The Rate of a Rotation Is Skew-Symmetric)**
         attrs: {class: lemma, id: ch17-lem-the-rate-of-a-rotation-is-skew-symmetric}
-    If $t \mapsto \mathbf R(t) \in SO(3)$ is differentiable, then $\mathbf R^\top\dot{\mathbf R}$ is skew-symmetric at every $t$.
+    If $t \mapsto \mathbf R(t) \in SO(3)$ is {term}`differentiable`, then $\mathbf R^\top\dot{\mathbf R}$ is skew-symmetric at every $t$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -563,7 +563,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Angular velocity**</u>
 
-    The angular velocity of the body frame $b$ relative to the navigation frame $n$, expressed in body coordinates, is the unique vector $\boldsymbol\omega^b(t) \in \mathbb R^3$ with
+    The angular velocity of the body frame $b$ relative to the navigation frame $n$, expressed in body coordinates, is the unique {term}`vector` $\boldsymbol\omega^b(t) \in \mathbb R^3$ with
     $$(\mathbf R^n_b)^\top\dot{\mathbf R}^n_b = [\boldsymbol\omega^b]_\times,\qquad\text{equivalently}\qquad \dot{\mathbf R}^n_b = \mathbf R^n_b\,[\boldsymbol\omega^b]_\times.$$
     Its navigation-frame coordinates are $\boldsymbol\omega^n := \mathbf R^n_b\boldsymbol\omega^b$.
     ///
@@ -574,7 +574,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Elementary Rotation Rates)**
         attrs: {class: lemma, id: ch17-lem-elementary-rotation-rates}
-    For differentiable angles, $\mathbf R_x(\phi)^\top\tfrac{d}{dt}\mathbf R_x(\phi) = \dot\phi\,[\mathbf e_x]_\times$, $\ \mathbf R_y(\theta)^\top\tfrac{d}{dt}\mathbf R_y(\theta) = \dot\theta\,[\mathbf e_y]_\times$, and $\mathbf R_z(\psi)^\top\tfrac{d}{dt}\mathbf R_z(\psi) = \dot\psi\,[\mathbf e_z]_\times$.
+    For {term}`differentiable` angles, $\mathbf R_x(\phi)^\top\tfrac{d}{dt}\mathbf R_x(\phi) = \dot\phi\,[\mathbf e_x]_\times$, $\ \mathbf R_y(\theta)^\top\tfrac{d}{dt}\mathbf R_y(\theta) = \dot\theta\,[\mathbf e_y]_\times$, and $\mathbf R_z(\psi)^\top\tfrac{d}{dt}\mathbf R_z(\psi) = \dot\psi\,[\mathbf e_z]_\times$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -597,7 +597,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Euler-Angle Kinematics)**
         attrs: {class: theorem, id: ch17-thm-euler-angle-kinematics}
-    If $\mathbf R^n_b(t) = \mathbf R_z(\psi(t))\mathbf R_y(\theta(t))\mathbf R_x(\phi(t))$ with differentiable angles, then
+    If $\mathbf R^n_b(t) = \mathbf R_z(\psi(t))\mathbf R_y(\theta(t))\mathbf R_x(\phi(t))$ with {term}`differentiable` angles, then
     $$\begin{aligned}
     \boldsymbol\omega^b &= \mathbf W(\phi, \theta)\,\dot{\boldsymbol\Theta},\\
     \mathbf W(\phi, \theta) &= \begin{bmatrix}1 & 0 & -\sin\theta\\ 0 & \cos\phi & \sin\phi\cos\theta\\ 0 & -\sin\phi & \cos\phi\cos\theta\end{bmatrix},\\
@@ -611,7 +611,7 @@ def _(mo):
         attrs: {class: proof}
     Abbreviate $\mathbf R_x := \mathbf R_x(\phi)$ and so on. By the product rule, $\dot{\mathbf R} = \dot{\mathbf R}_z\mathbf R_y\mathbf R_x + \mathbf R_z\dot{\mathbf R}_y\mathbf R_x + \mathbf R_z\mathbf R_y\dot{\mathbf R}_x$. Multiply on the left by $\mathbf R^\top = \mathbf R_x^\top\mathbf R_y^\top\mathbf R_z^\top$ and use the elementary-rate lemma:
     $$\mathbf R^\top\dot{\mathbf R} = \dot\psi\,(\mathbf R_y\mathbf R_x)^\top[\mathbf e_z]_\times(\mathbf R_y\mathbf R_x) + \dot\theta\,\mathbf R_x^\top[\mathbf e_y]_\times\mathbf R_x + \dot\phi\,[\mathbf e_x]_\times.$$
-    Property 5, applied with the rotation matrices $(\mathbf R_y\mathbf R_x)^\top$ and $\mathbf R_x^\top$, turns this into $\big[\dot\psi\,(\mathbf R_y\mathbf R_x)^\top\mathbf e_z + \dot\theta\,\mathbf R_x^\top\mathbf e_y + \dot\phi\,\mathbf e_x\big]_\times$. Direct multiplication gives $\mathbf R_x^\top\mathbf e_y = [0, \cos\phi, -\sin\phi]^\top$ and $(\mathbf R_y\mathbf R_x)^\top\mathbf e_z = \mathbf R_x^\top[-\sin\theta, 0, \cos\theta]^\top = [-\sin\theta, \sin\phi\cos\theta, \cos\phi\cos\theta]^\top$. These three vectors are the columns of $\mathbf W$. Expanding $\det\mathbf W$ along its first column gives $\cos\phi\cdot\cos\phi\cos\theta + \sin\phi\cdot\sin\phi\cos\theta = \cos\theta$, and multiplying out $\mathbf W\mathbf E$ gives $\mathbf I$. $\blacksquare$
+    Property 5, applied with the {term}`rotation matrices <rotation matrix>` $(\mathbf R_y\mathbf R_x)^\top$ and $\mathbf R_x^\top$, turns this into $\big[\dot\psi\,(\mathbf R_y\mathbf R_x)^\top\mathbf e_z + \dot\theta\,\mathbf R_x^\top\mathbf e_y + \dot\phi\,\mathbf e_x\big]_\times$. Direct multiplication gives $\mathbf R_x^\top\mathbf e_y = [0, \cos\phi, -\sin\phi]^\top$ and $(\mathbf R_y\mathbf R_x)^\top\mathbf e_z = \mathbf R_x^\top[-\sin\theta, 0, \cos\theta]^\top = [-\sin\theta, \sin\phi\cos\theta, \cos\phi\cos\theta]^\top$. These three {term}`vectors <vector>` are the columns of $\mathbf W$. Expanding $\det\mathbf W$ along its first column gives $\cos\phi\cdot\cos\phi\cos\theta + \sin\phi\cdot\sin\phi\cos\theta = \cos\theta$, and multiplying out $\mathbf W\mathbf E$ gives $\mathbf I$. $\blacksquare$
     ///
 
     The proof also explains the columns of $\mathbf W$: they are the body-frame directions of the *roll axis* (body $x$), the *pitch axis* (the body $y$ axis after yawing), and the *yaw axis* (Up). The angular velocity is $\dot\phi$ times the first plus $\dot\theta$ times the second plus $\dot\psi$ times the third. The pitch axis is always perpendicular to the other two, so $\mathbf W$ is singular exactly when the roll axis lines up with the yaw axis, at $\theta = \pm 90^\circ$.
@@ -619,7 +619,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Gimbal lock**</u>
 
-    An attitude is in gimbal lock (for a given Euler-angle sequence) if the matrix that maps Euler-angle rates to angular velocity at that attitude is singular. For ZYX Euler angles this happens exactly when $\cos\theta = 0$, that is, at pitch $\theta = \pm 90^\circ$.
+    An {term}`attitude` is in gimbal lock (for a given Euler-angle {term}`sequence`) if the {term}`matrix` that maps Euler-angle rates to {term}`angular velocity` at that attitude is singular. For ZYX {term}`Euler angles <euler angles>` this happens exactly when $\cos\theta = 0$, that is, at pitch $\theta = \pm 90^\circ$.
     ///
 
     The name comes from mechanical gimbals: three nested rings whose rotation angles are exactly a set of Euler angles. At gimbal lock two of the rings' axes line up and the mechanism can no longer turn about the third direction ([Wikipedia: Gimbal lock](https://en.wikipedia.org/wiki/Gimbal_lock)). For a filter, gimbal lock means three things:
@@ -807,17 +807,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Axis-angle representation**</u>
 
-    An axis–angle representation of a rotation matrix $\mathbf R$ is a pair $(\mathbf u, \vartheta)$ of a unit vector $\mathbf u \in \mathbb R^3$ and an angle $\vartheta \in \mathbb R$ such that, for every $\mathbf v \in \mathbb R^3$,
+    An axis–angle representation of a {term}`rotation matrix` $\mathbf R$ is a pair $(\mathbf u, \vartheta)$ of a unit {term}`vector` $\mathbf u \in \mathbb R^3$ and an angle $\vartheta \in \mathbb R$ such that, for every $\mathbf v \in \mathbb R^3$,
     $$\begin{aligned}
     \mathbf R\mathbf v &= \mathbf v_\parallel + \cos\vartheta\,\mathbf v_\perp + \sin\vartheta\,\mathbf u\times\mathbf v_\perp,\\
     \mathbf v_\parallel &:= (\mathbf u\cdot\mathbf v)\mathbf u, \quad \mathbf v_\perp := \mathbf v - \mathbf v_\parallel.
     \end{aligned}$$
-    We write $\mathbf R(\mathbf u, \vartheta)$ for this matrix: the right-handed rotation by $\vartheta$ about $\mathbf u$.
+    We write $\mathbf R(\mathbf u, \vartheta)$ for this {term}`matrix`: the right-handed rotation by $\vartheta$ about $\mathbf u$.
     ///
 
     /// admonition | 📐 **Theorem (Rodrigues' Formula)**
         attrs: {class: theorem, id: ch17-thm-rodrigues-formula}
-    For every unit vector $\mathbf u$ and angle $\vartheta$,
+    For every unit {term}`vector` $\mathbf u$ and angle $\vartheta$,
     $$\mathbf R(\mathbf u, \vartheta) = \mathbf I + \sin\vartheta\,[\mathbf u]_\times + (1 - \cos\vartheta)\,[\mathbf u]_\times^2.$$
     ///
 
@@ -882,14 +882,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Euler's Rotation Theorem)**
         attrs: {class: theorem, id: ch17-thm-eulers-rotation-theorem}
-    1. $\mathbf R(\mathbf u, \vartheta) \in SO(3)$ for every unit vector $\mathbf u$ and angle $\vartheta$.
+    1. $\mathbf R(\mathbf u, \vartheta) \in SO(3)$ for every unit {term}`vector` $\mathbf u$ and angle $\vartheta$.
     2. Every $\mathbf R \in SO(3)$ equals $\mathbf R(\mathbf u, \vartheta)$ for some unit vector $\mathbf u$ and some $\vartheta \in [0, \pi]$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Choose a unit vector $\mathbf a \perp \mathbf u$ and let $\mathbf b := \mathbf u\times\mathbf a$. The matrix $\mathbf B := [\mathbf u\ \mathbf a\ \mathbf b]$ has perpendicular unit columns with $\mathbf u\times\mathbf a = \mathbf b$, so $\mathbf B \in SO(3)$. From the definition, $\mathbf R(\mathbf u, \vartheta)\mathbf u = \mathbf u$, $\ \mathbf R(\mathbf u, \vartheta)\mathbf a = \cos\vartheta\,\mathbf a + \sin\vartheta\,\mathbf b$, and, since $\mathbf u\times\mathbf b = \mathbf u\times(\mathbf u\times\mathbf a) = -\mathbf a$, $\ \mathbf R(\mathbf u, \vartheta)\mathbf b = \cos\vartheta\,\mathbf b - \sin\vartheta\,\mathbf a$. These three equations say $\mathbf R(\mathbf u, \vartheta)\mathbf B = \mathbf B\,\mathbf R_x(\vartheta)$ column by column, so $\mathbf R(\mathbf u, \vartheta) = \mathbf B\,\mathbf R_x(\vartheta)\,\mathbf B^\top \in SO(3)$ by properties 1 and 2.
-    2. First, $\det(\mathbf R - \mathbf I) = \det\big(\mathbf R(\mathbf I - \mathbf R^\top)\big) = \det\mathbf R\,\det\big((\mathbf I - \mathbf R)^\top\big) = \det(\mathbf I - \mathbf R) = (-1)^3\det(\mathbf R - \mathbf I)$, so $\det(\mathbf R - \mathbf I) = 0$. Hence $1$ is an eigenvalue of $\mathbf R$: there is a unit vector $\mathbf u$ with $\mathbf R\mathbf u = \mathbf u$. Choose $\mathbf a$, $\mathbf b$ as in part 1. By property 3, $\mathbf R\mathbf a$ is a unit vector with $\mathbf R\mathbf a\cdot\mathbf u = \mathbf R\mathbf a\cdot\mathbf R\mathbf u = \mathbf a\cdot\mathbf u = 0$, so it lies in the plane spanned by $\mathbf a$ and $\mathbf b$: $\mathbf R\mathbf a = \cos\vartheta\,\mathbf a + \sin\vartheta\,\mathbf b$ with $\vartheta := \operatorname{atan2}(\mathbf R\mathbf a\cdot\mathbf b, \mathbf R\mathbf a\cdot\mathbf a)$. By property 4, $\mathbf R\mathbf b = \mathbf R\mathbf u\times\mathbf R\mathbf a = \cos\vartheta\,\mathbf b - \sin\vartheta\,\mathbf a$. So $\mathbf R$ and $\mathbf R(\mathbf u, \vartheta)$ agree on the basis $\mathbf u, \mathbf a, \mathbf b$, hence everywhere. Finally, Rodrigues' formula shows $\mathbf R(-\mathbf u, -\vartheta) = \mathbf R(\mathbf u, \vartheta)$, so if $\vartheta < 0$ we may replace $(\mathbf u, \vartheta)$ by $(-\mathbf u, -\vartheta)$. $\blacksquare$
+    1. Choose a unit {term}`vector` $\mathbf a \perp \mathbf u$ and let $\mathbf b := \mathbf u\times\mathbf a$. The {term}`matrix` $\mathbf B := [\mathbf u\ \mathbf a\ \mathbf b]$ has perpendicular unit columns with $\mathbf u\times\mathbf a = \mathbf b$, so $\mathbf B \in SO(3)$. From the definition, $\mathbf R(\mathbf u, \vartheta)\mathbf u = \mathbf u$, $\ \mathbf R(\mathbf u, \vartheta)\mathbf a = \cos\vartheta\,\mathbf a + \sin\vartheta\,\mathbf b$, and, since $\mathbf u\times\mathbf b = \mathbf u\times(\mathbf u\times\mathbf a) = -\mathbf a$, $\ \mathbf R(\mathbf u, \vartheta)\mathbf b = \cos\vartheta\,\mathbf b - \sin\vartheta\,\mathbf a$. These three equations say $\mathbf R(\mathbf u, \vartheta)\mathbf B = \mathbf B\,\mathbf R_x(\vartheta)$ column by column, so $\mathbf R(\mathbf u, \vartheta) = \mathbf B\,\mathbf R_x(\vartheta)\,\mathbf B^\top \in SO(3)$ by properties 1 and 2.
+    2. First, $\det(\mathbf R - \mathbf I) = \det\big(\mathbf R(\mathbf I - \mathbf R^\top)\big) = \det\mathbf R\,\det\big((\mathbf I - \mathbf R)^\top\big) = \det(\mathbf I - \mathbf R) = (-1)^3\det(\mathbf R - \mathbf I)$, so $\det(\mathbf R - \mathbf I) = 0$. Hence $1$ is an {term}`eigenvalue` of $\mathbf R$: there is a unit vector $\mathbf u$ with $\mathbf R\mathbf u = \mathbf u$. Choose $\mathbf a$, $\mathbf b$ as in part 1. By property 3, $\mathbf R\mathbf a$ is a unit vector with $\mathbf R\mathbf a\cdot\mathbf u = \mathbf R\mathbf a\cdot\mathbf R\mathbf u = \mathbf a\cdot\mathbf u = 0$, so it lies in the plane spanned by $\mathbf a$ and $\mathbf b$: $\mathbf R\mathbf a = \cos\vartheta\,\mathbf a + \sin\vartheta\,\mathbf b$ with $\vartheta := \operatorname{atan2}(\mathbf R\mathbf a\cdot\mathbf b, \mathbf R\mathbf a\cdot\mathbf a)$. By property 4, $\mathbf R\mathbf b = \mathbf R\mathbf u\times\mathbf R\mathbf a = \cos\vartheta\,\mathbf b - \sin\vartheta\,\mathbf a$. So $\mathbf R$ and $\mathbf R(\mathbf u, \vartheta)$ agree on the {term}`basis` $\mathbf u, \mathbf a, \mathbf b$, hence everywhere. Finally, Rodrigues' formula shows $\mathbf R(-\mathbf u, -\vartheta) = \mathbf R(\mathbf u, \vartheta)$, so if $\vartheta < 0$ we may replace $(\mathbf u, \vartheta)$ by $(-\mathbf u, -\vartheta)$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Angle and Axis from the Matrix)**
@@ -920,7 +920,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Rotation vector**</u>
 
-    A rotation vector of a rotation matrix $\mathbf R$ is a vector $\boldsymbol\theta \in \mathbb R^3$ with $\mathbf R = \operatorname{Exp}(\boldsymbol\theta)$, where
+    A rotation vector of a {term}`rotation matrix` $\mathbf R$ is a {term}`vector` $\boldsymbol\theta \in \mathbb R^3$ with $\mathbf R = \operatorname{Exp}(\boldsymbol\theta)$, where
     $$\operatorname{Exp}(\boldsymbol\theta) := \mathbf R\big(\boldsymbol\theta/\|\boldsymbol\theta\|,\ \|\boldsymbol\theta\|\big)\ \text{ for } \boldsymbol\theta \ne \mathbf 0,\qquad \operatorname{Exp}(\mathbf 0) := \mathbf I.$$
     That is, the direction of $\boldsymbol\theta$ is a rotation axis of $\mathbf R$ and its length is the rotation angle: $\boldsymbol\theta = \vartheta\mathbf u$.
     ///
@@ -929,12 +929,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Rotation Vectors and the Matrix Exponential)**
         attrs: {class: theorem, id: ch17-thm-rotation-vectors-and-the-matrix-exponential}
-    For every $\boldsymbol\theta \in \mathbb R^3$, $\ \operatorname{Exp}(\boldsymbol\theta) = \exp\big([\boldsymbol\theta]_\times\big)$, the matrix exponential of the cross-product matrix.
+    For every $\boldsymbol\theta \in \mathbb R^3$, $\ \operatorname{Exp}(\boldsymbol\theta) = \exp\big([\boldsymbol\theta]_\times\big)$, the {term}`matrix exponential` of the cross-product {term}`matrix`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For $\boldsymbol\theta = \mathbf 0$ both sides are $\mathbf I$. Otherwise write $\boldsymbol\theta = \vartheta\mathbf u$ with $\|\mathbf u\| = 1$. From the proof of Rodrigues' formula, $[\mathbf u]_\times^2 = \mathbf u\mathbf u^\top - \mathbf I$, and $[\mathbf u]_\times\mathbf u = \mathbf u\times\mathbf u = \mathbf 0$, so $[\mathbf u]_\times^3 = [\mathbf u]_\times(\mathbf u\mathbf u^\top - \mathbf I) = -[\mathbf u]_\times$. By induction, for $m \ge 0$, $[\mathbf u]_\times^{2m+1} = (-1)^m[\mathbf u]_\times$, and for $m \ge 1$, $[\mathbf u]_\times^{2m} = (-1)^{m-1}[\mathbf u]_\times^2$. The exponential series converges absolutely ([Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential)), so we may group its odd and even terms:
+    For $\boldsymbol\theta = \mathbf 0$ both sides are $\mathbf I$. Otherwise write $\boldsymbol\theta = \vartheta\mathbf u$ with $\|\mathbf u\| = 1$. From the proof of Rodrigues' formula, $[\mathbf u]_\times^2 = \mathbf u\mathbf u^\top - \mathbf I$, and $[\mathbf u]_\times\mathbf u = \mathbf u\times\mathbf u = \mathbf 0$, so $[\mathbf u]_\times^3 = [\mathbf u]_\times(\mathbf u\mathbf u^\top - \mathbf I) = -[\mathbf u]_\times$. By induction, for $m \ge 0$, $[\mathbf u]_\times^{2m+1} = (-1)^m[\mathbf u]_\times$, and for $m \ge 1$, $[\mathbf u]_\times^{2m} = (-1)^{m-1}[\mathbf u]_\times^2$. The exponential {term}`series` converges absolutely ([Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential)), so we may group its odd and even terms:
     $$\begin{aligned}
     \exp(\vartheta[\mathbf u]_\times) &= \mathbf I + \Big(\sum_{m\ge 0}\frac{(-1)^m\vartheta^{2m+1}}{(2m+1)!}\Big)[\mathbf u]_\times\\
     &\quad + \Big(\sum_{m\ge 1}\frac{(-1)^{m-1}\vartheta^{2m}}{(2m)!}\Big)[\mathbf u]_\times^2\\
@@ -989,7 +989,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Constant Angular Velocity)**
         attrs: {class: theorem, id: ch17-thm-constant-angular-velocity}
-    If $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ on an interval $[t_0, t_1]$ with $\boldsymbol\omega$ constant, then $\mathbf R(t) = \mathbf R(t_0)\operatorname{Exp}\big(\boldsymbol\omega\,(t - t_0)\big)$ for all $t$ in the interval.
+    If $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ on an {term}`interval` $[t_0, t_1]$ with $\boldsymbol\omega$ constant, then $\mathbf R(t) = \mathbf R(t_0)\operatorname{Exp}\big(\boldsymbol\omega\,(t - t_0)\big)$ for all $t$ in the interval.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1008,8 +1008,8 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **Constant rate within each step.** If $\boldsymbol\omega$ changes direction during a sample period, the true increment is not $\operatorname{Exp}(\boldsymbol\omega_k\Delta t)$, because rotations about different axes do not commute. The resulting error (called *coning* in the navigation literature) is small at 100 Hz for walking motion but grows with vibration and lower sample rates.
-    - **Rounding.** Each product $\mathbf R_{k-1}\operatorname{Exp}(\cdot)$ is computed in floating point, so after many steps $\mathbf R_k$ drifts slightly away from $SO(3)$. Practical code re-orthonormalizes occasionally, or stores the attitude as a quaternion and normalizes it ([Chapter 18](#ch18-sec-why-not-just-use-eulers-method)).
-    - **Tiny angles.** Evaluating $\sin\vartheta/\vartheta$ and $(1 - \cos\vartheta)/\vartheta^2$ naively loses precision for very small $\vartheta$; use their Taylor series there.
+    - **Rounding.** Each product $\mathbf R_{k-1}\operatorname{Exp}(\cdot)$ is computed in floating point, so after many steps $\mathbf R_k$ drifts slightly away from $SO(3)$. Practical code re-orthonormalizes occasionally, or stores the {term}`attitude` as a {term}`quaternion` and normalizes it ([Chapter 18](#ch18-sec-why-not-just-use-eulers-method)).
+    - **Tiny angles.** Evaluating $\sin\vartheta/\vartheta$ and $(1 - \cos\vartheta)/\vartheta^2$ naively loses precision for very small $\vartheta$; use their Taylor {term}`series` there.
     ///
     """)
     return
@@ -1075,7 +1075,7 @@ def _(Exp, np, skew):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The first-order formulas are only as good as the angle is small. A filter whose attitude error grows to tens of degrees (for example after a bad initialization) linearizes about the wrong point, and its Jacobians, built from $\mathbf I + [\delta\boldsymbol\theta]_\times$, can point the correction in the wrong direction. This is the rotational version of the extended Kalman filter's failure modes in [Chapter 15](#ch15-sec-failure-modes).
+    The first-order formulas are only as good as the angle is small. A {term}`filter` whose {term}`attitude` error grows to tens of degrees (for example after a bad initialization) linearizes about the wrong point, and its {term}`Jacobians <jacobian>`, built from $\mathbf I + [\delta\boldsymbol\theta]_\times$, can point the correction in the wrong direction. This is the rotational version of the {term}`extended Kalman filter <extended kalman filter>`'s failure modes in [Chapter 15](#ch15-sec-failure-modes).
     ///
     """)
     return
@@ -1091,16 +1091,16 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (No Global Three-Parameter Description)**
         attrs: {class: theorem, id: ch17-thm-no-global-three-parameter-description}
-    There is no continuous injective function from $SO(3)$ to $\mathbb R^3$. Consequently, every way of assigning three real numbers to every rotation either jumps somewhere (is discontinuous) or assigns the same numbers to two different rotations.
+    There is no {term}`continuous` {term}`injective` {term}`function` from $SO(3)$ to $\mathbb R^3$. Consequently, every way of assigning three real numbers to every rotation either jumps somewhere (is discontinuous) or assigns the same numbers to two different rotations.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Sketch.* The full argument uses topology beyond this book; see @stuelpnagel1964. In outline, regard $SO(3)$ as a subset of $\mathbb R^9$ (the nine entries).
+    *Sketch.* The full argument uses topology beyond this book; see @stuelpnagel1964. In outline, regard $SO(3)$ as a {term}`subset` of $\mathbb R^9$ (the nine entries).
 
-    1. $SO(3)$ is *compact*[^compact]: it is closed (it is defined by the continuous equations $\mathbf R^\top\mathbf R = \mathbf I$ and $\det\mathbf R = 1$) and bounded (every entry has absolute value at most 1, because the columns are unit vectors).
+    1. $SO(3)$ is *compact*[^compact]: it is closed (it is defined by the {term}`continuous` equations $\mathbf R^\top\mathbf R = \mathbf I$ and $\det\mathbf R = 1$) and bounded (every entry has {term}`absolute value` at most 1, because the columns are unit {term}`vectors <vector>`).
     2. $SO(3)$ is three-dimensional in the precise sense that near every $\mathbf R$ it looks like a ball in $\mathbb R^3$: the map $\boldsymbol\theta \mapsto \mathbf R\operatorname{Exp}(\boldsymbol\theta)$, restricted to $\|\boldsymbol\theta\| < \pi$, is a continuous bijection onto a neighborhood of $\mathbf R$ with continuous inverse $\mathbf R' \mapsto \operatorname{Log}(\mathbf R^\top\mathbf R')$.
-    3. Suppose $f: SO(3) \to \mathbb R^3$ were continuous and injective. Composing $f$ with the maps of step 2 gives continuous injective maps from open balls of $\mathbb R^3$ into $\mathbb R^3$. By Brouwer's [invariance of domain](https://en.wikipedia.org/wiki/Invariance_of_domain) theorem such maps have open images, so $f(SO(3))$ is open in $\mathbb R^3$. It is also compact (a continuous image of a compact set), hence closed. The only nonempty subset of $\mathbb R^3$ that is both open and closed is $\mathbb R^3$ itself, which is unbounded, hence not compact. This contradiction shows no such $f$ exists. $\blacksquare$
+    3. Suppose $f: SO(3) \to \mathbb R^3$ were continuous and {term}`injective`. Composing $f$ with the maps of step 2 gives continuous injective maps from open balls of $\mathbb R^3$ into $\mathbb R^3$. By Brouwer's [invariance of domain](https://en.wikipedia.org/wiki/Invariance_of_domain) theorem such maps have open {term}`images <image>`, so $f(SO(3))$ is open in $\mathbb R^3$. It is also compact (a continuous image of a compact set), hence closed. The only nonempty subset of $\mathbb R^3$ that is both open and closed is $\mathbb R^3$ itself, which is unbounded, hence not compact. This contradiction shows no such $f$ exists. $\blacksquare$
     ///
 
     In practice the failure shows up in one of two ways: a jump (Euler angles wrapping at $\pm 180^\circ$, the rotation vector flipping at $\vartheta = \pi$) or a singular kinematic equation (gimbal lock, where angle rates become infinite). There are two ways out, and the next two chapters use one each:

@@ -134,8 +134,8 @@ def rotation_helpers(np):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Introduction](#intro): [the alpha filter](#intro-sec-predicting-the-change) $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ with prediction $\hat x_k^- = \hat x_{k-1} + \Delta x_k$ and [first-measurement initialization](#intro-sec-initialization).
-    - [Chapter 6](#ch6): [variance of sums of independent random variables](#ch6-thm-variance-of-a-linear-combination), and [the steady-state variance](#ch6-thm-ema-of-a-constant-value) $\sigma^2\alpha/(2-\alpha)$ of an exponential moving average.
+    - [Introduction](#intro): [the alpha filter](#intro-sec-predicting-the-change) $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ with {term}`prediction` $\hat x_k^- = \hat x_{k-1} + \Delta x_k$ and [first-measurement initialization](#intro-sec-initialization).
+    - [Chapter 6](#ch6): [variance of sums of independent random variables](#ch6-thm-variance-of-a-linear-combination), and [the steady-state variance](#ch6-thm-ema-of-a-constant-value) $\sigma^2\alpha/(2-\alpha)$ of an {term}`exponential moving average`.
     - [Chapter 9](#ch9): {term}`white noise`, {term}`random walks <random walk>`, and the theorem that [the steady-state Kalman filter is an exponential moving average](#ch9-thm-the-steady-state-kalman-filter-is-an-ema).
     - [Chapter 11](#ch11): [sensor bias](#ch11-sec-sensor-bias-and-a-drifting-tare) and [calibration](#ch11-sec-calibration-by-least-squares).
     - [Chapters 13](#ch13), [14](#ch14), and [15](#ch15): [the Kalman filter equations](#ch13-sec-the-algorithm), the {term}`Joseph form`, [sequential updates](#ch14-sec-sequential-updates), {term}`gating`, and [the extended Kalman filter with its Jacobians](#ch15-sec-the-extended-kalman-filter).
@@ -152,7 +152,7 @@ def _(mo):
     [Chapter 18](#ch18-thm-exact-quaternion-update) integrates *perfect* gyroscope readings exactly. Real readings are not perfect: a gyroscope bias of just $0.01$ rad/s, typical of inexpensive MEMS sensors, makes the integrated attitude $34^\circ$ wrong after one minute. Two other sensors see directions that do not drift: an accelerometer at rest measures gravity, which fixes "down", and a magnetometer measures the Earth's magnetic field, which fixes "north". Both are noisy, and both are corrupted when the body accelerates or a magnetic object comes near. An **attitude and heading reference system** (AHRS) fuses the three into one attitude estimate. This chapter builds two: a *complementary filter*, which turns out to be exactly the Introduction's alpha filter, and an *error-state Kalman filter* that also estimates the gyroscope bias and reports its own uncertainty. The same attitude machinery is the core of the inertial navigation in Chapters 20 and 21.
 
     /// attention | 🗝️ **Key Idea**
-    Gyroscopes are accurate over short times but drift; gravity and the magnetic field are accurate over long times but noisy and easily disturbed. Fusing them means trusting the gyroscope for fast changes and the reference directions for slow ones.
+    {term}`Gyroscopes <gyroscope>` are accurate over short times but drift; gravity and the magnetic field are accurate over long times but noisy and easily disturbed. Fusing them means trusting the gyroscope for fast changes and the reference directions for slow ones.
     ///
     """)
     return
@@ -169,7 +169,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Gyroscope**</u>
 
-    A gyroscope is a sensor that measures the angular velocity of the body it is attached to, relative to non-rotating space, about one or more axes fixed in the body.
+    A gyroscope is a sensor that measures the {term}`angular velocity` of the body it is attached to, relative to non-rotating space, about one or more axes fixed in the body.
     ///
 
     Because we treat the navigation frame as non-rotating ([Chapter 17](#ch17-sec-reference-frames)), a three-axis gyroscope measures $\boldsymbol\omega^b$, the angular velocity of $b$ relative to $n$ in body coordinates.
@@ -188,19 +188,19 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Accelerometer**</u>
 
-    An accelerometer is a sensor that measures specific force along one or more axes fixed in the body.
+    An accelerometer is a sensor that measures {term}`specific force` along one or more axes fixed in the body.
     ///
 
     /// note | 📖 **Definition**
     <u>**Inertial measurement unit**</u>
 
-    An inertial measurement unit (IMU) is a device, rigidly attached to a body, that measures at regular sample times the body's angular velocity $\boldsymbol\omega^b$ and specific force $\mathbf f^b$ along three perpendicular body-fixed axes; that is, a three-axis gyroscope and a three-axis accelerometer.
+    An inertial measurement unit (IMU) is a device, rigidly attached to a body, that measures at regular sample times the body's {term}`angular velocity` $\boldsymbol\omega^b$ and {term}`specific force` $\mathbf f^b$ along three perpendicular body-fixed axes; that is, a three-axis {term}`gyroscope` and a three-axis {term}`accelerometer`.
     ///
 
     /// note | 📖 **Definition**
     <u>**Magnetometer**</u>
 
-    A magnetometer is a sensor that measures the local magnetic field vector along one or more axes fixed in the body.
+    A magnetometer is a sensor that measures the local magnetic field {term}`vector` along one or more axes fixed in the body.
     ///
 
     Many products sold as "9-axis IMUs" add a three-axis magnetometer, though a magnetometer is not an inertial sensor.
@@ -232,10 +232,10 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **Calibrated, aligned sensors.** We assume scale factors are calibrated and that the three sensors' axes coincide with the body axes and with each other ([Chapter 11](#ch11-sec-calibration-by-least-squares)). Misalignment of $1^\circ$ turns a fast rotation about one axis into a false rate about another.
-    - **Earth rotation is neglected.** The Earth turns at $7.3\times 10^{-5}$ rad/s, far below the assumed gyroscope bias. Navigation-grade gyroscopes are good enough to sense it, and then it must be modeled.
+    - **Earth rotation is neglected.** The Earth turns at $7.3\times 10^{-5}$ rad/s, far below the assumed {term}`gyroscope` bias. Navigation-grade gyroscopes are good enough to sense it, and then it must be modeled.
     - **Magnetic north.** $\mathbf m^n$ has no East component, so "North" here means *magnetic* north. Geographic north differs by the local magnetic declination, a known correction of a few degrees in most places.
-    - **A clean magnetic field.** The model assumes the magnetometer sees only the Earth's field. Iron fixed to the body (*hard-iron* offsets and *soft-iron* distortions) must be calibrated out, and iron near the body (steel furniture, reinforced floors, electronics) changes $\mathbf m^n$ itself, often by tens of percent indoors.
-    - **Saturation.** Consumer gyroscopes typically saturate at 2000$^\circ$/s and accelerometers at a few $g$; a foot strike can exceed the latter.
+    - **A clean magnetic field.** The model assumes the {term}`magnetometer` sees only the Earth's field. Iron fixed to the body (*hard-iron* offsets and *soft-iron* distortions) must be calibrated out, and iron near the body (steel furniture, reinforced floors, electronics) changes $\mathbf m^n$ itself, often by tens of percent indoors.
+    - **Saturation.** Consumer gyroscopes typically saturate at 2000$^\circ$/s and {term}`accelerometers <accelerometer>` at a few $g$; a foot strike can exceed the latter.
     ///
     """)
     return
@@ -281,7 +281,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Attitude**</u>
 
-    The attitude of a body is the orientation of its body frame relative to the navigation frame, that is, the rotation matrix $\mathbf R^n_b$ (equivalently, the pair of unit quaternions $\pm q^n_b$, or Euler angles away from gimbal lock).
+    The attitude of a body is the orientation of its body frame relative to the navigation frame, that is, the {term}`rotation matrix` $\mathbf R^n_b$ (equivalently, the pair of {term}`unit quaternions <unit quaternion>` $\pm q^n_b$, or {term}`Euler angles <euler angles>` away from {term}`gimbal lock`).
     ///
 
     /// note | 📖 **Definition**
@@ -306,7 +306,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Tilt from Gravity)**
         attrs: {class: theorem, id: ch19-thm-tilt-from-gravity}
-    If the body is not accelerating and the accelerometer is error-free, then for $|\theta| < 90^\circ$
+    If the body is not accelerating and the {term}`accelerometer` is error-free, then for $|\theta| < 90^\circ$
     $$\phi = \operatorname{atan2}(f_y, f_z),\qquad \theta = \operatorname{atan2}\Big(-f_x,\ \sqrt{f_y^2 + f_z^2}\Big).$$
     ///
 
@@ -412,14 +412,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Gyroscope Integration Error)**
         attrs: {class: theorem, id: ch19-thm-gyroscope-integration-error}
-    Suppose a body turns about a fixed axis by angle $\theta_k$ at time $k\Delta t$, and $\hat\theta_k = \hat\theta_{k-1} + \omega_{m,k}\Delta t$ with $\omega_{m,k}\Delta t = (\theta_k - \theta_{k-1}) + (b + n_k)\Delta t$, where $b$ is a constant bias and the $n_k$ are independent with mean $0$ and variance $\sigma_g^2$. Then the error $e_k := \hat\theta_k - \theta_k$ satisfies
+    Suppose a body turns about a fixed axis by angle $\theta_k$ at time $k\Delta t$, and $\hat\theta_k = \hat\theta_{k-1} + \omega_{m,k}\Delta t$ with $\omega_{m,k}\Delta t = (\theta_k - \theta_{k-1}) + (b + n_k)\Delta t$, where $b$ is a constant bias and the $n_k$ are independent with mean $0$ and {term}`variance` $\sigma_g^2$. Then the error $e_k := \hat\theta_k - \theta_k$ satisfies
     $$\mathbb E[e_k] = e_0 + b\,t_k,\qquad \operatorname{Var}(e_k) = \sigma_g^2\,\Delta t\,t_k,\qquad t_k := k\Delta t,$$
-    for a deterministic initial error $e_0$.
+    for a {term}`deterministic` initial error $e_0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Subtracting $\theta_k = \theta_{k-1} + (\theta_k - \theta_{k-1})$ from the recursion gives $e_k = e_{k-1} + (b + n_k)\Delta t$, so $e_k = e_0 + kb\Delta t + \Delta t\sum_{j=1}^k n_j$. Take expectations, and use that the variance of a sum of independent random variables is the sum of their variances ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)): $\operatorname{Var}(e_k) = k\,\Delta t^2\sigma_g^2 = \sigma_g^2\Delta t\,t_k$. $\blacksquare$
+    Subtracting $\theta_k = \theta_{k-1} + (\theta_k - \theta_{k-1})$ from the recursion gives $e_k = e_{k-1} + (b + n_k)\Delta t$, so $e_k = e_0 + kb\Delta t + \Delta t\sum_{j=1}^k n_j$. Take expectations, and use that the {term}`variance` of a sum of {term}`independent random variables` is the sum of their variances ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)): $\operatorname{Var}(e_k) = k\,\Delta t^2\sigma_g^2 = \sigma_g^2\Delta t\,t_k$. $\blacksquare$
     ///
 
     The bias produces an error growing linearly in time; the noise produces a random walk whose standard deviation grows like $\sqrt{t}$. With our defaults, after one minute the bias contributes $0.01 \times 60 = 0.6$ rad $= 34^\circ$ and the noise only $0.01\sqrt{0.01\times 60} = 0.0077$ rad $= 0.44^\circ$. The bias dominates, which is why the Kalman filter below estimates it. The figure shows a body pitching back and forth for a minute: the accelerometer's pitch is noisy and wobbles with linear acceleration but stays centered on the truth, while the gyroscope's pitch is smooth but walks steadily away. This growing error is called *drift*[^drift].
@@ -498,7 +498,7 @@ def _(mo):
     $$\hat\theta_1 = z_1;\qquad \hat\theta_k^- = \hat\theta_{k-1} + \omega_{m,k}\Delta t,\qquad \hat\theta_k = \hat\theta_k^- + \alpha\,(z_k - \hat\theta_k^-)\quad(k \ge 2).$$
 
     /// attention | 🗝️ **Key Idea**
-    This is *exactly* the Introduction's alpha filter, $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ with $\hat x_k^- = \hat x_{k-1} + \Delta x_k$, with the predicted change supplied by the gyroscope, $\Delta x_k = \omega_{m,k}\Delta t$, and the measurement supplied by the accelerometer. Nothing about the recursion is new; only the source of $\Delta x_k$ is.
+    This is *exactly* the Introduction's alpha filter, $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ with $\hat x_k^- = \hat x_{k-1} + \Delta x_k$, with the predicted change supplied by the {term}`gyroscope`, $\Delta x_k = \omega_{m,k}\Delta t$, and the measurement supplied by the {term}`accelerometer`. Nothing about the recursion is new; only the source of $\Delta x_k$ is.
     ///
     """)
     return
@@ -576,7 +576,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Complementary filter**</u>
 
-    A complementary filter is a {term}`filter` that estimates a signal from two measured versions of it, $z^{(1)}$ and $z^{(2)}$, as $\mathcal L[z^{(1)}] + \big(z^{(2)} - \mathcal L[z^{(2)}]\big)$, where $\mathcal L$ is a linear low-pass filter that passes constant signals unchanged. Equivalently, it low-passes one measurement and high-passes the other with filters that sum to the identity.
+    A complementary filter is a {term}`filter` that estimates a {term}`signal` from two measured versions of it, $z^{(1)}$ and $z^{(2)}$, as $\mathcal L[z^{(1)}] + \big(z^{(2)} - \mathcal L[z^{(2)}]\big)$, where $\mathcal L$ is a linear low-pass filter that passes constant signals unchanged. Equivalently, it low-passes one measurement and high-passes the other with filters that sum to the identity.
     ///
     """)
     return
@@ -595,15 +595,15 @@ def _(mo):
         attrs: {class: theorem, id: ch19-thm-complementary-filter-errors}
     Let $0 < \alpha \le 1$ and define the **time constant** $\tau := \Delta t\,(1 - \alpha)/\alpha$.
 
-    1. *Gyroscope bias.* If $d_k = b\Delta t$ (constant bias, no noise) and $v_k = 0$, then $e_k \to b\tau$ as $k \to \infty$.
-    2. *Accelerometer noise.* If $d_k = 0$ and the $v_k$ are independent with mean $0$ and variance $\sigma_v^2$, then $\operatorname{Var}(e_k) \to \sigma_v^2\,\alpha/(2 - \alpha)$.
+    1. *Gyroscope bias.* If $d_k = b\Delta t$ (constant bias, no {term}`noise`) and $v_k = 0$, then $e_k \to b\tau$ as $k \to \infty$.
+    2. *Accelerometer noise.* If $d_k = 0$ and the $v_k$ are independent with mean $0$ and {term}`variance` $\sigma_v^2$, then $\operatorname{Var}(e_k) \to \sigma_v^2\,\alpha/(2 - \alpha)$.
     3. *Gyroscope noise.* If $v_k = 0$ and $d_k = n_k\Delta t$ with the $n_k$ independent, mean $0$, variance $\sigma_g^2$, then $\operatorname{Var}(e_k) \to \sigma_g^2\Delta t^2(1-\alpha)^2/\big(\alpha(2 - \alpha)\big)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $e_k - b\tau = (1-\alpha)e_{k-1} + (1-\alpha)b\Delta t - b\Delta t\tfrac{1-\alpha}{\alpha} = (1-\alpha)\big(e_{k-1} - b\Delta t\tfrac{1-\alpha}{\alpha}\big) = (1-\alpha)(e_{k-1} - b\tau)$, so $e_k - b\tau = (1-\alpha)^{k-1}(e_1 - b\tau) \to 0$ when $\alpha > 0$.
-    2. $e_k = (1-\alpha)e_{k-1} + \alpha v_k$, and $e_{k-1}$ depends only on $e_1$ and $v_j$ with $j < k$, so it is independent of $v_k$ and the variances add: $V_k = (1-\alpha)^2V_{k-1} + \alpha^2\sigma_v^2$. The fixed point is $V = \alpha^2\sigma_v^2/(1 - (1-\alpha)^2) = \sigma_v^2\alpha/(2-\alpha)$, and $V_k - V = (1-\alpha)^2(V_{k-1} - V) \to 0$. (This is Chapter 6's exponential-moving-average result.)
+    2. $e_k = (1-\alpha)e_{k-1} + \alpha v_k$, and $e_{k-1}$ depends only on $e_1$ and $v_j$ with $j < k$, so it is independent of $v_k$ and the {term}`variances <variance>` add: $V_k = (1-\alpha)^2V_{k-1} + \alpha^2\sigma_v^2$. The fixed point is $V = \alpha^2\sigma_v^2/(1 - (1-\alpha)^2) = \sigma_v^2\alpha/(2-\alpha)$, and $V_k - V = (1-\alpha)^2(V_{k-1} - V) \to 0$. (This is Chapter 6's exponential-moving-average result.)
     3. The same argument with $e_k = (1-\alpha)e_{k-1} + (1-\alpha)\Delta t\,n_k$ gives the fixed point $(1-\alpha)^2\Delta t^2\sigma_g^2/(1 - (1-\alpha)^2)$. $\blacksquare$
     ///
 
@@ -703,10 +703,10 @@ def _(
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Single-axis motion.** $\dot\theta = \omega_y$ holds only when $\phi = 0$; in general $\dot\theta = \cos\phi\,\omega_y - \sin\phi\,\omega_z$ ([Chapter 17](#ch17-thm-euler-angle-kinematics)). Running one scalar filter per Euler angle works for small tilts but inherits gimbal lock and couples errors between axes. The fix is to apply the same idea to the whole rotation, as the Kalman filter below and the Mahony filter at the end of the chapter do.
-    - **Gyroscope bias is not removed,** only limited to $b\tau$. Adding an integral term or estimating the bias removes it.
-    - **Linear acceleration is not modeled.** It enters as a slowly varying accelerometer error that the low-pass path lets through whenever its frequency is below $f_c$.
-    - **Angles wrap.** For heading, the innovation $z_k - \hat\theta_k^-$ must be wrapped into $(-\pi, \pi]$.
+    - **Single-axis motion.** $\dot\theta = \omega_y$ holds only when $\phi = 0$; in general $\dot\theta = \cos\phi\,\omega_y - \sin\phi\,\omega_z$ ([Chapter 17](#ch17-thm-euler-angle-kinematics)). Running one scalar {term}`filter` per {term}`Euler angle <euler angles>` works for small tilts but inherits {term}`gimbal lock` and couples errors between axes. The fix is to apply the same idea to the whole rotation, as the {term}`Kalman filter <kalman filter>` below and the Mahony filter at the end of the chapter do.
+    - **{term}`Gyroscope <gyroscope>` bias is not removed,** only limited to $b\tau$. Adding an integral term or estimating the bias removes it.
+    - **Linear acceleration is not modeled.** It enters as a slowly varying {term}`accelerometer` error that the low-pass path lets through whenever its frequency is below $f_c$.
+    - **Angles wrap.** For {term}`heading`, the {term}`innovation` $z_k - \hat\theta_k^-$ must be wrapped into $(-\pi, \pi]$.
     ///
     """)
     return
@@ -729,7 +729,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Error-state Kalman filter**</u>
 
-    An error-state Kalman filter is a filter that keeps (1) a *nominal state* $\hat{\mathbf x}_k$, propagated with the noise-free nonlinear process model, and (2) a Gaussian estimate (mean and covariance) of the *error state* $\delta\mathbf x_k$, defined by $\mathbf x_k = \hat{\mathbf x}_k \oplus \delta\mathbf x_k$ for a fixed composition rule $\oplus$. The error estimate is propagated and updated with the linearized ({term}`extended Kalman filter`) equations, and after each update its mean is *injected* into the nominal state ($\hat{\mathbf x} \leftarrow \hat{\mathbf x}\oplus\delta\hat{\mathbf x}$) and *reset* to zero.
+    An error-state Kalman filter is a {term}`filter` that keeps (1) a *nominal state* $\hat{\mathbf x}_k$, propagated with the noise-free nonlinear {term}`process model`, and (2) a Gaussian {term}`estimate` (mean and {term}`covariance`) of the *error state* $\delta\mathbf x_k$, defined by $\mathbf x_k = \hat{\mathbf x}_k \oplus \delta\mathbf x_k$ for a fixed {term}`composition` rule $\oplus$. The error estimate is propagated and updated with the linearized ({term}`extended Kalman filter`) equations, and after each update its mean is *injected* into the nominal state ($\hat{\mathbf x} \leftarrow \hat{\mathbf x}\oplus\delta\hat{\mathbf x}$) and *reset* to zero.
     ///
 
     <!-- label: ch19-sec-state-error-and-nominal-propagation -->
@@ -770,7 +770,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Attitude Error Dynamics)**
         attrs: {class: theorem, id: ch19-thm-attitude-error-dynamics}
-    Let the true attitude obey $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ with $\boldsymbol\omega = \boldsymbol\omega_m - \mathbf b_g - \mathbf n_g$, and the nominal attitude obey $\dot{\hat{\mathbf R}} = \hat{\mathbf R}[\hat{\boldsymbol\omega}]_\times$ with $\hat{\boldsymbol\omega} = \boldsymbol\omega_m - \hat{\mathbf b}_g$. If $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$, then to first order in the small quantities $\delta\boldsymbol\theta$, $\delta\mathbf b_g$, $\mathbf n_g$,
+    Let the true {term}`attitude` obey $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ with $\boldsymbol\omega = \boldsymbol\omega_m - \mathbf b_g - \mathbf n_g$, and the nominal attitude obey $\dot{\hat{\mathbf R}} = \hat{\mathbf R}[\hat{\boldsymbol\omega}]_\times$ with $\hat{\boldsymbol\omega} = \boldsymbol\omega_m - \hat{\mathbf b}_g$. If $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$, then to first order in the small quantities $\delta\boldsymbol\theta$, $\delta\mathbf b_g$, $\mathbf n_g$,
     $$\dot{\delta\boldsymbol\theta} = -[\hat{\boldsymbol\omega}]_\times\,\delta\boldsymbol\theta - \delta\mathbf b_g - \mathbf n_g,\qquad \dot{\delta\mathbf b}_g = \mathbf w_b.$$
     ///
 
@@ -780,7 +780,7 @@ def _(mo):
     $$\hat{\mathbf R}\mathbf E[\boldsymbol\omega]_\times = \dot{\mathbf R} = \hat{\mathbf R}[\hat{\boldsymbol\omega}]_\times\mathbf E + \hat{\mathbf R}\dot{\mathbf E}\quad\Longrightarrow\quad \dot{\mathbf E} = \mathbf E[\boldsymbol\omega]_\times - [\hat{\boldsymbol\omega}]_\times\mathbf E.$$
     Substituting the first-order forms of $\mathbf E$ and $\dot{\mathbf E}$:
     $$[\dot{\delta\boldsymbol\theta}]_\times = [\boldsymbol\omega - \hat{\boldsymbol\omega}]_\times + [\delta\boldsymbol\theta]_\times[\boldsymbol\omega]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times.$$
-    Since $\boldsymbol\omega - \hat{\boldsymbol\omega} = -\delta\mathbf b_g - \mathbf n_g$ is itself small, replacing $\boldsymbol\omega$ by $\hat{\boldsymbol\omega}$ in the product term changes it only at second order. The lemma then gives $[\delta\boldsymbol\theta]_\times[\hat{\boldsymbol\omega}]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times = [\delta\boldsymbol\theta\times\hat{\boldsymbol\omega}]_\times = [-\hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$. So $[\dot{\delta\boldsymbol\theta}]_\times = [-\delta\mathbf b_g - \mathbf n_g - \hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$; a cross-product matrix determines its vector. The bias equation follows from $\delta\mathbf b_g = \mathbf b_g - \hat{\mathbf b}_g$ with $\hat{\mathbf b}_g$ constant between updates. $\blacksquare$
+    Since $\boldsymbol\omega - \hat{\boldsymbol\omega} = -\delta\mathbf b_g - \mathbf n_g$ is itself small, replacing $\boldsymbol\omega$ by $\hat{\boldsymbol\omega}$ in the product term changes it only at second order. The lemma then gives $[\delta\boldsymbol\theta]_\times[\hat{\boldsymbol\omega}]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times = [\delta\boldsymbol\theta\times\hat{\boldsymbol\omega}]_\times = [-\hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$. So $[\dot{\delta\boldsymbol\theta}]_\times = [-\delta\mathbf b_g - \mathbf n_g - \hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$; a cross-product {term}`matrix` determines its {term}`vector`. The bias equation follows from $\delta\mathbf b_g = \mathbf b_g - \hat{\mathbf b}_g$ with $\hat{\mathbf b}_g$ constant between updates. $\blacksquare$
     ///
 
     The term $-[\hat{\boldsymbol\omega}]_\times\delta\boldsymbol\theta$ has a simple meaning: $\delta\boldsymbol\theta$ is expressed in body axes, and those axes turn at $\hat{\boldsymbol\omega}$, so a fixed error looks like it rotates the other way. The term $-\delta\mathbf b_g$ is the gyroscope-bias drift of the single-axis theorem above. In matrix form, $\dot{\delta\mathbf x} = \mathbf F\,\delta\mathbf x + (\text{noise})$ with
@@ -805,9 +805,9 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Measurement Jacobians)**
         attrs: {class: theorem, id: ch19-thm-measurement-jacobians}
-    Let $\hat{\mathbf h}_a := \hat{\mathbf R}^\top(-\mathbf g^n)$ and $\hat{\mathbf h}_m := \hat{\mathbf R}^\top\mathbf m^n$ be the predicted accelerometer and magnetometer readings. With $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$, to first order in $\delta\boldsymbol\theta$,
+    Let $\hat{\mathbf h}_a := \hat{\mathbf R}^\top(-\mathbf g^n)$ and $\hat{\mathbf h}_m := \hat{\mathbf R}^\top\mathbf m^n$ be the predicted {term}`accelerometer` and {term}`magnetometer` readings. With $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$, to first order in $\delta\boldsymbol\theta$,
     $$\mathbf R^\top(-\mathbf g^n) = \hat{\mathbf h}_a + [\hat{\mathbf h}_a]_\times\,\delta\boldsymbol\theta,\qquad \mathbf R^\top\mathbf m^n = \hat{\mathbf h}_m + [\hat{\mathbf h}_m]_\times\,\delta\boldsymbol\theta.$$
-    So the measurement matrices with respect to $\delta\mathbf x = [\delta\boldsymbol\theta; \delta\mathbf b_g]$ are $\mathbf H_{\text{acc}} = \big[[\hat{\mathbf h}_a]_\times\ \ \mathbf 0\big]$ and $\mathbf H_{\text{mag}} = \big[[\hat{\mathbf h}_m]_\times\ \ \mathbf 0\big]$, and the innovations are $\mathbf f_m - \hat{\mathbf h}_a$ and $\mathbf m_m - \hat{\mathbf h}_m$.
+    So the {term}`measurement matrices <measurement matrix>` with respect to $\delta\mathbf x = [\delta\boldsymbol\theta; \delta\mathbf b_g]$ are $\mathbf H_{\text{acc}} = \big[[\hat{\mathbf h}_a]_\times\ \ \mathbf 0\big]$ and $\mathbf H_{\text{mag}} = \big[[\hat{\mathbf h}_m]_\times\ \ \mathbf 0\big]$, and the {term}`innovations <innovation>` are $\mathbf f_m - \hat{\mathbf h}_a$ and $\mathbf m_m - \hat{\mathbf h}_m$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1260,14 +1260,14 @@ def _(mo):
     **Large initial errors.** The Jacobians are first-order. Starting from the snapshot attitude keeps the initial error to a few degrees, where linearization is excellent. Starting from an arbitrary attitude with a small $\mathbf P_0$ can make the first corrections point the wrong way ([Chapter 15](#ch15-sec-large-initial-error)'s failure modes).
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The error-state filter of this chapter assumes:
+    The error-state {term}`filter` of this chapter assumes:
 
-    - a gyroscope with white noise and a constant or slowly wandering bias, sampled fast enough that the rate is nearly constant over each sample;
-    - no linear acceleration when the accelerometer is used, and no accelerometer bias (both are absorbed, imperfectly, by an inflated $\sigma_{\text{acc}}$);
+    - a {term}`gyroscope` with {term}`white noise` and a constant or slowly wandering bias, sampled fast enough that the rate is nearly constant over each sample;
+    - no linear acceleration when the {term}`accelerometer` is used, and no accelerometer bias (both are absorbed, imperfectly, by an inflated $\sigma_{\text{acc}}$);
     - an undisturbed, calibrated magnetic field of known direction;
-    - attitude errors small enough for the first-order Jacobians, which the reset keeps true once the filter has converged.
+    - {term}`attitude` errors small enough for the first-order {term}`Jacobians <jacobian>`, which the reset keeps true once the filter has converged.
 
-    When the second or third assumption fails, the filter's covariance no longer describes its errors: it becomes overconfident, and gating or adaptive noise is needed to keep it honest. When a sensor is missing, the corresponding attitude component becomes unobservable and its uncertainty grows without bound.
+    When the second or third assumption fails, the filter's {term}`covariance` no longer describes its errors: it becomes overconfident, and {term}`gating` or adaptive {term}`noise` is needed to keep it honest. When a sensor is missing, the corresponding attitude component becomes unobservable and its uncertainty grows without bound.
     ///
     """)
     return

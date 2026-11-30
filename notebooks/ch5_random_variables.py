@@ -68,7 +68,7 @@ def _(mo):
     - [Chapter 3](#ch3): {term}`preimages <preimage>` and the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations); {term}`countable` sets, including that $\mathbb Q$ and $\mathbb N \times \mathbb N$ are countable; the [Archimedean property](#ch3-thm-archimedean-property) and the [density of $\mathbb Q$ in $\mathbb R$](#ch3-thm-density-of-the-rationals); {term}`supremum` and {term}`infimum`; {term}`intervals <interval>`.
     - [Chapter 4](#ch4): {term}`probability spaces <probability space>`; the {term}`generated sigma-algebra` and the {term}`Borel sigma-algebra`; [monotonicity](#ch4-thm-monotonicity), [finite and countable additivity](#ch4-thm-finite-additivity), [the union bound](#ch4-thm-union-bound), and [continuity from below and above](#ch4-thm-continuity-from-below); [Lebesgue measure](#ch4-thm-lebesgue-measure) on $[0,1]$; {term}`independent events`; {term}`almost surely`.
     - [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity): limits, including one-sided limits.
-    - [Appendix C: Series](#appc-sec-series): a series of nonnegative terms, or an absolutely convergent series, [may be summed in any order and grouped arbitrarily](#appc-thm-nonnegative-sums-in-any-order).
+    - [Appendix C: Series](#appc-sec-series): a {term}`series` of nonnegative terms, or an absolutely {term}`convergent` series, [may be summed in any order and grouped arbitrarily](#appc-thm-nonnegative-sums-in-any-order).
     - [Appendix C: The Riemann Integral](#appc-sec-the-riemann-integral), [Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus) (including substitution), [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm), and [Appendix C: Improper Integrals](#appc-sec-improper-integrals).
     - [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals): [Fubini's theorem](#appc-thm-tonelli-and-fubini) and [the Gaussian integral](#appc-thm-gaussian-integral) $\int_{-\infty}^{\infty} e^{-z^2/2}\,dz = \sqrt{2\pi}$.
     ///
@@ -84,7 +84,7 @@ def _(mo):
     [Chapter 4](#ch4) assigned probabilities to *events*. Random variables let us ask questions about *numbers* instead ("what is the probability that the noise exceeds 0.5 kg?"), and they let us describe the answers to all such questions at once with a single object, the *distribution*. By the end of this chapter we can state the standard model behind almost every filter in this book: each measurement is the true value plus independent, normally distributed noise. We also see exactly where that model can fail.
 
     /// attention | 🗝️ **Key Idea**
-    A random variable is a function from outcomes to real numbers such that "the value lies in $B$" is an event for every reasonable set $B$. Its distribution records how likely each range of values is; for any question about $X$ alone, that is all we need to know.
+    A {term}`random variable` is a {term}`function` from {term}`outcomes <outcome>` to real numbers such that "the value lies in $B$" is an {term}`event` for every reasonable set $B$. Its {term}`distribution` records how likely each range of values is; for any question about $X$ alone, that is all we need to know.
     ///
     """)
     return
@@ -130,14 +130,14 @@ def _(mo):
         attrs: {class: proof}
     Let $\mathcal G := \sigma\big(\{(-\infty, b] : b \in \mathbb R\}\big)$.
 
-    ($\mathcal G \subseteq \mathcal B(\mathbb R)$.) Every ray $(-\infty, b]$ is an interval, so it belongs to $\mathcal B(\mathbb R)$. Thus $\mathcal B(\mathbb R)$ is a $\sigma$-algebra containing all the rays, and $\mathcal G$ is the smallest such $\sigma$-algebra, so $\mathcal G \subseteq \mathcal B(\mathbb R)$.
+    ($\mathcal G \subseteq \mathcal B(\mathbb R)$.) Every ray $(-\infty, b]$ is an {term}`interval`, so it belongs to $\mathcal B(\mathbb R)$. Thus $\mathcal B(\mathbb R)$ is a {term}`sigma-algebra` containing all the rays, and $\mathcal G$ is the smallest such $\sigma$-algebra, so $\mathcal G \subseteq \mathcal B(\mathbb R)$.
 
     ($\mathcal B(\mathbb R) \subseteq \mathcal G$.) It suffices to show that every interval is in $\mathcal G$, because $\mathcal B(\mathbb R)$ is the smallest $\sigma$-algebra containing the intervals. Fix $a, b \in \mathbb R$.
 
     - $(-\infty, b] \in \mathcal G$ by definition.
-    - $(-\infty, b) = \bigcup_{n=1}^{\infty} (-\infty, b - \tfrac1n]$. Each set on the right is contained in $(-\infty, b)$. Conversely, if $x < b$, the Archimedean property gives an $n$ with $\tfrac1n < b - x$, so $x \in (-\infty, b - \tfrac1n]$. A countable union of members of $\mathcal G$ is in $\mathcal G$.
-    - $(a, \infty) = \mathbb R \setminus (-\infty, a]$ and $[a, \infty) = \mathbb R \setminus (-\infty, a)$ are complements of members of $\mathcal G$.
-    - Every bounded interval is the intersection of one of the two left-unbounded rays above with one of the two right-unbounded rays; for example $(a, b] = (a, \infty) \cap (-\infty, b]$ and $[a, b) = [a, \infty) \cap (-\infty, b)$. A $\sigma$-algebra is closed under finite intersections, by De Morgan's laws.
+    - $(-\infty, b) = \bigcup_{n=1}^{\infty} (-\infty, b - \tfrac1n]$. Each set on the right is contained in $(-\infty, b)$. Conversely, if $x < b$, the Archimedean property gives an $n$ with $\tfrac1n < b - x$, so $x \in (-\infty, b - \tfrac1n]$. A {term}`countable` {term}`union` of members of $\mathcal G$ is in $\mathcal G$.
+    - $(a, \infty) = \mathbb R \setminus (-\infty, a]$ and $[a, \infty) = \mathbb R \setminus (-\infty, a)$ are {term}`complements <complement>` of members of $\mathcal G$.
+    - Every bounded interval is the {term}`intersection` of one of the two left-unbounded rays above with one of the two right-unbounded rays; for example $(a, b] = (a, \infty) \cap (-\infty, b]$ and $[a, b) = [a, \infty) \cap (-\infty, b)$. A $\sigma$-algebra is closed under {term}`finite` intersections, by De Morgan's laws.
     - $\mathbb R = \bigcup_{n=1}^\infty (-\infty, n]$ and $\emptyset = \mathbb R \setminus \mathbb R$.
 
     So every interval is in $\mathcal G$. $\blacksquare$
@@ -175,14 +175,14 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Measurability Test)**
         attrs: {class: lemma, id: ch5-lem-measurability-test}
-    Let $(\Omega, \mathcal F, \mathbb P)$ be a probability space and $X : \Omega \to \mathbb R$ a function. Then $X$ is a random variable if and only if $\{X \le b\} \in \mathcal F$ for every $b \in \mathbb R$.
+    Let $(\Omega, \mathcal F, \mathbb P)$ be a {term}`probability space` and $X : \Omega \to \mathbb R$ a {term}`function`. Then $X$ is a {term}`random variable` if and only if $\{X \le b\} \in \mathcal F$ for every $b \in \mathbb R$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     ($\Rightarrow$) Each ray $(-\infty, b]$ is a Borel set.
 
-    ($\Leftarrow$) Let $\mathcal A := \{B \subseteq \mathbb R : X^{-1}[B] \in \mathcal F\}$, the collection of "good" sets. We show $\mathcal A$ is a $\sigma$-algebra on $\mathbb R$, using the lemma of [Chapter 3](#ch3-lem-preimages-preserve-set-operations) that preimages preserve complements and unions.
+    ($\Leftarrow$) Let $\mathcal A := \{B \subseteq \mathbb R : X^{-1}[B] \in \mathcal F\}$, the collection of "good" sets. We show $\mathcal A$ is a {term}`sigma-algebra` on $\mathbb R$, using the lemma of [Chapter 3](#ch3-lem-preimages-preserve-set-operations) that {term}`preimages <preimage>` preserve {term}`complements <complement>` and {term}`unions <union>`.
 
     - $\mathbb R \in \mathcal A$, since $X^{-1}[\mathbb R] = \Omega \in \mathcal F$.
     - If $B \in \mathcal A$, then $X^{-1}[\mathbb R \setminus B] = \Omega \setminus X^{-1}[B] \in \mathcal F$, so $\mathbb R \setminus B \in \mathcal A$.
@@ -218,22 +218,22 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Building Random Variables)**
         attrs: {class: theorem, id: ch5-thm-building-random-variables}
-    Let $X$ and $Y$ be random variables on $(\Omega, \mathcal F, \mathbb P)$, let $a, b \in \mathbb R$, and let $g : \mathbb R \to \mathbb R$ be Borel. Then $aX + b$, $X + Y$, $X^2$, $XY$, and $g(X)$ are random variables. Every continuous $g$ is Borel.
+    Let $X$ and $Y$ be {term}`random variables <random variable>` on $(\Omega, \mathcal F, \mathbb P)$, let $a, b \in \mathbb R$, and let $g : \mathbb R \to \mathbb R$ be Borel. Then $aX + b$, $X + Y$, $X^2$, $XY$, and $g(X)$ are random variables. Every {term}`continuous` $g$ is Borel.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     We use the measurability test throughout. Fix $c \in \mathbb R$.
 
-    - $aX + b$: if $a > 0$, then $\{aX + b \le c\} = \{X \le \tfrac{c-b}{a}\} \in \mathcal F$. If $a < 0$, then $\{aX + b \le c\} = \{X \ge \tfrac{c-b}{a}\} = X^{-1}\big[[\tfrac{c-b}{a}, \infty)\big] \in \mathcal F$, since intervals are Borel. If $a = 0$, then $aX + b$ is constant.
+    - $aX + b$: if $a > 0$, then $\{aX + b \le c\} = \{X \le \tfrac{c-b}{a}\} \in \mathcal F$. If $a < 0$, then $\{aX + b \le c\} = \{X \ge \tfrac{c-b}{a}\} = X^{-1}\big[[\tfrac{c-b}{a}, \infty)\big] \in \mathcal F$, since {term}`intervals <interval>` are Borel. If $a = 0$, then $aX + b$ is constant.
     - $X + Y$: we claim
       $$\{X + Y < c\} = \bigcup_{q \in \mathbb Q} \big(\{X < q\} \cap \{Y < c - q\}\big).$$
-      If $X(\omega) < q$ and $Y(\omega) < c - q$, adding gives $X(\omega) + Y(\omega) < c$. Conversely, if $X(\omega) + Y(\omega) < c$, then $X(\omega) < c - Y(\omega)$, and by the density of $\mathbb Q$ there is a rational $q$ with $X(\omega) < q < c - Y(\omega)$, so $Y(\omega) < c - q$. The right side is a countable union (since $\mathbb Q$ is countable) of events, so it is an event. Finally $\{X + Y \le c\} = \bigcap_{n=1}^\infty \{X + Y < c + \tfrac1n\}$ by the Archimedean property, and a countable intersection of events is an event.
+      If $X(\omega) < q$ and $Y(\omega) < c - q$, adding gives $X(\omega) + Y(\omega) < c$. Conversely, if $X(\omega) + Y(\omega) < c$, then $X(\omega) < c - Y(\omega)$, and by the density of $\mathbb Q$ there is a rational $q$ with $X(\omega) < q < c - Y(\omega)$, so $Y(\omega) < c - q$. The right side is a {term}`countable` {term}`union` (since $\mathbb Q$ is countable) of {term}`events <event>`, so it is an event. Finally $\{X + Y \le c\} = \bigcap_{n=1}^\infty \{X + Y < c + \tfrac1n\}$ by the Archimedean property, and a countable {term}`intersection` of events is an event.
     - $X^2$: $\{X^2 \le c\}$ is $\emptyset$ if $c < 0$, and $\{-\sqrt c \le X \le \sqrt c\} = X^{-1}\big[[-\sqrt c, \sqrt c]\big]$ if $c \ge 0$.
     - $XY = \tfrac14\big((X+Y)^2 - (X-Y)^2\big)$, which is built from the previous three cases.
     - $g(X)$: $(g \circ X)^{-1}[B] = X^{-1}\big[g^{-1}[B]\big]$, and $g^{-1}[B]$ is Borel whenever $B$ is.
 
-    That continuous functions are Borel is a standard fact we state without proof: the preimage of an open set under a continuous function is open, and open sets are Borel ([Wikipedia: Measurable function](https://en.wikipedia.org/wiki/Measurable_function)). $\blacksquare$
+    That {term}`continuous` {term}`functions <function>` are Borel is a standard fact we state without proof: the {term}`preimage` of an open set under a continuous function is open, and open sets are Borel ([Wikipedia: Measurable function](https://en.wikipedia.org/wiki/Measurable_function)). $\blacksquare$
     ///
 
     For example, if $U$ is the uniformly random number above, then $V := 2U - 1$ is a random variable whose values are spread over $[-1, 1]$: a crude model of scale noise between $-1$ and $+1$ kg.
@@ -252,17 +252,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Distribution**</u>
 
-    The distribution of a {term}`random variable` $X$ on $(\Omega, \mathcal F, \mathbb P)$ is the function $\mathbb P_X : \mathcal B(\mathbb R) \to [0, 1]$ defined by $\mathbb P_X(B) := \mathbb P(X \in B)$.
+    The distribution of a {term}`random variable` $X$ on $(\Omega, \mathcal F, \mathbb P)$ is the {term}`function` $\mathbb P_X : \mathcal B(\mathbb R) \to [0, 1]$ defined by $\mathbb P_X(B) := \mathbb P(X \in B)$.
     ///
 
     /// admonition | 📐 **Theorem (Distributions Are Probability Measures)**
         attrs: {class: theorem, id: ch5-thm-distributions-are-probability-measures}
-    For every random variable $X$, $\mathbb P_X$ is a {term}`probability measure` on $(\mathbb R, \mathcal B(\mathbb R))$. Hence $(\mathbb R, \mathcal B(\mathbb R), \mathbb P_X)$ is a probability space.
+    For every {term}`random variable` $X$, $\mathbb P_X$ is a {term}`probability measure` on $(\mathbb R, \mathcal B(\mathbb R))$. Hence $(\mathbb R, \mathcal B(\mathbb R), \mathbb P_X)$ is a {term}`probability space`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathbb P_X(B) = \mathbb P(X^{-1}[B]) \ge 0$ for every Borel $B$, and $\mathbb P_X(\mathbb R) = \mathbb P(\Omega) = 1$. Let $B_1, B_2, \ldots$ be pairwise disjoint Borel sets. Their preimages are pairwise disjoint: if $\omega \in X^{-1}[B_i] \cap X^{-1}[B_j]$ with $i \ne j$, then $X(\omega) \in B_i \cap B_j = \emptyset$, which is impossible. Since preimages preserve unions, countable additivity of $\mathbb P$ gives
+    $\mathbb P_X(B) = \mathbb P(X^{-1}[B]) \ge 0$ for every Borel $B$, and $\mathbb P_X(\mathbb R) = \mathbb P(\Omega) = 1$. Let $B_1, B_2, \ldots$ be pairwise {term}`disjoint` Borel sets. Their {term}`preimages <preimage>` are pairwise disjoint: if $\omega \in X^{-1}[B_i] \cap X^{-1}[B_j]$ with $i \ne j$, then $X(\omega) \in B_i \cap B_j = \emptyset$, which is impossible. Since preimages preserve {term}`unions <union>`, {term}`countable` additivity of $\mathbb P$ gives
     $$\begin{aligned}
     \mathbb P_X\Big(\bigcup_n B_n\Big) &= \mathbb P\Big(\bigcup_n X^{-1}[B_n]\Big) = \sum_n \mathbb P(X^{-1}[B_n])\\
     &= \sum_n \mathbb P_X(B_n). \qquad \blacksquare
@@ -276,7 +276,7 @@ def _(mo):
     In the coin example, $\mathbb P_X(\{0\}) = \tfrac14$, $\mathbb P_X(\{1\}) = \tfrac12$, $\mathbb P_X(\{2\}) = \tfrac14$, and $\mathbb P_X(B)$ is the sum of these numbers over the points of $\{0, 1, 2\}$ that lie in $B$. The number of *tails*, $X'(\omega) := 2 - X(\omega)$, has exactly the same distribution, yet $X' \ne X$ (for instance $X'(HH) = 0$). Identically distributed random variables need not be equal; they only agree on how likely each range of values is.
 
     /// attention | 🗝️ **Key Idea**
-    Any probability that involves only $X$ is determined by $\mathbb P_X$. Once the distribution is known, the sample space fades into the background, which is why filtering texts rarely mention $\Omega$: they specify distributions.
+    Any probability that involves only $X$ is determined by $\mathbb P_X$. Once the {term}`distribution` is known, the {term}`sample space` fades into the background, which is why filtering texts rarely mention $\Omega$: they specify distributions.
     ///
     """)
     return
@@ -293,12 +293,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cumulative distribution function**</u>
 
-    The cumulative distribution function (CDF) of a {term}`random variable` $X$ is the function $F_X : \mathbb R \to [0, 1]$ defined by $F_X(x) := \mathbb P(X \le x)$.
+    The cumulative distribution function (CDF) of a {term}`random variable` $X$ is the {term}`function` $F_X : \mathbb R \to [0, 1]$ defined by $F_X(x) := \mathbb P(X \le x)$.
     ///
 
     /// admonition | 📐 **Theorem (Properties of CDFs)**
         attrs: {class: theorem, id: ch5-thm-properties-of-cdfs}
-    For every random variable $X$:
+    For every {term}`random variable` $X$:
 
     1. $F_X$ is nondecreasing: $x \le y$ implies $F_X(x) \le F_X(y)$.
     2. $F_X$ is right-continuous: $\lim_{t \to x^+} F_X(t) = F_X(x)$ for every $x \in \mathbb R$.
@@ -312,9 +312,9 @@ def _(mo):
     Write $F := F_X$. All facts about $\mathbb P$ used here are from [Chapter 4](#ch4-sec-consequences-of-the-axioms).
 
     1. If $x \le y$ then $\{X \le x\} \subseteq \{X \le y\}$, so monotonicity of $\mathbb P$ gives $F(x) \le F(y)$.
-    2. The events $A_n := \{X \le x + \tfrac1n\}$ decrease, and $\bigcap_n A_n = \{X \le x\}$: if $X(\omega) \le x + \tfrac1n$ for every $n$, then $X(\omega) \le x$ by the Archimedean property. Continuity from above gives $F(x + \tfrac1n) \to F(x)$. Now let $\varepsilon > 0$ and pick $N$ with $F(x + \tfrac1N) < F(x) + \varepsilon$. For every $t$ with $x < t < x + \tfrac1N$, part 1 gives $F(x) \le F(t) \le F(x + \tfrac1N) < F(x) + \varepsilon$. So $|F(t) - F(x)| < \varepsilon$ whenever $0 < t - x < \tfrac1N$.
+    2. The {term}`events <event>` $A_n := \{X \le x + \tfrac1n\}$ decrease, and $\bigcap_n A_n = \{X \le x\}$: if $X(\omega) \le x + \tfrac1n$ for every $n$, then $X(\omega) \le x$ by the Archimedean property. Continuity from above gives $F(x + \tfrac1n) \to F(x)$. Now let $\varepsilon > 0$ and pick $N$ with $F(x + \tfrac1N) < F(x) + \varepsilon$. For every $t$ with $x < t < x + \tfrac1N$, part 1 gives $F(x) \le F(t) \le F(x + \tfrac1N) < F(x) + \varepsilon$. So $|F(t) - F(x)| < \varepsilon$ whenever $0 < t - x < \tfrac1N$.
     3. The events $\{X \le -n\}$ decrease to $\emptyset$, because every real number $X(\omega)$ exceeds $-n$ for some $n$. Continuity from above gives $F(-n) \to 0$, and for $x < -n$ monotonicity gives $0 \le F(x) \le F(-n)$, so $F(x) \to 0$ as $x \to -\infty$. Similarly the events $\{X \le n\}$ increase to $\Omega$, continuity from below gives $F(n) \to 1$, and $F(n) \le F(x) \le 1$ for $x > n$.
-    4. $\{X \le b\}$ is the disjoint union of $\{X \le a\}$ and $\{a < X \le b\}$, so finite additivity gives $F(b) = F(a) + \mathbb P(a < X \le b)$.
+    4. $\{X \le b\}$ is the {term}`disjoint` {term}`union` of $\{X \le a\}$ and $\{a < X \le b\}$, so finite additivity gives $F(b) = F(a) + \mathbb P(a < X \le b)$.
     5. The events $\{X \le x - \tfrac1n\}$ increase to $\{X < x\}$, so continuity from below gives $F(x - \tfrac1n) \to \mathbb P(X < x)$. The same squeezing argument as in part 2 extends this to every $t \to x^-$. Finally, $\{X \le x\}$ is the disjoint union of $\{X < x\}$ and $\{X = x\}$. $\blacksquare$
     ///
 
@@ -374,12 +374,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (A CDF Determines Its Distribution)**
         attrs: {class: theorem, id: ch5-thm-a-cdf-determines-its-distribution}
-    If $X$ and $Y$ are random variables with $F_X = F_Y$, then $\mathbb P_X = \mathbb P_Y$.
+    If $X$ and $Y$ are {term}`random variables <random variable>` with $F_X = F_Y$, then $\mathbb P_X = \mathbb P_Y$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here. $F_X = F_Y$ says that the probability measures $\mathbb P_X$ and $\mathbb P_Y$ agree on every ray. The rays form a collection closed under finite intersections ($(-\infty, a] \cap (-\infty, b] = (-\infty, \min(a,b)]$), and they generate $\mathcal B(\mathbb R)$. Dynkin's $\pi$-$\lambda$ theorem says that two probability measures that agree on such a collection agree on the $\sigma$-algebra it generates ([Wikipedia: Dynkin system](https://en.wikipedia.org/wiki/Dynkin_system)).
+    Not given here. $F_X = F_Y$ says that the {term}`probability measures <probability measure>` $\mathbb P_X$ and $\mathbb P_Y$ agree on every ray. The rays form a collection closed under {term}`finite` {term}`intersections <intersection>` ($(-\infty, a] \cap (-\infty, b] = (-\infty, \min(a,b)]$), and they generate $\mathcal B(\mathbb R)$. Dynkin's $\pi$-$\lambda$ theorem says that two probability measures that agree on such a collection agree on the {term}`sigma-algebra` it generates ([Wikipedia: Dynkin system](https://en.wikipedia.org/wiki/Dynkin_system)).
     ///
 
     Conversely, properties 1 to 3 are not just necessary; they are exactly what it takes to be a CDF. The proof builds the random variable explicitly from the uniformly random number $U$.
@@ -388,7 +388,7 @@ def _(mo):
         attrs: {class: theorem, id: ch5-thm-every-such-function-is-a-cdf}
     Let $F : \mathbb R \to [0, 1]$ be nondecreasing and right-continuous, with $\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to \infty} F(x) = 1$. For $u \in (0, 1)$ define
     $$G(u) := \inf\{x \in \mathbb R : F(x) \ge u\}.$$
-    On the uniform probability space $([0,1], \text{Borel sets}, \lambda)$, let $X(\omega) := G(\omega)$ for $0 < \omega < 1$ and $X(0) := X(1) := 0$. Then $X$ is a random variable and $F_X = F$.
+    On the uniform {term}`probability space` $([0,1], \text{Borel sets}, \lambda)$, let $X(\omega) := G(\omega)$ for $0 < \omega < 1$ and $X(0) := X(1) := 0$. Then $X$ is a {term}`random variable` and $F_X = F$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -400,13 +400,13 @@ def _(mo):
     - ($\Leftarrow$) If $F(x) \ge u$, then $x \in S_u$, so $G(u) = \inf S_u \le x$.
     - ($\Rightarrow$) Suppose $G(u) \le x$. For each $n$, $x + \tfrac1n > \inf S_u$, so $x + \tfrac1n$ is not a lower bound of $S_u$: some $s_n \in S_u$ has $s_n < x + \tfrac1n$. Since $F$ is nondecreasing, $F(x + \tfrac1n) \ge F(s_n) \ge u$. Letting $n \to \infty$ and using right-continuity, $F(x) \ge u$.
 
-    *Conclusion.* Fix $x \in \mathbb R$. By the key equivalence, $\{X \le x\}$ consists of the $\omega \in (0,1)$ with $\omega \le F(x)$, together with the points $0$ and $1$ if $x \ge 0$. That is, $\{X \le x\} = \big((0, F(x)] \cap (0, 1)\big) \cup N_x$ with $N_x \subseteq \{0, 1\}$. This is a Borel set, so $X$ is a random variable by the measurability test. Its probability is the length of $(0, F(x)] \cap (0, 1)$, which is $F(x)$ (also when $F(x) = 0$ or $F(x) = 1$), plus $\lambda(N_x) = 0$. So $F_X(x) = F(x)$. $\blacksquare$
+    *Conclusion.* Fix $x \in \mathbb R$. By the key equivalence, $\{X \le x\}$ consists of the $\omega \in (0,1)$ with $\omega \le F(x)$, together with the points $0$ and $1$ if $x \ge 0$. That is, $\{X \le x\} = \big((0, F(x)] \cap (0, 1)\big) \cup N_x$ with $N_x \subseteq \{0, 1\}$. This is a Borel set, so $X$ is a {term}`random variable` by the measurability test. Its probability is the length of $(0, F(x)] \cap (0, 1)$, which is $F(x)$ (also when $F(x) = 0$ or $F(x) = 1$), plus $\lambda(N_x) = 0$. So $F_X(x) = F(x)$. $\blacksquare$
     ///
 
     The function $G$ is called the *quantile function* of $F$; when $F$ is continuous and strictly increasing it is simply the inverse function $F^{-1}$. Computers generate pseudo-random numbers that imitate $U$, and the theorem is one standard way to turn them into samples with any desired distribution ([Wikipedia: Inverse transform sampling](https://en.wikipedia.org/wiki/Inverse_transform_sampling)).
 
     /// attention | 🗝️ **Key Idea**
-    A function $F : \mathbb R \to [0,1]$ is the CDF of some random variable if and only if it is nondecreasing, right-continuous, and tends to $0$ at $-\infty$ and $1$ at $+\infty$; and the CDF determines the distribution. So we may specify a distribution simply by writing down such a function, and a random variable with that distribution is guaranteed to exist.
+    A {term}`function` $F : \mathbb R \to [0,1]$ is the CDF of some {term}`random variable` if and only if it is nondecreasing, right-continuous, and tends to $0$ at $-\infty$ and $1$ at $+\infty$; and the CDF determines the {term}`distribution`. So we may specify a distribution simply by writing down such a function, and a random variable with that distribution is guaranteed to exist.
     ///
     """)
     return
@@ -431,12 +431,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Probability mass function**</u>
 
-    The probability mass function (PMF) of a {term}`random variable` $X$ is the function $p_X : \mathbb R \to [0, 1]$ defined by $p_X(x) := \mathbb P(X = x)$.
+    The probability mass function (PMF) of a {term}`random variable` $X$ is the {term}`function` $p_X : \mathbb R \to [0, 1]$ defined by $p_X(x) := \mathbb P(X = x)$.
     ///
 
     /// admonition | 📐 **Theorem (A PMF Determines a Discrete Distribution)**
         attrs: {class: theorem, id: ch5-thm-a-pmf-determines-a-discrete-distribution}
-    Let $X$ be discrete with $\mathbb P(X \in C) = 1$ for a countable set $C$. Then
+    Let $X$ be discrete with $\mathbb P(X \in C) = 1$ for a {term}`countable` set $C$. Then
 
     1. $\mathbb P(X \in B) = \sum_{x \in B \cap C} p_X(x)$ for every Borel set $B$;
     2. $\sum_{x \in C} p_X(x) = 1$;
@@ -445,7 +445,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\{X \in B\}$ is the disjoint union of $\{X \in B \cap C\}$ and $\{X \in B \setminus C\}$. The second is contained in $\{X \notin C\}$, which has probability $0$, so it has probability $0$ by monotonicity. The first is the disjoint union of the countably many events $\{X = x\}$, $x \in B \cap C$, so countable additivity gives part 1. Part 2 is part 1 with $B = \mathbb R$. For part 3, $\{X = x\} \subseteq \{X \notin C\}$ when $x \notin C$. $\blacksquare$
+    $\{X \in B\}$ is the {term}`disjoint` {term}`union` of $\{X \in B \cap C\}$ and $\{X \in B \setminus C\}$. The second is contained in $\{X \notin C\}$, which has probability $0$, so it has probability $0$ by monotonicity. The first is the disjoint union of the countably many {term}`events <event>` $\{X = x\}$, $x \in B \cap C$, so {term}`countable` additivity gives part 1. Part 2 is part 1 with $B = \mathbb R$. For part 3, $\{X = x\} \subseteq \{X \notin C\}$ when $x \notin C$. $\blacksquare$
     ///
 
     **Examples.**
@@ -468,7 +468,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Probability density function**</u>
 
-    A probability density function (PDF) is a function $f : \mathbb R \to [0, \infty)$ such that the (possibly {term}`improper <improper integral>`) {term}`Riemann integral` $\int_{-\infty}^{x} f(t)\,dt$ exists for every $x \in \mathbb R$ and $\int_{-\infty}^{\infty} f(t)\,dt = 1$. A PDF $f$ is a *density of* a {term}`random variable` $X$ iff $F_X(x) = \int_{-\infty}^{x} f(t)\,dt$ for every $x \in \mathbb R$.
+    A probability density function (PDF) is a {term}`function` $f : \mathbb R \to [0, \infty)$ such that the (possibly {term}`improper <improper integral>`) {term}`Riemann integral` $\int_{-\infty}^{x} f(t)\,dt$ exists for every $x \in \mathbb R$ and $\int_{-\infty}^{\infty} f(t)\,dt = 1$. A PDF $f$ is a *density of* a {term}`random variable` $X$ iff $F_X(x) = \int_{-\infty}^{x} f(t)\,dt$ for every $x \in \mathbb R$.
     ///
 
     /// note | 📖 **Definition**
@@ -484,14 +484,14 @@ def _(mo):
     Let $X$ have density $f_X$. Then:
 
     1. $\mathbb P(a < X \le b) = \int_a^b f_X(t)\,dt$ whenever $a < b$.
-    2. $F_X$ is continuous, so $\mathbb P(X = x) = 0$ for every $x \in \mathbb R$. Consequently $\mathbb P(a < X \le b) = \mathbb P(a \le X \le b) = \mathbb P(a < X < b) = \mathbb P(a \le X < b)$.
-    3. At every $x$ where $f_X$ is continuous, $F_X$ is differentiable and $F_X'(x) = f_X(x)$.
+    2. $F_X$ is {term}`continuous`, so $\mathbb P(X = x) = 0$ for every $x \in \mathbb R$. Consequently $\mathbb P(a < X \le b) = \mathbb P(a \le X \le b) = \mathbb P(a < X < b) = \mathbb P(a \le X < b)$.
+    3. At every $x$ where $f_X$ is continuous, $F_X$ is {term}`differentiable` and $F_X'(x) = f_X(x)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. By property 4 of CDFs, $\mathbb P(a < X \le b) = \int_{-\infty}^b f_X - \int_{-\infty}^a f_X = \int_a^b f_X$, by additivity of the integral over adjacent intervals.
-    2. A (possibly improper) integral is a continuous function of its upper limit ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus), [Appendix C: Improper Integrals](#appc-sec-improper-integrals)), so $F_X$ is continuous. By property 5 of CDFs, $\mathbb P(X = x) = F_X(x) - F_X(x^-) = 0$. The equalities follow by finite additivity, adding or removing endpoints of probability $0$.
+    1. By property 4 of CDFs, $\mathbb P(a < X \le b) = \int_{-\infty}^b f_X - \int_{-\infty}^a f_X = \int_a^b f_X$, by additivity of the integral over adjacent {term}`intervals <interval>`.
+    2. A (possibly improper) integral is a {term}`continuous` {term}`function` of its upper limit ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus), [Appendix C: Improper Integrals](#appc-sec-improper-integrals)), so $F_X$ is continuous. By property 5 of CDFs, $\mathbb P(X = x) = F_X(x) - F_X(x^-) = 0$. The equalities follow by finite additivity, adding or removing endpoints of probability $0$.
     3. This is the first part of the fundamental theorem of calculus applied to $F_X(x) = \int_{-\infty}^x f_X$. $\blacksquare$
     ///
 
@@ -517,7 +517,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Uniform distribution**</u>
 
-    Let $a < b$ be real numbers. A {term}`random variable` $X$ has the uniform distribution on $[a, b]$, written $X \sim \mathcal U(a, b)$, iff the function
+    Let $a < b$ be real numbers. A {term}`random variable` $X$ has the uniform distribution on $[a, b]$, written $X \sim \mathcal U(a, b)$, iff the {term}`function`
     $$f(x) := \begin{cases} \dfrac{1}{b - a}, & a \le x \le b, \\[4pt] 0, & \text{otherwise}, \end{cases}$$
     is a density of $X$.
     ///
@@ -527,21 +527,21 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Normal distribution**</u>
 
-    Let $\mu \in \mathbb R$ and $\sigma > 0$. A {term}`random variable` $X$ has the normal (or Gaussian) distribution with parameters $\mu$ and $\sigma^2$, written $X \sim \mathcal N(\mu, \sigma^2)$, iff the function
+    Let $\mu \in \mathbb R$ and $\sigma > 0$. A {term}`random variable` $X$ has the normal (or Gaussian) {term}`distribution` with parameters $\mu$ and $\sigma^2$, written $X \sim \mathcal N(\mu, \sigma^2)$, iff the {term}`function`
     $$\varphi_{\mu, \sigma}(x) := \frac{1}{\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{(x - \mu)^2}{2\sigma^2}\Big)$$
     is a density of $X$. The case $\mathcal N(0, 1)$ is the *standard* normal distribution; its density and CDF are written $\varphi := \varphi_{0,1}$ and $\Phi$.
     ///
 
     /// admonition | 📐 **Theorem (The Normal Density Is a PDF)**
         attrs: {class: theorem, id: ch5-thm-the-normal-density-is-a-pdf}
-    For every $\mu \in \mathbb R$ and $\sigma > 0$, $\varphi_{\mu,\sigma}$ is a probability density function.
+    For every $\mu \in \mathbb R$ and $\sigma > 0$, $\varphi_{\mu,\sigma}$ is a {term}`probability density function`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\varphi_{\mu,\sigma}$ is positive and continuous (the {term}`exponential function` is continuous), so it is Riemann integrable on every bounded interval. Substituting $x = \mu + \sigma z$, $dx = \sigma\,dz$ on $[\mu - \sigma M, \mu + \sigma M]$ gives
+    $\varphi_{\mu,\sigma}$ is positive and {term}`continuous` (the {term}`exponential function` is continuous), so it is Riemann integrable on every bounded {term}`interval`. Substituting $x = \mu + \sigma z$, $dx = \sigma\,dz$ on $[\mu - \sigma M, \mu + \sigma M]$ gives
     $$\int_{\mu - \sigma M}^{\mu + \sigma M} \varphi_{\mu,\sigma}(x)\,dx = \frac{1}{\sqrt{2\pi}} \int_{-M}^{M} e^{-z^2/2}\,dz.$$
-    As $M \to \infty$ the right side tends to $\frac{1}{\sqrt{2\pi}} \cdot \sqrt{2\pi} = 1$ by the Gaussian integral ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)), which includes the convergence of the improper integral. Since the integrand is positive, the improper integral over $\mathbb R$ exists and equals this limit. $\blacksquare$
+    As $M \to \infty$ the right side tends to $\frac{1}{\sqrt{2\pi}} \cdot \sqrt{2\pi} = 1$ by the Gaussian integral ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)), which includes the convergence of the {term}`improper integral`. Since the integrand is positive, the improper integral over $\mathbb R$ exists and equals this limit. $\blacksquare$
     ///
 
     The parameter $\mu$ is the center of symmetry, $\varphi_{\mu,\sigma}(\mu + t) = \varphi_{\mu,\sigma}(\mu - t)$, and $\sigma$ sets the width: the next section shows that changing $\sigma$ simply stretches the bell horizontally. Chapter 6 shows that $\mu$ is the expected value of $X$ and $\sigma^2$ its variance; until then they are just parameters. The CDF $\Phi$ has no formula in terms of elementary functions and is computed numerically ([Wikipedia: Error function](https://en.wikipedia.org/wiki/Error_function)).
@@ -561,13 +561,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Density of $aX + b$)**
         attrs: {class: theorem, id: ch5-thm-density-of-ax-b}
-    Let $X$ have density $f_X$, and let $a, b \in \mathbb R$ with $a \ne 0$. Then $Y := aX + b$ is continuous with density
+    Let $X$ have density $f_X$, and let $a, b \in \mathbb R$ with $a \ne 0$. Then $Y := aX + b$ is {term}`continuous <continuous random variable>` with density
     $$f_Y(y) = \frac{1}{|a|}\, f_X\!\Big(\frac{y - b}{a}\Big).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $Y$ is a random variable by the theorem on building random variables. Fix $y \in \mathbb R$ and put $t_y := \frac{y - b}{a}$. We use the substitution $t = \frac{s - b}{a}$, $dt = \frac{ds}{a}$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)), applied on bounded intervals and then extended to the improper integrals by letting the infinite endpoint go to infinity.
+    $Y$ is a {term}`random variable` by the theorem on building random variables. Fix $y \in \mathbb R$ and put $t_y := \frac{y - b}{a}$. We use the substitution $t = \frac{s - b}{a}$, $dt = \frac{ds}{a}$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)), applied on bounded {term}`intervals <interval>` and then extended to the {term}`improper integrals <improper integral>` by letting the infinite endpoint go to infinity.
 
     *Case $a > 0$.* $\{Y \le y\} = \{X \le t_y\}$, so
     $$F_Y(y) = \int_{-\infty}^{t_y} f_X(t)\,dt = \int_{-\infty}^{y} f_X\!\Big(\frac{s - b}{a}\Big) \frac{1}{a}\,ds.$$
@@ -643,19 +643,19 @@ def _(mo):
         attrs: {class: theorem, id: ch5-thm-quantization-error-is-nearly-uniform}
     Let $X$ have a unimodal density $f$ bounded by $M$. Then for all $-\tfrac\Delta2 \le e_1 < e_2 \le \tfrac\Delta2$,
     $$\Big|\, \mathbb P(e_1 < E \le e_2) - \frac{e_2 - e_1}{\Delta} \,\Big| \le 3M\Delta \cdot \frac{e_2 - e_1}{\Delta}.$$
-    That is, every interval probability of $E$ is within a relative error $3M\Delta$ of the corresponding probability under $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$. If $X \sim \mathcal N(\mu, \sigma^2)$ for any $\mu$, the relative error is at most $3\Delta/(\sigma\sqrt{2\pi}) < 1.2\,\Delta/\sigma$.
+    That is, every {term}`interval` probability of $E$ is within a relative error $3M\Delta$ of the corresponding probability under $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$. If $X \sim \mathcal N(\mu, \sigma^2)$ for any $\mu$, the relative error is at most $3\Delta/(\sigma\sqrt{2\pi}) < 1.2\,\Delta/\sigma$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\ell := e_2 - e_1$. On the event $\{X \in C_j\}$ we have $E = j\Delta - X$, so
+    Let $\ell := e_2 - e_1$. On the {term}`event` $\{X \in C_j\}$ we have $E = j\Delta - X$, so
     $$\begin{aligned}
     \{e_1 < E \le e_2\} \cap \{X \in C_j\} &= \{X \in I_j\},\\
     I_j &:= [\,j\Delta - e_2,\ j\Delta - e_1),
     \end{aligned}$$
-    an interval of length $\ell$ contained in $C_j$ (because $-\tfrac\Delta2 \le e_1 < e_2 \le \tfrac\Delta2$). The cells partition $\mathbb R$, so countable additivity gives
+    an {term}`interval` of length $\ell$ contained in $C_j$ (because $-\tfrac\Delta2 \le e_1 < e_2 \le \tfrac\Delta2$). The cells {term}`partition` $\mathbb R$, so {term}`countable` additivity gives
     $$\mathbb P(e_1 < E \le e_2) = \sum_{j \in \mathbb Z} \int_{I_j} f, \qquad \frac{\ell}{\Delta} = \frac{\ell}{\Delta}\,\mathbb P(X \in \mathbb R) = \sum_{j \in \mathbb Z} \frac{\ell}{\Delta}\int_{C_j} f.$$
-    Let $s_j$ and $i_j$ be the supremum and infimum of $f$ on $C_j$. Bounding each integral by its integrand's extremes, both $\int_{I_j} f$ and $\frac{\ell}{\Delta}\int_{C_j} f$ lie in the interval $[\ell\, i_j, \ell\, s_j]$, so they differ by at most $\ell\,(s_j - i_j)$. Both series converge, so the difference of their sums is the sum of the differences, and
+    Let $s_j$ and $i_j$ be the {term}`supremum` and {term}`infimum` of $f$ on $C_j$. Bounding each integral by its integrand's extremes, both $\int_{I_j} f$ and $\frac{\ell}{\Delta}\int_{C_j} f$ lie in the interval $[\ell\, i_j, \ell\, s_j]$, so they differ by at most $\ell\,(s_j - i_j)$. Both {term}`series` converge, so the difference of their sums is the sum of the differences, and
     $$\Big|\,\mathbb P(e_1 < E \le e_2) - \frac{\ell}{\Delta}\,\Big| \le \ell \sum_{j \in \mathbb Z} (s_j - i_j).$$
     It remains to show $\sum_j (s_j - i_j) \le 3M$. Let $C_{j_0}$ be the cell containing $m$. For $j < j_0$, the cell $C_j$ lies to the left of $m$, where $f$ is nondecreasing, so $s_j - i_j \le f\big(j\Delta + \tfrac\Delta2\big) - f\big(j\Delta - \tfrac\Delta2\big)$. These bounds telescope: for any $J$, $\sum_{j=-J}^{j_0 - 1}(s_j - i_j) \le f\big(j_0\Delta - \tfrac\Delta2\big) - f\big(-J\Delta - \tfrac\Delta2\big) \le M$. The cells to the right of $C_{j_0}$ contribute at most $M$ in the same way, and $s_{j_0} - i_{j_0} \le M$. So the sum is at most $3M$, and dividing the final bound by $\ell/\Delta$ gives the relative form.
 
@@ -754,18 +754,18 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Vectors of Random Variables)**
         attrs: {class: lemma, id: ch5-lem-vectors-of-random-variables}
-    If $X_1, \ldots, X_n$ are random variables on $(\Omega, \mathcal F, \mathbb P)$, then $\{(X_1, \ldots, X_n) \in B\} \in \mathcal F$ for every $B \in \mathcal B(\mathbb R^n)$.
+    If $X_1, \ldots, X_n$ are {term}`random variables <random variable>` on $(\Omega, \mathcal F, \mathbb P)$, then $\{(X_1, \ldots, X_n) \in B\} \in \mathcal F$ for every $B \in \mathcal B(\mathbb R^n)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    As in the measurability test, the collection of $B \subseteq \mathbb R^n$ whose preimage under $(X_1, \ldots, X_n)$ is in $\mathcal F$ is a $\sigma$-algebra. It contains every box, because the preimage of $I_1 \times \cdots \times I_n$ is $\{X_1 \in I_1\} \cap \cdots \cap \{X_n \in I_n\}$, a finite intersection of events. So it contains the $\sigma$-algebra generated by the boxes. $\blacksquare$
+    As in the measurability test, the collection of $B \subseteq \mathbb R^n$ whose {term}`preimage` under $(X_1, \ldots, X_n)$ is in $\mathcal F$ is a {term}`sigma-algebra`. It contains every box, because the preimage of $I_1 \times \cdots \times I_n$ is $\{X_1 \in I_1\} \cap \cdots \cap \{X_n \in I_n\}$, a {term}`finite` {term}`intersection` of {term}`events <event>`. So it contains the $\sigma$-algebra generated by the boxes. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Joint distribution**</u>
 
-    The joint distribution of {term}`random variables <random variable>` $X_1, \ldots, X_n$ on the same probability space is the function $\mathbb P_{X_1, \ldots, X_n} : \mathcal B(\mathbb R^n) \to [0, 1]$ defined by $\mathbb P_{X_1, \ldots, X_n}(B) := \mathbb P\big((X_1, \ldots, X_n) \in B\big)$.
+    The joint distribution of {term}`random variables <random variable>` $X_1, \ldots, X_n$ on the same {term}`probability space` is the {term}`function` $\mathbb P_{X_1, \ldots, X_n} : \mathcal B(\mathbb R^n) \to [0, 1]$ defined by $\mathbb P_{X_1, \ldots, X_n}(B) := \mathbb P\big((X_1, \ldots, X_n) \in B\big)$.
     ///
 
     Exactly as for one random variable, the joint distribution is a probability measure on $(\mathbb R^n, \mathcal B(\mathbb R^n))$. It determines each individual distribution, for example $\mathbb P_{X_1}(B) = \mathbb P_{X_1, \ldots, X_n}(B \times \mathbb R^{n-1})$; in this context the individual distributions are called *marginal distributions*. The converse fails: the marginals do not determine the joint distribution. In the coin example, the pairs $(X, X)$ and $(X, X')$, with $X'$ the number of tails, have identical marginals (all four are the distribution of $X$), but $\mathbb P(X = 2, X = 2) = \tfrac14$ while $\mathbb P(X = 2, X' = 2) = 0$. How random variables *relate* to each other is extra information.
@@ -775,7 +775,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Joint density**</u>
 
-    A function $f : \mathbb R^n \to [0, \infty)$ is a joint density of {term}`random variables <random variable>` $X_1, \ldots, X_n$ iff, for every $(x_1, \ldots, x_n) \in \mathbb R^n$,
+    A {term}`function` $f : \mathbb R^n \to [0, \infty)$ is a joint density of {term}`random variables <random variable>` $X_1, \ldots, X_n$ iff, for every $(x_1, \ldots, x_n) \in \mathbb R^n$,
     $$\begin{aligned}
     &F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)\\
     &\quad= \int_{-\infty}^{x_1} \cdots \int_{-\infty}^{x_n} f(t_1, \ldots, t_n)\,dt_n \cdots dt_1.
@@ -786,18 +786,18 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Box Probabilities)**
         attrs: {class: theorem, id: ch5-thm-box-probabilities}
-    If $f$ is a joint density of $(X, Y)$, then for all $a_1 < b_1$ and $a_2 < b_2$,
+    If $f$ is a {term}`joint density` of $(X, Y)$, then for all $a_1 < b_1$ and $a_2 < b_2$,
     $$\mathbb P(a_1 < X \le b_1,\ a_2 < Y \le b_2) = \int_{a_1}^{b_1} \int_{a_2}^{b_2} f(s, t)\,dt\,ds.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $G := F_{X,Y}$. For any $y$, the event $\{X \le b_1, Y \le y\}$ is the disjoint union of $\{X \le a_1, Y \le y\}$ and $\{a_1 < X \le b_1, Y \le y\}$, so $\mathbb P(a_1 < X \le b_1, Y \le y) = G(b_1, y) - G(a_1, y)$. Splitting the same way in $Y$,
+    Write $G := F_{X,Y}$. For any $y$, the {term}`event` $\{X \le b_1, Y \le y\}$ is the {term}`disjoint` {term}`union` of $\{X \le a_1, Y \le y\}$ and $\{a_1 < X \le b_1, Y \le y\}$, so $\mathbb P(a_1 < X \le b_1, Y \le y) = G(b_1, y) - G(a_1, y)$. Splitting the same way in $Y$,
     $$\begin{aligned}
     &\mathbb P(a_1 < X \le b_1,\ a_2 < Y \le b_2)\\
     &\quad= \big[G(b_1, b_2) - G(a_1, b_2)\big] - \big[G(b_1, a_2) - G(a_1, a_2)\big].
     \end{aligned}$$
-    Substitute the integral formula for each $G$ term. By additivity over adjacent intervals, $\int_{-\infty}^{b_1} - \int_{-\infty}^{a_1} = \int_{a_1}^{b_1}$ in $s$, and likewise in $t$, which leaves $\int_{a_1}^{b_1}\int_{a_2}^{b_2} f\,dt\,ds$. $\blacksquare$
+    Substitute the integral formula for each $G$ term. By additivity over adjacent {term}`intervals <interval>`, $\int_{-\infty}^{b_1} - \int_{-\infty}^{a_1} = \int_{a_1}^{b_1}$ in $s$, and likewise in $t$, which leaves $\int_{a_1}^{b_1}\int_{a_2}^{b_2} f\,dt\,ds$. $\blacksquare$
     ///
 
     With the Lebesgue integral, $\mathbb P\big((X,Y) \in B\big) = \iint_B f$ holds for every Borel set $B \subseteq \mathbb R^2$, not just boxes. Moreover, every nonnegative $f$ on $\mathbb R^n$ with integral $1$ is the joint density of some random variables (take $\Omega = \mathbb R^n$ with the probability measure $B \mapsto \int_B f$). Both facts need measure theory ([Wikipedia: Probability density function](https://en.wikipedia.org/wiki/Probability_density_function)).
@@ -805,24 +805,24 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Marginal density**</u>
 
-    If $f$ is a {term}`joint density` of $X_1, \ldots, X_n$, the marginal density of $X_i$ is the function obtained by integrating $f$ over all variables except the $i$-th. For $n = 2$ and a joint density $f$ of $(X, Y)$:
+    If $f$ is a {term}`joint density` of $X_1, \ldots, X_n$, the marginal density of $X_i$ is the {term}`function` obtained by integrating $f$ over all variables except the $i$-th. For $n = 2$ and a joint density $f$ of $(X, Y)$:
     $$f_X(x) := \int_{-\infty}^{\infty} f(x, y)\,dy, \qquad f_Y(y) := \int_{-\infty}^{\infty} f(x, y)\,dx.$$
     ///
 
     /// admonition | 📐 **Theorem (The Marginal Density Is a Density)**
         attrs: {class: theorem, id: ch5-thm-the-marginal-density-is-a-density}
-    If $f$ is a joint density of $(X, Y)$, then $X$ is continuous and its marginal density $f_X$ is a density of $X$. The same holds for $Y$, and for each $X_i$ when there are $n$ random variables.
+    If $f$ is a {term}`joint density` of $(X, Y)$, then $X$ is {term}`continuous <continuous random variable>` and its {term}`marginal density` $f_X$ is a density of $X$. The same holds for $Y$, and for each $X_i$ when there are $n$ {term}`random variables <random variable>`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The events $\{X \le x, Y \le n\}$ increase with $n$, and their union is $\{X \le x\}$ because every real number $Y(\omega)$ is at most some integer $n$. Continuity from below and Fubini's theorem give
+    The {term}`events <event>` $\{X \le x, Y \le n\}$ increase with $n$, and their {term}`union` is $\{X \le x\}$ because every real number $Y(\omega)$ is at most some {term}`integer <integers>` $n$. Continuity from below and Fubini's theorem give
     $$\begin{aligned}
     F_X(x) &= \lim_{n \to \infty} \int_{-\infty}^{x}\int_{-\infty}^{n} f(s, t)\,dt\,ds\\
     &= \lim_{n \to \infty} \int_{-\infty}^{n}\int_{-\infty}^{x} f(s, t)\,ds\,dt\\
     &= \int_{-\infty}^{\infty}\int_{-\infty}^{x} f(s, t)\,ds\,dt.
     \end{aligned}$$
-    The last step is the definition of an improper integral in $t$. Exchanging the order once more, $F_X(x) = \int_{-\infty}^x \int_{-\infty}^\infty f(s,t)\,dt\,ds = \int_{-\infty}^x f_X(s)\,ds$. Taking $x \to \infty$ shows $\int f_X = 1$, so $f_X$ is a PDF and a density of $X$. For $n$ variables, integrate out one variable at a time. $\blacksquare$
+    The last step is the definition of an {term}`improper integral` in $t$. Exchanging the order once more, $F_X(x) = \int_{-\infty}^x \int_{-\infty}^\infty f(s,t)\,dt\,ds = \int_{-\infty}^x f_X(s)\,ds$. Taking $x \to \infty$ shows $\int f_X = 1$, so $f_X$ is a PDF and a density of $X$. For $n$ variables, integrate out one variable at a time. $\blacksquare$
     ///
 
     **Example.** Let $(X, Y)$ have joint density $f(x, y) = x + y$ for $(x, y) \in [0,1]^2$ and $f = 0$ elsewhere. It is a valid joint density: $\int_0^1\int_0^1 (x + y)\,dy\,dx = \int_0^1 (x + \tfrac12)\,dx = 1$. The marginal density of $X$ is $f_X(x) = \int_0^1 (x + y)\,dy = x + \tfrac12$ for $x \in [0, 1]$ (and $0$ elsewhere), and by symmetry $f_Y(y) = y + \tfrac12$ on $[0, 1]$.
@@ -841,35 +841,35 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Independent random variables**</u>
 
-    {term}`Random variables <random variable>` $X_1, \ldots, X_n$ on the same probability space are independent iff, for all Borel sets $B_1, \ldots, B_n \subseteq \mathbb R$,
+    {term}`Random variables <random variable>` $X_1, \ldots, X_n$ on the same {term}`probability space` are independent iff, for all Borel sets $B_1, \ldots, B_n \subseteq \mathbb R$,
     $$\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n) = \prod_{i=1}^{n} \mathbb P(X_i \in B_i).$$
-    An arbitrary {term}`indexed family` of random variables on the same probability space is independent iff every finite subfamily is.
+    An arbitrary {term}`indexed family` of random variables on the same probability space is independent iff every {term}`finite` subfamily is.
     ///
 
     Taking $B_i = \mathbb R$ for the indices outside a subfamily shows that the definition is the same as requiring that, for every choice of Borel sets, the events $\{X_1 \in B_1\}, \ldots, \{X_n \in B_n\}$ are mutually independent in the sense of [Chapter 4](#ch4-sec-independence). Checking all Borel sets is impractical; the following criteria reduce it to CDFs, PMFs, or densities.
 
     /// admonition | 📐 **Theorem (Factorization Criteria)**
         attrs: {class: theorem, id: ch5-thm-factorization-criteria}
-    Let $X_1, \ldots, X_n$ be random variables on the same probability space.
+    Let $X_1, \ldots, X_n$ be {term}`random variables <random variable>` on the same {term}`probability space`.
 
     1. *(CDFs)* They are independent iff $F_{X_1, \ldots, X_n}(x_1, \ldots, x_n) = \prod_{i=1}^n F_{X_i}(x_i)$ for all $(x_1, \ldots, x_n) \in \mathbb R^n$.
     2. *(PMFs)* If each $X_i$ is discrete, they are independent iff $\mathbb P(X_1 = x_1, \ldots, X_n = x_n) = \prod_{i=1}^n p_{X_i}(x_i)$ for all $(x_1, \ldots, x_n) \in \mathbb R^n$.
-    3. *(Densities)* If each $X_i$ has a density $f_{X_i}$, they are independent iff $(x_1, \ldots, x_n) \mapsto \prod_{i=1}^n f_{X_i}(x_i)$ is a joint density of $X_1, \ldots, X_n$.
+    3. *(Densities)* If each $X_i$ has a density $f_{X_i}$, they are independent iff $(x_1, \ldots, x_n) \mapsto \prod_{i=1}^n f_{X_i}(x_i)$ is a {term}`joint density` of $X_1, \ldots, X_n$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. ($\Rightarrow$) Take $B_i = (-\infty, x_i]$. ($\Leftarrow$) Not given here: it follows from Dynkin's $\pi$-$\lambda$ theorem, applied one coordinate at a time ([Wikipedia: Independence (probability theory)](https://en.wikipedia.org/wiki/Independence_(probability_theory)), [Wikipedia: Dynkin system](https://en.wikipedia.org/wiki/Dynkin_system)).
-    2. ($\Rightarrow$) Take $B_i = \{x_i\}$. ($\Leftarrow$) Let $\mathbb P(X_i \in C_i) = 1$ with $C_i$ countable, and let $B_1, \ldots, B_n$ be Borel. The event $\{X_1 \in B_1, \ldots, X_n \in B_n\}$ differs from the disjoint union of the events $\{X_1 = x_1, \ldots, X_n = x_n\}$ over $(x_1, \ldots, x_n) \in (B_1 \cap C_1) \times \cdots \times (B_n \cap C_n)$ only by a subset of $\bigcup_i \{X_i \notin C_i\}$, which has probability $0$ by the union bound. That index set is countable ([Chapter 3](#ch3-sec-countable-and-uncountable-sets)), so countable additivity and the hypothesis give
+    2. ($\Rightarrow$) Take $B_i = \{x_i\}$. ($\Leftarrow$) Let $\mathbb P(X_i \in C_i) = 1$ with $C_i$ {term}`countable`, and let $B_1, \ldots, B_n$ be Borel. The {term}`event` $\{X_1 \in B_1, \ldots, X_n \in B_n\}$ differs from the {term}`disjoint` {term}`union` of the events $\{X_1 = x_1, \ldots, X_n = x_n\}$ over $(x_1, \ldots, x_n) \in (B_1 \cap C_1) \times \cdots \times (B_n \cap C_n)$ only by a {term}`subset` of $\bigcup_i \{X_i \notin C_i\}$, which has probability $0$ by the union bound. That index set is countable ([Chapter 3](#ch3-sec-countable-and-uncountable-sets)), so countable additivity and the hypothesis give
     $$\begin{aligned}
     &\mathbb P(X_1 \in B_1, \ldots, X_n \in B_n)\\
     &\quad= \sum_{x_1 \in B_1 \cap C_1} \cdots \sum_{x_n \in B_n \cap C_n} \prod_{i=1}^n p_{X_i}(x_i)\\
     &\quad= \prod_{i=1}^n \sum_{x_i \in B_i \cap C_i} p_{X_i}(x_i) = \prod_{i=1}^n \mathbb P(X_i \in B_i),
     \end{aligned}$$
     where the middle step factors a sum of nonnegative products ([Appendix C: Series](#appc-sec-series)) and the last step is the theorem on PMFs.
-    3. An iterated integral of a product of functions of separate variables is the product of the one-dimensional integrals (pull each factor that does not depend on the current integration variable out of that integral). So for every $(x_1, \ldots, x_n)$,
+    3. An iterated integral of a product of {term}`functions <function>` of separate variables is the product of the one-dimensional integrals (pull each factor that does not depend on the current integration variable out of that integral). So for every $(x_1, \ldots, x_n)$,
     $$\int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_n} \prod_{i=1}^n f_{X_i}(t_i)\,dt_n\cdots dt_1 = \prod_{i=1}^n \int_{-\infty}^{x_i} f_{X_i} = \prod_{i=1}^n F_{X_i}(x_i).$$
-    ($\Rightarrow$) By part 1, the right side equals $F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)$, so the product is a joint density. ($\Leftarrow$) If the product is a joint density, the left side equals $F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)$, so the joint CDF factors, and part 1 gives independence. $\blacksquare$
+    ($\Rightarrow$) By part 1, the right side equals $F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)$, so the product is a {term}`joint density`. ($\Leftarrow$) If the product is a joint density, the left side equals $F_{X_1, \ldots, X_n}(x_1, \ldots, x_n)$, so the joint CDF factors, and part 1 gives independence. $\blacksquare$
     ///
 
     **Examples.**
@@ -913,12 +913,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Existence of i.i.d. Sequences)**
         attrs: {class: theorem, id: ch5-thm-existence-of-i-i-d-sequences}
-    For every probability measure $\mu$ on $(\mathbb R, \mathcal B(\mathbb R))$ there is a probability space carrying an i.i.d. {term}`sequence` $X_1, X_2, \ldots$ of random variables with $X_k \sim \mu$ for every $k$. More generally, for any sequence $\mu_1, \mu_2, \ldots$ of such measures there are independent $X_1, X_2, \ldots$ with $X_k \sim \mu_k$.
+    For every {term}`probability measure` $\mu$ on $(\mathbb R, \mathcal B(\mathbb R))$ there is a {term}`probability space` carrying an i.i.d. {term}`sequence` $X_1, X_2, \ldots$ of {term}`random variables <random variable>` with $X_k \sim \mu$ for every $k$. More generally, for any sequence $\mu_1, \mu_2, \ldots$ of such measures there are independent $X_1, X_2, \ldots$ with $X_k \sim \mu_k$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here. The probability space is an infinite product of copies of $(\mathbb R, \mathcal B(\mathbb R), \mu)$, whose existence is the Kolmogorov extension theorem ([Wikipedia: Kolmogorov extension theorem](https://en.wikipedia.org/wiki/Kolmogorov_extension_theorem), [Wikipedia: Product measure](https://en.wikipedia.org/wiki/Product_measure)).
+    Not given here. The {term}`probability space` is an infinite product of copies of $(\mathbb R, \mathcal B(\mathbb R), \mu)$, whose existence is the Kolmogorov extension theorem ([Wikipedia: Kolmogorov extension theorem](https://en.wikipedia.org/wiki/Kolmogorov_extension_theorem), [Wikipedia: Product measure](https://en.wikipedia.org/wiki/Product_measure)).
     ///
 
     A seeded random-number generator, such as `np.random.default_rng(1)` in this book's simulations, produces a deterministic sequence of numbers designed to look like one realization of such an i.i.d. sequence.
@@ -936,13 +936,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Discrete Convolution)**
         attrs: {class: theorem, id: ch5-thm-discrete-convolution}
-    Let $X$ and $Y$ be independent and discrete, with $\mathbb P(X \in C) = \mathbb P(Y \in D) = 1$ for countable sets $C, D$. Then $X + Y$ is discrete and
+    Let $X$ and $Y$ be independent and discrete, with $\mathbb P(X \in C) = \mathbb P(Y \in D) = 1$ for {term}`countable` sets $C, D$. Then $X + Y$ is discrete and
     $$p_{X+Y}(s) = \sum_{x \in C} p_X(x)\, p_Y(s - x) \quad \text{for every } s \in \mathbb R.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $X + Y$ is a random variable. Outside the event $\{X \in C, Y \in D\}$, whose complement has probability $0$ by the union bound, $X + Y$ takes values in $\{c + d : c \in C, d \in D\}$, the image of the countable set $C \times D$ under addition, which is countable. So $X + Y$ is discrete. Fix $s$. The event $\{X + Y = s\} \cap \{X \in C\}$ is the disjoint union over $x \in C$ of $\{X = x, Y = s - x\}$, and the rest of $\{X + Y = s\}$ lies in $\{X \notin C\}$, which has probability $0$. Countable additivity and independence give $p_{X+Y}(s) = \sum_{x \in C} \mathbb P(X = x)\,\mathbb P(Y = s - x)$. $\blacksquare$
+    $X + Y$ is a {term}`random variable`. Outside the {term}`event` $\{X \in C, Y \in D\}$, whose {term}`complement` has probability $0$ by the {term}`union` bound, $X + Y$ takes values in $\{c + d : c \in C, d \in D\}$, the {term}`image` of the {term}`countable` set $C \times D$ under addition, which is countable. So $X + Y$ is discrete. Fix $s$. The event $\{X + Y = s\} \cap \{X \in C\}$ is the {term}`disjoint` union over $x \in C$ of $\{X = x, Y = s - x\}$, and the rest of $\{X + Y = s\}$ lies in $\{X \notin C\}$, which has probability $0$. Countable additivity and independence give $p_{X+Y}(s) = \sum_{x \in C} \mathbb P(X = x)\,\mathbb P(Y = s - x)$. $\blacksquare$
     ///
 
     For example, the total of two independent fair dice has $p(s) = \sum_{x=1}^{6} \tfrac16 \cdot \tfrac16\,\mathbf 1[1 \le s - x \le 6] = \frac{6 - |s - 7|}{36}$ for $s = 2, \ldots, 12$: a triangle peaked at $7$, even though each die is flat. Adding independent quantities piles probability toward the middle; this is the seed of the averaging effect of Chapter 6.
@@ -951,12 +951,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Continuous Convolution)**
         attrs: {class: theorem, id: ch5-thm-continuous-convolution}
-    If $X$ and $Y$ are independent with densities $f_X$ and $f_Y$, then $X + Y$ is continuous with density $f_X * f_Y$.
+    If $X$ and $Y$ are independent with densities $f_X$ and $f_Y$, then $X + Y$ is {term}`continuous <continuous random variable>` with density $f_X * f_Y$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here. The proof integrates the joint density $f_X(x) f_Y(y)$ over the half-plane $\{(x, y) : x + y \le s\}$, which is not a box, so it needs the Lebesgue integral ([Wikipedia: Convolution of probability distributions](https://en.wikipedia.org/wiki/Convolution_of_probability_distributions)). The formula is the discrete one with the sum replaced by an integral.
+    Not given here. The proof integrates the {term}`joint density` $f_X(x) f_Y(y)$ over the half-plane $\{(x, y) : x + y \le s\}$, which is not a box, so it needs the Lebesgue integral ([Wikipedia: Convolution of probability distributions](https://en.wikipedia.org/wiki/Convolution_of_probability_distributions)). The formula is the discrete one with the sum replaced by an integral.
     ///
 
     For example, if $X, Y \sim \mathcal U(0, 1)$ are independent, then $(f_X * f_Y)(s) = \int_0^1 \mathbf 1[0 \le s - x \le 1]\,dx$ is the length of $[0, 1] \cap [s - 1, s]$, which is $s$ for $0 \le s \le 1$, $2 - s$ for $1 \le s \le 2$, and $0$ otherwise: again a triangle. For normal random variables the convolution can be computed exactly, and the result is the most useful fact of this section.
@@ -982,7 +982,7 @@ def _(mo):
     \end{aligned}$$
     because $\varphi_{m, \tau}$ integrates to $1$. So $X + Y \sim \mathcal N(0, c^2)$.
 
-    In general, $X - \mu_1 \sim \mathcal N(0, \sigma_1^2)$ and $Y - \mu_2 \sim \mathcal N(0, \sigma_2^2)$ by the affine corollary, and they are independent by the theorem on functions of independent random variables. By the first case their sum is $\mathcal N(0, \sigma_1^2 + \sigma_2^2)$, and adding the constant $\mu_1 + \mu_2$ gives the claim by the affine corollary again. $\blacksquare$
+    In general, $X - \mu_1 \sim \mathcal N(0, \sigma_1^2)$ and $Y - \mu_2 \sim \mathcal N(0, \sigma_2^2)$ by the affine corollary, and they are independent by the theorem on {term}`functions <function>` of {term}`independent random variables`. By the first case their sum is $\mathcal N(0, \sigma_1^2 + \sigma_2^2)$, and adding the constant $\mu_1 + \mu_2$ gives the claim by the affine corollary again. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Linear Combinations of Independent Normals)**
@@ -993,7 +993,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Terms with $a_i = 0$ contribute nothing, so drop them; by the theorem on functions of independent random variables, the remaining $a_i X_i$ are independent, and $a_i X_i \sim \mathcal N(a_i\mu_i, a_i^2\sigma_i^2)$ by the affine corollary. Induct on the number of terms: by the grouping theorem, the sum of the first $m - 1$ terms is independent of the $m$-th, so the theorem applies to them. Finally add $b$ using the affine corollary. $\blacksquare$
+    Terms with $a_i = 0$ contribute nothing, so drop them; by the theorem on {term}`functions <function>` of {term}`independent random variables`, the remaining $a_i X_i$ are independent, and $a_i X_i \sim \mathcal N(a_i\mu_i, a_i^2\sigma_i^2)$ by the affine corollary. Induct on the number of terms: by the grouping theorem, the sum of the first $m - 1$ terms is independent of the $m$-th, so the theorem applies to them. Finally add $b$ using the affine corollary. $\blacksquare$
     ///
 
     For example, if $V_1, \ldots, V_k$ are i.i.d. $\mathcal N(0, \sigma^2)$, then their average $\frac1k\sum_{i=1}^k V_i$ (take $a_i = \frac1k$) is $\mathcal N(0, \sigma^2/k)$: the width parameter of the average is $\sqrt k$ times smaller than that of a single noise value. Chapter 6 proves that this $\sigma^2/k$ law holds for *any* noise distribution with a variance, normal or not.
@@ -1012,13 +1012,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Stochastic process**</u>
 
-    A stochastic process is an {term}`indexed family` $(X_t)_{t \in T}$ of {term}`random variables <random variable>` on a common probability space, where the index set $T$ is interpreted as a set of times (or positions). It is a *discrete-time* process if $T \subseteq \mathbb Z$; in this book usually $T = \mathbb N^+ = \{1, 2, \ldots\}$ and the index is written $k$.
+    A stochastic process is an {term}`indexed family` $(X_t)_{t \in T}$ of {term}`random variables <random variable>` on a common {term}`probability space`, where the index set $T$ is interpreted as a set of times (or positions). It is a *discrete-time* process if $T \subseteq \mathbb Z$; in this book usually $T = \mathbb N^+ = \{1, 2, \ldots\}$ and the index is written $k$.
     ///
 
     A stochastic process is really a function of two arguments, $(t, \omega) \mapsto X_t(\omega)$. Fixing the time $t$ gives a random variable $X_t$. Fixing the outcome $\omega$ gives the function $t \mapsto X_t(\omega)$ on $T$, called the *sample path* (or *realization*) at $\omega$, and a sample path is a signal. So:
 
     /// attention | 🗝️ **Key Idea**
-    A random signal is a stochastic process. The signal we actually record is one of its sample paths, chosen by the outcome $\omega$ that occurred.
+    A random {term}`signal` is a {term}`stochastic process`. The signal we actually record is one of its sample paths, chosen by the {term}`outcome` $\omega$ that occurred.
     ///
 
     The scale readings form the process $(Z_k)_{k = 1}^{30}$, one random variable per sample at 10 samples/s. The figure shows five of its sample paths. The highlighted one is the Introduction's data; the others are what the scale might equally well have shown. A filter must work well for *all* of them, which is why we analyze filters through the distributions of the random variables $Z_k$, not through one recorded signal.
@@ -1162,10 +1162,10 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     The standard model can fail in each of its parts. The most common failures for a scale, and where this book deals with them:
 
-    - **Quantization.** Readings are discrete multiples of a resolution $\Delta$. The error is close to $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$ only when $\sigma \gg \Delta$; when $\sigma \lesssim \Delta$ it is a nearly deterministic offset that averaging cannot remove (the quantization theorem above; Chapter 9).
-    - **Outliers.** The normal model says a $5\sigma$ error happens about once in two million readings. Real sensors produce gross errors far more often: someone leans on the counter, a pet steps on the scale, a cable glitches. Normal noise has *light tails*; real noise often has *heavy tails*. A single outlier can drag an average far off. Chapter 8 shows how the best estimator changes for non-normal noise, and Chapter 14 rejects outliers by gating.
+    - **{term}`Quantization <quantization>`.** Readings are discrete multiples of a resolution $\Delta$. The error is close to $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$ only when $\sigma \gg \Delta$; when $\sigma \lesssim \Delta$ it is a nearly {term}`deterministic` offset that averaging cannot remove (the quantization theorem above; Chapter 9).
+    - **Outliers.** The normal model says a $5\sigma$ error happens about once in two million readings. Real sensors produce gross errors far more often: someone leans on the counter, a pet steps on the scale, a cable glitches. Normal {term}`noise` has *light tails*; real noise often has *heavy tails*. A single outlier can drag an average far off. Chapter 8 shows how the best {term}`estimator` changes for non-normal noise, and Chapter 14 rejects outliers by {term}`gating`.
     - **Drift.** The zero point of a load cell creeps with temperature, so the noise is no longer centered at zero and no longer identically distributed. This is a slowly varying offset, a {term}`sensor bias`, which Chapter 11 estimates.
-    - **Correlated noise.** A person sways at about once per second, so consecutive readings at 10 samples/s err in the same direction. The noise values are then *dependent*, and averaging helps much less than the $\sigma^2/k$ law suggests (Chapter 6 quantifies this with covariances; Chapter 10 tests for it).
+    - **Correlated noise.** A person sways at about once per second, so consecutive readings at 10 samples/s err in the same direction. The noise values are then *dependent*, and averaging helps much less than the $\sigma^2/k$ law suggests (Chapter 6 quantifies this with {term}`covariances <covariance>`; Chapter 10 tests for it).
     - **A moving truth.** The model allows the true values $x_k$ to change, but averaging is designed for a constant value. When the truth moves, the error of an estimate includes a lag as well as noise (Chapter 6 for the EMA; Chapter 9 models the motion as {term}`process noise`).
     ///
     """)

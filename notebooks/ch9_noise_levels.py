@@ -113,10 +113,10 @@ def data(Path, np):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Introduction](#intro): the {term}`exponential moving average`, [the alpha filter](#intro-sec-predicting-the-change), [the expected change](#intro-sec-predicting-the-change) $\Delta x_k$, and [the bulking data](#intro-sec-alpha-beta-filter).
-    - [Chapter 5](#ch5): the {term}`uniform distribution` and [the theorem that quantization error is nearly uniform](#ch5-thm-quantization-error-is-nearly-uniform), the {term}`normal distribution` and [the density of](#ch5-thm-density-of-ax-b) $aX + b$, [linear combinations of independent normal random variables](#ch5-cor-linear-combinations-of-independent-normals), {term}`independent and identically distributed` random variables, {term}`stochastic processes <stochastic process>`, and [the measurement-noise model](#ch5-sec-the-measurement-noise-model).
-    - [Chapter 6](#ch6): {term}`variance` (including [that of the uniform distribution](#ch6-thm-variances-of-common-distributions)), {term}`covariance` and [its linearity in each argument](#ch6-thm-properties-of-covariance), {term}`uncorrelated` random variables, [Bienaymé's corollary](#ch6-cor-bienayme), the {term}`sample mean` and [its variance](#ch6-thm-mean-and-variance-of-the-sample-mean) $\sigma^2/n$, {term}`unbiased` estimators, and [the EMA's variance](#ch6-thm-ema-of-a-constant-value) $\frac{\alpha}{2-\alpha}\sigma^2$ and [ramp lag](#ch6-thm-ema-on-a-ramp) $c\frac{1-\alpha}{\alpha}$.
-    - [Chapter 7](#ch7): {term}`estimation error`, {term}`error variance`, {term}`gain` and {term}`optimal gain`, [the Optimal Gain theorem](#ch7-thm-optimal-gain) (in particular items 1, 3, and 4), [the Error of the Update lemma](#ch7-lem-error-of-the-update), [the optimality of](#ch7-thm-optimal-gains-for-a-constant) $1/k$, [and the gain](#ch7-sec-from-alpha-to-the-gain-k-k) $K_k$.
+    - [Introduction](#intro): {term}`gain`, the {term}`exponential moving average`, [the alpha filter](#intro-sec-predicting-the-change), [the expected change](#intro-sec-predicting-the-change) $\Delta x_k$, and [the bulking data](#intro-sec-alpha-beta-filter).
+    - [Chapter 5](#ch5): the {term}`uniform distribution` and [the theorem that quantization error is nearly uniform](#ch5-thm-quantization-error-is-nearly-uniform), the {term}`normal distribution` and [the density of](#ch5-thm-density-of-ax-b) $aX + b$, [linear combinations of independent normal random variables](#ch5-cor-linear-combinations-of-independent-normals), {term}`independent and identically distributed` {term}`random variables <random variable>`, {term}`stochastic processes <stochastic process>`, and [the measurement-noise model](#ch5-sec-the-measurement-noise-model).
+    - [Chapter 6](#ch6): {term}`variance` (including [that of the uniform distribution](#ch6-thm-variances-of-common-distributions)), {term}`covariance` and [its linearity in each argument](#ch6-thm-properties-of-covariance), {term}`uncorrelated` random variables, [Bienaymé's corollary](#ch6-cor-bienayme), the {term}`sample mean` and [its variance](#ch6-thm-mean-and-variance-of-the-sample-mean) $\sigma^2/n$, {term}`unbiased` {term}`estimators <estimator>`, and [the EMA's variance](#ch6-thm-ema-of-a-constant-value) $\frac{\alpha}{2-\alpha}\sigma^2$ and [ramp lag](#ch6-thm-ema-on-a-ramp) $c\frac{1-\alpha}{\alpha}$.
+    - [Chapter 7](#ch7): {term}`estimation error`, {term}`error variance`, {term}`optimal gain`, [the Optimal Gain theorem](#ch7-thm-optimal-gain) (in particular items 1, 3, and 4), [the Error of the Update lemma](#ch7-lem-error-of-the-update), [the optimality of](#ch7-thm-optimal-gains-for-a-constant) $1/k$, [and the gain](#ch7-sec-from-alpha-to-the-gain-k-k) $K_k$.
     - [Chapter 8](#ch8): [the normal Bayes filter](#ch8-cor-the-normal-bayes-filter) and [the central limit theorem](#ch8-thm-central-limit-theorem).
     - [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) ([geometric convergence](#appc-thm-geometric-series) and [limit laws](#appc-thm-limit-laws-for-sequences)), [Derivatives](#appc-sec-derivatives) and [The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus) (for the $\chi^2$ density, including [integration by parts](#appc-thm-integration-by-parts)), and [Improper Integrals](#appc-sec-improper-integrals).
     ///
@@ -138,7 +138,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    $R$ is measured; $Q$ is modeled. The predict step adds $Q$ to the error variance, $P_k^- = P_{k-1} + Q$, and the update step shrinks it, $P_k = (1 - K_k)P_k^-$. With constant $Q > 0$ and $R > 0$ the gain settles to a constant $K_\infty$, and the Kalman filter becomes an EMA with $\alpha = K_\infty$. The innovations, which the filter computes anyway, reveal whether $Q$ and $R$ are right.
+    $R$ is measured; $Q$ is modeled. The predict step adds $Q$ to the {term}`error variance`, $P_k^- = P_{k-1} + Q$, and the update step shrinks it, $P_k = (1 - K_k)P_k^-$. With constant $Q > 0$ and $R > 0$ the {term}`gain` settles to a constant $K_\infty$, and the {term}`Kalman filter <kalman filter>` becomes an EMA with $\alpha = K_\infty$. The {term}`innovations <innovation>`, which the {term}`filter` computes anyway, reveal whether $Q$ and $R$ are right.
     ///
     """)
     return
@@ -158,13 +158,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sample variance**</u>
 
-    The sample variance of $n \ge 2$ numbers or random variables $y_1, \ldots, y_n$ with {term}`sample mean` $\bar y := \frac1n\sum_{i=1}^n y_i$ is
+    The sample variance of $n \ge 2$ numbers or {term}`random variables <random variable>` $y_1, \ldots, y_n$ with {term}`sample mean` $\bar y := \frac1n\sum_{i=1}^n y_i$ is
     $$s^2 := \frac{1}{n-1}\sum_{i=1}^n (y_i - \bar y)^2.$$
     ///
 
     /// admonition | 📐 **Theorem (Bessel's Correction)**
         attrs: {class: theorem, id: ch9-thm-bessels-correction}
-    Let $y_1, \ldots, y_n$ ($n \ge 2$) be pairwise uncorrelated random variables with a common mean $\mu$ and a common finite variance $\sigma^2$. Then $\mathbb E[s^2] = \sigma^2$: the sample variance is an {term}`unbiased` estimator of $\sigma^2$. Dividing by $n$ instead gives an estimator with mean $\frac{n-1}{n}\sigma^2$.
+    Let $y_1, \ldots, y_n$ ($n \ge 2$) be pairwise {term}`uncorrelated` {term}`random variables <random variable>` with a common mean $\mu$ and a common finite {term}`variance` $\sigma^2$. Then $\mathbb E[s^2] = \sigma^2$: the {term}`sample variance` is an {term}`unbiased` {term}`estimator` of $\sigma^2$. Dividing by $n$ instead gives an estimator with mean $\frac{n-1}{n}\sigma^2$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -175,7 +175,7 @@ def _(mo):
     &\quad + n(\bar y - \mu)^2\\
     &= \sum_{i=1}^n (y_i - \mu)^2 - n(\bar y - \mu)^2,
     \end{aligned}$$
-    because $\sum_i (y_i - \mu) = n(\bar y - \mu)$. Take expectations. Each $\mathbb E[(y_i - \mu)^2] = \sigma^2$, and $\mathbb E[(\bar y - \mu)^2] = \operatorname{Var}\bar y = \sigma^2/n$, since the variance of a sum of pairwise uncorrelated random variables is the sum of their variances (Chapter 6). So $\mathbb E\big[\sum_i (y_i - \bar y)^2\big] = n\sigma^2 - \sigma^2 = (n-1)\sigma^2$. Dividing by $n - 1$ gives $\sigma^2$; dividing by $n$ gives $\frac{n-1}{n}\sigma^2$. $\blacksquare$
+    because $\sum_i (y_i - \mu) = n(\bar y - \mu)$. Take expectations. Each $\mathbb E[(y_i - \mu)^2] = \sigma^2$, and $\mathbb E[(\bar y - \mu)^2] = \operatorname{Var}\bar y = \sigma^2/n$, since the {term}`variance` of a sum of pairwise {term}`uncorrelated` {term}`random variables <random variable>` is the sum of their variances (Chapter 6). So $\mathbb E\big[\sum_i (y_i - \bar y)^2\big] = n\sigma^2 - \sigma^2 = (n-1)\sigma^2$. Dividing by $n - 1$ gives $\sigma^2$; dividing by $n$ gives $\frac{n-1}{n}\sigma^2$. $\blacksquare$
     ///
 
     The deviations from $\bar y$ are systematically smaller than the deviations from the true mean $\mu$, because $\bar y$ is computed from the same data and sits in their middle; dividing by $n - 1$ exactly compensates. For example, the Introduction's 30 readings of a constant 70 kg, whose noise has variance $R = 0.25\ \text{kg}^2$, give
@@ -248,9 +248,9 @@ def _(bessel_draws, bessel_n, graphic, mo, np, plt):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The true value must be constant during the recording.** If it drifts, the drift is counted as noise and $s^2$ overestimates $R$.
-    - **The readings must be uncorrelated.** If neighboring readings err in the same direction (a slow sway), then $\operatorname{Var}\bar y > \sigma^2/n$, and the proof shows $\mathbb E[s^2] = \sigma^2 - \big(n\operatorname{Var}\bar y - \sigma^2\big)/(n-1) < \sigma^2$: the noise looks smaller than it is.
-    - **Calibration conditions must match use.** A dead weight on the platform captures the electronic noise but not the sway of a living person; the $R$ the filter needs is the variance of everything that makes a reading differ from the quantity being estimated.
+    - **The true value must be constant during the recording.** If it drifts, the drift is counted as {term}`noise` and $s^2$ overestimates $R$.
+    - **The readings must be {term}`uncorrelated`.** If neighboring readings err in the same direction (a slow sway), then $\operatorname{Var}\bar y > \sigma^2/n$, and the proof shows $\mathbb E[s^2] = \sigma^2 - \big(n\operatorname{Var}\bar y - \sigma^2\big)/(n-1) < \sigma^2$: the noise looks smaller than it is.
+    - **{term}`Calibration <calibration>` conditions must match use.** A dead weight on the platform captures the electronic noise but not the sway of a living person; the $R$ the {term}`filter` needs is the {term}`variance` of everything that makes a reading differ from the quantity being estimated.
     - **Few readings give an uncertain $R$.** As shown above, $30$ readings can easily be off by $25\%$ or more.
     ///
     """)
@@ -273,17 +273,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Quantization**</u>
 
-    Quantization with step $\Delta > 0$ is the function $q : \mathbb R \to \mathbb R$, $q(y) := \Delta\,\lfloor y/\Delta + \tfrac12\rfloor$, that rounds each real number to the nearest integer multiple of $\Delta$ (rounding halves up); here $\lfloor t\rfloor$ is the largest integer not exceeding $t$. The quantization error of $y$ is $q(y) - y$, which always lies in $(-\Delta/2, \Delta/2]$ (Chapter 5).
+    Quantization with step $\Delta > 0$ is the {term}`function` $q : \mathbb R \to \mathbb R$, $q(y) := \Delta\,\lfloor y/\Delta + \tfrac12\rfloor$, that rounds each real number to the nearest {term}`integer <integers>` multiple of $\Delta$ (rounding halves up); here $\lfloor t\rfloor$ is the largest integer not exceeding $t$. The quantization error of $y$ is $q(y) - y$, which always lies in $(-\Delta/2, \Delta/2]$ (Chapter 5).
     ///
 
     /// admonition | 📐 **Theorem (Quantization Noise Variance)**
         attrs: {class: theorem, id: ch9-thm-quantization-noise-variance}
-    If the quantization error $u$ is uniformly distributed on $[-\Delta/2, \Delta/2]$, then $\mathbb E u = 0$ and $\operatorname{Var} u = \Delta^2/12$.
+    If the {term}`quantization` error $u$ is uniformly distributed on $[-\Delta/2, \Delta/2]$, then $\mathbb E u = 0$ and $\operatorname{Var} u = \Delta^2/12$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    This is the uniform case of Chapter 6's theorem on the variances of common distributions, with $a = -\Delta/2$ and $b = \Delta/2$. Directly: the density of $u$ is $1/\Delta$ on the interval, the integrand of $\mathbb E u = \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u\,du$ is odd, so $\mathbb E u = 0$, and
+    This is the uniform case of Chapter 6's theorem on the {term}`variances <variance>` of common {term}`distributions <distribution>`, with $a = -\Delta/2$ and $b = \Delta/2$. Directly: the density of $u$ is $1/\Delta$ on the {term}`interval`, the integrand of $\mathbb E u = \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u\,du$ is odd, so $\mathbb E u = 0$, and
     $$\begin{aligned}
     \operatorname{Var} u = \mathbb E[u^2] &= \frac1\Delta\int_{-\Delta/2}^{\Delta/2} u^2\,du = \frac1\Delta\cdot\frac{u^3}{3}\bigg|_{-\Delta/2}^{\Delta/2}\\
     &= \frac1\Delta\cdot\frac{2}{3}\cdot\frac{\Delta^3}{8} = \frac{\Delta^2}{12}. \qquad \blacksquare
@@ -330,18 +330,18 @@ def _(mo):
     <!-- label: ch9-sec-process-noise -->
     ## Process Noise
 
-    The Introduction distinguished the change we *expect* between two steps, $\Delta x_k$, from the change that actually happens. While bulking you might plan to gain $0.1$ kg per day, but water and food make the actual daily change wander around that plan. On the scale, the load on the platform wanders a little as you shift your weight. The gap between expected and actual change is what makes the prediction uncertain, and it gets a name.
+    The Introduction distinguished the change we *expect* between two steps, $\Delta x_k$, from the change that actually happens. While bulking you might plan to put on $0.1$ kg per day, but water and food make the actual daily change wander around that plan. On the scale, the load on the platform wanders a little as you shift your weight. The gap between expected and actual change is what makes the prediction uncertain, and it gets a name.
 
     /// note | 📖 **Definition**
     <u>**Process noise**</u>
 
-    In a model $x_k = x_{k-1} + \Delta x_k + w_k$ of how a true value changes from step $k-1$ to step $k$, in which $\Delta x_k$ is the expected change, the process noise at step $k$ is the random variable $w_k := x_k - x_{k-1} - \Delta x_k$: the difference between the actual change and the expected change. When all the $w_k$ have the same variance, it is written $Q$.
+    In a model $x_k = x_{k-1} + \Delta x_k + w_k$ of how a true value changes from step $k-1$ to step $k$, in which $\Delta x_k$ is the expected change, the process noise at step $k$ is the {term}`random variable` $w_k := x_k - x_{k-1} - \Delta x_k$: the difference between the actual change and the expected change. When all the $w_k$ have the same {term}`variance`, it is written $Q$.
     ///
 
     /// note | 📖 **Definition**
     <u>**White noise**</u>
 
-    A sequence $(w_k)_{k \ge 1}$ of random variables is white noise if every $w_k$ has mean $0$, all $w_k$ have the same finite variance, and $w_j$ and $w_k$ are {term}`uncorrelated` whenever $j \ne k$.
+    A {term}`sequence` $(w_k)_{k \ge 1}$ of {term}`random variables <random variable>` is white noise if every $w_k$ has mean $0$, all $w_k$ have the same finite {term}`variance`, and $w_j$ and $w_k$ are {term}`uncorrelated` whenever $j \ne k$.
     ///
 
     The name comes from signal processing: uncorrelated noise contains all frequencies in equal measure, as white light contains all colors. Some texts require the $w_k$ to be independent, not just uncorrelated; for the variance calculations in this chapter, uncorrelated is enough. The measurement noise $(v_k)$ of the scale is modeled as white noise with variance $R$.
@@ -349,26 +349,26 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Random walk**</u>
 
-    A {term}`stochastic process` $(x_k)_{k \in \mathbb N}$ is a random walk if $x_k = x_{k-1} + w_k$ for every $k \ge 1$, where $(w_k)_{k \ge 1}$ is {term}`white noise` and every $w_k$ is uncorrelated with $x_0$.
+    A {term}`stochastic process` $(x_k)_{k \in \mathbb N}$ is a random walk if $x_k = x_{k-1} + w_k$ for every $k \ge 1$, where $(w_k)_{k \ge 1}$ is {term}`white noise` and every $w_k$ is {term}`uncorrelated` with $x_0$.
     ///
 
     The model $x_k = x_{k-1} + \Delta x_k + w_k$ with known $\Delta x_k$ and white process noise is a random walk around the expected path $x_0 + \sum_{j \le k}\Delta x_j$; we call it the **random-walk model**. It is the simplest honest model of a quantity that changes in ways we cannot predict.
 
     /// admonition | 📐 **Lemma (A Random Walk Spreads Out)**
         attrs: {class: lemma, id: ch9-lem-a-random-walk-spreads-out}
-    If $(x_k)$ is a random walk whose steps have variance $Q$, then $\operatorname{Var}(x_k - x_0) = kQ$ for every $k \in \mathbb N$.
+    If $(x_k)$ is a {term}`random walk` whose steps have {term}`variance` $Q$, then $\operatorname{Var}(x_k - x_0) = kQ$ for every $k \in \mathbb N$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $x_k - x_0 = \sum_{j=1}^k w_j$ (by induction on $k$), and the $w_j$ are pairwise uncorrelated, so the variance of the sum is the sum of the variances (Chapter 6): $kQ$. $\blacksquare$
+    $x_k - x_0 = \sum_{j=1}^k w_j$ (by induction on $k$), and the $w_j$ are pairwise {term}`uncorrelated`, so the {term}`variance` of the sum is the sum of the variances (Chapter 6): $kQ$. $\blacksquare$
     ///
 
     So a random walk's typical distance from its start grows like $\sqrt{kQ}$ without bound. A filter tracking it can never stop listening to new measurements: its gain must stay away from $0$. The [Prediction Step theorem](#ch9-thm-prediction-step) below gives the prediction's error variance.
 
     /// admonition | 📐 **Theorem (Prediction Step)**
         attrs: {class: theorem, id: ch9-thm-prediction-step}
-    Let $x_k = x_{k-1} + \Delta x_k + w_k$, where $\Delta x_k$ is a known number and $w_k$ has mean $0$ and variance $Q$. Let $\hat x_{k-1}$ be an estimate of $x_{k-1}$ whose error $e_{k-1}$ has mean $0$ and variance $P_{k-1}$, and assume $\operatorname{Cov}(e_{k-1}, w_k) = 0$. Then the prediction $\hat x_k^- := \hat x_{k-1} + \Delta x_k$ has error
+    Let $x_k = x_{k-1} + \Delta x_k + w_k$, where $\Delta x_k$ is a known number and $w_k$ has mean $0$ and {term}`variance` $Q$. Let $\hat x_{k-1}$ be an {term}`estimate` of $x_{k-1}$ whose error $e_{k-1}$ has mean $0$ and variance $P_{k-1}$, and assume $\operatorname{Cov}(e_{k-1}, w_k) = 0$. Then the {term}`prediction` $\hat x_k^- := \hat x_{k-1} + \Delta x_k$ has error
     $$e_k^- = e_{k-1} - w_k, \qquad \mathbb E e_k^- = 0, \qquad P_k^- = P_{k-1} + Q.$$
     ///
 
@@ -380,9 +380,9 @@ def _(mo):
     The predict step can only add uncertainty, and the update step can only remove it (Chapter 7's corollary $P_k < P_k^-$). A filter alternates between the two.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The expected change must be right on average.** If the true changes have mean $\Delta x_k + b$ rather than $\Delta x_k$ (for example, a bulking rate other than the planned one), then $\mathbb E w_k = b \ne 0$, the prediction is biased, and the bias accumulates step after step. This is the drift of the Introduction's alpha filter.
-    - **The process noise must be white.** A persistent but unknown trend is *not* white: its values are strongly correlated from step to step, so $P_k^- = P_{k-1} + Q$ misdescribes the prediction error. The cure is a better model of the change ([Chapter 10](#ch10-sec-linear-process-models)), or estimating the trend as part of the state ([Chapter 13](#ch13-sec-a-second-state-variable)).
-    - **$Q$ is a modeling choice.** Unlike $R$, it usually cannot be measured directly, because the true values are never observed. It is tuned, and then checked with the innovation tests at the end of this chapter.
+    - **The expected change must be right on average.** If the true changes have mean $\Delta x_k + b$ rather than $\Delta x_k$ (for example, a bulking rate other than the planned one), then $\mathbb E w_k = b \ne 0$, the {term}`prediction` is biased, and the bias accumulates step after step. This is the {term}`drift` of the Introduction's alpha filter.
+    - **The {term}`process noise` must be white.** A persistent but unknown trend is *not* white: its values are strongly correlated from step to step, so $P_k^- = P_{k-1} + Q$ misdescribes the prediction error. The cure is a better model of the change ([Chapter 10](#ch10-sec-linear-process-models)), or estimating the trend as part of the state ([Chapter 13](#ch13-sec-a-second-state-variable)).
+    - **$Q$ is a modeling choice.** Unlike $R$, it usually cannot be measured directly, because the true values are never observed. It is tuned, and then checked with the {term}`innovation` tests at the end of this chapter.
     ///
     """)
     return
@@ -411,7 +411,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Kalman filter**</u>
 
-    A recursive {term}`filter` for a quantity that follows a linear model of how it changes and is observed through a linear measurement model, both with additive noise of known variance (covariance, for vectors), that alternates two steps: a predict step, which propagates the estimate and its {term}`error variance` through the model of change, and an update step, which combines the resulting prediction with the new measurement using the {term}`optimal gain`. The *scalar Kalman filter* above is the case of a single unknown with the random-walk model.
+    A recursive {term}`filter` for a quantity that follows a linear model of how it changes and is observed through a linear {term}`measurement model`, both with additive {term}`noise` of known {term}`variance` ({term}`covariance`, for {term}`vectors <vector>`), that alternates two steps: a predict step, which propagates the {term}`estimate` and its {term}`error variance` through the model of change, and an update step, which combines the resulting {term}`prediction` with the new measurement using the {term}`optimal gain`. The *scalar Kalman filter* above is the case of a single unknown with the random-walk model.
     ///
 
     The filter is named after Rudolf Kálmán, who published it for vector-valued states in @kalman1960. [Chapter 10](#ch10) generalizes the process model, [Chapter 11](#ch11) the measurement model, and [Chapter 13](#ch13) handles vectors. Here is a complete implementation. It accepts a single sequence of measurements or many sequences at once (one per row), which we use for simulations; note that `P_pred`, `S`, `K`, and `P` do not depend on the measurements at all.
@@ -500,16 +500,16 @@ def _(mo):
 
     1. $e_k^-$ is a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_{k-1}$, and $e_k$ is a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$;
     2. $\mathbb E e_k^- = \mathbb E e_k = 0$, $\operatorname{Var} e_k^- = P_k^-$, and $\operatorname{Var} e_k = P_k$;
-    3. $K_k$ is the optimal gain at step $k$: among all gains used with the prediction $\hat x_k^-$ and the measurement $z_k$, it gives the smallest error variance.
+    3. $K_k$ is the {term}`optimal gain` at step $k$: among all {term}`gains <gain>` used with the {term}`prediction` $\hat x_k^-$ and the measurement $z_k$, it gives the smallest {term}`error variance`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction on $k$. For the base we use $k - 1 = 0$: $e_0$ is a linear combination of $e_0$, with mean $0$ and variance $P_0$. Now let $k \ge 1$ and assume that $e_{k-1}$ is a linear combination of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$ with mean $0$ and variance $P_{k-1}$.
+    By induction on $k$. For the base we use $k - 1 = 0$: $e_0$ is a linear combination of $e_0$, with mean $0$ and {term}`variance` $P_0$. Now let $k \ge 1$ and assume that $e_{k-1}$ is a linear combination of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$ with mean $0$ and variance $P_{k-1}$.
 
-    *Predict.* By (K3), $w_k$ is uncorrelated with each of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$, so by the linearity of covariance (Chapter 6's properties of covariance) $\operatorname{Cov}(e_{k-1}, w_k) = 0$. The Prediction Step theorem gives $e_k^- = e_{k-1} - w_k$, a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_{k-1}$, with mean $0$ and variance $P_{k-1} + Q = P_k^-$.
+    *Predict.* By (K3), $w_k$ is {term}`uncorrelated` with each of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$, so by the linearity of {term}`covariance` (Chapter 6's properties of covariance) $\operatorname{Cov}(e_{k-1}, w_k) = 0$. The Prediction Step theorem gives $e_k^- = e_{k-1} - w_k$, a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_{k-1}$, with mean $0$ and variance $P_{k-1} + Q = P_k^-$.
 
-    *Update.* By the linearity of covariance again, $\operatorname{Cov}(e_k^-, v_k) = 0$, and $\mathbb E v_k = 0$, $\operatorname{Var} v_k = R$. So the pair $(\hat x_k^-, z_k)$ satisfies assumptions (A1)–(A3) of Chapter 7, and the Optimal Gain theorem says that $K_k = P_k^-/(P_k^- + R)$ is the optimal gain, with error variance $(1 - K_k)P_k^- = P_k$. By Chapter 7's Error of the Update lemma, $e_k = (1 - K_k)\,e_k^- + K_k v_k$, a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$ with mean $0$. $\blacksquare$
+    *Update.* By the linearity of covariance again, $\operatorname{Cov}(e_k^-, v_k) = 0$, and $\mathbb E v_k = 0$, $\operatorname{Var} v_k = R$. So the pair $(\hat x_k^-, z_k)$ satisfies assumptions (A1)–(A3) of Chapter 7, and the Optimal Gain theorem says that $K_k = P_k^-/(P_k^- + R)$ is the {term}`optimal gain`, with {term}`error variance` $(1 - K_k)P_k^- = P_k$. By Chapter 7's Error of the Update lemma, $e_k = (1 - K_k)\,e_k^- + K_k v_k$, a linear combination of $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$ with mean $0$. $\blacksquare$
     ///
 
     Two remarks. First, if in addition $e_0$, all $w_k$, and all $v_k$ are independent and normal, then by [Chapter 8](#ch8-cor-the-normal-bayes-filter)'s normal Bayes filter $\hat x_k$ is the posterior mean of $x_k$ given $z_1, \ldots, z_k$ (with prior $\mathcal N(\hat x_0, P_0)$ for $x_0$), and therefore the best estimator of any form in the mean-squared-error sense. Second, without normality, the [Kalman Filter Is Optimal at Every Step theorem](#ch9-thm-the-kalman-filter-is-optimal-at-every-step) still holds; it only uses means, variances, and covariances. (A stronger statement is also true: the Kalman filter's estimate has the smallest error variance among *all* linear combinations of $\hat x_0, z_1, \ldots, z_k$; this is the setting of Kalman's 1960 paper.)
@@ -524,7 +524,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With $Q = 0$, $P_k^- = P_{k-1}$, and item 4 of the Optimal Gain theorem gives $1/P_k = 1/P_{k-1} + 1/R$; induction on $k$ gives the first formula. Item 3 of the same theorem gives $P_k = K_k R$, so $K_k = P_k/R = 1/(R/P_0 + k)$. For the estimate, use induction again: the case $k = 0$ is trivial, and if the formula holds for $k - 1$, then with $K_k = 1/(n_0 + k)$,
+    With $Q = 0$, $P_k^- = P_{k-1}$, and item 4 of the Optimal Gain theorem gives $1/P_k = 1/P_{k-1} + 1/R$; induction on $k$ gives the first formula. Item 3 of the same theorem gives $P_k = K_k R$, so $K_k = P_k/R = 1/(R/P_0 + k)$. For the {term}`estimate`, use induction again: the case $k = 0$ is trivial, and if the formula holds for $k - 1$, then with $K_k = 1/(n_0 + k)$,
     $$\begin{aligned}
     \hat x_k &= \Big(1 - \frac{1}{n_0 + k}\Big)\hat x_{k-1} + \frac{z_k}{n_0 + k} = \frac{(n_0 + k - 1)\,\hat x_{k-1} + z_k}{n_0 + k}\\
     &= \frac{n_0\,\hat x_0 + \sum_{i=1}^{k} z_i}{n_0 + k}. \qquad \blacksquare
@@ -540,9 +540,9 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Correct $Q$ and $R$.** The theorem's "optimal" refers to the variances the filter is given. With wrong values the estimate is still unbiased (Chapter 7's Zero-Mean Error theorem), but the gains are not optimal and the reported $P_k$ is wrong. The innovation tests below detect this.
-    - **Uncorrelated noise (K3).** Correlated measurement noise or correlated process noise breaks the induction: $\operatorname{Cov}(e_k^-, v_k)$ is no longer zero, and Chapter 7's *Correlated Errors* section applies.
-    - **Linear models.** Both models are linear with additive noise. Nonlinear models need the extended or unscented Kalman filter ([Chapter 15](#ch15), [Chapter 16](#ch16)).
+    - **Correct $Q$ and $R$.** The theorem's "optimal" refers to the {term}`variances <variance>` the {term}`filter` is given. With wrong values the {term}`estimate` is still {term}`unbiased` (Chapter 7's Zero-Mean Error theorem), but the {term}`gains <gain>` are not optimal and the reported $P_k$ is wrong. The {term}`innovation` tests below detect this.
+    - **{term}`Uncorrelated <uncorrelated>` {term}`noise` (K3).** Correlated {term}`measurement noise` or correlated {term}`process noise` breaks the induction: $\operatorname{Cov}(e_k^-, v_k)$ is no longer zero, and Chapter 7's *Correlated Errors* section applies.
+    - **Linear models.** Both models are linear with additive noise. Nonlinear models need the extended or {term}`unscented Kalman filter <unscented kalman filter>` ([Chapter 15](#ch15), [Chapter 16](#ch16)).
     - **Initialization.** A wrong $\hat x_0$ with a small $P_0$ is trusted as $n_0 = R/P_0$ readings' worth of information. When in doubt, choose $P_0$ large.
     ///
 
@@ -644,12 +644,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Steady-state gain**</u>
 
-    If the gains $K_k$ of a {term}`Kalman filter` converge as $k \to \infty$, their limit $K_\infty := \lim_{k\to\infty} K_k$ is the filter's steady-state gain.
+    If the {term}`gains <gain>` $K_k$ of a {term}`Kalman filter` converge as $k \to \infty$, their limit $K_\infty := \lim_{k\to\infty} K_k$ is the {term}`filter`'s steady-state gain.
     ///
 
     /// admonition | 📐 **Theorem (Steady-State Gain)**
         attrs: {class: theorem, id: ch9-thm-steady-state-gain}
-    Consider the scalar Kalman filter with constant $Q > 0$ and $R > 0$ and any $P_0 \ge 0$, and let
+    Consider the scalar {term}`Kalman filter <kalman filter>` with constant $Q > 0$ and $R > 0$ and any $P_0 \ge 0$, and let
     $$p := \frac{Q + \sqrt{Q^2 + 4QR}}{2}.$$
     1. $p$ is the unique positive solution of $p = \dfrac{pR}{p + R} + Q$.
     2. $|P_k^- - p| \le \lambda^{k-1}\,|P_1^- - p|$ for every $k \ge 1$, where $\lambda := \big(R/(Q + R)\big)^2 < 1$. Hence $P_k^- \to p$.
@@ -659,10 +659,10 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. Multiplying by $p + R > 0$, the equation is equivalent to $p(p + R) = pR + Q(p + R)$, that is, $p^2 - Qp - QR = 0$. By the quadratic formula its roots are $\big(Q \pm \sqrt{Q^2 + 4QR}\big)/2$. Their product is $-QR < 0$, so exactly one root is positive, namely $p$.
-    2. Let $\varphi(s) := \dfrac{sR}{s + R} + Q$ for $s \ge 0$. By the two steps of the filter and item 3 of the Optimal Gain theorem, $P_k = P_k^- R/(P_k^- + R)$ and $P_{k+1}^- = P_k + Q$, so $P_{k+1}^- = \varphi(P_k^-)$, and by item 1, $p = \varphi(p)$. For $s, t \ge 0$,
+    2. Let $\varphi(s) := \dfrac{sR}{s + R} + Q$ for $s \ge 0$. By the two steps of the {term}`filter` and item 3 of the Optimal Gain theorem, $P_k = P_k^- R/(P_k^- + R)$ and $P_{k+1}^- = P_k + Q$, so $P_{k+1}^- = \varphi(P_k^-)$, and by item 1, $p = \varphi(p)$. For $s, t \ge 0$,
        $$\varphi(s) - \varphi(t) = R\Big(\frac{s}{s+R} - \frac{t}{t+R}\Big) = \frac{R^2\,(s - t)}{(s + R)(t + R)}.$$
        Every $P_k^- = P_{k-1} + Q \ge Q$, and $p = \varphi(p) \ge Q$. For $s, t \ge Q$ the fraction $R^2/\big((s+R)(t+R)\big)$ is at most $\lambda$, so $|P_{k+1}^- - p| = |\varphi(P_k^-) - \varphi(p)| \le \lambda\,|P_k^- - p|$, and induction gives the bound. Since $0 \le \lambda < 1$, $\lambda^{k-1} \to 0$ ([Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits)), so $P_k^- \to p$.
-    3. $K_k = P_k^-/(P_k^- + R)$ and $P_k = P_k^-R/(P_k^- + R)$ are continuous functions of $P_k^-$, so by the limit laws they converge to $p/(p + R)$ and $pR/(p + R)$. By item 1, $pR/(p + R) = p - Q$, and $pR/(p+R) = K_\infty R$. $\blacksquare$
+    3. $K_k = P_k^-/(P_k^- + R)$ and $P_k = P_k^-R/(P_k^- + R)$ are {term}`continuous` {term}`functions <function>` of $P_k^-$, so by the limit laws they converge to $p/(p + R)$ and $pR/(p + R)$. By item 1, $pR/(p + R) = p - Q$, and $pR/(p+R) = K_\infty R$. $\blacksquare$
     ///
 
     The bound in item 2 is conservative. Near the limit, $\varphi(s) - \varphi(p) \approx (1 - K_\infty)^2(s - p)$, so the remaining distance shrinks by about the factor $(1 - K_\infty)^2$ per step. Either way the starting value $P_0$ is forgotten geometrically fast: in the long run, every Kalman filter with the same $Q$ and $R$ uses the same gain.
@@ -678,14 +678,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Steady-State Kalman Filter Is an EMA)**
         attrs: {class: theorem, id: ch9-thm-the-steady-state-kalman-filter-is-an-ema}
-    Assume $Q > 0$ and $R > 0$. If the scalar Kalman filter is started with $P_0 = P_\infty$, then $P_k^- = p$, $K_k = K_\infty$, and $P_k = P_\infty$ for every $k \ge 1$. If moreover $\Delta x_k = 0$ for all $k$, the filter is
+    Assume $Q > 0$ and $R > 0$. If the scalar {term}`Kalman filter <kalman filter>` is started with $P_0 = P_\infty$, then $P_k^- = p$, $K_k = K_\infty$, and $P_k = P_\infty$ for every $k \ge 1$. If moreover $\Delta x_k = 0$ for all $k$, the {term}`filter` is
     $$\hat x_k = \hat x_{k-1} + K_\infty\,(z_k - \hat x_{k-1}),$$
     the {term}`exponential moving average` with $\alpha = K_\infty$ started at $\hat x_0$ (for general $\Delta x_k$, it is the Introduction's alpha filter with $\alpha = K_\infty$). For any other $P_0 \ge 0$, $K_k \to K_\infty$, so the Kalman filter approaches this EMA.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    If $P_{k-1} = P_\infty$, then $P_k^- = P_\infty + Q = p$, so $K_k = p/(p + R) = K_\infty$ and $P_k = pR/(p + R) = P_\infty$; induction on $k$ starting from $P_0 = P_\infty$ proves the first claim. With $\Delta x_k = 0$ the prediction is $\hat x_k^- = \hat x_{k-1}$, which gives the displayed update. Note $0 < K_\infty < 1$ because $p > 0$. The last claim is the Steady-State Gain theorem. $\blacksquare$
+    If $P_{k-1} = P_\infty$, then $P_k^- = P_\infty + Q = p$, so $K_k = p/(p + R) = K_\infty$ and $P_k = pR/(p + R) = P_\infty$; induction on $k$ starting from $P_0 = P_\infty$ proves the first claim. With $\Delta x_k = 0$ the {term}`prediction` is $\hat x_k^- = \hat x_{k-1}$, which gives the displayed update. Note $0 < K_\infty < 1$ because $p > 0$. The last claim is the Steady-State Gain theorem. $\blacksquare$
     ///
 
     This answers the question the Introduction left open: why an EMA, and with which $\alpha$? The EMA is the long-run form of the optimal filter for a value that wanders like a random walk, and its $\alpha$ is determined by the ratio of the two noise levels.
@@ -694,7 +694,7 @@ def _(mo):
         attrs: {class: corollary, id: ch9-cor-choosing-the-emas-alpha}
     Let $Q > 0$, $R > 0$, and $r := Q/R$. Then
     $$K_\infty = \frac{\sqrt{r^2 + 4r} - r}{2}, \qquad\text{equivalently}\qquad \frac QR = \frac{K_\infty^2}{1 - K_\infty}.$$
-    So the steady-state gain depends on $Q$ and $R$ only through their ratio, and every $\alpha \in (0, 1)$ is the steady-state gain for exactly one ratio, $Q/R = \alpha^2/(1-\alpha)$.
+    So the {term}`steady-state gain` depends on $Q$ and $R$ only through their ratio, and every $\alpha \in (0, 1)$ is the steady-state gain for exactly one ratio, $Q/R = \alpha^2/(1-\alpha)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -718,7 +718,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Best EMA)**
         attrs: {class: theorem, id: ch9-thm-the-best-ema}
-    Assume (K1)–(K3) with $Q > 0$, and let $0 < \alpha < 1$. The alpha filter $\hat x_k = \hat x_k^- + \alpha\,(z_k - \hat x_k^-)$ with $\hat x_k^- = \hat x_{k-1} + \Delta x_k$ (the EMA when $\Delta x_k = 0$) has error variances $V_k := \operatorname{Var} e_k$ that satisfy
+    Assume (K1)–(K3) with $Q > 0$, and let $0 < \alpha < 1$. The alpha filter $\hat x_k = \hat x_k^- + \alpha\,(z_k - \hat x_k^-)$ with $\hat x_k^- = \hat x_{k-1} + \Delta x_k$ (the EMA when $\Delta x_k = 0$) has {term}`error variances <error variance>` $V_k := \operatorname{Var} e_k$ that satisfy
     $$V_k = (1 - \alpha)^2\,(V_{k-1} + Q) + \alpha^2 R$$
     and converge, from every $V_0 = P_0$, to
     $$V(\alpha) := \frac{(1 - \alpha)^2 Q + \alpha^2 R}{\alpha(2 - \alpha)} = P_\infty + \frac{(p + R)\,(\alpha - K_\infty)^2}{\alpha(2 - \alpha)}.$$
@@ -727,7 +727,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    As in the Kalman filter theorem, $e_k = (1 - \alpha)(e_{k-1} - w_k) + \alpha v_k$, where $e_{k-1}$ is a linear combination of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$ and hence uncorrelated with $w_k$ and $v_k$. The variance of this weighted sum gives the recursion. Subtracting the equation $V(\alpha) = (1-\alpha)^2(V(\alpha) + Q) + \alpha^2R$, which holds because $1 - (1 - \alpha)^2 = \alpha(2 - \alpha)$, gives $V_k - V(\alpha) = (1-\alpha)^2\big(V_{k-1} - V(\alpha)\big)$, so $V_k - V(\alpha) = (1-\alpha)^{2k}\big(V_0 - V(\alpha)\big) \to 0$.
+    As in the {term}`Kalman filter <kalman filter>` theorem, $e_k = (1 - \alpha)(e_{k-1} - w_k) + \alpha v_k$, where $e_{k-1}$ is a linear combination of $e_0, w_1, \ldots, w_{k-1}, v_1, \ldots, v_{k-1}$ and hence {term}`uncorrelated` with $w_k$ and $v_k$. The {term}`variance` of this weighted sum gives the recursion. Subtracting the equation $V(\alpha) = (1-\alpha)^2(V(\alpha) + Q) + \alpha^2R$, which holds because $1 - (1 - \alpha)^2 = \alpha(2 - \alpha)$, gives $V_k - V(\alpha) = (1-\alpha)^2\big(V_{k-1} - V(\alpha)\big)$, so $V_k - V(\alpha) = (1-\alpha)^{2k}\big(V_0 - V(\alpha)\big) \to 0$.
 
     For the identity, multiply by $\alpha(2 - \alpha)$ and compare coefficients of the two quadratics in $\alpha$. The left side is $(Q + R)\alpha^2 - 2Q\alpha + Q$. The right side is $P_\infty(2\alpha - \alpha^2) + (p + R)(\alpha^2 - 2K_\infty\alpha + K_\infty^2)$. Using $P_\infty = p - Q$, $(p + R)K_\infty = p$, and $(p + R)K_\infty^2 = p^2/(p + R) = Q$ (from $p^2 = Q(p + R)$, item 1 of the Steady-State Gain theorem), its coefficients are $p + R - P_\infty = Q + R$, then $2P_\infty - 2p = -2Q$, then $Q$. They match. Since $\alpha(2 - \alpha) > 0$ and $p + R > 0$, the second term is nonnegative and vanishes only at $\alpha = K_\infty$. $\blacksquare$
     ///
@@ -805,10 +805,10 @@ def _(graphic, mo, np, plt, ss_ratio, steady_state):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Constant $Q$ and $R$.** A steady state exists only if the noise levels do not change. If the sampling rate changes (the HX711 can switch between 10 and 80 SPS), $Q$ per step changes and so does $K_\infty$. Missing measurements also interrupt the steady state.
-    - **$Q > 0$.** With $Q = 0$ the gain tends to $0$ (the No Process Noise theorem) and there is no positive steady state: the optimal filter for a truly constant value is the cumulative average, not an EMA.
-    - **The transient.** The EMA is optimal only once the Kalman filter has settled. From a poor start, the Kalman filter's larger early gains converge faster; the EMA's first-measurement initialization is a crude substitute.
-    - **A random walk is a model.** The EMA with $\alpha = K_\infty$ is optimal for a random-walk true value. For a deterministic ramp, such as steady bulking, the right model has a nonzero $\Delta x_k$ ([Chapter 10](#ch10-sec-linear-process-models)) or a second state for the rate ([Chapter 13](#ch13-sec-a-second-state-variable)).
+    - **Constant $Q$ and $R$.** A steady state exists only if the {term}`noise` levels do not change. If the sampling rate changes (the HX711 can switch between 10 and 80 SPS), $Q$ per step changes and so does $K_\infty$. Missing measurements also interrupt the steady state.
+    - **$Q > 0$.** With $Q = 0$ the {term}`gain` tends to $0$ (the No Process Noise theorem) and there is no positive steady state: the optimal {term}`filter` for a truly constant value is the cumulative average, not an EMA.
+    - **The transient.** The EMA is optimal only once the {term}`Kalman filter <kalman filter>` has settled. From a poor start, the Kalman filter's larger early gains converge faster; the EMA's first-measurement initialization is a crude substitute.
+    - **A {term}`random walk` is a model.** The EMA with $\alpha = K_\infty$ is optimal for a random-walk true value. For a {term}`deterministic` ramp, such as steady bulking, the right model has a nonzero $\Delta x_k$ ([Chapter 10](#ch10-sec-linear-process-models)) or a second state for the rate ([Chapter 13](#ch13-sec-a-second-state-variable)).
     ///
     """)
     return
@@ -825,14 +825,14 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Innovation variance**</u>
 
-    The innovation variance at step $k$ is the variance $S_k := \operatorname{Var}(\tilde y_k)$ of the {term}`innovation` $\tilde y_k = z_k - \hat x_k^-$.
+    The innovation variance at step $k$ is the {term}`variance` $S_k := \operatorname{Var}(\tilde y_k)$ of the {term}`innovation` $\tilde y_k = z_k - \hat x_k^-$.
     ///
 
     Since $z_k = x_k + v_k$ and $\hat x_k^- = x_k + e_k^-$, the innovation is $\tilde y_k = v_k - e_k^-$: measurement noise minus prediction error.
 
     /// admonition | 📐 **Lemma (Orthogonality)**
         attrs: {class: lemma, id: ch9-lem-orthogonality}
-    Assume (K1)–(K3). For all $1 \le j \le k$, $\operatorname{Cov}(e_k, \tilde y_j) = 0$: the Kalman filter's error is uncorrelated with every innovation so far.
+    Assume (K1)–(K3). For all $1 \le j \le k$, $\operatorname{Cov}(e_k, \tilde y_j) = 0$: the {term}`Kalman filter <kalman filter>`'s error is {term}`uncorrelated` with every {term}`innovation` so far.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -841,9 +841,9 @@ def _(mo):
 
     *Case $j = k$.* Using $e_k = (1 - K_k)e_k^- + K_k v_k$, $\tilde y_k = v_k - e_k^-$, and $\operatorname{Cov}(e_k^-, v_k) = 0$,
     $$\operatorname{Cov}(e_k, \tilde y_k) = -(1 - K_k)P_k^- + K_k R = K_k(P_k^- + R) - P_k^- = 0,$$
-    because $K_k = P_k^-/(P_k^- + R)$. This is where the optimal gain matters.
+    because $K_k = P_k^-/(P_k^- + R)$. This is where the {term}`optimal gain` matters.
 
-    *Case $j < k$.* Write $e_k = (1 - K_k)(e_{k-1} - w_k) + K_k v_k$. The innovation $\tilde y_j = v_j - e_j^-$ is a linear combination of $e_0, w_1, \ldots, w_j, v_1, \ldots, v_j$ (Kalman filter theorem, item 1), so it is uncorrelated with $w_k$ and $v_k$ by (K3) and the linearity of covariance, and $\operatorname{Cov}(e_{k-1}, \tilde y_j) = 0$ by the inductive hypothesis because $j \le k - 1$. Hence $\operatorname{Cov}(e_k, \tilde y_j) = (1 - K_k)(0 - 0) + K_k \cdot 0 = 0$. $\blacksquare$
+    *Case $j < k$.* Write $e_k = (1 - K_k)(e_{k-1} - w_k) + K_k v_k$. The {term}`innovation` $\tilde y_j = v_j - e_j^-$ is a linear combination of $e_0, w_1, \ldots, w_j, v_1, \ldots, v_j$ ({term}`Kalman filter <kalman filter>` theorem, item 1), so it is {term}`uncorrelated` with $w_k$ and $v_k$ by (K3) and the linearity of {term}`covariance`, and $\operatorname{Cov}(e_{k-1}, \tilde y_j) = 0$ by the inductive hypothesis because $j \le k - 1$. Hence $\operatorname{Cov}(e_k, \tilde y_j) = (1 - K_k)(0 - 0) + K_k \cdot 0 = 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Properties of the Innovations)**
@@ -858,7 +858,7 @@ def _(mo):
         attrs: {class: proof}
     1. $\mathbb E\tilde y_k = \mathbb E v_k - \mathbb E e_k^- = 0$.
     2. $S_k = \operatorname{Var}(v_k - e_k^-) = R + P_k^- - 2\operatorname{Cov}(v_k, e_k^-) = P_k^- + R$.
-    3. By symmetry of covariance we may take $j < k$. Write $\tilde y_k = v_k - e_k^- = v_k - e_{k-1} + w_k$. Then $\operatorname{Cov}(\tilde y_k, \tilde y_j) = \operatorname{Cov}(v_k, \tilde y_j) - \operatorname{Cov}(e_{k-1}, \tilde y_j) + \operatorname{Cov}(w_k, \tilde y_j)$. The first and last terms vanish because $\tilde y_j$ is a linear combination of $e_0, w_1, \ldots, w_j, v_1, \ldots, v_j$ with $j < k$; the middle term vanishes by the Orthogonality lemma, since $j \le k - 1$. $\blacksquare$
+    3. By symmetry of {term}`covariance` we may take $j < k$. Write $\tilde y_k = v_k - e_k^- = v_k - e_{k-1} + w_k$. Then $\operatorname{Cov}(\tilde y_k, \tilde y_j) = \operatorname{Cov}(v_k, \tilde y_j) - \operatorname{Cov}(e_{k-1}, \tilde y_j) + \operatorname{Cov}(w_k, \tilde y_j)$. The first and last terms vanish because $\tilde y_j$ is a linear combination of $e_0, w_1, \ldots, w_j, v_1, \ldots, v_j$ with $j < k$; the middle term vanishes by the Orthogonality lemma, since $j \le k - 1$. $\blacksquare$
     ///
 
     So when the filter's model is right, its innovations are zero-mean, uncorrelated, and have the variances $S_k$ that the filter itself computes. Unlike the errors, the innovations can be computed from the measurements alone, which makes these properties *testable*. Note that item 3 relies on the gains being optimal for the true $Q$ and $R$; a mis-tuned filter produces correlated innovations, which [Chapter 10](#ch10-sec-validating-a-model-are-the-innovations-white) uses as a test of the model.
@@ -877,7 +877,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Normalized innovation squared**</u>
 
-    The normalized innovation squared (NIS) at step $k$ of a Kalman filter is $\epsilon_k := \tilde y_k^2/S_k$, the squared {term}`innovation` divided by the {term}`innovation variance` $S_k = P_k^- + R$ computed by the filter.
+    The normalized innovation squared (NIS) at step $k$ of a {term}`Kalman filter <kalman filter>` is $\epsilon_k := \tilde y_k^2/S_k$, the squared {term}`innovation` divided by the {term}`innovation variance` $S_k = P_k^- + R$ computed by the {term}`filter`.
     ///
 
     If the filter's $Q$, $R$, and $P_0$ are the true ones, then by the previous theorem $\mathbb E\epsilon_k = \mathbb E[\tilde y_k^2]/S_k = \operatorname{Var}(\tilde y_k)/S_k = 1$. If the innovations are systematically larger than the filter expects, the NIS averages more than $1$; if smaller, less. To decide how far from $1$ an average may stray by chance, we need its distribution, which brings in a new family of distributions.
@@ -885,21 +885,21 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Chi-squared distribution**</u>
 
-    For $n \in \mathbb N^+$, the chi-squared distribution with $n$ degrees of freedom, written $\chi^2_n$, is the {term}`distribution` of $g_1^2 + \cdots + g_n^2$, where $g_1, \ldots, g_n$ are independent random variables with the standard {term}`normal distribution` $\mathcal N(0, 1)$.
+    For $n \in \mathbb N^+$, the chi-squared distribution with $n$ degrees of freedom, written $\chi^2_n$, is the {term}`distribution` of $g_1^2 + \cdots + g_n^2$, where $g_1, \ldots, g_n$ are {term}`independent random variables` with the standard {term}`normal distribution` $\mathcal N(0, 1)$.
     ///
 
     /// admonition | 📐 **Theorem (One Degree of Freedom)**
         attrs: {class: theorem, id: ch9-thm-one-degree-of-freedom}
     If $g \sim \mathcal N(0, 1)$, then $g^2 \sim \chi^2_1$ has the density
     $$f(t) = \frac{e^{-t/2}}{\sqrt{2\pi t}} \quad (t > 0), \qquad f(t) = 0 \quad (t \le 0),$$
-    with mean $1$ and variance $2$. Consequently $\chi^2_n$ has mean $n$ and variance $2n$.
+    with mean $1$ and {term}`variance` $2$. Consequently $\chi^2_n$ has mean $n$ and variance $2n$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\phi(u) := e^{-u^2/2}/\sqrt{2\pi}$. For $t > 0$, by symmetry of $\phi$,
     $$F(t) := \mathbb P(g^2 \le t) = \mathbb P(-\sqrt t \le g \le \sqrt t) = 2\int_0^{\sqrt t}\phi(u)\,du,$$
-    and $F(t) = 0$ for $t \le 0$. By the fundamental theorem of calculus and the chain rule, $F'(t) = 2\phi(\sqrt t)\cdot\frac{1}{2\sqrt t} = f(t)$ for $t > 0$, and since $F(t) \to 0$ as $t \to 0^+$, $F(t) = \int_0^t f(s)\,ds$ (an improper integral at $0$): $f$ is a density of $g^2$. Its mean is $\mathbb E[g^2] = \operatorname{Var} g = 1$. For the variance we need $\mathbb E[g^4]$. Since $\phi'(u) = -u\phi(u)$, integration by parts gives
+    and $F(t) = 0$ for $t \le 0$. By the fundamental theorem of calculus and the chain rule, $F'(t) = 2\phi(\sqrt t)\cdot\frac{1}{2\sqrt t} = f(t)$ for $t > 0$, and since $F(t) \to 0$ as $t \to 0^+$, $F(t) = \int_0^t f(s)\,ds$ (an {term}`improper integral` at $0$): $f$ is a density of $g^2$. Its mean is $\mathbb E[g^2] = \operatorname{Var} g = 1$. For the {term}`variance` we need $\mathbb E[g^4]$. Since $\phi'(u) = -u\phi(u)$, integration by parts gives
     $$\begin{aligned}
     \int_{-\infty}^{\infty} u^4\phi(u)\,du &= \Big[-u^3\phi(u)\Big]_{-\infty}^{\infty} + 3\int_{-\infty}^{\infty} u^2\phi(u)\,du\\
     &= 0 + 3 \cdot 1 = 3,
@@ -909,12 +909,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (NIS Under the Normal Model)**
         attrs: {class: theorem, id: ch9-thm-nis-under-the-normal-model}
-    Assume (K1)–(K3) with $e_0$, all $w_k$, and all $v_k$ independent and normal, and let the filter use the true $Q$, $R$, and $P_0$. Then $\tilde y_k \sim \mathcal N(0, S_k)$ and $\epsilon_k \sim \chi^2_1$ for every $k$, and the $\epsilon_k$ are independent, so $\sum_{k=1}^N \epsilon_k \sim \chi^2_N$. The average NIS $\bar\epsilon := \frac1N\sum_{k=1}^N \epsilon_k$ has mean $1$ and variance $2/N$.
+    Assume (K1)–(K3) with $e_0$, all $w_k$, and all $v_k$ independent and normal, and let the {term}`filter` use the true $Q$, $R$, and $P_0$. Then $\tilde y_k \sim \mathcal N(0, S_k)$ and $\epsilon_k \sim \chi^2_1$ for every $k$, and the $\epsilon_k$ are independent, so $\sum_{k=1}^N \epsilon_k \sim \chi^2_N$. The average NIS $\bar\epsilon := \frac1N\sum_{k=1}^N \epsilon_k$ has mean $1$ and {term}`variance` $2/N$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\tilde y_k = v_k - e_k^-$ is a linear combination of the independent normal random variables $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$ (dropping any with coefficient $0$ or variance $0$), so by [Chapter 5](#ch5-cor-linear-combinations-of-independent-normals)'s corollary on linear combinations of independent normal random variables it is normal, with mean $0$ and variance $S_k$ by the Properties of the Innovations theorem. By Chapter 5's formula for $aX + b$, $\tilde y_k/\sqrt{S_k} \sim \mathcal N(0, 1)$, so $\epsilon_k \sim \chi^2_1$. The innovations are uncorrelated, and uncorrelated random variables that are *jointly* normal (as these are, being linear combinations of the same independent normal variables) are independent; this fact is proven in [Chapter 12](#ch12-cor-uncorrelated-jointly-normal-vectors-are-independent). Hence the $\epsilon_k$ are independent, their sum is $\chi^2_N$ by definition, and the mean and variance of $\bar\epsilon$ follow from the previous theorem. $\blacksquare$
+    $\tilde y_k = v_k - e_k^-$ is a linear combination of the independent normal {term}`random variables <random variable>` $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$ (dropping any with coefficient $0$ or {term}`variance` $0$), so by [Chapter 5](#ch5-cor-linear-combinations-of-independent-normals)'s corollary on linear combinations of independent normal random variables it is normal, with mean $0$ and variance $S_k$ by the Properties of the Innovations theorem. By Chapter 5's formula for $aX + b$, $\tilde y_k/\sqrt{S_k} \sim \mathcal N(0, 1)$, so $\epsilon_k \sim \chi^2_1$. The {term}`innovations <innovation>` are {term}`uncorrelated`, and uncorrelated random variables that are *jointly* normal (as these are, being linear combinations of the same independent normal variables) are independent; this fact is proven in [Chapter 12](#ch12-cor-uncorrelated-jointly-normal-vectors-are-independent). Hence the $\epsilon_k$ are independent, their sum is $\chi^2_N$ by definition, and the mean and variance of $\bar\epsilon$ follow from the previous theorem. $\blacksquare$
     ///
     """)
     return
@@ -928,7 +928,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Filter consistency**</u>
 
-    A filter that reports an {term}`error variance` $P_k$ alongside each estimate $\hat x_k$ is consistent if, at every step $k$, its {term}`estimation error` has mean zero and the reported error variance equals the actual one: $\mathbb E e_k = 0$ and $\operatorname{Var} e_k = P_k$.
+    A {term}`filter` that reports an {term}`error variance` $P_k$ alongside each {term}`estimate` $\hat x_k$ is consistent if, at every step $k$, its {term}`estimation error` has mean zero and the reported error variance equals the actual one: $\mathbb E e_k = 0$ and $\operatorname{Var} e_k = P_k$.
     ///
 
     Under (K1)–(K3) the Kalman filter is consistent; that is item 2 of the Kalman filter theorem. Consistency itself cannot be checked without the true values, but it has a consequence that can: a consistent filter with the right $R$ and $Q$ predicts its innovation variances correctly, so its NIS averages $1$. This gives the **NIS test**: over $N$ steps, compute $\bar\epsilon$, and compare it with the interval that contains $\chi^2_N/N$ with probability $95\%$ (computed here by simulating $\chi^2_N$; by the central limit theorem it is approximately $1 \pm 1.96\sqrt{2/N}$ for large $N$).
@@ -1094,8 +1094,8 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The $\chi^2$ interval assumes normal noise.** With outliers or other heavy-tailed noise, large NIS values occur more often than $\chi^2_1$ predicts even for a well-tuned filter.
-    - **The test sees $S_k = P_k^- + R$ only.** It detects a wrong total, not which of $Q$ and $R$ is wrong: a too-small $Q$ and a too-large $R$ can cancel. And when $Q$ is small compared with $R$, the total is dominated by $R$: in the figure above, a $Q$ that is ten times too small raises the average NIS by only about $15\%$. Estimate $R$ separately (sample variance), then tune $Q$ with the NIS and the innovations' correlation.
+    - **The $\chi^2$ {term}`interval` assumes normal {term}`noise`.** With outliers or other heavy-tailed noise, large NIS values occur more often than $\chi^2_1$ predicts even for a well-tuned {term}`filter`.
+    - **The test sees $S_k = P_k^- + R$ only.** It detects a wrong total, not which of $Q$ and $R$ is wrong: a too-small $Q$ and a too-large $R$ can cancel. And when $Q$ is small compared with $R$, the total is dominated by $R$: in the figure above, a $Q$ that is ten times too small raises the average NIS by only about $15\%$. Estimate $R$ separately ({term}`sample variance`), then tune $Q$ with the NIS and the {term}`innovations <innovation>`' correlation.
     - **Averages hide structure.** A filter can pass the average test while lagging badly during maneuvers. Also look at the innovations over time and at their correlation from step to step ([Chapter 10](#ch10-sec-validating-a-model-are-the-innovations-white)).
     - **Short records give wide intervals.** With $N = 28$ the 95% interval is roughly $[0.55, 1.59]$; only gross mis-tuning is detectable.
     ///
@@ -1105,7 +1105,7 @@ def _(mo):
 
     Now the Introduction's 28 daily weigh-ins while bulking: the true weight rises by $0.1$ kg per day, and each reading has noise with standard deviation $0.5$ kg. Choose the expected daily change $\Delta x$, the filter's $Q$, and the filter's $R$ (the readings' true noise variance is $0.25$). The filter starts from $\hat x_0 = 67.5$ kg with $P_0 = 25\ \text{kg}^2$.
 
-    - With $\Delta x = 0$ the random-walk model must explain the steady gain as process noise. A large $Q$ lets it follow the trend but passes more noise; a small $Q$ makes it lag. By the steady-state theorem and Chapter 6's ramp-lag formula, the lag approaches $(0.1 - \Delta x)\frac{1 - K_\infty}{K_\infty}$ kg once the filter has settled (for small $Q$ that takes longer than 28 days), and the innovations stay positive on average. For small $Q$ the NIS flags the mismatch. With the default $Q = 0.025$ it does not, even though the estimate lags by about a quarter of a kilogram: passing the test is not proof of a good model.
+    - With $\Delta x = 0$ the random-walk model must explain the steady increase as process noise. A large $Q$ lets it follow the trend but passes more noise; a small $Q$ makes it lag. By the steady-state theorem and Chapter 6's ramp-lag formula, the lag approaches $(0.1 - \Delta x)\frac{1 - K_\infty}{K_\infty}$ kg once the filter has settled (for small $Q$ that takes longer than 28 days), and the innovations stay positive on average. For small $Q$ the NIS flags the mismatch. With the default $Q = 0.025$ it does not, even though the estimate lags by about a quarter of a kilogram: passing the test is not proof of a good model.
     - With $\Delta x = 0.1$ the model is right, and a small $Q$ works best.
     """)
     return
@@ -1184,7 +1184,7 @@ def _(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The random-walk model with $\Delta x = 0$ can be made to work, but only by declaring a steady, predictable trend to be unpredictable noise, and the price is a lag or extra noise. A model that *expects* the gain does much better. Where should $\Delta x$ come from if we do not know the rate in advance? From a better process model, which is the subject of the next chapter.
+    The random-walk model with $\Delta x = 0$ can be made to work, but only by declaring a steady, predictable trend to be unpredictable noise, and the price is a lag or extra noise. A model that *expects* the increase does much better. Where should $\Delta x$ come from if we do not know the rate in advance? From a better process model, which is the subject of the next chapter.
 
     <!-- label: ch9-sec-summary -->
     ## Summary
@@ -1198,7 +1198,7 @@ def _(mo):
     <!-- label: ch9-sec-whats-next -->
     ## What's Next
 
-    The random-walk model treats every change it does not expect as noise. When the change is partly predictable, as a weight gain driven by a known calorie surplus is, a better prediction $\hat x_k^-$ means a smaller $P_k^-$ and a better estimate. [Chapter 10](#ch10) builds such process models, including the bulking energy balance, and shows how to evaluate them with the innovations introduced here.
+    The random-walk model treats every change it does not expect as noise. When the change is partly predictable, as a weight increase driven by a known calorie surplus is, a better prediction $\hat x_k^-$ means a smaller $P_k^-$ and a better estimate. [Chapter 10](#ch10) builds such process models, including the bulking energy balance, and shows how to evaluate them with the innovations introduced here.
     """)
     return
 

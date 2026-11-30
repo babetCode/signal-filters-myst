@@ -87,7 +87,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    Every object in this book (numbers, pairs, functions, signals, probabilities) is a set, built by a small number of axioms. The payoff comes at the end of the chapter: the Recursion Theorem proves that an update rule $\hat x_k = G(k, \hat x_{k-1})$ and an initial value $\hat x_0$ define exactly one estimate for every step $k$.
+    Every object in this book (numbers, pairs, {term}`functions <function>`, {term}`signals <signal>`, probabilities) is a set, built by a small number of {term}`axioms <axiom>`. The payoff comes at the end of the chapter: the Recursion Theorem proves that an update rule $\hat x_k = G(k, \hat x_{k-1})$ and an initial value $\hat x_0$ define exactly one {term}`estimate` for every step $k$.
     ///
     """)
     return
@@ -165,7 +165,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Uniqueness)**
         attrs: {class: lemma, id: ch2-lem-uniqueness}
-    Let $\psi(x)$ be a predicate (it may mention other sets as parameters). There is at most one set $A$ whose elements are exactly the sets satisfying $\psi$, that is, with $\forall x\,\big(x \in A \leftrightarrow \psi(x)\big)$.
+    Let $\psi(x)$ be a {term}`predicate` (it may mention other sets as parameters). There is at most one set $A$ whose elements are exactly the sets satisfying $\psi$, that is, with $\forall x\,\big(x \in A \leftrightarrow \psi(x)\big)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -184,7 +184,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\rightarrow$) Every set is a subset of itself. ($\leftarrow$) If $A \subseteq B$ and $B \subseteq A$, then for every $x$ both $x \in A \rightarrow x \in B$ and $x \in B \rightarrow x \in A$ hold, that is, $x \in A \leftrightarrow x \in B$. By Extensionality, $A = B$. $\blacksquare$
+    ($\rightarrow$) Every set is a {term}`subset` of itself. ($\leftarrow$) If $A \subseteq B$ and $B \subseteq A$, then for every $x$ both $x \in A \rightarrow x \in B$ and $x \in B \rightarrow x \in A$ hold, that is, $x \in A \leftrightarrow x \in B$. By Extensionality, $A = B$. $\blacksquare$
     ///
 
     To prove that two sets are equal, then, we show either that they have the same elements or that each is a subset of the other.
@@ -230,9 +230,14 @@ def _(mo):
 
     $$\forall a\,\forall b\,\exists P\,\forall x\,\big(x \in P \leftrightarrow (x = a \lor x = b)\big).$$
 
-    **What it builds.** By the Uniqueness Lemma the set $P$ is unique. We name it $\{a, b\}$, and we define the *singleton* $\{a\} := \{a, a\}$. Thus
+    **What it builds.** By the Uniqueness Lemma the set $P$ is unique. We name it $\{a, b\}$, so that $x \in \{a, b\} \leftrightarrow (x = a \lor x = b)$. Pairing a set with itself gives a set with exactly one element.
 
-    $$x \in \{a, b\} \leftrightarrow (x = a \lor x = b), \qquad x \in \{a\} \leftrightarrow x = a.$$
+    /// note | 📖 **Definition**
+    <u>**Singleton**</u>
+
+    The singleton of a set $a$ is the set $\{a\} := \{a, a\}$ given by the [Pairing axiom](#ch2-sec-3-pairing). Its only element is $a$:
+    $$x \in \{a\} \leftrightarrow x = a.$$
+    ///
 
     Since $x = a \lor x = b$ and $x = b \lor x = a$ are logically equivalent, $\{a, b\}$ and $\{b, a\}$ have the same elements, so $\{a, b\} = \{b, a\}$: sets built by Pairing are *unordered*. Ordered pairs are built from them under Building Blocks below.
 
@@ -379,7 +384,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Power set**</u>
 
-    The power set of a set $A$ is the unique set $\mathcal P(A)$ whose elements are the subsets of $A$:
+    The power set of a set $A$ is the unique set $\mathcal P(A)$ whose elements are the {term}`subsets <subset>` of $A$:
     $$x \in \mathcal P(A) \;\leftrightarrow\; x \subseteq A.$$
     ///
 
@@ -472,7 +477,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Inductive set**</u>
 
-    A set $I$ is inductive iff it contains $\emptyset$ and the successor of each of its elements:
+    A set $I$ is inductive iff it contains $\emptyset$ and the {term}`successor` of each of its elements:
     $$I \text{ is inductive} \;:\Longleftrightarrow\; \emptyset \in I \land \forallin{x}{I}\,\big(\operatorname{succ}(x) \in I\big).$$
     ///
 
@@ -506,7 +511,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose, for contradiction, that $x \in x$. The singleton $\{x\}$ is nonempty, so by Regularity it has an element $y$ with $y \cap \{x\} = \emptyset$. The only element of $\{x\}$ is $x$, so $y = x$ and $x \cap \{x\} = \emptyset$. But $x \in x$ and $x \in \{x\}$, so $x \in x \cap \{x\}$, a contradiction. $\blacksquare$
+    Suppose, for contradiction, that $x \in x$. The {term}`singleton` $\{x\}$ is nonempty, so by Regularity it has an element $y$ with $y \cap \{x\} = \emptyset$. The only element of $\{x\}$ is $x$, so $y = x$ and $x \cap \{x\} = \emptyset$. But $x \in x$ and $x \in \{x\}$, so $x \in x \cap \{x\}$, a contradiction. $\blacksquare$
     ///
     """)
     return
@@ -552,7 +557,7 @@ def _(mo):
 
     The ordered pair of sets $a$ and $b$ is
     $$(a, b) := \{\{a\}, \{a, b\}\},$$
-    with first coordinate $a$ and second coordinate $b$. A set $p$ is an ordered pair iff $p = (a, b)$ for some sets $a$ and $b$.
+    the set whose elements are the {term}`singleton` $\{a\}$ and the set $\{a, b\}$, both given by the [Pairing axiom](#ch2-sec-3-pairing). Its first coordinate is $a$ and its second coordinate is $b$. A set $p$ is an ordered pair iff $p = (a, b)$ for some sets $a$ and $b$.
     ///
 
     The set $(a, b)$ exists by three applications of Pairing. The particular set $\{\{a\}, \{a, b\}\}$ is only a device[^other-pairs]; everything we ever use about ordered pairs is the following property, which says that an ordered pair determines its coordinates and their order.
@@ -603,7 +608,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cartesian product**</u>
 
-    The Cartesian product of sets $X$ and $Y$ is the set of all ordered pairs whose first coordinate is in $X$ and whose second coordinate is in $Y$:
+    The Cartesian product of sets $X$ and $Y$ is the set of all {term}`ordered pairs <ordered pair>` whose first coordinate is in $X$ and whose second coordinate is in $Y$:
     $$X \times Y := \Big\{p \in \mathcal P\big(\mathcal P(X \cup Y)\big) : \existsin{a}{X}\,\existsin{b}{Y}\,\big(p = (a, b)\big)\Big\}.$$
     ///
 
@@ -615,7 +620,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Relation**</u>
 
-    A relation is a set $R$ whose elements are all ordered pairs. For a relation $R$, we write $a \mathrel{R} b$ for $(a, b) \in R$. A relation from $X$ to $Y$ is a relation $R \subseteq X \times Y$, and a relation on $X$ is a relation $R \subseteq X \times X$.
+    A relation is a set $R$ whose elements are all {term}`ordered pairs <ordered pair>`. For a relation $R$, we write $a \mathrel{R} b$ for $(a, b) \in R$. A relation from $X$ to $Y$ is a relation $R \subseteq X \times Y$, and a relation on $X$ is a relation $R \subseteq X \times X$.
     ///
 
     A relation is identified with the collection of pairs it relates. We often build one by Separation from a Cartesian product, using the shorthand
@@ -642,7 +647,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Domain**</u>
 
-    The domain of a relation $R$ is the set of first coordinates of its elements,
+    The domain of a {term}`relation` $R$ is the set of first coordinates of its elements,
     $$\operatorname{dom} R := \Big\{a \in \bigcup\bigcup R : \exists b\,\big((a, b) \in R\big)\Big\},$$
     so that, by the Coordinates Lemma, $a \in \operatorname{dom} R \leftrightarrow \exists b\,\big((a, b) \in R\big)$.
     ///
@@ -650,7 +655,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Range**</u>
 
-    The range of a relation $R$ is the set of second coordinates of its elements,
+    The range of a {term}`relation` $R$ is the set of second coordinates of its elements,
     $$\operatorname{ran} R := \Big\{b \in \bigcup\bigcup R : \exists a\,\big((a, b) \in R\big)\Big\},$$
     so that, by the Coordinates Lemma, $b \in \operatorname{ran} R \leftrightarrow \exists a\,\big((a, b) \in R\big)$.
     ///
@@ -667,7 +672,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Function**</u>
 
-    A function is a relation $f$ in which no first coordinate has two different partners:
+    A function is a {term}`relation` $f$ in which no first coordinate has two different partners:
     $$\forall a\,\forall b\,\forall c\,\Big(\big((a, b) \in f \land (a, c) \in f\big) \rightarrow b = c\Big).$$
     For $a \in \operatorname{dom} f$, the value of $f$ at $a$, written $f(a)$, is the unique $b$ with $(a, b) \in f$.
     ///
@@ -679,7 +684,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Codomain**</u>
 
-    A set $Y$ is a codomain of a function $f$ iff $\operatorname{ran} f \subseteq Y$. We write
+    A set $Y$ is a codomain of a {term}`function` $f$ iff $\operatorname{ran} f \subseteq Y$. We write
     $$\begin{aligned}
     f : X \to Y \;:\Longleftrightarrow\;{} & f \text{ is a function} \land \operatorname{dom} f = X\\
     & \land \operatorname{ran} f \subseteq Y,
@@ -693,12 +698,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Equality of Functions)**
         attrs: {class: lemma, id: ch2-lem-equality-of-functions}
-    Functions $f$ and $g$ are equal iff $\operatorname{dom} f = \operatorname{dom} g$ and $f(a) = g(a)$ for every $a \in \operatorname{dom} f$.
+    {term}`Functions <function>` $f$ and $g$ are equal iff $\operatorname{dom} f = \operatorname{dom} g$ and $f(a) = g(a)$ for every $a \in \operatorname{dom} f$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\rightarrow$) Equal sets have the same domains and the same values. ($\leftarrow$) We show $f \subseteq g$. Every element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f$ and $b = f(a)$. Then $a \in \operatorname{dom} g$ and $b = f(a) = g(a)$, so $(a, b) = (a, g(a)) \in g$. Exchanging the roles of $f$ and $g$ gives $g \subseteq f$, so $f = g$ by Double Inclusion. $\blacksquare$
+    ($\rightarrow$) Equal sets have the same {term}`domains <domain>` and the same values. ($\leftarrow$) We show $f \subseteq g$. Every element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f$ and $b = f(a)$. Then $a \in \operatorname{dom} g$ and $b = f(a) = g(a)$, so $(a, b) = (a, g(a)) \in g$. Exchanging the roles of $f$ and $g$ gives $g \subseteq f$, so $f = g$ by Double Inclusion. $\blacksquare$
     ///
 
     **Functions given by a rule.** If $t(x)$ is an expression that names a set for each $x \in X$, Replacement gives the set
@@ -717,17 +722,17 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Choice Functions)**
         attrs: {class: theorem, id: ch2-thm-choice-functions}
-    For every set $F$ of nonempty sets, there is a function $c : F \to \bigcup F$ with $c(A) \in A$ for every $A \in F$.
+    For every set $F$ of nonempty sets, there is a {term}`function` $c : F \to \bigcup F$ with $c(A) \in A$ for every $A \in F$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The members of $F$ may share elements, so we first make disjoint copies of them by tagging each element with the set it came from. For $A \in F$, let $A' := \{A\} \times A$, the set of pairs $(A, x)$ with $x \in A$, and let $F' := \{A' : A \in F\}$ (Replacement).
+    The members of $F$ may share elements, so we first make {term}`disjoint` copies of them by tagging each element with the set it came from. For $A \in F$, let $A' := \{A\} \times A$, the set of pairs $(A, x)$ with $x \in A$, and let $F' := \{A' : A \in F\}$ (Replacement).
 
     - Each $A'$ is nonempty: $A$ has an element $x$, and $(A, x) \in A'$.
     - Different members of $F'$ have no element in common: if $p \in A' \cap B'$, then $p = (A, x) = (B, y)$ for some $x$ and $y$, so $A = B$ by the Characteristic Property, and hence $A' = B'$.
 
-    By the Axiom of Choice, $F'$ has a choice set $C$. Let $c := C \cap \bigcup F'$. Every element of $c$ lies in some $A'$, so it is a pair $(A, x)$ with $A \in F$ and $x \in A$; in particular, $c$ is a relation. For each $A \in F$, the elements of $c$ with first coordinate $A$ are exactly the elements of $A' \cap C$ (an element $(A, x)$ of $c$ lies in some $B'$, and the Characteristic Property forces $B = A$), and $A' \cap C$ has exactly one element. Hence $c$ is a function with $\operatorname{dom} c = F$ and $c(A) \in A$ for every $A \in F$, so $\operatorname{ran} c \subseteq \bigcup F$. $\blacksquare$
+    By the Axiom of Choice, $F'$ has a choice set $C$. Let $c := C \cap \bigcup F'$. Every element of $c$ lies in some $A'$, so it is a pair $(A, x)$ with $A \in F$ and $x \in A$; in particular, $c$ is a {term}`relation`. For each $A \in F$, the elements of $c$ with first coordinate $A$ are exactly the elements of $A' \cap C$ (an element $(A, x)$ of $c$ lies in some $B'$, and the Characteristic Property forces $B = A$), and $A' \cap C$ has exactly one element. Hence $c$ is a {term}`function` with $\operatorname{dom} c = F$ and $c(A) \in A$ for every $A \in F$, so $\operatorname{ran} c \subseteq \bigcup F$. $\blacksquare$
     ///
 
     Such a $c$ is called a *choice function* for $F$. Conversely, if no two members of $F$ share an element and $c$ is a choice function for $F$, then $\operatorname{ran} c$ is a choice set for $F$: it contains $c(A) \in A$, and any $x \in A \cap \operatorname{ran} c$ equals $c(B)$ for some $B \in F$ with $x \in A \cap B$, which forces $B = A$ and $x = c(A)$. So the theorem is equivalent to the Axiom of Choice.
@@ -753,7 +758,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Natural numbers**</u>
 
-    The set $\mathbb N$ of natural numbers is the set whose elements are exactly the sets that belong to every inductive set:
+    The set $\mathbb N$ of natural numbers is the set whose elements are exactly the sets that belong to every {term}`inductive set`:
     $$n \in \mathbb N \;\leftrightarrow\; \forall I\,(I \text{ is inductive} \rightarrow n \in I).$$
     Its elements are called natural numbers.
     ///
@@ -762,12 +767,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Smallest Inductive Set)**
         attrs: {class: theorem, id: ch2-thm-smallest-inductive-set}
-    $\mathbb N$ is inductive, and $\mathbb N \subseteq I$ for every inductive set $I$.
+    $\mathbb N$ is inductive, and $\mathbb N \subseteq I$ for every {term}`inductive set` $I$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Every inductive set contains $\emptyset$, so $\emptyset \in \mathbb N$. If $n \in \mathbb N$ and $I$ is inductive, then $n \in I$, so $\operatorname{succ}(n) \in I$; since this holds for every inductive $I$, $\operatorname{succ}(n) \in \mathbb N$. So $\mathbb N$ is inductive. The inclusion $\mathbb N \subseteq I$ is the definition of $\mathbb N$. $\blacksquare$
+    Every {term}`inductive set` contains $\emptyset$, so $\emptyset \in \mathbb N$. If $n \in \mathbb N$ and $I$ is inductive, then $n \in I$, so $\operatorname{succ}(n) \in I$; since this holds for every inductive $I$, $\operatorname{succ}(n) \in \mathbb N$. So $\mathbb N$ is inductive. The inclusion $\mathbb N \subseteq I$ is the definition of $\mathbb N$. $\blacksquare$
     ///
 
     We name the first few natural numbers:
@@ -872,12 +877,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Zero or Successor)**
         attrs: {class: lemma, id: ch2-lem-zero-or-successor}
-    Every natural number is $0$ or the successor of a natural number: $\forallin{n}{\mathbb N}\,\big(n = 0 \lor \existsin{m}{\mathbb N}\,(n = \operatorname{succ}(m))\big)$.
+    Every {term}`natural number <natural numbers>` is $0$ or the {term}`successor` of a natural number: $\forallin{n}{\mathbb N}\,\big(n = 0 \lor \existsin{m}{\mathbb N}\,(n = \operatorname{succ}(m))\big)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction on $n$. *Base case:* $0 = 0$. *Inductive step:* for any $n \in \mathbb N$, the number $\operatorname{succ}(n)$ is the successor of the natural number $n$ (this step does not even need the induction hypothesis). $\blacksquare$
+    By induction on $n$. *Base case:* $0 = 0$. *Inductive step:* for any $n \in \mathbb N$, the number $\operatorname{succ}(n)$ is the {term}`successor` of the {term}`natural number <natural numbers>` $n$ (this step does not even need the induction hypothesis). $\blacksquare$
     ///
 
     A set $A$ is *transitive* iff every element of $A$ is also a subset of $A$:
@@ -888,7 +893,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Transitivity)**
         attrs: {class: lemma, id: ch2-lem-transitivity}
-    (a) Every natural number is transitive. (b) $\mathbb N$ is transitive: every element of a natural number is a natural number.
+    (a) Every {term}`natural number <natural numbers>` is transitive. (b) $\mathbb N$ is transitive: every element of a natural number is a natural number.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -901,7 +906,7 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     Induction needs both hypotheses, for every $n$.
 
-    - **Without the base case, the inductive step proves nothing.** Let $P(n)$ be "$n = \operatorname{succ}(n)$". The inductive step holds: if $n = \operatorname{succ}(n)$, then $\operatorname{succ}(n) = \operatorname{succ}(\operatorname{succ}(n))$, since equal sets have equal successors. Yet $P(n)$ is false for every $n$, because $n \in \operatorname{succ}(n)$ while $n \notin n$.
+    - **Without the base case, the inductive step proves nothing.** Let $P(n)$ be "$n = \operatorname{succ}(n)$". The inductive step holds: if $n = \operatorname{succ}(n)$, then $\operatorname{succ}(n) = \operatorname{succ}(\operatorname{succ}(n))$, since equal sets have equal {term}`successors <successor>`. Yet $P(n)$ is false for every $n$, because $n \in \operatorname{succ}(n)$ while $n \notin n$.
     - **The inductive step must hold for every $n$, including the smallest ones.** The famous false proof that [all horses are the same color](https://en.wikipedia.org/wiki/All_horses_are_the_same_color) has a valid base case and an inductive step that works for every $n$ except the step from one horse to two.
     ///
     """)
@@ -949,7 +954,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Recursion)**
         attrs: {class: theorem, id: ch2-thm-recursion}
-    Let $A$ be a set, $a \in A$, and $g : A \to A$. There is exactly one function $h : \mathbb N \to A$ such that
+    Let $A$ be a set, $a \in A$, and $g : A \to A$. There is exactly one {term}`function` $h : \mathbb N \to A$ such that
     $$h(0) = a \qquad\text{and}\qquad h(\operatorname{succ}(n)) = g(h(n)) \ \text{ for every } n \in \mathbb N.$$
     ///
 
@@ -970,7 +975,7 @@ def _(mo):
 
     By Induction, $T = \mathbb N$.
 
-    *Existence.* Since $h \subseteq \mathbb N \times A$ and every $n \in \mathbb N$ has exactly one partner in $h$, $h$ is a function with $\operatorname{dom} h = \mathbb N$ and $\operatorname{ran} h \subseteq A$, that is, $h : \mathbb N \to A$. Because $h$ is closed, $(0, a) \in h$ gives $h(0) = a$, and $(n, h(n)) \in h$ gives $(\operatorname{succ}(n), g(h(n))) \in h$, that is, $h(\operatorname{succ}(n)) = g(h(n))$.
+    *Existence.* Since $h \subseteq \mathbb N \times A$ and every $n \in \mathbb N$ has exactly one partner in $h$, $h$ is a {term}`function` with $\operatorname{dom} h = \mathbb N$ and $\operatorname{ran} h \subseteq A$, that is, $h : \mathbb N \to A$. Because $h$ is closed, $(0, a) \in h$ gives $h(0) = a$, and $(n, h(n)) \in h$ gives $(\operatorname{succ}(n), g(h(n))) \in h$, that is, $h(\operatorname{succ}(n)) = g(h(n))$.
 
     *Uniqueness.* Let $h' : \mathbb N \to A$ also satisfy both equations, and let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$ because $h(0) = a = h'(0)$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(h(n)) = g(h'(n)) = h'(\operatorname{succ}(n))$. By Induction $E = \mathbb N$, so $h = h'$ by Equality of Functions. $\blacksquare$
     ///
@@ -979,13 +984,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Recursion with a Step Index)**
         attrs: {class: theorem, id: ch2-thm-recursion-with-a-step-index}
-    Let $A$ be a set, $a \in A$, and $g : \mathbb N \times A \to A$. There is exactly one function $h : \mathbb N \to A$ such that
+    Let $A$ be a set, $a \in A$, and $g : \mathbb N \times A \to A$. There is exactly one {term}`function` $h : \mathbb N \to A$ such that
     $$h(0) = a \qquad\text{and}\qquad h(\operatorname{succ}(n)) = g(n, h(n)) \ \text{ for every } n \in \mathbb N.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Existence.* We recurse on pairs (step, value). Apply the Recursion Theorem to the set $\mathbb N \times A$, the starting value $(0, a)$, and the function $G : \mathbb N \times A \to \mathbb N \times A$ given by $G(n, x) := (\operatorname{succ}(n), g(n, x))$. This yields $H : \mathbb N \to \mathbb N \times A$ with $H(0) = (0, a)$ and $H(\operatorname{succ}(n)) = G(H(n))$. By induction, the first coordinate of $H(n)$ is $n$: this holds for $n = 0$, and if $H(n) = (n, x)$, then $H(\operatorname{succ}(n)) = G(n, x) = (\operatorname{succ}(n), g(n, x))$.
+    *Existence.* We recurse on pairs (step, value). Apply the Recursion Theorem to the set $\mathbb N \times A$, the starting value $(0, a)$, and the {term}`function` $G : \mathbb N \times A \to \mathbb N \times A$ given by $G(n, x) := (\operatorname{succ}(n), g(n, x))$. This yields $H : \mathbb N \to \mathbb N \times A$ with $H(0) = (0, a)$ and $H(\operatorname{succ}(n)) = G(H(n))$. By induction, the first coordinate of $H(n)$ is $n$: this holds for $n = 0$, and if $H(n) = (n, x)$, then $H(\operatorname{succ}(n)) = G(n, x) = (\operatorname{succ}(n), g(n, x))$.
 
     Let $h := \operatorname{ran} H$. Its elements are the pairs $H(n)$, and $H(n)$ is the only one of them with first coordinate $n$, so $h$ is a function with $\operatorname{dom} h = \mathbb N$, $\operatorname{ran} h \subseteq A$, and $H(n) = (n, h(n))$. Then $H(0) = (0, a)$ gives $h(0) = a$, and $H(\operatorname{succ}(n)) = (\operatorname{succ}(n), g(n, h(n)))$ gives $h(\operatorname{succ}(n)) = g(n, h(n))$, by the Characteristic Property.
 
@@ -999,9 +1004,9 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    A filter is a recursion with a step index. Given an initial estimate $\hat x_0 \in A$ and an update rule $G$ that computes the estimate at each step $k \ge 1$ from $k$ and the previous estimate,
+    A {term}`filter` is a recursion with a step index. Given an initial {term}`estimate` $\hat x_0 \in A$ and an update rule $G$ that computes the estimate at each step $k \ge 1$ from $k$ and the previous estimate,
     $$\hat x_k = G(k, \hat x_{k-1}),$$
-    the Recursion Theorem with a Step Index, applied to $g(n, x) := G(\operatorname{succ}(n), x)$, gives exactly one function $k \mapsto \hat x_k$ on all of $\mathbb N$.
+    the Recursion Theorem with a Step Index, applied to $g(n, x) := G(\operatorname{succ}(n), x)$, gives exactly one {term}`function` $k \mapsto \hat x_k$ on all of $\mathbb N$.
     ///
 
     Here $A$ is the set of possible estimates (the real numbers, in Part I). The step index matters because the rule changes with $k$: for the cumulative average, $G(k, x) = x + \tfrac1k\,(z_k - x)$ depends on $k$ through the gain $\tfrac1k$ and through the measurement $z_k$, which is a fixed parameter of the rule[^measurements-fixed]. The theorem guarantees that the estimates exist and are unambiguous; it says nothing about whether they are *good*. That question occupies the rest of Part I.
@@ -1080,9 +1085,9 @@ def _(gain_choice, graphic, mo, np, plt, scale_z, steps_slider):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The update must be defined for every value it can receive.** The theorem requires $g : A \to A$ (or $g : \mathbb N \times A \to A$): defined on all of $A$, with values in $A$. If a rule is undefined for some value the recursion can reach, the recursion stops there. For example, an update containing $1/(\hat x_{k-1} - c)$ is undefined as soon as some estimate equals $c$.
-    - **The rule may use only the previous value and the step index.** Rules that refer to later values need not define anything, as the constant-function example above shows. Rules that use several earlier values, such as $h(n+2) = g(h(n), h(n+1))$, reduce to the theorem by recursing on pairs $(h(n), h(n+1))$, just as the Introduction's alpha-beta filter carries the pair (estimate, rate) from step to step.
-    - **The theorem is about exact values.** A computer evaluates $h(1), h(2), \ldots$ in finite-precision arithmetic, so the computed values can drift from the exact ones over many steps. [Chapter 14](#ch14-sec-numerical-stability) discusses this for the Kalman filter.
+    - **The update must be defined for every value it can receive.** The theorem requires $g : A \to A$ (or $g : \mathbb N \times A \to A$): defined on all of $A$, with values in $A$. If a rule is undefined for some value the recursion can reach, the recursion stops there. For example, an update containing $1/(\hat x_{k-1} - c)$ is undefined as soon as some {term}`estimate` equals $c$.
+    - **The rule may use only the previous value and the step index.** Rules that refer to later values need not define anything, as the constant-function example above shows. Rules that use several earlier values, such as $h(n+2) = g(h(n), h(n+1))$, reduce to the theorem by recursing on pairs $(h(n), h(n+1))$, just as the Introduction's {term}`alpha-beta filter` carries the pair (estimate, rate) from step to step.
+    - **The theorem is about exact values.** A computer evaluates $h(1), h(2), \ldots$ in finite-precision arithmetic, so the computed values can drift from the exact ones over many steps. [Chapter 14](#ch14-sec-numerical-stability) discusses this for the {term}`Kalman filter <kalman filter>`.
     ///
     """)
     return
@@ -1130,7 +1135,7 @@ def _(mo):
     6. Exactly one of $a < b$, $a = b$, $b < a$ holds.
     7. If $a < b$, then $a + c < b + c$; if moreover $c \neq 0$, then $a \cdot c < b \cdot c$.
     8. If $a \cdot b = 0$, then $a = 0$ or $b = 0$.
-    9. Every nonempty subset $X \subseteq \mathbb N$ has a least element: some $m \in X$ with $m \le x$ for every $x \in X$.
+    9. Every nonempty {term}`subset` $X \subseteq \mathbb N$ has a least element: some $m \in X$ with $m \le x$ for every $x \in X$.
     ///
 
     /// admonition | ✍️ **Proof**

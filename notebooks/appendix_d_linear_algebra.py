@@ -67,7 +67,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    From [Chapter 12](#ch12) on, the state of a filter is no longer one number but a list of numbers (the position and velocity of a cart, a weight and its rate of gain, an attitude and a gyro bias), and its uncertainty is a square table of numbers. Every scalar formula from Parts I–II gets a counterpart in which scalars become vectors and matrices:
+    From [Chapter 12](#ch12) on, the state of a filter is no longer one number but a list of numbers (the position and velocity of a cart, a weight and its rate of change, an attitude and a gyro bias), and its uncertainty is a square table of numbers. Every scalar formula from Parts I–II gets a counterpart in which scalars become vectors and matrices:
 
     | Scalar (Parts I–II) | Vectors and matrices (Part III on) |
     |:---:|:---:|
@@ -79,7 +79,7 @@ def _(mo):
     Reading the right-hand column requires knowing what products, transposes, and inverses of matrices are; when an inverse exists; and why the result is again a valid covariance. This appendix builds exactly that, from the definition of a vector up to the matrix calculus that derives the Kalman gain.
 
     /// attention | 🗝️ **Key Idea**
-    A matrix is a linear map written as a table of numbers, and multiplying matrices composes the maps. Most of what the Kalman filter needs follows from this and from one theorem about symmetric matrices: each one is a set of perpendicular axes with a stretch factor along each axis (the spectral theorem).
+    A {term}`matrix` is a {term}`linear map` written as a table of numbers, and multiplying matrices composes the maps. Most of what the {term}`Kalman filter <kalman filter>` needs follows from this and from one theorem about {term}`symmetric matrices <symmetric matrix>`: each one is a set of perpendicular axes with a stretch factor along each axis (the spectral theorem).
     ///
     """)
     return
@@ -120,7 +120,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Vector**</u>
 
-    For $n \in \mathbb N^+$, a vector in $\mathbb R^n$ is a function $\mathbf x : \{1, \ldots, n\} \to \mathbb R$. Its $i$-th entry is $x_i := \mathbf x(i)$, and we write $\mathbf x = (x_1, \ldots, x_n)$. The set of all such vectors is $\mathbb R^n := \mathbb R^{\{1, \ldots, n\}}$.
+    For $n \in \mathbb N^+$, a vector in $\mathbb R^n$ is a {term}`function` $\mathbf x : \{1, \ldots, n\} \to \mathbb R$. Its $i$-th entry is $x_i := \mathbf x(i)$, and we write $\mathbf x = (x_1, \ldots, x_n)$. The set of all such vectors is $\mathbb R^n := \mathbb R^{\{1, \ldots, n\}}$.
     ///
 
     Two vectors are equal exactly when all their entries are equal, because that is what equality of functions means ([Chapter 2](#ch2-lem-equality-of-functions)). In displayed formulas we write vectors as columns.
@@ -166,7 +166,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1) and (2) hold term by term ($x_iy_i = y_ix_i$, $(x_i + y_i)z_i = x_iz_i + y_iz_i$, $(cx_i)y_i = c(x_iy_i)$), and finite sums can be split and scaled ([Chapter 3](#ch3-lem-rules-for-finite-sums)). For (3), each $x_i^2 \ge 0$ in an ordered field, so the sum is $\ge 0$. If $\mathbf x\cdot\mathbf x = 0$, then for each $i$ we have $0 \le x_i^2 \le \sum_j x_j^2 = 0$, so $x_i^2 = 0$ and therefore $x_i = 0$ (a field has no zero divisors). Conversely, $\mathbf 0\cdot\mathbf 0 = 0$. $\blacksquare$
+    (1) and (2) hold term by term ($x_iy_i = y_ix_i$, $(x_i + y_i)z_i = x_iz_i + y_iz_i$, $(cx_i)y_i = c(x_iy_i)$), and finite sums can be split and scaled ([Chapter 3](#ch3-lem-rules-for-finite-sums)). For (3), each $x_i^2 \ge 0$ in an {term}`ordered field`, so the sum is $\ge 0$. If $\mathbf x\cdot\mathbf x = 0$, then for each $i$ we have $0 \le x_i^2 \le \sum_j x_j^2 = 0$, so $x_i^2 = 0$ and therefore $x_i = 0$ (a {term}`field` has no zero divisors). Conversely, $\mathbf 0\cdot\mathbf 0 = 0$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
@@ -195,7 +195,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    If $\mathbf y = \mathbf 0$, both sides are $0$. Otherwise $\mathbf y\cdot\mathbf y > 0$; put $t := (\mathbf x\cdot\mathbf y)/(\mathbf y\cdot\mathbf y)$. By the dot product rules,
+    If $\mathbf y = \mathbf 0$, both sides are $0$. Otherwise $\mathbf y\cdot\mathbf y > 0$; put $t := (\mathbf x\cdot\mathbf y)/(\mathbf y\cdot\mathbf y)$. By the {term}`dot product` rules,
     $$\begin{aligned}
     0 &\le (\mathbf x - t\mathbf y)\cdot(\mathbf x - t\mathbf y) = \mathbf x\cdot\mathbf x - 2t\,(\mathbf x\cdot\mathbf y) + t^2\,(\mathbf y\cdot\mathbf y)\\
     &= \|\mathbf x\|^2 - \frac{(\mathbf x\cdot\mathbf y)^2}{\|\mathbf y\|^2}.
@@ -216,7 +216,7 @@ def _(mo):
     For nonzero $\mathbf x, \mathbf y$, Cauchy–Schwarz says $\mathbf x\cdot\mathbf y/(\|\mathbf x\|\|\mathbf y\|) \in [-1, 1]$; this number is the cosine of the angle between them, and orthogonal vectors are those at a right angle. The correlation coefficient of [Chapter 6](#ch6-sec-covariance-and-correlation) has exactly this form, which is why it also lies in $[-1, 1]$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The dot product adds products of entries, so $\|\mathbf x\|$ is physically meaningful only when all entries share a unit. For the cart state (position in m, velocity in m/s), $\|\mathbf x\|^2$ would add m$^2$ to m$^2$/s$^2$, and changing the position unit from m to cm would change which of two states counts as "larger". The Kalman filter does not fall into this trap: its gain is the same no matter how the entries are weighted (see Derivatives with Respect to Matrices below).
+    The {term}`dot product` adds products of entries, so $\|\mathbf x\|$ is physically meaningful only when all entries share a unit. For the cart state (position in m, velocity in m/s), $\|\mathbf x\|^2$ would add m$^2$ to m$^2$/s$^2$, and changing the position unit from m to cm would change which of two states counts as "larger". The {term}`Kalman filter <kalman filter>` does not fall into this trap: its {term}`gain` is the same no matter how the entries are weighted (see Derivatives with Respect to Matrices below).
     ///
     """)
     return
@@ -238,7 +238,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Matrix**</u>
 
-    For $m, n \in \mathbb N^+$, an $m \times n$ matrix is a function $\mathbf A : \{1, \ldots, m\} \times \{1, \ldots, n\} \to \mathbb R$. Its $(i, j)$ entry is $a_{ij} := \mathbf A(i, j)$, where $i$ is the row index and $j$ the column index. The set of all $m \times n$ matrices is $\mathbb R^{m\times n} := \mathbb R^{\{1, \ldots, m\}\times\{1, \ldots, n\}}$.
+    For $m, n \in \mathbb N^+$, an $m \times n$ matrix is a {term}`function` $\mathbf A : \{1, \ldots, m\} \times \{1, \ldots, n\} \to \mathbb R$. Its $(i, j)$ entry is $a_{ij} := \mathbf A(i, j)$, where $i$ is the row index and $j$ the column index. The set of all $m \times n$ matrices is $\mathbb R^{m\times n} := \mathbb R^{\{1, \ldots, m\}\times\{1, \ldots, n\}}$.
     ///
 
     We display $\mathbf A$ as an array with $a_{ij}$ in row $i$ and column $j$, and also write $[\mathbf A]_{ij}$ for $a_{ij}$ when $\mathbf A$ is a longer expression. $\mathbf A$ is **square** if $m = n$. Its $j$-th **column** is the vector $\mathbf a_j := (a_{1j}, \ldots, a_{mj}) \in \mathbb R^m$, and we write $\mathbf A = [\mathbf a_1 \ \cdots\ \mathbf a_n]$. Addition, scalar multiplication, and the zero matrix $\mathbf 0$ are defined entry by entry exactly as for vectors, and obey the same rules.
@@ -256,13 +256,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Linear map**</u>
 
-    A function $T : \mathbb R^n \to \mathbb R^m$ is a linear map if $T(\mathbf x + \mathbf y) = T(\mathbf x) + T(\mathbf y)$ and $T(c\mathbf x) = c\,T(\mathbf x)$ for all $\mathbf x, \mathbf y \in \mathbb R^n$ and $c \in \mathbb R$.
+    A {term}`function` $T : \mathbb R^n \to \mathbb R^m$ is a linear map if $T(\mathbf x + \mathbf y) = T(\mathbf x) + T(\mathbf y)$ and $T(c\mathbf x) = c\,T(\mathbf x)$ for all $\mathbf x, \mathbf y \in \mathbb R^n$ and $c \in \mathbb R$.
     ///
 
     /// admonition | 📐 **Theorem (Matrices Are Linear Maps)**
         attrs: {class: theorem, id: appd-thm-matrices-are-linear-maps}
     1. For every $\mathbf A \in \mathbb R^{m\times n}$, the map $T_{\mathbf A} : \mathbb R^n \to \mathbb R^m$, $T_{\mathbf A}(\mathbf x) := \mathbf A\mathbf x$, is linear.
-    2. For every linear map $T : \mathbb R^n \to \mathbb R^m$ there is exactly one $\mathbf A \in \mathbb R^{m\times n}$ with $T = T_{\mathbf A}$: the matrix whose $j$-th column is $T(\mathbf e_j)$.
+    2. For every {term}`linear map` $T : \mathbb R^n \to \mathbb R^m$ there is exactly one $\mathbf A \in \mathbb R^{m\times n}$ with $T = T_{\mathbf A}$: the {term}`matrix` whose $j$-th column is $T(\mathbf e_j)$.
 
     So $\mathbf A \mapsto T_{\mathbf A}$ is a bijection from $\mathbb R^{m\times n}$ onto the set of linear maps $\mathbb R^n \to \mathbb R^m$.
     ///
@@ -275,7 +275,7 @@ def _(mo):
     ///
 
     /// attention | 🗝️ **Key Idea**
-    A matrix *is* a linear map, recorded by where it sends each standard basis vector: column $j$ is the image of $\mathbf e_j$. To find the matrix of a linear map, find where it sends each $\mathbf e_j$.
+    A {term}`matrix` *is* a {term}`linear map`, recorded by where it sends each standard {term}`basis` {term}`vector`: column $j$ is the image of $\mathbf e_j$. To find the matrix of a linear map, find where it sends each $\mathbf e_j$.
     ///
 
     **Examples.** Rotating the plane counterclockwise by an angle $\theta$ is linear (it carries the parallelogram spanned by $\mathbf x$ and $\mathbf y$ onto the one spanned by their images),[^rotation-informal] and it sends $\mathbf e_1$ to $(\cos\theta, \sin\theta)$ and $\mathbf e_2$ to $(-\sin\theta, \cos\theta)$. Its matrix is therefore
@@ -301,7 +301,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Matrix product**</u>
 
-    The matrix product of $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf B \in \mathbb R^{n\times p}$ is the matrix $\mathbf A\mathbf B \in \mathbb R^{m\times p}$ with entries
+    The matrix product of $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf B \in \mathbb R^{n\times p}$ is the {term}`matrix` $\mathbf A\mathbf B \in \mathbb R^{m\times p}$ with entries
     $$[\mathbf A\mathbf B]_{ik} := \sum_{j=1}^n a_{ij}b_{jk} \qquad (i = 1, \ldots, m;\ k = 1, \ldots, p).$$
     It is defined only when the number of columns of $\mathbf A$ equals the number of rows of $\mathbf B$.
     ///
@@ -325,7 +325,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the theorem, $T_{(\mathbf A\mathbf B)\mathbf C} = T_{\mathbf A\mathbf B}\circ T_{\mathbf C} = (T_{\mathbf A}\circ T_{\mathbf B})\circ T_{\mathbf C}$ and $T_{\mathbf A(\mathbf B\mathbf C)} = T_{\mathbf A}\circ T_{\mathbf B\mathbf C} = T_{\mathbf A}\circ(T_{\mathbf B}\circ T_{\mathbf C})$. {term}`Composition` of functions is associative ([Chapter 3](#ch3-lem-compositions)), so the two maps are equal, and by the uniqueness part of "Matrices Are Linear Maps" so are the two matrices. $\blacksquare$
+    By the theorem, $T_{(\mathbf A\mathbf B)\mathbf C} = T_{\mathbf A\mathbf B}\circ T_{\mathbf C} = (T_{\mathbf A}\circ T_{\mathbf B})\circ T_{\mathbf C}$ and $T_{\mathbf A(\mathbf B\mathbf C)} = T_{\mathbf A}\circ T_{\mathbf B\mathbf C} = T_{\mathbf A}\circ(T_{\mathbf B}\circ T_{\mathbf C})$. {term}`Composition` of {term}`functions <function>` is associative ([Chapter 3](#ch3-lem-compositions)), so the two maps are equal, and by the uniqueness part of "Matrices Are Linear Maps" so are the two {term}`matrices <matrix>`. $\blacksquare$
     ///
 
     We therefore write $\mathbf A\mathbf B\mathbf C$ without parentheses. Comparing entries also gives the distributive laws $\mathbf A(\mathbf B + \mathbf C) = \mathbf A\mathbf B + \mathbf A\mathbf C$, $(\mathbf A + \mathbf B)\mathbf C = \mathbf A\mathbf C + \mathbf B\mathbf C$, and $(c\mathbf A)\mathbf B = c(\mathbf A\mathbf B) = \mathbf A(c\mathbf B)$ whenever the sizes fit.
@@ -353,7 +353,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Block Multiplication)**
         attrs: {class: lemma, id: appd-lem-block-multiplication}
-    Let $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf B \in \mathbb R^{n\times p}$, and split $m = m_1 + m_2$, $n = n_1 + n_2$, $p = p_1 + p_2$ into positive integers. Let $\mathbf A_{rs} \in \mathbb R^{m_r\times n_s}$ consist of the entries of $\mathbf A$ in the $r$-th group of rows and $s$-th group of columns, and similarly $\mathbf B_{st} \in \mathbb R^{n_s\times p_t}$. Then
+    Let $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf B \in \mathbb R^{n\times p}$, and split $m = m_1 + m_2$, $n = n_1 + n_2$, $p = p_1 + p_2$ into positive {term}`integers`. Let $\mathbf A_{rs} \in \mathbb R^{m_r\times n_s}$ consist of the entries of $\mathbf A$ in the $r$-th group of rows and $s$-th group of columns, and similarly $\mathbf B_{st} \in \mathbb R^{n_s\times p_t}$. Then
     $$\begin{aligned}
     &\begin{bmatrix} \mathbf A_{11} & \mathbf A_{12} \\ \mathbf A_{21} & \mathbf A_{22}\end{bmatrix}\begin{bmatrix} \mathbf B_{11} & \mathbf B_{12} \\ \mathbf B_{21} & \mathbf B_{22}\end{bmatrix}\\
     &\quad= \begin{bmatrix} \mathbf A_{11}\mathbf B_{11} + \mathbf A_{12}\mathbf B_{21} & \mathbf A_{11}\mathbf B_{12} + \mathbf A_{12}\mathbf B_{22} \\ \mathbf A_{21}\mathbf B_{11} + \mathbf A_{22}\mathbf B_{21} & \mathbf A_{21}\mathbf B_{12} + \mathbf A_{22}\mathbf B_{22}\end{bmatrix}.
@@ -384,7 +384,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Transpose**</u>
 
-    The transpose of $\mathbf A \in \mathbb R^{m\times n}$ is the matrix $\mathbf A^\top \in \mathbb R^{n\times m}$ with entries $[\mathbf A^\top]_{ij} := a_{ji}$.
+    The transpose of $\mathbf A \in \mathbb R^{m\times n}$ is the {term}`matrix` $\mathbf A^\top \in \mathbb R^{n\times m}$ with entries $[\mathbf A^\top]_{ij} := a_{ji}$.
     ///
 
     Rows become columns: $\begin{bmatrix} 1 & 0\end{bmatrix}^\top = \begin{bmatrix} 1 \\ 0\end{bmatrix}$. For vectors $\mathbf x, \mathbf y \in \mathbb R^n$ (that is, $n\times 1$ matrices), $\mathbf x^\top \in \mathbb R^{1\times n}$ is a row, and two products are available:
@@ -437,7 +437,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Invertible matrix**</u>
 
-    A square matrix $\mathbf A \in \mathbb R^{n\times n}$ is invertible if there is a matrix $\mathbf B \in \mathbb R^{n\times n}$ with $\mathbf A\mathbf B = \mathbf I$ and $\mathbf B\mathbf A = \mathbf I$.
+    A square {term}`matrix` $\mathbf A \in \mathbb R^{n\times n}$ is invertible if there is a matrix $\mathbf B \in \mathbb R^{n\times n}$ with $\mathbf A\mathbf B = \mathbf I$ and $\mathbf B\mathbf A = \mathbf I$.
     ///
 
     Such a $\mathbf B$ is unique: if $\mathbf C$ also works, then $\mathbf B = \mathbf B\mathbf I = \mathbf B(\mathbf A\mathbf C) = (\mathbf B\mathbf A)\mathbf C = \mathbf I\mathbf C = \mathbf C$. We call it the **inverse** $\mathbf A^{-1}$. Only square matrices are called invertible; $\mathbf H = [1\ \ 0]$ has no inverse, reflecting that one reading cannot recover two unknowns ([Chapter 11](#ch11-sec-two-unknowns-one-reading)).
@@ -453,7 +453,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    In each case, multiply the claimed inverse by the matrix in both orders. For example $(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1}) = \mathbf A(\mathbf B\mathbf B^{-1})\mathbf A^{-1} = \mathbf A\mathbf A^{-1} = \mathbf I$ and $(\mathbf B^{-1}\mathbf A^{-1})(\mathbf A\mathbf B) = \mathbf I$ similarly; and $\mathbf A^\top(\mathbf A^{-1})^\top = (\mathbf A^{-1}\mathbf A)^\top = \mathbf I^\top = \mathbf I$ by the transpose rules, and similarly in the other order. $\blacksquare$
+    In each case, multiply the claimed inverse by the {term}`matrix` in both orders. For example $(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1}) = \mathbf A(\mathbf B\mathbf B^{-1})\mathbf A^{-1} = \mathbf A\mathbf A^{-1} = \mathbf I$ and $(\mathbf B^{-1}\mathbf A^{-1})(\mathbf A\mathbf B) = \mathbf I$ similarly; and $\mathbf A^\top(\mathbf A^{-1})^\top = (\mathbf A^{-1}\mathbf A)^\top = \mathbf I^\top = \mathbf I$ by the {term}`transpose` rules, and similarly in the other order. $\blacksquare$
     ///
 
     We write $\mathbf A^{-\top} := (\mathbf A^\top)^{-1} = (\mathbf A^{-1})^\top$. A diagonal matrix $\operatorname{diag}(d_1, \ldots, d_n)$ with all $d_i \ne 0$ has inverse $\operatorname{diag}(1/d_1, \ldots, 1/d_n)$. Not every square matrix is invertible:
@@ -471,7 +471,7 @@ def _(mo):
     For example, $\begin{bmatrix} 1 & 1 \\ 1 & 1\end{bmatrix}\begin{bmatrix} 1 \\ -1\end{bmatrix} = \mathbf 0$, so this matrix is not invertible.
 
     /// tip | **Solve, don't invert**
-    In code, compute $\mathbf A^{-1}\mathbf b$ with `np.linalg.solve(A, b)` rather than `np.linalg.inv(A) @ b`. It is faster and more accurate, and the same applies to the factor $\mathbf S^{-1}$ in the Kalman gain.
+    In code, compute $\mathbf A^{-1}\mathbf b$ with `np.linalg.solve(A, b)` rather than `np.linalg.inv(A) @ b`. It is faster and more accurate, and the same applies to the factor $\mathbf S^{-1}$ in the {term}`Kalman gain <kalman gain>`.
     ///
     """)
     return
@@ -492,7 +492,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Linear independence**</u>
 
-    A list $(\mathbf v_1, \ldots, \mathbf v_k)$ of vectors in $\mathbb R^n$ is linearly independent if the only scalars $c_1, \ldots, c_k$ with $c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0$ are $c_1 = \cdots = c_k = 0$. Otherwise the list is linearly dependent. (The empty list is linearly independent.)
+    A list $(\mathbf v_1, \ldots, \mathbf v_k)$ of {term}`vectors <vector>` in $\mathbb R^n$ is linearly independent if the only scalars $c_1, \ldots, c_k$ with $c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0$ are $c_1 = \cdots = c_k = 0$. Otherwise the list is linearly dependent. (The empty list is linearly independent.)
     ///
 
     /// admonition | 📐 **Lemma (Dependence)**
@@ -511,12 +511,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Basis**</u>
 
-    A list $(\mathbf b_1, \ldots, \mathbf b_k)$ of vectors in a subspace $V$ of $\mathbb R^n$ is a basis of $V$ if it is linearly independent and its span is $V$.
+    A list $(\mathbf b_1, \ldots, \mathbf b_k)$ of {term}`vectors <vector>` in a subspace $V$ of $\mathbb R^n$ is a basis of $V$ if it is linearly independent and its span is $V$.
     ///
 
     /// admonition | 📐 **Lemma (Coordinates)**
         attrs: {class: lemma, id: appd-lem-coordinates}
-    A list $(\mathbf b_1, \ldots, \mathbf b_k)$ in $V$ is a basis of $V$ if and only if every $\mathbf v \in V$ can be written as $\mathbf v = \sum_j c_j\mathbf b_j$ in exactly one way.
+    A list $(\mathbf b_1, \ldots, \mathbf b_k)$ in $V$ is a {term}`basis` of $V$ if and only if every $\mathbf v \in V$ can be written as $\mathbf v = \sum_j c_j\mathbf b_j$ in exactly one way.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -528,7 +528,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Dimension)**
         attrs: {class: theorem, id: appd-thm-dimension}
-    1. Every subspace $V$ of $\mathbb R^n$ has a basis, and all bases of $V$ have the same number of vectors, called the **dimension** $\dim V$. In particular $\dim\mathbb R^n = n$.
+    1. Every subspace $V$ of $\mathbb R^n$ has a {term}`basis`, and all bases of $V$ have the same number of {term}`vectors <vector>`, called the **dimension** $\dim V$. In particular $\dim\mathbb R^n = n$.
     2. Every linearly independent list in $V$ has at most $\dim V$ vectors, and a list of exactly $\dim V$ vectors in $V$ is linearly independent if and only if it spans $V$.
     ///
 
@@ -553,16 +553,16 @@ def _(mo):
     2. $\mathbf A\mathbf x = \mathbf 0$ only for $\mathbf x = \mathbf 0$;
     3. the columns of $\mathbf A$ are linearly independent;
     4. $\operatorname{rank}\mathbf A = n$;
-    5. the columns of $\mathbf A$ form a basis of $\mathbb R^n$;
+    5. the columns of $\mathbf A$ form a {term}`basis` of $\mathbb R^n$;
     6. there is $\mathbf B \in \mathbb R^{n\times n}$ with $\mathbf B\mathbf A = \mathbf I$;
     7. there is $\mathbf B \in \mathbb R^{n\times n}$ with $\mathbf A\mathbf B = \mathbf I$.
 
-    In particular, for square matrices a one-sided inverse is two-sided: if $\mathbf B\mathbf A = \mathbf I$ or $\mathbf A\mathbf B = \mathbf I$, then $\mathbf B = \mathbf A^{-1}$.
+    In particular, for square {term}`matrices <matrix>` a one-sided inverse is two-sided: if $\mathbf B\mathbf A = \mathbf I$ or $\mathbf A\mathbf B = \mathbf I$, then $\mathbf B = \mathbf A^{-1}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1 $\Rightarrow$ 6, 7) Take $\mathbf B = \mathbf A^{-1}$. (6 $\Rightarrow$ 2) If $\mathbf A\mathbf x = \mathbf 0$, then $\mathbf x = \mathbf B\mathbf A\mathbf x = \mathbf 0$. (2 $\Leftrightarrow$ 3) Lemma (Dependence). (3 $\Leftrightarrow$ 4) $\mathbf A$ has exactly $n$ columns. (3 $\Rightarrow$ 5) By the Dimension theorem, $n$ independent vectors in $\mathbb R^n$ span it. (7 $\Rightarrow$ 5) Every $\mathbf y = \mathbf A(\mathbf B\mathbf y)$ is a linear combination of the columns, so the $n$ columns span $\mathbb R^n$ and, by the Dimension theorem, are independent.
+    (1 $\Rightarrow$ 6, 7) Take $\mathbf B = \mathbf A^{-1}$. (6 $\Rightarrow$ 2) If $\mathbf A\mathbf x = \mathbf 0$, then $\mathbf x = \mathbf B\mathbf A\mathbf x = \mathbf 0$. (2 $\Leftrightarrow$ 3) Lemma (Dependence). (3 $\Leftrightarrow$ 4) $\mathbf A$ has exactly $n$ columns. (3 $\Rightarrow$ 5) By the Dimension theorem, $n$ independent {term}`vectors <vector>` in $\mathbb R^n$ span it. (7 $\Rightarrow$ 5) Every $\mathbf y = \mathbf A(\mathbf B\mathbf y)$ is a linear combination of the columns, so the $n$ columns span $\mathbb R^n$ and, by the Dimension theorem, are independent.
 
     (5 $\Rightarrow$ 1) Each $\mathbf e_i$ is a linear combination of the columns, $\mathbf e_i = \mathbf A\mathbf b_i$ for some $\mathbf b_i$. Put $\mathbf B := [\mathbf b_1\ \cdots\ \mathbf b_n]$; then $\mathbf A\mathbf B = [\mathbf A\mathbf b_1\ \cdots\ \mathbf A\mathbf b_n] = \mathbf I$. Moreover $\mathbf A(\mathbf B\mathbf A - \mathbf I) = (\mathbf A\mathbf B)\mathbf A - \mathbf A = \mathbf 0$, so every column $\mathbf c$ of $\mathbf B\mathbf A - \mathbf I$ satisfies $\mathbf A\mathbf c = \mathbf 0$, hence $\mathbf c = \mathbf 0$ by (3), which (5) includes. So $\mathbf B\mathbf A = \mathbf I$ too.
 
@@ -585,7 +585,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Determinant**</u>
 
-    The determinant of a square matrix is defined by recursion on its size $n$: for $n = 1$, $\det[a] := a$; for $n \ge 2$ and $\mathbf A \in \mathbb R^{n\times n}$,
+    The determinant of a square {term}`matrix` is defined by recursion on its size $n$: for $n = 1$, $\det[a] := a$; for $n \ge 2$ and $\mathbf A \in \mathbb R^{n\times n}$,
     $$\det\mathbf A := \sum_{j=1}^n (-1)^{1+j}\,a_{1j}\det\mathbf A_{(1,j)},$$
     where $\mathbf A_{(1,j)}$ is $\mathbf A$ with row $1$ and column $j$ deleted (expansion along the first row).
     ///
@@ -630,7 +630,7 @@ def _(mo):
 
     1. $\det\mathbf A^\top = \det\mathbf A$;
     2. $\det(\mathbf A\mathbf B) = \det\mathbf A\,\det\mathbf B$;
-    3. the determinant can be expanded along any row $i$ or any column $j$:
+    3. the {term}`determinant` can be expanded along any row $i$ or any column $j$:
     $\det\mathbf A = \sum_{j=1}^n(-1)^{i+j}a_{ij}\det\mathbf A_{(i,j)} = \sum_{i=1}^n(-1)^{i+j}a_{ij}\det\mathbf A_{(i,j)}$;
     4. swapping two rows multiplies $\det\mathbf A$ by $-1$, multiplying one row by $c$ multiplies it by $c$, and adding a multiple of one row to another leaves it unchanged; by (1), the same holds for columns;
     5. $\mathbf A$ is invertible if and only if $\det\mathbf A \ne 0$.
@@ -675,7 +675,7 @@ def _(mo):
     ///
 
     /// tip | **A small determinant does not mean "almost singular"**
-    $\det(0.1\,\mathbf I_{20}) = 10^{-20}$, yet $0.1\,\mathbf I_{20}$ is perfectly easy to invert. The determinant scales with the units of every row, so it is a poor numerical test of near-singularity. Use the eigenvalues of a symmetric matrix (below) or `np.linalg.cond` instead.
+    $\det(0.1\,\mathbf I_{20}) = 10^{-20}$, yet $0.1\,\mathbf I_{20}$ is perfectly easy to invert. The {term}`determinant` scales with the units of every row, so it is a poor numerical test of near-singularity. Use the {term}`eigenvalues <eigenvalue>` of a {term}`symmetric matrix` (below) or `np.linalg.cond` instead.
     ///
     """)
     return
@@ -692,7 +692,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Trace**</u>
 
-    The trace of a square matrix $\mathbf A \in \mathbb R^{n\times n}$ is the sum of its diagonal entries,
+    The trace of a square {term}`matrix` $\mathbf A \in \mathbb R^{n\times n}$ is the sum of its diagonal entries,
     $$\operatorname{tr}\mathbf A := \sum_{i=1}^n a_{ii}.$$
     ///
 
@@ -721,7 +721,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1) A $1\times 1$ matrix equals its trace, and $\operatorname{tr}(\mathbf x^\top(\mathbf A\mathbf y)) = \operatorname{tr}((\mathbf A\mathbf y)\mathbf x^\top)$ by the cyclic property with factors $\mathbf x^\top \in \mathbb R^{1\times n}$ and $\mathbf A\mathbf y \in \mathbb R^{n\times 1}$. (2) $\operatorname{tr}(\mathbf V(\mathbf A\mathbf V^{-1})) = \operatorname{tr}(\mathbf A\mathbf V^{-1}\mathbf V) = \operatorname{tr}\mathbf A$. $\blacksquare$
+    (1) A $1\times 1$ {term}`matrix` equals its {term}`trace`, and $\operatorname{tr}(\mathbf x^\top(\mathbf A\mathbf y)) = \operatorname{tr}((\mathbf A\mathbf y)\mathbf x^\top)$ by the cyclic property with factors $\mathbf x^\top \in \mathbb R^{1\times n}$ and $\mathbf A\mathbf y \in \mathbb R^{n\times 1}$. (2) $\operatorname{tr}(\mathbf V(\mathbf A\mathbf V^{-1})) = \operatorname{tr}(\mathbf A\mathbf V^{-1}\mathbf V) = \operatorname{tr}\mathbf A$. $\blacksquare$
     ///
 
     Part 1 is how [Chapter 12](#ch12) computes the expected value of a quadratic form $\mathbf x^\top\mathbf A\mathbf x$: the trace moves the random vector into one outer product.
@@ -757,7 +757,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Orthogonal matrix**</u>
 
-    A square matrix $\mathbf Q \in \mathbb R^{n\times n}$ is orthogonal if $\mathbf Q^\top\mathbf Q = \mathbf I$.
+    A square {term}`matrix` $\mathbf Q \in \mathbb R^{n\times n}$ is orthogonal if $\mathbf Q^\top\mathbf Q = \mathbf I$.
     ///
 
     Equivalently, the columns of $\mathbf Q$ are **orthonormal**: each has norm $1$ and any two different columns are orthogonal.
@@ -773,7 +773,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1) $\mathbf Q^\top$ is a one-sided inverse, hence the inverse, by the Invertible Matrix Theorem. (2) $(\mathbf Q^\top)^\top\mathbf Q^\top = \mathbf Q\mathbf Q^\top = \mathbf I$ by (1), and $(\mathbf Q\mathbf Q')^\top\mathbf Q\mathbf Q' = \mathbf Q'^\top\mathbf Q^\top\mathbf Q\mathbf Q' = \mathbf Q'^\top\mathbf Q' = \mathbf I$. (3) $1 = \det\mathbf I = \det(\mathbf Q^\top\mathbf Q) = \det\mathbf Q^\top\det\mathbf Q = (\det\mathbf Q)^2$ by properties 1 and 2 of the determinant. $\blacksquare$
+    (1) $\mathbf Q^\top$ is a one-sided inverse, hence the inverse, by the Invertible Matrix Theorem. (2) $(\mathbf Q^\top)^\top\mathbf Q^\top = \mathbf Q\mathbf Q^\top = \mathbf I$ by (1), and $(\mathbf Q\mathbf Q')^\top\mathbf Q\mathbf Q' = \mathbf Q'^\top\mathbf Q^\top\mathbf Q\mathbf Q' = \mathbf Q'^\top\mathbf Q' = \mathbf I$. (3) $1 = \det\mathbf I = \det(\mathbf Q^\top\mathbf Q) = \det\mathbf Q^\top\det\mathbf Q = (\det\mathbf Q)^2$ by properties 1 and 2 of the {term}`determinant`. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Orthogonal Matrices Preserve Geometry)**
@@ -781,13 +781,13 @@ def _(mo):
     For $\mathbf Q \in \mathbb R^{n\times n}$ the following are equivalent:
 
     1. $\mathbf Q$ is orthogonal;
-    2. $\mathbf Q\mathbf x\cdot\mathbf Q\mathbf y = \mathbf x\cdot\mathbf y$ for all $\mathbf x, \mathbf y \in \mathbb R^n$ (dot products, hence angles, are preserved);
+    2. $\mathbf Q\mathbf x\cdot\mathbf Q\mathbf y = \mathbf x\cdot\mathbf y$ for all $\mathbf x, \mathbf y \in \mathbb R^n$ ({term}`dot products <dot product>`, hence angles, are preserved);
     3. $\|\mathbf Q\mathbf x\| = \|\mathbf x\|$ for all $\mathbf x \in \mathbb R^n$ (lengths are preserved).
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1 $\Rightarrow$ 2) $\mathbf Q\mathbf x\cdot\mathbf Q\mathbf y = \mathbf x^\top\mathbf Q^\top\mathbf Q\mathbf y = \mathbf x^\top\mathbf y$. (2 $\Rightarrow$ 3) Take $\mathbf y = \mathbf x$ and square roots. (3 $\Rightarrow$ 2) Expanding with the dot product rules gives the polarization identity $\mathbf x\cdot\mathbf y = \tfrac14\big(\|\mathbf x + \mathbf y\|^2 - \|\mathbf x - \mathbf y\|^2\big)$; apply it to $\mathbf Q\mathbf x, \mathbf Q\mathbf y$ and use $\mathbf Q\mathbf x \pm \mathbf Q\mathbf y = \mathbf Q(\mathbf x \pm \mathbf y)$. (2 $\Rightarrow$ 1) $[\mathbf Q^\top\mathbf Q]_{ij} = \mathbf Q\mathbf e_i\cdot\mathbf Q\mathbf e_j = \mathbf e_i\cdot\mathbf e_j = \delta_{ij}$. $\blacksquare$
+    (1 $\Rightarrow$ 2) $\mathbf Q\mathbf x\cdot\mathbf Q\mathbf y = \mathbf x^\top\mathbf Q^\top\mathbf Q\mathbf y = \mathbf x^\top\mathbf y$. (2 $\Rightarrow$ 3) Take $\mathbf y = \mathbf x$ and square roots. (3 $\Rightarrow$ 2) Expanding with the {term}`dot product` rules gives the polarization identity $\mathbf x\cdot\mathbf y = \tfrac14\big(\|\mathbf x + \mathbf y\|^2 - \|\mathbf x - \mathbf y\|^2\big)$; apply it to $\mathbf Q\mathbf x, \mathbf Q\mathbf y$ and use $\mathbf Q\mathbf x \pm \mathbf Q\mathbf y = \mathbf Q(\mathbf x \pm \mathbf y)$. (2 $\Rightarrow$ 1) $[\mathbf Q^\top\mathbf Q]_{ij} = \mathbf Q\mathbf e_i\cdot\mathbf Q\mathbf e_j = \mathbf e_i\cdot\mathbf e_j = \delta_{ij}$. $\blacksquare$
     ///
 
     **Examples.** $\mathbf R(\theta)$ has determinant $+1$. The mirror $\operatorname{diag}(1, -1)$ is orthogonal with determinant $-1$: it preserves lengths but flips orientation (a counterclockwise turn becomes clockwise). A **permutation matrix**, whose columns are $\mathbf e_1, \ldots, \mathbf e_n$ in some order, is orthogonal. The orthogonal matrices with determinant $+1$ are exactly the rotation matrices of [Chapter 17](#ch17-sec-rotation-matrices), which form the {term}`special orthogonal group`.
@@ -795,7 +795,7 @@ def _(mo):
     Orthogonal changes of coordinates do not change the mean squared error. If an error vector $\mathbf e$ with covariance $\mathbf P$ is expressed in rotated coordinates $\mathbf Q\mathbf e$, its covariance becomes $\mathbf Q\mathbf P\mathbf Q^\top$ ([Chapter 12](#ch12-thm-affine-transformation-of-mean-and-covariance)), and $\operatorname{tr}(\mathbf Q\mathbf P\mathbf Q^\top) = \operatorname{tr}(\mathbf P\mathbf Q^\top\mathbf Q) = \operatorname{tr}\mathbf P$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    In floating-point arithmetic, a product of many orthogonal matrices (for example, an attitude updated 100 times per second) slowly stops being orthogonal: rounding makes $\mathbf Q^\top\mathbf Q$ drift away from $\mathbf I$, so lengths are no longer preserved. Attitude code therefore re-orthonormalizes periodically; [Chapter 18](#ch18-sec-why-not-just-use-eulers-method) shows the quaternion version of this fix.
+    In floating-point arithmetic, a product of many {term}`orthogonal matrices <orthogonal matrix>` (for example, an {term}`attitude` updated 100 times per second) slowly stops being orthogonal: rounding makes $\mathbf Q^\top\mathbf Q$ drift away from $\mathbf I$, so lengths are no longer preserved. Attitude code therefore re-orthonormalizes periodically; [Chapter 18](#ch18-sec-why-not-just-use-eulers-method) shows the {term}`quaternion` version of this fix.
     ///
     """)
     return
@@ -830,25 +830,25 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Eigenvalue**</u>
 
-    A number $\lambda \in \mathbb C$ is an eigenvalue of a square matrix $\mathbf A \in \mathbb C^{n\times n}$ (for example, $\mathbf A \in \mathbb R^{n\times n}$) if $\mathbf A\mathbf v = \lambda\mathbf v$ for some nonzero $\mathbf v \in \mathbb C^n$.
+    A number $\lambda \in \mathbb C$ is an eigenvalue of a square {term}`matrix` $\mathbf A \in \mathbb C^{n\times n}$ (for example, $\mathbf A \in \mathbb R^{n\times n}$) if $\mathbf A\mathbf v = \lambda\mathbf v$ for some nonzero $\mathbf v \in \mathbb C^n$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Eigenvector**</u>
 
-    A vector $\mathbf v \in \mathbb C^n$ is an eigenvector of a square matrix $\mathbf A \in \mathbb C^{n\times n}$ if $\mathbf v \ne \mathbf 0$ and $\mathbf A\mathbf v = \lambda\mathbf v$ for some $\lambda \in \mathbb C$, which is then called the eigenvalue of $\mathbf v$.
+    A {term}`vector` $\mathbf v \in \mathbb C^n$ is an eigenvector of a square {term}`matrix` $\mathbf A \in \mathbb C^{n\times n}$ if $\mathbf v \ne \mathbf 0$ and $\mathbf A\mathbf v = \lambda\mathbf v$ for some $\lambda \in \mathbb C$, which is then called the {term}`eigenvalue` of $\mathbf v$.
     ///
 
     Every nonzero multiple of an eigenvector is an eigenvector for the same eigenvalue, so it is the *direction* that matters.
 
     /// admonition | 📐 **Lemma (Characteristic Equation)**
         attrs: {class: lemma, id: appd-lem-characteristic-equation}
-    $\lambda \in \mathbb C$ is an eigenvalue of $\mathbf A \in \mathbb C^{n\times n}$ if and only if $\det(\lambda\mathbf I - \mathbf A) = 0$.
+    $\lambda \in \mathbb C$ is an {term}`eigenvalue` of $\mathbf A \in \mathbb C^{n\times n}$ if and only if $\det(\lambda\mathbf I - \mathbf A) = 0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\lambda$ is an eigenvalue $\iff$ $(\lambda\mathbf I - \mathbf A)\mathbf v = \mathbf 0$ for some $\mathbf v \ne \mathbf 0$ $\iff$ $\lambda\mathbf I - \mathbf A$ is not invertible (Invertible Matrix Theorem, 1 $\Leftrightarrow$ 2) $\iff$ $\det(\lambda\mathbf I - \mathbf A) = 0$ (property 5 of the determinant). $\blacksquare$
+    $\lambda$ is an {term}`eigenvalue` $\iff$ $(\lambda\mathbf I - \mathbf A)\mathbf v = \mathbf 0$ for some $\mathbf v \ne \mathbf 0$ $\iff$ $\lambda\mathbf I - \mathbf A$ is not invertible (Invertible Matrix Theorem, 1 $\Leftrightarrow$ 2) $\iff$ $\det(\lambda\mathbf I - \mathbf A) = 0$ (property 5 of the {term}`determinant`). $\blacksquare$
     ///
 
     The function $p_{\mathbf A}(\lambda) := \det(\lambda\mathbf I - \mathbf A)$ is the **characteristic polynomial** of $\mathbf A$. For $n = 2$ we can compute it directly:
@@ -873,13 +873,13 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Every Square Matrix Has an Eigenvalue)**
         attrs: {class: corollary, id: appd-cor-every-square-matrix-has-an-eigenvalue}
-    Every $\mathbf A \in \mathbb C^{n\times n}$ has at least one and at most $n$ distinct eigenvalues. Listing them with multiplicity as $\lambda_1, \ldots, \lambda_n$, so that $p_{\mathbf A}(\lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$,
+    Every $\mathbf A \in \mathbb C^{n\times n}$ has at least one and at most $n$ distinct {term}`eigenvalues <eigenvalue>`. Listing them with multiplicity as $\lambda_1, \ldots, \lambda_n$, so that $p_{\mathbf A}(\lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$,
     $$\operatorname{tr}\mathbf A = \lambda_1 + \cdots + \lambda_n, \qquad \det\mathbf A = \lambda_1\cdots\lambda_n.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the theorem, $p_{\mathbf A}(\lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$. A product in a field is $0$ exactly when a factor is, so the roots of $p_{\mathbf A}$, which are the eigenvalues by the [Characteristic Equation lemma](#appd-lem-characteristic-equation), are exactly $\lambda_1, \ldots, \lambda_n$. Multiplying out gives $\lambda^n - (\lambda_1 + \cdots + \lambda_n)\lambda^{n-1} + \cdots + (-1)^n\lambda_1\cdots\lambda_n$; compare coefficients with part 1 of the theorem. $\blacksquare$
+    By the theorem, $p_{\mathbf A}(\lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$. A product in a {term}`field` is $0$ exactly when a factor is, so the roots of $p_{\mathbf A}$, which are the {term}`eigenvalues <eigenvalue>` by the [Characteristic Equation lemma](#appd-lem-characteristic-equation), are exactly $\lambda_1, \ldots, \lambda_n$. Multiplying out gives $\lambda^n - (\lambda_1 + \cdots + \lambda_n)\lambda^{n-1} + \cdots + (-1)^n\lambda_1\cdots\lambda_n$; compare coefficients with part 1 of the theorem. $\blacksquare$
     ///
     """)
     return
@@ -898,13 +898,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Diagonalization)**
         attrs: {class: theorem, id: appd-thm-diagonalization}
-    Suppose $\mathbf A \in \mathbb C^{n\times n}$ has eigenvectors $\mathbf v_1, \ldots, \mathbf v_n$ (with eigenvalues $\lambda_1, \ldots, \lambda_n$) that form a linearly independent list. Let $\mathbf V := [\mathbf v_1\ \cdots\ \mathbf v_n]$ and $\boldsymbol\Lambda := \operatorname{diag}(\lambda_1, \ldots, \lambda_n)$. Then $\mathbf V$ is invertible, and for every $k \in \mathbb N$,
+    Suppose $\mathbf A \in \mathbb C^{n\times n}$ has {term}`eigenvectors <eigenvector>` $\mathbf v_1, \ldots, \mathbf v_n$ (with {term}`eigenvalues <eigenvalue>` $\lambda_1, \ldots, \lambda_n$) that form a linearly independent list. Let $\mathbf V := [\mathbf v_1\ \cdots\ \mathbf v_n]$ and $\boldsymbol\Lambda := \operatorname{diag}(\lambda_1, \ldots, \lambda_n)$. Then $\mathbf V$ is invertible, and for every $k \in \mathbb N$,
     $$\mathbf A = \mathbf V\boldsymbol\Lambda\mathbf V^{-1}, \qquad \mathbf A^k = \mathbf V\boldsymbol\Lambda^k\mathbf V^{-1} = \mathbf V\operatorname{diag}(\lambda_1^k, \ldots, \lambda_n^k)\mathbf V^{-1}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathbf V$ is invertible by the Invertible Matrix Theorem (3 $\Rightarrow$ 1). Column by column, $\mathbf A\mathbf V = [\mathbf A\mathbf v_1\ \cdots\ \mathbf A\mathbf v_n] = [\lambda_1\mathbf v_1\ \cdots\ \lambda_n\mathbf v_n] = \mathbf V\boldsymbol\Lambda$; multiply on the right by $\mathbf V^{-1}$. For powers, induct on $k$: $\mathbf A^{k+1} = \mathbf V\boldsymbol\Lambda^k\mathbf V^{-1}\mathbf V\boldsymbol\Lambda\mathbf V^{-1} = \mathbf V\boldsymbol\Lambda^{k+1}\mathbf V^{-1}$, and powers of a diagonal matrix are computed entrywise. $\blacksquare$
+    $\mathbf V$ is invertible by the Invertible Matrix Theorem (3 $\Rightarrow$ 1). Column by column, $\mathbf A\mathbf V = [\mathbf A\mathbf v_1\ \cdots\ \mathbf A\mathbf v_n] = [\lambda_1\mathbf v_1\ \cdots\ \lambda_n\mathbf v_n] = \mathbf V\boldsymbol\Lambda$; multiply on the right by $\mathbf V^{-1}$. For powers, induct on $k$: $\mathbf A^{k+1} = \mathbf V\boldsymbol\Lambda^k\mathbf V^{-1}\mathbf V\boldsymbol\Lambda\mathbf V^{-1} = \mathbf V\boldsymbol\Lambda^{k+1}\mathbf V^{-1}$, and powers of a diagonal {term}`matrix` are computed entrywise. $\blacksquare$
     ///
 
     A matrix of this form is called **diagonalizable**. In the coordinates given by the eigenvectors it acts on each coordinate separately, multiplying the $i$-th one by $\lambda_i$ at every step; so in $\mathbf x_k = \mathbf A^k\mathbf x_0$ a component dies out if $|\lambda_i| < 1$ and grows if $|\lambda_i| > 1$. This is why the eigenvalues of the matrix that propagates a filter's error decide whether old errors are forgotten. The cart matrix $\mathbf F$ is *not* diagonalizable, because any two of its eigenvectors are multiples of $\mathbf e_1$ and hence dependent. The next section shows that this cannot happen for symmetric matrices.
@@ -1006,21 +1006,21 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Symmetric matrix**</u>
 
-    A square matrix $\mathbf A \in \mathbb R^{n\times n}$ is symmetric if $\mathbf A^\top = \mathbf A$, i.e. $a_{ij} = a_{ji}$ for all $i, j$.
+    A square {term}`matrix` $\mathbf A \in \mathbb R^{n\times n}$ is symmetric if $\mathbf A^\top = \mathbf A$, i.e. $a_{ij} = a_{ji}$ for all $i, j$.
     ///
 
     For any $\mathbf M \in \mathbb R^{m\times n}$, the matrices $\mathbf M^\top\mathbf M$ and $\mathbf M\mathbf M^\top$ are symmetric, because $(\mathbf M^\top\mathbf M)^\top = \mathbf M^\top(\mathbf M^\top)^\top = \mathbf M^\top\mathbf M$. Similarly, if $\mathbf P$ and $\mathbf Q$ are symmetric, so is the predicted covariance $\mathbf F\mathbf P\mathbf F^\top + \mathbf Q$. The inverse of an invertible symmetric matrix is symmetric: $(\mathbf A^{-1})^\top = (\mathbf A^\top)^{-1} = \mathbf A^{-1}$.
 
     /// admonition | 📐 **Theorem (Symmetric Matrices Have Real Eigenvalues)**
         attrs: {class: theorem, id: appd-thm-symmetric-matrices-have-real-eigenvalues}
-    Every eigenvalue $\lambda$ of a symmetric $\mathbf A \in \mathbb R^{n\times n}$ is real, and has a real eigenvector $\mathbf v \in \mathbb R^n$.
+    Every {term}`eigenvalue` $\lambda$ of a symmetric $\mathbf A \in \mathbb R^{n\times n}$ is real, and has a real {term}`eigenvector` $\mathbf v \in \mathbb R^n$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathbf A\mathbf v = \lambda\mathbf v$ with $\mathbf v \in \mathbb C^n$ nonzero, and put $s := \bar{\mathbf v}^\top\mathbf A\mathbf v \in \mathbb C$. Since $\mathbf A$ is real and symmetric, and a $1\times 1$ matrix equals its transpose,
+    Let $\mathbf A\mathbf v = \lambda\mathbf v$ with $\mathbf v \in \mathbb C^n$ nonzero, and put $s := \bar{\mathbf v}^\top\mathbf A\mathbf v \in \mathbb C$. Since $\mathbf A$ is real and symmetric, and a $1\times 1$ {term}`matrix` equals its {term}`transpose`,
     $$\bar s = \mathbf v^\top\mathbf A\bar{\mathbf v} = (\mathbf v^\top\mathbf A\bar{\mathbf v})^\top = \bar{\mathbf v}^\top\mathbf A^\top\mathbf v = \bar{\mathbf v}^\top\mathbf A\mathbf v = s,$$
-    so $s$ is real. Also $s = \bar{\mathbf v}^\top(\lambda\mathbf v) = \lambda\,\bar{\mathbf v}^\top\mathbf v$, where $\bar{\mathbf v}^\top\mathbf v$ is real and positive. Hence $\lambda = s/(\bar{\mathbf v}^\top\mathbf v)$ is real. Then $\lambda\mathbf I - \mathbf A$ is a real matrix with determinant $0$, so by the Invertible Matrix Theorem over $\mathbb R$ some real $\mathbf w \ne \mathbf 0$ has $(\lambda\mathbf I - \mathbf A)\mathbf w = \mathbf 0$. $\blacksquare$
+    so $s$ is real. Also $s = \bar{\mathbf v}^\top(\lambda\mathbf v) = \lambda\,\bar{\mathbf v}^\top\mathbf v$, where $\bar{\mathbf v}^\top\mathbf v$ is real and positive. Hence $\lambda = s/(\bar{\mathbf v}^\top\mathbf v)$ is real. Then $\lambda\mathbf I - \mathbf A$ is a real matrix with {term}`determinant` $0$, so by the Invertible Matrix Theorem over $\mathbb R$ some real $\mathbf w \ne \mathbf 0$ has $(\lambda\mathbf I - \mathbf A)\mathbf w = \mathbf 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Eigenvectors of Distinct Eigenvalues Are Orthogonal)**
@@ -1030,14 +1030,14 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the transpose rules, $\lambda\,(\mathbf u\cdot\mathbf v) = (\mathbf A\mathbf u)\cdot\mathbf v = \mathbf u\cdot(\mathbf A^\top\mathbf v) = \mathbf u\cdot(\mathbf A\mathbf v) = \mu\,(\mathbf u\cdot\mathbf v)$. So $(\lambda - \mu)(\mathbf u\cdot\mathbf v) = 0$, and $\lambda - \mu \ne 0$. $\blacksquare$
+    By the {term}`transpose` rules, $\lambda\,(\mathbf u\cdot\mathbf v) = (\mathbf A\mathbf u)\cdot\mathbf v = \mathbf u\cdot(\mathbf A^\top\mathbf v) = \mathbf u\cdot(\mathbf A\mathbf v) = \mu\,(\mathbf u\cdot\mathbf v)$. So $(\lambda - \mu)(\mathbf u\cdot\mathbf v) = 0$, and $\lambda - \mu \ne 0$. $\blacksquare$
     ///
 
     To handle repeated eigenvalues as well, we need one tool: an orthogonal matrix with a prescribed first column.
 
     /// admonition | 📐 **Lemma (Householder Reflection)**
         attrs: {class: lemma, id: appd-lem-householder-reflection}
-    For every unit vector $\mathbf q \in \mathbb R^n$ there is a symmetric orthogonal $\mathbf H \in \mathbb R^{n\times n}$ with $\mathbf H\mathbf e_1 = \mathbf q$.
+    For every unit {term}`vector` $\mathbf q \in \mathbb R^n$ there is a symmetric orthogonal $\mathbf H \in \mathbb R^{n\times n}$ with $\mathbf H\mathbf e_1 = \mathbf q$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1054,16 +1054,16 @@ def _(mo):
         attrs: {class: theorem, id: appd-thm-spectral-theorem}
     For every symmetric $\mathbf A \in \mathbb R^{n\times n}$ there are an orthogonal $\mathbf Q \in \mathbb R^{n\times n}$ and a real diagonal $\boldsymbol\Lambda = \operatorname{diag}(\lambda_1, \ldots, \lambda_n)$ with
     $$\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top.$$
-    The columns $\mathbf q_1, \ldots, \mathbf q_n$ of $\mathbf Q$ are orthonormal eigenvectors, $\mathbf A\mathbf q_i = \lambda_i\mathbf q_i$, and $\lambda_1, \ldots, \lambda_n$ are the eigenvalues of $\mathbf A$ listed with multiplicity.
+    The columns $\mathbf q_1, \ldots, \mathbf q_n$ of $\mathbf Q$ are orthonormal {term}`eigenvectors <eigenvector>`, $\mathbf A\mathbf q_i = \lambda_i\mathbf q_i$, and $\lambda_1, \ldots, \lambda_n$ are the {term}`eigenvalues <eigenvalue>` of $\mathbf A$ listed with multiplicity.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Induction on $n$. For $n = 1$ take $\mathbf Q = [1]$ and $\boldsymbol\Lambda = \mathbf A$. Let $n \ge 2$. By the Corollary (Every Square Matrix Has an Eigenvalue) and the theorem on real eigenvalues, $\mathbf A$ has a real eigenvalue $\lambda_1$ with a real eigenvector, which we scale to a unit vector $\mathbf q_1$. Take $\mathbf H$ from the Householder lemma with $\mathbf H\mathbf e_1 = \mathbf q_1$, and let $\mathbf B := \mathbf H^\top\mathbf A\mathbf H$. Then $\mathbf B$ is symmetric, and its first column is
+    Induction on $n$. For $n = 1$ take $\mathbf Q = [1]$ and $\boldsymbol\Lambda = \mathbf A$. Let $n \ge 2$. By the Corollary (Every Square Matrix Has an Eigenvalue) and the theorem on real {term}`eigenvalues <eigenvalue>`, $\mathbf A$ has a real eigenvalue $\lambda_1$ with a real {term}`eigenvector`, which we scale to a unit {term}`vector` $\mathbf q_1$. Take $\mathbf H$ from the Householder lemma with $\mathbf H\mathbf e_1 = \mathbf q_1$, and let $\mathbf B := \mathbf H^\top\mathbf A\mathbf H$. Then $\mathbf B$ is symmetric, and its first column is
     $$\mathbf B\mathbf e_1 = \mathbf H^\top\mathbf A\mathbf q_1 = \lambda_1\mathbf H^\top\mathbf q_1 = \lambda_1\mathbf H^\top\mathbf H\mathbf e_1 = \lambda_1\mathbf e_1.$$
-    By symmetry its first row is $\lambda_1\mathbf e_1^\top$, so $\mathbf B = \begin{bmatrix} \lambda_1 & \mathbf 0^\top \\ \mathbf 0 & \mathbf C\end{bmatrix}$ with $\mathbf C \in \mathbb R^{(n-1)\times(n-1)}$ symmetric. By the induction hypothesis, $\mathbf C = \mathbf Q_2\boldsymbol\Lambda_2\mathbf Q_2^\top$ with $\mathbf Q_2$ orthogonal and $\boldsymbol\Lambda_2$ real diagonal. Let $\mathbf U := \begin{bmatrix} 1 & \mathbf 0^\top \\ \mathbf 0 & \mathbf Q_2\end{bmatrix}$; block multiplication and the block transpose rule give $\mathbf U^\top\mathbf U = \mathbf I$ and
+    By symmetry its first row is $\lambda_1\mathbf e_1^\top$, so $\mathbf B = \begin{bmatrix} \lambda_1 & \mathbf 0^\top \\ \mathbf 0 & \mathbf C\end{bmatrix}$ with $\mathbf C \in \mathbb R^{(n-1)\times(n-1)}$ symmetric. By the induction hypothesis, $\mathbf C = \mathbf Q_2\boldsymbol\Lambda_2\mathbf Q_2^\top$ with $\mathbf Q_2$ orthogonal and $\boldsymbol\Lambda_2$ real diagonal. Let $\mathbf U := \begin{bmatrix} 1 & \mathbf 0^\top \\ \mathbf 0 & \mathbf Q_2\end{bmatrix}$; block multiplication and the block {term}`transpose` rule give $\mathbf U^\top\mathbf U = \mathbf I$ and
     $$\mathbf U^\top\mathbf B\mathbf U = \begin{bmatrix} \lambda_1 & \mathbf 0^\top \\ \mathbf 0 & \mathbf Q_2^\top\mathbf C\mathbf Q_2\end{bmatrix} = \begin{bmatrix} \lambda_1 & \mathbf 0^\top \\ \mathbf 0 & \boldsymbol\Lambda_2\end{bmatrix} =: \boldsymbol\Lambda.$$
-    So $\mathbf Q := \mathbf H\mathbf U$ is orthogonal (a product of orthogonal matrices) and $\mathbf Q^\top\mathbf A\mathbf Q = \mathbf U^\top\mathbf B\mathbf U = \boldsymbol\Lambda$; multiplying by $\mathbf Q$ on the left and $\mathbf Q^\top$ on the right gives $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$.
+    So $\mathbf Q := \mathbf H\mathbf U$ is orthogonal (a product of {term}`orthogonal matrices <orthogonal matrix>`) and $\mathbf Q^\top\mathbf A\mathbf Q = \mathbf U^\top\mathbf B\mathbf U = \boldsymbol\Lambda$; multiplying by $\mathbf Q$ on the left and $\mathbf Q^\top$ on the right gives $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$.
 
     Then $\mathbf A\mathbf Q = \mathbf Q\boldsymbol\Lambda$, whose $i$-th column reads $\mathbf A\mathbf q_i = \lambda_i\mathbf q_i$. Finally, $p_{\mathbf A}(\lambda) = \det\big(\mathbf Q(\lambda\mathbf I - \boldsymbol\Lambda)\mathbf Q^\top\big) = \det(\lambda\mathbf I - \boldsymbol\Lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$, because $\det\mathbf Q\det\mathbf Q^\top = \det(\mathbf Q\mathbf Q^\top) = 1$. $\blacksquare$
     ///
@@ -1081,7 +1081,7 @@ def _(mo):
     a sum of stretches by $\lambda_i$ along perpendicular directions $\mathbf q_i$. It also gives $\operatorname{tr}\mathbf A = \operatorname{tr}(\boldsymbol\Lambda\mathbf Q^\top\mathbf Q) = \lambda_1 + \cdots + \lambda_n$ and $\det\mathbf A = \det\boldsymbol\Lambda = \lambda_1\cdots\lambda_n$ without the characteristic polynomial.
 
     /// attention | 🗝️ **Key Idea**
-    A symmetric matrix is a stretch along perpendicular axes: in the orthonormal coordinates given by its eigenvectors it is simply $\operatorname{diag}(\lambda_1, \ldots, \lambda_n)$.
+    A {term}`symmetric matrix` is a stretch along perpendicular axes: in the orthonormal coordinates given by its {term}`eigenvectors <eigenvector>` it is simply $\operatorname{diag}(\lambda_1, \ldots, \lambda_n)$.
     ///
 
     **Example ($2\times 2$ symmetric matrices).** For $\mathbf A = \begin{bmatrix} a & b \\ b & d\end{bmatrix}$, the characteristic polynomial $\lambda^2 - (a + d)\lambda + (ad - b^2)$ has discriminant $(a + d)^2 - 4(ad - b^2) = (a - d)^2 + 4b^2 \ge 0$, which confirms directly that both eigenvalues are real:
@@ -1108,13 +1108,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Positive definite**</u>
 
-    A symmetric matrix $\mathbf A \in \mathbb R^{n\times n}$ is positive definite if $\mathbf x^\top\mathbf A\mathbf x > 0$ for every nonzero $\mathbf x \in \mathbb R^n$.
+    A {term}`symmetric matrix` $\mathbf A \in \mathbb R^{n\times n}$ is positive definite if $\mathbf x^\top\mathbf A\mathbf x > 0$ for every nonzero $\mathbf x \in \mathbb R^n$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Positive semidefinite**</u>
 
-    A symmetric matrix $\mathbf A \in \mathbb R^{n\times n}$ is positive semidefinite if $\mathbf x^\top\mathbf A\mathbf x \ge 0$ for every $\mathbf x \in \mathbb R^n$.
+    A {term}`symmetric matrix` $\mathbf A \in \mathbb R^{n\times n}$ is positive semidefinite if $\mathbf x^\top\mathbf A\mathbf x \ge 0$ for every $\mathbf x \in \mathbb R^n$.
     ///
 
     In this book, positive (semi)definite matrices are symmetric by definition; some texts drop that requirement.
@@ -1127,7 +1127,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Definiteness and Eigenvalues)**
         attrs: {class: theorem, id: appd-thm-definiteness-and-eigenvalues}
-    A symmetric $\mathbf A \in \mathbb R^{n\times n}$ is positive definite if and only if all its eigenvalues are $> 0$, and positive semidefinite if and only if all its eigenvalues are $\ge 0$.
+    A symmetric $\mathbf A \in \mathbb R^{n\times n}$ is {term}`positive definite` if and only if all its {term}`eigenvalues <eigenvalue>` are $> 0$, and {term}`positive semidefinite` if and only if all its eigenvalues are $\ge 0$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1139,36 +1139,36 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Consequences of Definiteness)**
         attrs: {class: corollary, id: appd-cor-consequences-of-definiteness}
-    Let $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$ be positive definite. Then $\det\mathbf A > 0$, so $\mathbf A$ is invertible; $\mathbf A^{-1} = \mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$ is positive definite; and every diagonal entry $a_{ii} = \mathbf e_i^\top\mathbf A\mathbf e_i$ is positive. If $\mathbf A$ is only positive semidefinite, then $\det\mathbf A \ge 0$ and $a_{ii} \ge 0$.
+    Let $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$ be {term}`positive definite`. Then $\det\mathbf A > 0$, so $\mathbf A$ is invertible; $\mathbf A^{-1} = \mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$ is positive definite; and every diagonal entry $a_{ii} = \mathbf e_i^\top\mathbf A\mathbf e_i$ is positive. If $\mathbf A$ is only {term}`positive semidefinite`, then $\det\mathbf A \ge 0$ and $a_{ii} \ge 0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\det\mathbf A = \lambda_1\cdots\lambda_n$, and $(\mathbf Q\boldsymbol\Lambda\mathbf Q^\top)(\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top) = \mathbf I$. The matrix $\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$ is symmetric, and the computation in the previous proof, with $1/\lambda_i > 0$ in place of $\lambda_i$, shows it is positive definite. The diagonal entries are quadratic forms at $\mathbf e_i \ne \mathbf 0$. $\blacksquare$
+    $\det\mathbf A = \lambda_1\cdots\lambda_n$, and $(\mathbf Q\boldsymbol\Lambda\mathbf Q^\top)(\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top) = \mathbf I$. The {term}`matrix` $\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$ is symmetric, and the computation in the previous proof, with $1/\lambda_i > 0$ in place of $\lambda_i$, shows it is {term}`positive definite`. The diagonal entries are quadratic forms at $\mathbf e_i \ne \mathbf 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Building Positive Definite Matrices)**
         attrs: {class: lemma, id: appd-lem-building-positive-definite-matrices}
-    1. If $\mathbf A \in \mathbb R^{n\times n}$ is positive semidefinite and $\mathbf M \in \mathbb R^{m\times n}$, then $\mathbf M\mathbf A\mathbf M^\top$ is positive semidefinite. In particular, $\mathbf M\mathbf M^\top$ is.
-    2. If $\mathbf A$ is positive definite and $\mathbf C \in \mathbb R^{n\times n}$ is invertible, then $\mathbf C^\top\mathbf A\mathbf C$ is positive definite.
-    3. If $\mathbf A$ is positive semidefinite and $\mathbf B$ is positive definite, then $\mathbf A + \mathbf B$ is positive definite; a sum of positive semidefinite matrices is positive semidefinite.
+    1. If $\mathbf A \in \mathbb R^{n\times n}$ is {term}`positive semidefinite` and $\mathbf M \in \mathbb R^{m\times n}$, then $\mathbf M\mathbf A\mathbf M^\top$ is positive semidefinite. In particular, $\mathbf M\mathbf M^\top$ is.
+    2. If $\mathbf A$ is {term}`positive definite` and $\mathbf C \in \mathbb R^{n\times n}$ is invertible, then $\mathbf C^\top\mathbf A\mathbf C$ is positive definite.
+    3. If $\mathbf A$ is positive semidefinite and $\mathbf B$ is positive definite, then $\mathbf A + \mathbf B$ is positive definite; a sum of positive semidefinite {term}`matrices <matrix>` is positive semidefinite.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    All three matrices are symmetric by the transpose rules. (1) $\mathbf x^\top\mathbf M\mathbf A\mathbf M^\top\mathbf x = (\mathbf M^\top\mathbf x)^\top\mathbf A(\mathbf M^\top\mathbf x) \ge 0$; for $\mathbf M\mathbf M^\top$ take $\mathbf A = \mathbf I$. (2) For $\mathbf x \ne \mathbf 0$, $\mathbf C\mathbf x \ne \mathbf 0$ (Invertible Matrix Theorem), so $\mathbf x^\top\mathbf C^\top\mathbf A\mathbf C\mathbf x = (\mathbf C\mathbf x)^\top\mathbf A(\mathbf C\mathbf x) > 0$. (3) $\mathbf x^\top(\mathbf A + \mathbf B)\mathbf x = \mathbf x^\top\mathbf A\mathbf x + \mathbf x^\top\mathbf B\mathbf x$. $\blacksquare$
+    All three {term}`matrices <matrix>` are symmetric by the {term}`transpose` rules. (1) $\mathbf x^\top\mathbf M\mathbf A\mathbf M^\top\mathbf x = (\mathbf M^\top\mathbf x)^\top\mathbf A(\mathbf M^\top\mathbf x) \ge 0$; for $\mathbf M\mathbf M^\top$ take $\mathbf A = \mathbf I$. (2) For $\mathbf x \ne \mathbf 0$, $\mathbf C\mathbf x \ne \mathbf 0$ (Invertible Matrix Theorem), so $\mathbf x^\top\mathbf C^\top\mathbf A\mathbf C\mathbf x = (\mathbf C\mathbf x)^\top\mathbf A(\mathbf C\mathbf x) > 0$. (3) $\mathbf x^\top(\mathbf A + \mathbf B)\mathbf x = \mathbf x^\top\mathbf A\mathbf x + \mathbf x^\top\mathbf B\mathbf x$. $\blacksquare$
     ///
 
     **Why the Kalman gain always exists.** In [Chapter 13](#ch13-thm-kalman-gain), if $\mathbf P$ and $\mathbf Q$ are positive semidefinite, then so is the predicted covariance $\mathbf F\mathbf P\mathbf F^\top + \mathbf Q$ (parts 1 and 3). If moreover the measurement noise covariance $\mathbf R$ is positive definite, then the innovation covariance $\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$ is positive definite (parts 1 and 3), hence invertible, so $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$ is defined. A perfect sensor ($\mathbf R$ only semidefinite) can make $\mathbf S$ singular.
 
     /// admonition | 📐 **Theorem ($2 \times 2$ Test)**
         attrs: {class: theorem, id: appd-thm-2-times-2-test}
-    $\mathbf A = \begin{bmatrix} a & b \\ b & d\end{bmatrix}$ is positive definite if and only if $a > 0$ and $ad - b^2 > 0$. In particular, the covariance matrix $\begin{bmatrix} \sigma_x^2 & \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ with $\sigma_x, \sigma_y > 0$ is positive definite if and only if $|\rho| < 1$.
+    $\mathbf A = \begin{bmatrix} a & b \\ b & d\end{bmatrix}$ is {term}`positive definite` if and only if $a > 0$ and $ad - b^2 > 0$. In particular, the {term}`covariance matrix` $\begin{bmatrix} \sigma_x^2 & \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ with $\sigma_x, \sigma_y > 0$ is positive definite if and only if $|\rho| < 1$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Rightarrow$) $a = \mathbf e_1^\top\mathbf A\mathbf e_1 > 0$ and $ad - b^2 = \det\mathbf A > 0$ by the previous corollary. ($\Leftarrow$) $\lambda_1\lambda_2 = \det\mathbf A > 0$, so the eigenvalues have the same sign. From $ad > b^2 \ge 0$ and $a > 0$ we get $d > 0$, so $\lambda_1 + \lambda_2 = \operatorname{tr}\mathbf A = a + d > 0$. Hence both are positive. For the covariance matrix, $a = \sigma_x^2 > 0$ and $\det = \sigma_x^2\sigma_y^2(1 - \rho^2)$. $\blacksquare$
+    ($\Rightarrow$) $a = \mathbf e_1^\top\mathbf A\mathbf e_1 > 0$ and $ad - b^2 = \det\mathbf A > 0$ by the previous corollary. ($\Leftarrow$) $\lambda_1\lambda_2 = \det\mathbf A > 0$, so the {term}`eigenvalues <eigenvalue>` have the same sign. From $ad > b^2 \ge 0$ and $a > 0$ we get $d > 0$, so $\lambda_1 + \lambda_2 = \operatorname{tr}\mathbf A = a + d > 0$. Hence both are positive. For the {term}`covariance matrix`, $a = \sigma_x^2 > 0$ and $\det = \sigma_x^2\sigma_y^2(1 - \rho^2)$. $\blacksquare$
     ///
 
     For $n\times n$ matrices the analogous test is Sylvester's criterion: $\mathbf A$ is positive definite if and only if the determinants of its upper-left $k\times k$ submatrices are positive for $k = 1, \ldots, n$ ([Wikipedia: Sylvester's criterion](https://en.wikipedia.org/wiki/Sylvester%27s_criterion)). In practice, the Cholesky algorithm of the next section is the fastest test.
@@ -1179,8 +1179,8 @@ def _(mo):
     If $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$ is positive semidefinite, then $\mathbf A^{1/2} := \mathbf Q\operatorname{diag}(\sqrt{\lambda_1}, \ldots, \sqrt{\lambda_n})\mathbf Q^\top$ is symmetric, positive semidefinite (its eigenvalues are $\sqrt{\lambda_i} \ge 0$), and satisfies $\mathbf A^{1/2}\mathbf A^{1/2} = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top = \mathbf A$. It does not depend on which spectral decomposition is used, because $\mathbf A$ has exactly one positive semidefinite square root ([Wikipedia: Square root of a matrix](https://en.wikipedia.org/wiki/Square_root_of_a_matrix)). Filtering uses the word "square root" more loosely: *any* $\mathbf S$ with $\mathbf S\mathbf S^\top = \mathbf A$ will do, for example to scale sigma points ([Chapter 16](#ch16-sec-sigma-points-in-general)). $\mathbf A^{1/2}$ is one such $\mathbf S$; the next section builds a cheaper, triangular one.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Symmetry is essential.** $\begin{bmatrix} 1 & 4 \\ 0 & 1\end{bmatrix}$ has both eigenvalues equal to $1$, yet $\mathbf x = (1, -1)$ gives $\mathbf x^\top\mathbf A\mathbf x = -2$. A quadratic form only sees the symmetric part $\tfrac12(\mathbf A + \mathbf A^\top) = \begin{bmatrix} 1 & 2 \\ 2 & 1\end{bmatrix}$, whose eigenvalues are $3$ and $-1$. Without symmetry the spectral theorem also fails: the cart matrix $\mathbf F$ is not even diagonalizable.
-    - **Rounding.** A covariance matrix computed in floating point can become slightly non-symmetric or even acquire a tiny negative eigenvalue. Filters guard against this by symmetrizing, $\mathbf P \leftarrow \tfrac12(\mathbf P + \mathbf P^\top)$, and by update formulas that preserve definiteness ([Chapter 13](#ch13-thm-update-with-an-arbitrary-gain), [Chapter 14](#ch14-sec-numerical-stability)).
+    - **Symmetry is essential.** $\begin{bmatrix} 1 & 4 \\ 0 & 1\end{bmatrix}$ has both {term}`eigenvalues <eigenvalue>` equal to $1$, yet $\mathbf x = (1, -1)$ gives $\mathbf x^\top\mathbf A\mathbf x = -2$. A quadratic form only sees the symmetric part $\tfrac12(\mathbf A + \mathbf A^\top) = \begin{bmatrix} 1 & 2 \\ 2 & 1\end{bmatrix}$, whose eigenvalues are $3$ and $-1$. Without symmetry the spectral theorem also fails: the cart {term}`matrix` $\mathbf F$ is not even diagonalizable.
+    - **Rounding.** A {term}`covariance matrix` computed in floating point can become slightly non-symmetric or even acquire a tiny negative eigenvalue. {term}`Filters <filter>` guard against this by symmetrizing, $\mathbf P \leftarrow \tfrac12(\mathbf P + \mathbf P^\top)$, and by update formulas that preserve definiteness ([Chapter 13](#ch13-thm-update-with-an-arbitrary-gain), [Chapter 14](#ch14-sec-numerical-stability)).
     ///
     """)
     return
@@ -1205,17 +1205,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cholesky decomposition**</u>
 
-    The Cholesky decomposition of a positive definite matrix $\mathbf A \in \mathbb R^{n\times n}$ is the factorization $\mathbf A = \mathbf L\mathbf L^\top$ in which $\mathbf L \in \mathbb R^{n\times n}$ is lower triangular with positive diagonal entries. The matrix $\mathbf L$ is the Cholesky factor of $\mathbf A$.
+    The Cholesky decomposition of a {term}`positive definite` {term}`matrix` $\mathbf A \in \mathbb R^{n\times n}$ is the factorization $\mathbf A = \mathbf L\mathbf L^\top$ in which $\mathbf L \in \mathbb R^{n\times n}$ is lower triangular with positive diagonal entries. The matrix $\mathbf L$ is the Cholesky factor of $\mathbf A$.
     ///
 
     /// admonition | 📐 **Theorem (Existence and Uniqueness of the Cholesky Factor)**
         attrs: {class: theorem, id: appd-thm-existence-and-uniqueness-of-the-cholesky-factor}
-    A symmetric matrix $\mathbf A \in \mathbb R^{n\times n}$ is positive definite if and only if $\mathbf A = \mathbf L\mathbf L^\top$ for some lower triangular $\mathbf L$ with positive diagonal entries. This $\mathbf L$ is unique.
+    A {term}`symmetric matrix` $\mathbf A \in \mathbb R^{n\times n}$ is {term}`positive definite` if and only if $\mathbf A = \mathbf L\mathbf L^\top$ for some lower triangular $\mathbf L$ with positive diagonal entries. This $\mathbf L$ is unique.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Leftarrow$) $\det\mathbf L = l_{11}\cdots l_{nn} > 0$, so $\mathbf L^\top$ is invertible, and $\mathbf L\mathbf L^\top = (\mathbf L^\top)^\top\mathbf I\,\mathbf L^\top$ is positive definite by part 2 of the Lemma (Building Positive Definite Matrices).
+    ($\Leftarrow$) $\det\mathbf L = l_{11}\cdots l_{nn} > 0$, so $\mathbf L^\top$ is invertible, and $\mathbf L\mathbf L^\top = (\mathbf L^\top)^\top\mathbf I\,\mathbf L^\top$ is {term}`positive definite` by part 2 of the Lemma (Building Positive Definite Matrices).
 
     ($\Rightarrow$, with uniqueness) Induction on $n$. For $n = 1$, $\mathbf A = [a]$ with $a = \mathbf e_1^\top\mathbf A\mathbf e_1 > 0$, and $l^2 = a$, $l > 0$ holds exactly for $l = \sqrt a$. Let $n \ge 2$ and partition
     $$\mathbf A = \begin{bmatrix} a & \mathbf b^\top \\ \mathbf b & \mathbf C\end{bmatrix}, \qquad \mathbf L = \begin{bmatrix} l & \mathbf 0^\top \\ \mathbf l & \mathbf M\end{bmatrix},$$
@@ -1338,14 +1338,14 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Square Roots Map the Unit Sphere onto the Same Ellipsoid)**
         attrs: {class: lemma, id: appd-lem-square-roots-map-the-unit-sphere-onto-the-same-ellipsoid}
-    Let $\mathbf A \in \mathbb R^{n\times n}$ be positive definite and $\mathbf S \in \mathbb R^{n\times n}$ satisfy $\mathbf S\mathbf S^\top = \mathbf A$. Then $\mathbf S$ is invertible, and $\mathbf x \mapsto \mathbf S\mathbf x$ maps the unit sphere $\{\mathbf x : \|\mathbf x\| = 1\}$ onto the ellipsoid $E_{\mathbf A} := \{\mathbf y : \mathbf y^\top\mathbf A^{-1}\mathbf y = 1\}$.
+    Let $\mathbf A \in \mathbb R^{n\times n}$ be {term}`positive definite` and $\mathbf S \in \mathbb R^{n\times n}$ satisfy $\mathbf S\mathbf S^\top = \mathbf A$. Then $\mathbf S$ is invertible, and $\mathbf x \mapsto \mathbf S\mathbf x$ maps the unit sphere $\{\mathbf x : \|\mathbf x\| = 1\}$ onto the ellipsoid $E_{\mathbf A} := \{\mathbf y : \mathbf y^\top\mathbf A^{-1}\mathbf y = 1\}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     $(\det\mathbf S)^2 = \det\mathbf S\det\mathbf S^\top = \det\mathbf A > 0$, so $\mathbf S$ is invertible, and $\mathbf A^{-1} = (\mathbf S\mathbf S^\top)^{-1} = \mathbf S^{-\top}\mathbf S^{-1}$. For $\mathbf y = \mathbf S\mathbf x$,
     $$\mathbf y^\top\mathbf A^{-1}\mathbf y = \mathbf x^\top\mathbf S^\top\mathbf S^{-\top}\mathbf S^{-1}\mathbf S\mathbf x = \|\mathbf x\|^2,$$
-    so unit vectors land on $E_{\mathbf A}$; and every $\mathbf y \in E_{\mathbf A}$ is $\mathbf S(\mathbf S^{-1}\mathbf y)$ with $\|\mathbf S^{-1}\mathbf y\|^2 = \mathbf y^\top\mathbf A^{-1}\mathbf y = 1$. $\blacksquare$
+    so unit {term}`vectors <vector>` land on $E_{\mathbf A}$; and every $\mathbf y \in E_{\mathbf A}$ is $\mathbf S(\mathbf S^{-1}\mathbf y)$ with $\|\mathbf S^{-1}\mathbf y\|^2 = \mathbf y^\top\mathbf A^{-1}\mathbf y = 1$. $\blacksquare$
     ///
 
     In the eigenvector coordinates $\mathbf z = \mathbf Q^\top\mathbf y$ of $\mathbf A = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$, the equation of $E_{\mathbf A}$ reads $\sum_i z_i^2/\lambda_i = 1$: an ellipse (for $n = 2$) with semi-axes $\sqrt{\lambda_i}$ along the eigenvectors. When $\mathbf A$ is a covariance matrix, $E_{\mathbf A}$ is the one-standard-deviation {term}`confidence ellipse` of [Chapter 12](#ch12-sec-mahalanobis-distance-and-confidence-ellipses). The unscented transform of [Chapter 16](#ch16-sec-the-unscented-transform) places its sigma points at the mean plus and minus (scaled) columns of a square root $\mathbf S$; by the [Square Roots Map the Unit Sphere onto the Same Ellipsoid lemma](#appd-lem-square-roots-map-the-unit-sphere-onto-the-same-ellipsoid), those points lie on this ellipse whichever square root is used.
@@ -1424,8 +1424,8 @@ def _(chol_rho, chol_samples_w, chol_sx, chol_sy, cholesky, graphic, mo, np, plt
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Positive definiteness is required.** A singular positive semidefinite matrix (for example a covariance with $|\rho| = 1$, or with a state that is known exactly) produces a zero radicand, and the plain algorithm divides by zero. Variants with pivoting handle the semidefinite case.
-    - **Rounding can break it.** A covariance matrix that should be positive definite but has a tiny negative eigenvalue after rounding makes the algorithm fail. This is a common way for an unscented Kalman filter to crash ([Chapter 16](#ch16-sec-the-unscented-kalman-filter)), and a reason to symmetrize and to use numerically careful updates ([Chapter 14](#ch14-sec-numerical-stability)).
+    - **Positive definiteness is required.** A singular {term}`positive semidefinite` {term}`matrix` (for example a {term}`covariance` with $|\rho| = 1$, or with a state that is known exactly) produces a zero radicand, and the plain algorithm divides by zero. Variants with pivoting handle the semidefinite case.
+    - **Rounding can break it.** A {term}`covariance matrix` that should be {term}`positive definite` but has a tiny negative {term}`eigenvalue` after rounding makes the algorithm fail. This is a common way for an {term}`unscented Kalman filter <unscented kalman filter>` to crash ([Chapter 16](#ch16-sec-the-unscented-kalman-filter)), and a reason to symmetrize and to use numerically careful updates ([Chapter 14](#ch14-sec-numerical-stability)).
     ///
     """)
     return
@@ -1452,19 +1452,19 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Schur complement**</u>
 
-    Let $\mathbf M = \begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf C & \mathbf D\end{bmatrix}$ be a block matrix with square diagonal blocks $\mathbf A$ and $\mathbf D$. If $\mathbf A$ is invertible, the Schur complement of $\mathbf A$ in $\mathbf M$ is $\mathbf M/\mathbf A := \mathbf D - \mathbf C\mathbf A^{-1}\mathbf B$. If $\mathbf D$ is invertible, the Schur complement of $\mathbf D$ in $\mathbf M$ is $\mathbf M/\mathbf D := \mathbf A - \mathbf B\mathbf D^{-1}\mathbf C$.
+    Let $\mathbf M = \begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf C & \mathbf D\end{bmatrix}$ be a block {term}`matrix` with square diagonal blocks $\mathbf A$ and $\mathbf D$. If $\mathbf A$ is invertible, the Schur complement of $\mathbf A$ in $\mathbf M$ is $\mathbf M/\mathbf A := \mathbf D - \mathbf C\mathbf A^{-1}\mathbf B$. If $\mathbf D$ is invertible, the Schur complement of $\mathbf D$ in $\mathbf M$ is $\mathbf M/\mathbf D := \mathbf A - \mathbf B\mathbf D^{-1}\mathbf C$.
     ///
 
     In the example, $\boldsymbol\Sigma/(P^- + R) = P^-R/(P^- + R)$. For the general $2\times 2$ covariance matrix with standard deviations $\sigma_x, \sigma_y$ and correlation $\rho$, the Schur complement of $\sigma_y^2$ is $\sigma_x^2 - \rho^2\sigma_x^2\sigma_y^2/\sigma_y^2 = \sigma_x^2(1 - \rho^2)$: knowing $y$ shrinks the variance of $x$ by the factor $1 - \rho^2$.
 
     /// admonition | 📐 **Lemma (Unit Block-Triangular Matrices)**
         attrs: {class: lemma, id: appd-lem-unit-block-triangular-matrices}
-    For all $\mathbf X \in \mathbb R^{q\times p}$ and $\mathbf Y \in \mathbb R^{p\times q}$, the matrices $\begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X & \mathbf I\end{bmatrix}$ and $\begin{bmatrix} \mathbf I & \mathbf Y \\ \mathbf 0 & \mathbf I\end{bmatrix}$ have determinant $1$ and inverses $\begin{bmatrix} \mathbf I & \mathbf 0 \\ -\mathbf X & \mathbf I\end{bmatrix}$ and $\begin{bmatrix} \mathbf I & -\mathbf Y \\ \mathbf 0 & \mathbf I\end{bmatrix}$. Also, $\det\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix} = \det\mathbf A\,\det\mathbf D$.
+    For all $\mathbf X \in \mathbb R^{q\times p}$ and $\mathbf Y \in \mathbb R^{p\times q}$, the {term}`matrices <matrix>` $\begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X & \mathbf I\end{bmatrix}$ and $\begin{bmatrix} \mathbf I & \mathbf Y \\ \mathbf 0 & \mathbf I\end{bmatrix}$ have {term}`determinant` $1$ and inverses $\begin{bmatrix} \mathbf I & \mathbf 0 \\ -\mathbf X & \mathbf I\end{bmatrix}$ and $\begin{bmatrix} \mathbf I & -\mathbf Y \\ \mathbf 0 & \mathbf I\end{bmatrix}$. Also, $\det\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix} = \det\mathbf A\,\det\mathbf D$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The first matrix is lower triangular with ones on the diagonal and the second is upper triangular with ones on the diagonal, so both determinants are $1$ (Lemma (Triangular Determinants) and Corollary (Consequences), part 4). Block multiplication gives $\begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X & \mathbf I\end{bmatrix}\begin{bmatrix} \mathbf I & \mathbf 0 \\ -\mathbf X & \mathbf I\end{bmatrix} = \begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X - \mathbf X & \mathbf I\end{bmatrix} = \mathbf I$, and similarly for the other products. For the block-diagonal matrix, block multiplication gives $\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix} = \begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf I_q\end{bmatrix}\begin{bmatrix} \mathbf I_p & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix}$. Expanding the second factor along its first row (whose only nonzero entry is the $1$ in position $(1, 1)$) removes one row and column of $\mathbf I_p$; after $p$ steps we get $\det\mathbf D$. Expanding the first factor along its last row (property 3) likewise gives $\det\mathbf A$. Now use property 2. $\blacksquare$
+    The first {term}`matrix` is lower triangular with ones on the diagonal and the second is upper triangular with ones on the diagonal, so both {term}`determinants <determinant>` are $1$ (Lemma (Triangular Determinants) and Corollary (Consequences), part 4). Block multiplication gives $\begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X & \mathbf I\end{bmatrix}\begin{bmatrix} \mathbf I & \mathbf 0 \\ -\mathbf X & \mathbf I\end{bmatrix} = \begin{bmatrix} \mathbf I & \mathbf 0 \\ \mathbf X - \mathbf X & \mathbf I\end{bmatrix} = \mathbf I$, and similarly for the other products. For the block-diagonal matrix, block multiplication gives $\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix} = \begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf I_q\end{bmatrix}\begin{bmatrix} \mathbf I_p & \mathbf 0 \\ \mathbf 0 & \mathbf D\end{bmatrix}$. Expanding the second factor along its first row (whose only nonzero entry is the $1$ in position $(1, 1)$) removes one row and column of $\mathbf I_p$; after $p$ steps we get $\det\mathbf D$. Expanding the first factor along its last row (property 3) likewise gives $\det\mathbf A$. Now use property 2. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Block Inverse via the Schur Complement)**
@@ -1477,7 +1477,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Block multiplication: the last two factors multiply to $\begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf 0 & \mathbf S\end{bmatrix}$, and multiplying by the first factor gives $\begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf C\mathbf A^{-1}\mathbf A & \mathbf C\mathbf A^{-1}\mathbf B + \mathbf S\end{bmatrix} = \mathbf M$. By the [Unit Block-Triangular Matrices lemma](#appd-lem-unit-block-triangular-matrices) and property 2 of the determinant, $\det\mathbf M = 1\cdot\det\mathbf A\det\mathbf S\cdot 1$, and since $\det\mathbf A \ne 0$, $\det\mathbf M \ne 0 \iff \det\mathbf S \ne 0$ (property 5). If $\mathbf S$ is invertible, the middle factor has inverse $\begin{bmatrix} \mathbf A^{-1} & \mathbf 0 \\ \mathbf 0 & \mathbf S^{-1}\end{bmatrix}$, and by the inverse rules
+    Block multiplication: the last two factors multiply to $\begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf 0 & \mathbf S\end{bmatrix}$, and multiplying by the first factor gives $\begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf C\mathbf A^{-1}\mathbf A & \mathbf C\mathbf A^{-1}\mathbf B + \mathbf S\end{bmatrix} = \mathbf M$. By the [Unit Block-Triangular Matrices lemma](#appd-lem-unit-block-triangular-matrices) and property 2 of the {term}`determinant`, $\det\mathbf M = 1\cdot\det\mathbf A\det\mathbf S\cdot 1$, and since $\det\mathbf A \ne 0$, $\det\mathbf M \ne 0 \iff \det\mathbf S \ne 0$ (property 5). If $\mathbf S$ is invertible, the middle factor has inverse $\begin{bmatrix} \mathbf A^{-1} & \mathbf 0 \\ \mathbf 0 & \mathbf S^{-1}\end{bmatrix}$, and by the inverse rules
     $$\mathbf M^{-1} = \begin{bmatrix} \mathbf I & -\mathbf A^{-1}\mathbf B \\ \mathbf 0 & \mathbf I\end{bmatrix}\begin{bmatrix} \mathbf A^{-1} & \mathbf 0 \\ \mathbf 0 & \mathbf S^{-1}\end{bmatrix}\begin{bmatrix} \mathbf I & \mathbf 0 \\ -\mathbf C\mathbf A^{-1} & \mathbf I\end{bmatrix},$$
     which multiplies out to the stated formula. $\blacksquare$
     ///
@@ -1490,11 +1490,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Multiply $\mathbf M$ by the claimed inverse, block by block. Top left: $\mathbf A\mathbf T^{-1} - \mathbf B\mathbf D^{-1}\mathbf C\mathbf T^{-1} = \mathbf T\mathbf T^{-1} = \mathbf I$. Top right: $-\mathbf A\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1}\mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} = -\mathbf T\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1} = \mathbf 0$. Bottom left: $\mathbf C\mathbf T^{-1} - \mathbf D\mathbf D^{-1}\mathbf C\mathbf T^{-1} = \mathbf 0$. Bottom right: $-\mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf I + \mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} = \mathbf I$. A one-sided inverse of a square matrix is its inverse (Invertible Matrix Theorem). $\blacksquare$
+    Multiply $\mathbf M$ by the claimed inverse, block by block. Top left: $\mathbf A\mathbf T^{-1} - \mathbf B\mathbf D^{-1}\mathbf C\mathbf T^{-1} = \mathbf T\mathbf T^{-1} = \mathbf I$. Top right: $-\mathbf A\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1}\mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} = -\mathbf T\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf B\mathbf D^{-1} = \mathbf 0$. Bottom left: $\mathbf C\mathbf T^{-1} - \mathbf D\mathbf D^{-1}\mathbf C\mathbf T^{-1} = \mathbf 0$. Bottom right: $-\mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} + \mathbf I + \mathbf C\mathbf T^{-1}\mathbf B\mathbf D^{-1} = \mathbf I$. A one-sided inverse of a square {term}`matrix` is its inverse (Invertible Matrix Theorem). $\blacksquare$
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The bottom-right block of $\mathbf M^{-1}$ is $(\mathbf M/\mathbf A)^{-1}$ and the top-left block is $(\mathbf M/\mathbf D)^{-1}$. Taking a Schur complement is what "eliminating" a block of variables does to a matrix; in [Chapter 12](#ch12-sec-marginals-and-conditioning), conditioning a Gaussian on some of its entries leaves a Schur complement as the new covariance.
+    The bottom-right block of $\mathbf M^{-1}$ is $(\mathbf M/\mathbf A)^{-1}$ and the top-left block is $(\mathbf M/\mathbf D)^{-1}$. Taking a {term}`Schur complement <schur complement>` is what "eliminating" a block of variables does to a {term}`matrix`; in [Chapter 12](#ch12-sec-marginals-and-conditioning), conditioning a Gaussian on some of its entries leaves a Schur complement as the new {term}`covariance`.
     ///
     """)
     return
@@ -1520,7 +1520,7 @@ def _(mo):
     &\quad= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - (\mathbf U + \mathbf U\mathbf C\mathbf V\mathbf A^{-1}\mathbf U)\mathbf W^{-1}\mathbf V\mathbf A^{-1} \\
     &\quad= \mathbf I + \mathbf U\mathbf C\mathbf V\mathbf A^{-1} - \mathbf U\mathbf C\mathbf W\mathbf W^{-1}\mathbf V\mathbf A^{-1} = \mathbf I.
     \end{aligned}$$
-    A one-sided inverse of a square matrix is its inverse. $\blacksquare$
+    A one-sided inverse of a square {term}`matrix` is its inverse. $\blacksquare$
     ///
 
     The identity is not a lucky guess: for $\mathbf M = \begin{bmatrix} \mathbf A & -\mathbf U \\ \mathbf V & \mathbf C^{-1}\end{bmatrix}$, the top-left block of $\mathbf M^{-1}$ is $(\mathbf M/\mathbf C^{-1})^{-1} = (\mathbf A + \mathbf U\mathbf C\mathbf V)^{-1}$ by the corollary, and also $\mathbf A^{-1} - \mathbf A^{-1}\mathbf U\mathbf W^{-1}\mathbf V\mathbf A^{-1}$ by the theorem, since $\mathbf M/\mathbf A = \mathbf W$. The lemma equates the two. It pays off when $k \ll n$: the right side inverts only the $k\times k$ matrix $\mathbf W$.
@@ -1531,21 +1531,21 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Schur Complements of Positive Definite Matrices)**
         attrs: {class: lemma, id: appd-lem-schur-complements-of-positive-definite-matrices}
-    Let $\mathbf M = \begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf B^\top & \mathbf D\end{bmatrix}$ be symmetric with $\mathbf A$ positive definite. Then $\mathbf M/\mathbf A = \mathbf D - \mathbf B^\top\mathbf A^{-1}\mathbf B$ is symmetric, and $\mathbf M$ is positive definite (semidefinite) if and only if $\mathbf M/\mathbf A$ is positive definite (semidefinite).
+    Let $\mathbf M = \begin{bmatrix} \mathbf A & \mathbf B \\ \mathbf B^\top & \mathbf D\end{bmatrix}$ be symmetric with $\mathbf A$ {term}`positive definite`. Then $\mathbf M/\mathbf A = \mathbf D - \mathbf B^\top\mathbf A^{-1}\mathbf B$ is symmetric, and $\mathbf M$ is positive definite (semidefinite) if and only if $\mathbf M/\mathbf A$ is positive definite (semidefinite).
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathbf A^{-1}$ is symmetric, so $(\mathbf B^\top\mathbf A^{-1}\mathbf B)^\top = \mathbf B^\top\mathbf A^{-1}\mathbf B$ and $\mathbf S := \mathbf M/\mathbf A$ is symmetric. With $\mathbf C = \mathbf B^\top$, the first factor in the theorem is the transpose of the last one, $\mathbf U := \begin{bmatrix} \mathbf I & \mathbf A^{-1}\mathbf B \\ \mathbf 0 & \mathbf I\end{bmatrix}$, so $\mathbf M = \mathbf U^\top\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf S\end{bmatrix}\mathbf U$. For $\mathbf x \in \mathbb R^{p+q}$ write $\mathbf U\mathbf x = (\mathbf y, \mathbf w)$; block multiplication gives
+    $\mathbf A^{-1}$ is symmetric, so $(\mathbf B^\top\mathbf A^{-1}\mathbf B)^\top = \mathbf B^\top\mathbf A^{-1}\mathbf B$ and $\mathbf S := \mathbf M/\mathbf A$ is symmetric. With $\mathbf C = \mathbf B^\top$, the first factor in the theorem is the {term}`transpose` of the last one, $\mathbf U := \begin{bmatrix} \mathbf I & \mathbf A^{-1}\mathbf B \\ \mathbf 0 & \mathbf I\end{bmatrix}$, so $\mathbf M = \mathbf U^\top\begin{bmatrix} \mathbf A & \mathbf 0 \\ \mathbf 0 & \mathbf S\end{bmatrix}\mathbf U$. For $\mathbf x \in \mathbb R^{p+q}$ write $\mathbf U\mathbf x = (\mathbf y, \mathbf w)$; block multiplication gives
     $$\mathbf x^\top\mathbf M\mathbf x = \mathbf y^\top\mathbf A\mathbf y + \mathbf w^\top\mathbf S\mathbf w.$$
-    Since $\mathbf U$ is invertible, $(\mathbf y, \mathbf w)$ runs over all of $\mathbb R^{p+q}$, and is nonzero exactly when $\mathbf x$ is. If $\mathbf S$ is positive definite and $(\mathbf y, \mathbf w) \ne \mathbf 0$, then either $\mathbf w \ne \mathbf 0$ (second term positive) or $\mathbf y \ne \mathbf 0$ (first term positive), and the other term is $\ge 0$. Conversely, choosing $\mathbf y = \mathbf 0$ shows that $\mathbf M$ positive definite forces $\mathbf w^\top\mathbf S\mathbf w > 0$ for $\mathbf w \ne \mathbf 0$. The semidefinite case is the same with $\ge$. $\blacksquare$
+    Since $\mathbf U$ is invertible, $(\mathbf y, \mathbf w)$ runs over all of $\mathbb R^{p+q}$, and is nonzero exactly when $\mathbf x$ is. If $\mathbf S$ is {term}`positive definite` and $(\mathbf y, \mathbf w) \ne \mathbf 0$, then either $\mathbf w \ne \mathbf 0$ (second term positive) or $\mathbf y \ne \mathbf 0$ (first term positive), and the other term is $\ge 0$. Conversely, choosing $\mathbf y = \mathbf 0$ shows that $\mathbf M$ positive definite forces $\mathbf w^\top\mathbf S\mathbf w > 0$ for $\mathbf w \ne \mathbf 0$. The semidefinite case is the same with $\ge$. $\blacksquare$
     ///
 
     So the conditional covariance of [Chapter 12](#ch12-thm-conditioning-a-joint-normal-distribution), a Schur complement of a covariance matrix, is again a valid covariance matrix.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The pivot block must be invertible.** $\mathbf M = \begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$ is invertible, but its top-left block $0$ is not, so $\mathbf M/\mathbf A$ is undefined; use the other Schur complement (here $\mathbf D = 0$ fails too, and neither formula applies even though $\mathbf M^{-1} = \mathbf M$).
-    - **The matrix inversion lemma needs $\mathbf W$ invertible.** In the Kalman example this is guaranteed by $\mathbf R$ being positive definite. With a perfect sensor ($\mathbf R$ singular) the information form breaks down, although the covariance form $(\mathbf I - \mathbf K\mathbf H)\mathbf P^-$ may still make sense.
+    - **The pivot block must be invertible.** $\mathbf M = \begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$ is invertible, but its top-left block $0$ is not, so $\mathbf M/\mathbf A$ is undefined; use the other {term}`Schur complement <schur complement>` (here $\mathbf D = 0$ fails too, and neither formula applies even though $\mathbf M^{-1} = \mathbf M$).
+    - **The {term}`matrix` inversion lemma needs $\mathbf W$ invertible.** In the Kalman example this is guaranteed by $\mathbf R$ being {term}`positive definite`. With a perfect sensor ($\mathbf R$ singular) the information form breaks down, although the {term}`covariance` form $(\mathbf I - \mathbf K\mathbf H)\mathbf P^-$ may still make sense.
     ///
     """)
     return
@@ -1562,7 +1562,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cross product**</u>
 
-    The cross product of $\mathbf a, \mathbf b \in \mathbb R^3$ is the vector
+    The cross product of $\mathbf a, \mathbf b \in \mathbb R^3$ is the {term}`vector`
     $$\mathbf a\times\mathbf b := (a_2b_3 - a_3b_2,\ a_3b_1 - a_1b_3,\ a_1b_2 - a_2b_1) \in \mathbb R^3.$$
     ///
 
@@ -1577,7 +1577,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Skew-symmetric matrix**</u>
 
-    A square matrix $\mathbf W \in \mathbb R^{n\times n}$ is skew-symmetric if $\mathbf W^\top = -\mathbf W$, i.e. $w_{ij} = -w_{ji}$ for all $i, j$.
+    A square {term}`matrix` $\mathbf W \in \mathbb R^{n\times n}$ is skew-symmetric if $\mathbf W^\top = -\mathbf W$, i.e. $w_{ij} = -w_{ji}$ for all $i, j$.
     ///
 
     Taking $i = j$ shows that the diagonal of a skew-symmetric matrix is zero. A $3\times 3$ skew-symmetric matrix is therefore determined by the three entries $w_{32}, w_{13}, w_{21}$ below and above the diagonal, which gives:
@@ -1589,7 +1589,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The first claim is visible in the matrix. If $\mathbf W$ is skew-symmetric, its diagonal is zero and $w_{23} = -w_{32}$, $w_{31} = -w_{13}$, $w_{12} = -w_{21}$, so $\mathbf W = [(w_{32}, w_{13}, w_{21})]_\times$ entry by entry. If $[\mathbf w]_\times = [\mathbf w']_\times$, then comparing entries $(3,2)$, $(1,3)$, $(2,1)$ gives $\mathbf w = \mathbf w'$. $\blacksquare$
+    The first claim is visible in the {term}`matrix`. If $\mathbf W$ is skew-symmetric, its diagonal is zero and $w_{23} = -w_{32}$, $w_{31} = -w_{13}$, $w_{12} = -w_{21}$, so $\mathbf W = [(w_{32}, w_{13}, w_{21})]_\times$ entry by entry. If $[\mathbf w]_\times = [\mathbf w']_\times$, then comparing entries $(3,2)$, $(1,3)$, $(2,1)$ gives $\mathbf w = \mathbf w'$. $\blacksquare$
     ///
     """)
     return
@@ -1604,7 +1604,7 @@ def _(mo):
 
     1. $(\mathbf a + s\mathbf b)\times\mathbf c = \mathbf a\times\mathbf c + s\,(\mathbf b\times\mathbf c)$ and $\mathbf a\times(\mathbf b + s\mathbf c) = \mathbf a\times\mathbf b + s\,(\mathbf a\times\mathbf c)$;
     2. $\mathbf a\times\mathbf b = -\,\mathbf b\times\mathbf a$; in particular $\mathbf a\times\mathbf a = \mathbf 0$;
-    3. (triple product) $\mathbf a\cdot(\mathbf b\times\mathbf c) = \det[\mathbf a\ \mathbf b\ \mathbf c] = \mathbf b\cdot(\mathbf c\times\mathbf a) = \mathbf c\cdot(\mathbf a\times\mathbf b)$, where $[\mathbf a\ \mathbf b\ \mathbf c]$ is the matrix with these columns; in particular $\mathbf a\times\mathbf b$ is orthogonal to $\mathbf a$ and to $\mathbf b$;
+    3. (triple product) $\mathbf a\cdot(\mathbf b\times\mathbf c) = \det[\mathbf a\ \mathbf b\ \mathbf c] = \mathbf b\cdot(\mathbf c\times\mathbf a) = \mathbf c\cdot(\mathbf a\times\mathbf b)$, where $[\mathbf a\ \mathbf b\ \mathbf c]$ is the {term}`matrix` with these columns; in particular $\mathbf a\times\mathbf b$ is orthogonal to $\mathbf a$ and to $\mathbf b$;
     4. (triple-product expansion) $\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b\,(\mathbf a\cdot\mathbf c) - \mathbf c\,(\mathbf a\cdot\mathbf b)$; in matrix form, $[\mathbf a]_\times^2 = \mathbf a\mathbf a^\top - \|\mathbf a\|^2\mathbf I$;
     5. (Lagrange's identity) $\|\mathbf a\times\mathbf b\|^2 = \|\mathbf a\|^2\|\mathbf b\|^2 - (\mathbf a\cdot\mathbf b)^2$.
     ///
@@ -1613,11 +1613,11 @@ def _(mo):
         attrs: {class: proof}
     (1) The second identity is linearity of $\mathbf b \mapsto [\mathbf a]_\times\mathbf b$; the first holds because $[\mathbf a]_\times$ depends linearly on $\mathbf a$ (each entry is $0$ or $\pm a_i$). (2) Each component changes sign when $\mathbf a$ and $\mathbf b$ are swapped; then $\mathbf a\times\mathbf a = -\,\mathbf a\times\mathbf a$.
 
-    (3) Expanding gives the same six terms for all four expressions, $a_1b_2c_3 - a_1b_3c_2 + a_2b_3c_1 - a_2b_1c_3 + a_3b_1c_2 - a_3b_2c_1$ (for the determinant use the $3\times 3$ formula under Determinants). Then $\mathbf a\cdot(\mathbf a\times\mathbf b) = \mathbf b\cdot(\mathbf a\times\mathbf a) = 0$ and $\mathbf b\cdot(\mathbf a\times\mathbf b) = \mathbf a\cdot(\mathbf b\times\mathbf b) = 0$ by the cyclic equalities and (2).
+    (3) Expanding gives the same six terms for all four expressions, $a_1b_2c_3 - a_1b_3c_2 + a_2b_3c_1 - a_2b_1c_3 + a_3b_1c_2 - a_3b_2c_1$ (for the {term}`determinant` use the $3\times 3$ formula under Determinants). Then $\mathbf a\cdot(\mathbf a\times\mathbf b) = \mathbf b\cdot(\mathbf a\times\mathbf a) = 0$ and $\mathbf b\cdot(\mathbf a\times\mathbf b) = \mathbf a\cdot(\mathbf b\times\mathbf b) = 0$ by the cyclic equalities and (2).
 
-    (4) First component: $a_2(b_1c_2 - b_2c_1) - a_3(b_3c_1 - b_1c_3) = b_1(a_2c_2 + a_3c_3) - c_1(a_2b_2 + a_3b_3) = b_1(\mathbf a\cdot\mathbf c) - c_1(\mathbf a\cdot\mathbf b)$, after adding and subtracting $a_1b_1c_1$. The other components follow by cyclic symmetry. For the matrix form, $[\mathbf a]_\times^2\mathbf b = \mathbf a\times(\mathbf a\times\mathbf b) = \mathbf a(\mathbf a\cdot\mathbf b) - \mathbf b\|\mathbf a\|^2 = (\mathbf a\mathbf a^\top - \|\mathbf a\|^2\mathbf I)\mathbf b$ for every $\mathbf b$, and a matrix is determined by its action ("Matrices Are Linear Maps").
+    (4) First component: $a_2(b_1c_2 - b_2c_1) - a_3(b_3c_1 - b_1c_3) = b_1(a_2c_2 + a_3c_3) - c_1(a_2b_2 + a_3b_3) = b_1(\mathbf a\cdot\mathbf c) - c_1(\mathbf a\cdot\mathbf b)$, after adding and subtracting $a_1b_1c_1$. The other components follow by cyclic symmetry. For the {term}`matrix` form, $[\mathbf a]_\times^2\mathbf b = \mathbf a\times(\mathbf a\times\mathbf b) = \mathbf a(\mathbf a\cdot\mathbf b) - \mathbf b\|\mathbf a\|^2 = (\mathbf a\mathbf a^\top - \|\mathbf a\|^2\mathbf I)\mathbf b$ for every $\mathbf b$, and a matrix is determined by its action ("Matrices Are Linear Maps").
 
-    (5) By (3) with the three vectors $\mathbf a\times\mathbf b$, $\mathbf a$, $\mathbf b$, then (4):
+    (5) By (3) with the three {term}`vectors <vector>` $\mathbf a\times\mathbf b$, $\mathbf a$, $\mathbf b$, then (4):
     $\|\mathbf a\times\mathbf b\|^2 = (\mathbf a\times\mathbf b)\cdot(\mathbf a\times\mathbf b) = \mathbf a\cdot\big(\mathbf b\times(\mathbf a\times\mathbf b)\big) = \mathbf a\cdot\big(\mathbf a\|\mathbf b\|^2 - \mathbf b(\mathbf b\cdot\mathbf a)\big) = \|\mathbf a\|^2\|\mathbf b\|^2 - (\mathbf a\cdot\mathbf b)^2$. $\blacksquare$
     ///
 
@@ -1634,12 +1634,12 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For every $\mathbf c \in \mathbb R^3$, using the triple product, the column view of products ($[\mathbf c\ \ \mathbf Q\mathbf a\ \ \mathbf Q\mathbf b] = \mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]$, since $\mathbf Q\mathbf Q^\top = \mathbf I$), and property 2 of the determinant:
+    For every $\mathbf c \in \mathbb R^3$, using the triple product, the column view of products ($[\mathbf c\ \ \mathbf Q\mathbf a\ \ \mathbf Q\mathbf b] = \mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]$, since $\mathbf Q\mathbf Q^\top = \mathbf I$), and property 2 of the {term}`determinant`:
     $$\begin{aligned}
     \mathbf c\cdot(\mathbf Q\mathbf a\times\mathbf Q\mathbf b) &= \det\big(\mathbf Q[\mathbf Q^\top\mathbf c\ \ \mathbf a\ \ \mathbf b]\big) = \det\mathbf Q\,(\mathbf Q^\top\mathbf c)\cdot(\mathbf a\times\mathbf b)\\
     &= \mathbf c\cdot\mathbf Q(\mathbf a\times\mathbf b),
     \end{aligned}$$
-    where the last step uses $\det\mathbf Q = 1$ and transpose rule 4. Taking $\mathbf c = \mathbf e_i$ for $i = 1, 2, 3$ shows that the two vectors have the same entries. For the matrix form, $\mathbf Q[\mathbf a]_\times\mathbf Q^\top\mathbf b = \mathbf Q\big(\mathbf a\times\mathbf Q^\top\mathbf b\big) = \mathbf Q\mathbf a\times\mathbf Q\mathbf Q^\top\mathbf b = [\mathbf Q\mathbf a]_\times\mathbf b$ for every $\mathbf b$. $\blacksquare$
+    where the last step uses $\det\mathbf Q = 1$ and {term}`transpose` rule 4. Taking $\mathbf c = \mathbf e_i$ for $i = 1, 2, 3$ shows that the two {term}`vectors <vector>` have the same entries. For the {term}`matrix` form, $\mathbf Q[\mathbf a]_\times\mathbf Q^\top\mathbf b = \mathbf Q\big(\mathbf a\times\mathbf Q^\top\mathbf b\big) = \mathbf Q\mathbf a\times\mathbf Q\mathbf Q^\top\mathbf b = [\mathbf Q\mathbf a]_\times\mathbf b$ for every $\mathbf b$. $\blacksquare$
     ///
 
     If $\det\mathbf Q = -1$ (a reflection), the same computation gives $\mathbf Q(\mathbf a\times\mathbf b) = -(\mathbf Q\mathbf a)\times(\mathbf Q\mathbf b)$: mirrors reverse handedness. This is why every frame in this book is right-handed (East-North-Up, Forward-Left-Up), and why mixing in a left-handed frame silently flips the sign of every cross product.
@@ -1721,18 +1721,18 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Convergence of the Exponential Series)**
         attrs: {class: lemma, id: appd-lem-convergence-of-the-exponential-series}
-    For every $\mathbf A \in \mathbb R^{n\times n}$ and all $i, j$, the series $\sum_{k=0}^\infty [\mathbf A^k]_{ij}/k!$ converges absolutely. Moreover $|[\mathbf A^k]_{ij}| \le \|\mathbf A\|_F^k$ for $k \ge 1$.
+    For every $\mathbf A \in \mathbb R^{n\times n}$ and all $i, j$, the {term}`series` $\sum_{k=0}^\infty [\mathbf A^k]_{ij}/k!$ converges absolutely. Moreover $|[\mathbf A^k]_{ij}| \le \|\mathbf A\|_F^k$ for $k \ge 1$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By submultiplicativity and induction on $k$, $\|\mathbf A^k\|_F \le \|\mathbf A\|_F^k$ for $k \ge 1$, and every entry is bounded by the Frobenius norm. So the terms are bounded in absolute value by $\|\mathbf A\|_F^k/k!$ for $k \ge 1$ (and by $1$ for $k = 0$). The series $\sum_k\|\mathbf A\|_F^k/k!$ converges (to $e^{\|\mathbf A\|_F}$; [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), so the Comparison Test ([Appendix C: Series](#appc-sec-series)) gives absolute convergence. $\blacksquare$
+    By submultiplicativity and induction on $k$, $\|\mathbf A^k\|_F \le \|\mathbf A\|_F^k$ for $k \ge 1$, and every entry is bounded by the Frobenius norm. So the terms are bounded in {term}`absolute value` by $\|\mathbf A\|_F^k/k!$ for $k \ge 1$ (and by $1$ for $k = 0$). The {term}`series` $\sum_k\|\mathbf A\|_F^k/k!$ converges (to $e^{\|\mathbf A\|_F}$; [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), so the Comparison Test ([Appendix C: Series](#appc-sec-series)) gives absolute convergence. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Matrix exponential**</u>
 
-    The matrix exponential of $\mathbf A \in \mathbb R^{n\times n}$ is the matrix $\exp(\mathbf A) \in \mathbb R^{n\times n}$ whose $(i, j)$ entry is $\sum_{k=0}^\infty [\mathbf A^k]_{ij}/k!$. We write
+    The matrix exponential of $\mathbf A \in \mathbb R^{n\times n}$ is the {term}`matrix` $\exp(\mathbf A) \in \mathbb R^{n\times n}$ whose $(i, j)$ entry is $\sum_{k=0}^\infty [\mathbf A^k]_{ij}/k!$. We write
     $$\exp(\mathbf A) = \sum_{k=0}^\infty\frac{\mathbf A^k}{k!} = \mathbf I + \mathbf A + \frac{\mathbf A^2}{2!} + \cdots,$$
     and also $e^{\mathbf A}$.
     ///
@@ -1747,16 +1747,16 @@ def _(mo):
     2. if $\mathbf V$ is invertible, $\exp(\mathbf V\mathbf A\mathbf V^{-1}) = \mathbf V\exp(\mathbf A)\mathbf V^{-1}$;
     3. if $\mathbf A\mathbf B = \mathbf B\mathbf A$, then $\exp(\mathbf A + \mathbf B) = \exp(\mathbf A)\exp(\mathbf B)$;
     4. $\exp(\mathbf A)$ is invertible with $\exp(\mathbf A)^{-1} = \exp(-\mathbf A)$, and $\exp\big((s + t)\mathbf A\big) = \exp(s\mathbf A)\exp(t\mathbf A)$;
-    5. $t \mapsto \exp(t\mathbf A)$ is differentiable (entry by entry) with $\dfrac{d}{dt}\exp(t\mathbf A) = \mathbf A\exp(t\mathbf A) = \exp(t\mathbf A)\mathbf A$.
+    5. $t \mapsto \exp(t\mathbf A)$ is {term}`differentiable` (entry by entry) with $\dfrac{d}{dt}\exp(t\mathbf A) = \mathbf A\exp(t\mathbf A) = \exp(t\mathbf A)\mathbf A$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1) $\mathbf 0^k = \mathbf 0$ for $k \ge 1$; powers of a diagonal matrix are diagonal with entries $d_i^k$; and $(\mathbf A^\top)^k = (\mathbf A^k)^\top$ by the transpose rules and induction. Pass to the limit of the partial sums.
+    (1) $\mathbf 0^k = \mathbf 0$ for $k \ge 1$; powers of a diagonal {term}`matrix` are diagonal with entries $d_i^k$; and $(\mathbf A^\top)^k = (\mathbf A^k)^\top$ by the {term}`transpose` rules and induction. Pass to the limit of the partial sums.
 
     (2) $(\mathbf V\mathbf A\mathbf V^{-1})^k = \mathbf V\mathbf A^k\mathbf V^{-1}$ by induction (the inner $\mathbf V^{-1}\mathbf V$ cancel), so the partial sums are $\mathbf V\big(\sum_{k\le N}\mathbf A^k/k!\big)\mathbf V^{-1}$; pass to the limit.
 
-    (3) Because $\mathbf A$ and $\mathbf B$ commute, the binomial theorem $(\mathbf A + \mathbf B)^m = \sum_{k=0}^m\binom{m}{k}\mathbf A^k\mathbf B^{m-k}$ holds (its usual induction proof uses only distributivity, associativity, and $\mathbf A\mathbf B = \mathbf B\mathbf A$). Fix $i, j$. For each $l$, the product $[\exp\mathbf A]_{il}[\exp\mathbf B]_{lj}$ of two absolutely convergent series equals, by the Cauchy Product ([Appendix C: Series](#appc-sec-series)), $\sum_{m=0}^\infty\sum_{k=0}^m [\mathbf A^k]_{il}[\mathbf B^{m-k}]_{lj}/\big(k!\,(m-k)!\big)$. Summing over the finitely many $l$ inside the limit,
+    (3) Because $\mathbf A$ and $\mathbf B$ commute, the binomial theorem $(\mathbf A + \mathbf B)^m = \sum_{k=0}^m\binom{m}{k}\mathbf A^k\mathbf B^{m-k}$ holds (its usual induction proof uses only distributivity, associativity, and $\mathbf A\mathbf B = \mathbf B\mathbf A$). Fix $i, j$. For each $l$, the product $[\exp\mathbf A]_{il}[\exp\mathbf B]_{lj}$ of two absolutely {term}`convergent` {term}`series` equals, by the Cauchy Product ([Appendix C: Series](#appc-sec-series)), $\sum_{m=0}^\infty\sum_{k=0}^m [\mathbf A^k]_{il}[\mathbf B^{m-k}]_{lj}/\big(k!\,(m-k)!\big)$. Summing over the finitely many $l$ inside the limit,
     $$\begin{aligned}
     [\exp\mathbf A\exp\mathbf B]_{ij} &= \sum_{m=0}^\infty\frac{1}{m!}\sum_{k=0}^m\binom{m}{k}[\mathbf A^k\mathbf B^{m-k}]_{ij}\\
     &= \sum_{m=0}^\infty\frac{[(\mathbf A + \mathbf B)^m]_{ij}}{m!} = [\exp(\mathbf A + \mathbf B)]_{ij}.
@@ -1764,7 +1764,7 @@ def _(mo):
 
     (4) $\mathbf A$ and $-\mathbf A$ commute, so by (3) and (1), $\exp(\mathbf A)\exp(-\mathbf A) = \exp(\mathbf 0) = \mathbf I$, and likewise in the other order. $s\mathbf A$ and $t\mathbf A$ commute.
 
-    (5) For $0 < |h| \le 1$, every entry of $\big(\exp(h\mathbf A) - \mathbf I\big)/h - \mathbf A = \sum_{k\ge 2}h^{k-1}\mathbf A^k/k!$ is at most $\sum_{k\ge 2}|h|^{k-1}\|\mathbf A\|_F^k/k! \le |h|\,e^{\|\mathbf A\|_F}$ in absolute value, which tends to $0$ as $h \to 0$. By (4), $\big(\exp((t + h)\mathbf A) - \exp(t\mathbf A)\big)/h = \exp(t\mathbf A)\big(\exp(h\mathbf A) - \mathbf I\big)/h \to \exp(t\mathbf A)\mathbf A$ ([Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity)). Finally $\mathbf A$ commutes with every partial sum of $\exp(t\mathbf A)$, hence with $\exp(t\mathbf A)$. $\blacksquare$
+    (5) For $0 < |h| \le 1$, every entry of $\big(\exp(h\mathbf A) - \mathbf I\big)/h - \mathbf A = \sum_{k\ge 2}h^{k-1}\mathbf A^k/k!$ is at most $\sum_{k\ge 2}|h|^{k-1}\|\mathbf A\|_F^k/k! \le |h|\,e^{\|\mathbf A\|_F}$ in {term}`absolute value`, which tends to $0$ as $h \to 0$. By (4), $\big(\exp((t + h)\mathbf A) - \exp(t\mathbf A)\big)/h = \exp(t\mathbf A)\big(\exp(h\mathbf A) - \mathbf I\big)/h \to \exp(t\mathbf A)\mathbf A$ ([Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity)). Finally $\mathbf A$ commutes with every partial sum of $\exp(t\mathbf A)$, hence with $\exp(t\mathbf A)$. $\blacksquare$
     ///
 
     **Commuting matters.** For $\mathbf A = \begin{bmatrix} 0 & 1 \\ 0 & 0\end{bmatrix}$ and $\mathbf B = \begin{bmatrix} 0 & 0 \\ 1 & 0\end{bmatrix}$ (which do not commute), $\exp(\mathbf A)\exp(\mathbf B) = \begin{bmatrix} 1 & 1 \\ 0 & 1\end{bmatrix}\begin{bmatrix} 1 & 0 \\ 1 & 1\end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 1\end{bmatrix}$. But $\mathbf J := \mathbf A + \mathbf B = \begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$ has $\mathbf J^2 = \mathbf I$, so grouping even and odd powers gives $\exp(\mathbf J) = \big(\sum_m\tfrac{1}{(2m)!}\big)\mathbf I + \big(\sum_m\tfrac{1}{(2m+1)!}\big)\mathbf J \approx \begin{bmatrix} 1.543 & 1.175 \\ 1.175 & 1.543\end{bmatrix}$, a different matrix.
@@ -1780,18 +1780,18 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Solution of $\dot{\mathbf x} = \mathbf A\mathbf x$)**
         attrs: {class: theorem, id: appd-thm-solution-of-dot-x-ax}
-    For $\mathbf A \in \mathbb R^{n\times n}$ and $\mathbf x_0 \in \mathbb R^n$, the function $\mathbf x(t) := \exp(t\mathbf A)\mathbf x_0$ satisfies $\dot{\mathbf x}(t) = \mathbf A\mathbf x(t)$ for all $t \in \mathbb R$ and $\mathbf x(0) = \mathbf x_0$, and it is the only differentiable function with these two properties. Consequently, for every $\Delta t$,
+    For $\mathbf A \in \mathbb R^{n\times n}$ and $\mathbf x_0 \in \mathbb R^n$, the {term}`function` $\mathbf x(t) := \exp(t\mathbf A)\mathbf x_0$ satisfies $\dot{\mathbf x}(t) = \mathbf A\mathbf x(t)$ for all $t \in \mathbb R$ and $\mathbf x(0) = \mathbf x_0$, and it is the only {term}`differentiable` function with these two properties. Consequently, for every $\Delta t$,
     $$\mathbf x(t + \Delta t) = \exp(\Delta t\,\mathbf A)\,\mathbf x(t).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Property 5 gives $\dot{\mathbf x} = \mathbf A\exp(t\mathbf A)\mathbf x_0 = \mathbf A\mathbf x$, and property 1 gives $\mathbf x(0) = \mathbf x_0$. Uniqueness: let $\mathbf y$ be another such function and $\mathbf g(t) := \exp(-t\mathbf A)\mathbf y(t)$. By the product rule, applied entry by entry ([Appendix C: Derivatives](#appc-sec-derivatives)), and property 5 for $-\mathbf A$,
+    Property 5 gives $\dot{\mathbf x} = \mathbf A\exp(t\mathbf A)\mathbf x_0 = \mathbf A\mathbf x$, and property 1 gives $\mathbf x(0) = \mathbf x_0$. Uniqueness: let $\mathbf y$ be another such {term}`function` and $\mathbf g(t) := \exp(-t\mathbf A)\mathbf y(t)$. By the product rule, applied entry by entry ([Appendix C: Derivatives](#appc-sec-derivatives)), and property 5 for $-\mathbf A$,
     $$\begin{aligned}
     \dot{\mathbf g} &= -\mathbf A\exp(-t\mathbf A)\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y\\
     &= -\exp(-t\mathbf A)\mathbf A\mathbf y + \exp(-t\mathbf A)\mathbf A\mathbf y = \mathbf 0.
     \end{aligned}$$
-    A function with zero derivative everywhere is constant ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)), so $\mathbf g(t) = \mathbf g(0) = \mathbf x_0$, and by property 4, $\mathbf y(t) = \exp(t\mathbf A)\mathbf g(t) = \mathbf x(t)$. The last claim is property 4: $\exp\big((t + \Delta t)\mathbf A\big)\mathbf x_0 = \exp(\Delta t\,\mathbf A)\exp(t\mathbf A)\mathbf x_0$. $\blacksquare$
+    A function with zero {term}`derivative` everywhere is constant ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)), so $\mathbf g(t) = \mathbf g(0) = \mathbf x_0$, and by property 4, $\mathbf y(t) = \exp(t\mathbf A)\mathbf g(t) = \mathbf x(t)$. The last claim is property 4: $\exp\big((t + \Delta t)\mathbf A\big)\mathbf x_0 = \exp(\Delta t\,\mathbf A)\exp(t\mathbf A)\mathbf x_0$. $\blacksquare$
     ///
 
     So the exact discrete-time transition matrix of a linear continuous-time model is $\mathbf F = \exp(\mathbf A\Delta t)$; for $n = 1$ this is the $e^{a\Delta t}$ of [Chapter 10](#ch10-thm-exact-discretization), and for the cart it is $\begin{bmatrix} 1 & \Delta t \\ 0 & 1\end{bmatrix}$.
@@ -1809,7 +1809,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By properties 1 and 4, $\exp(\mathbf K)^\top\exp(\mathbf K) = \exp(\mathbf K^\top)\exp(\mathbf K) = \exp(-\mathbf K)\exp(\mathbf K) = \mathbf I$. The same holds for $t\mathbf K$, which is also skew-symmetric, so $f(t) := \det\exp(t\mathbf K) \in \{-1, 1\}$ for every $t$. The determinant is a polynomial in the entries (by its recursive definition), and the entries of $\exp(t\mathbf K)$ are differentiable, hence continuous, in $t$ (property 5); so $f$ is continuous. Since $f(0) = \det\mathbf I = 1$, if $f(1)$ were $-1$ the intermediate value theorem ([Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity)) would give a $t$ with $f(t) = 0$, which is impossible. So $f(1) = 1$. $\blacksquare$
+    By properties 1 and 4, $\exp(\mathbf K)^\top\exp(\mathbf K) = \exp(\mathbf K^\top)\exp(\mathbf K) = \exp(-\mathbf K)\exp(\mathbf K) = \mathbf I$. The same holds for $t\mathbf K$, which is also skew-symmetric, so $f(t) := \det\exp(t\mathbf K) \in \{-1, 1\}$ for every $t$. The {term}`determinant` is a polynomial in the entries (by its recursive definition), and the entries of $\exp(t\mathbf K)$ are {term}`differentiable`, hence {term}`continuous`, in $t$ (property 5); so $f$ is continuous. Since $f(0) = \det\mathbf I = 1$, if $f(1)$ were $-1$ the intermediate value theorem ([Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity)) would give a $t$ with $f(t) = 0$, which is impossible. So $f(1) = 1$. $\blacksquare$
     ///
 
     For $n = 3$ every skew-symmetric matrix is $[\boldsymbol\theta]_\times$ for some $\boldsymbol\theta \in \mathbb R^3$, and $\exp([\boldsymbol\theta]_\times)$ is the rotation by the angle $\|\boldsymbol\theta\|$ about the axis $\boldsymbol\theta$; [Chapter 17](#ch17-thm-rodrigues-formula) derives its closed form (Rodrigues' formula). With a constant body rate $\boldsymbol\omega$, property 5 shows that $\mathbf R(t) = \mathbf R(0)\exp(t[\boldsymbol\omega]_\times)$ solves the attitude kinematics $\dot{\mathbf R} = \mathbf R[\boldsymbol\omega]_\times$ used from Chapter 17 on.
@@ -1898,8 +1898,8 @@ def _(expm_series, mo, np, skew):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Non-commuting exponents.** $\exp(\mathbf A + \mathbf B) \ne \exp(\mathbf A)\exp(\mathbf B)$ in general. In particular, a time-varying model $\dot{\mathbf x} = \mathbf A(t)\mathbf x$ is *not* solved by $\exp\big(\int\mathbf A(t)\,dt\big)$ unless the matrices $\mathbf A(t)$ commute. For attitude, this means a body whose rotation axis keeps changing (such as a swinging foot) cannot be integrated by exponentiating the summed gyro angles; filters exponentiate one short step at a time.
-    - **Truncation.** Keeping only $\mathbf I + \mathbf K$ for a skew-symmetric $\mathbf K$ (a first-order, or Euler, step) gives $(\mathbf I + \mathbf K)^\top(\mathbf I + \mathbf K) = \mathbf I - \mathbf K^2$. For $\mathbf K = [\mathbf a]_\times$, $-\mathbf K^2 = \|\mathbf a\|^2\mathbf I - \mathbf a\mathbf a^\top$ is positive semidefinite, so every step slightly *stretches* vectors perpendicular to $\mathbf a$. Repeated over many steps, the attitude matrix drifts away from orthogonality ([Chapter 18](#ch18)).
+    - **Non-commuting exponents.** $\exp(\mathbf A + \mathbf B) \ne \exp(\mathbf A)\exp(\mathbf B)$ in general. In particular, a time-varying model $\dot{\mathbf x} = \mathbf A(t)\mathbf x$ is *not* solved by $\exp\big(\int\mathbf A(t)\,dt\big)$ unless the {term}`matrices <matrix>` $\mathbf A(t)$ commute. For {term}`attitude`, this means a body whose rotation axis keeps changing (such as a swinging foot) cannot be integrated by exponentiating the summed gyro angles; {term}`filters <filter>` exponentiate one short step at a time.
+    - **Truncation.** Keeping only $\mathbf I + \mathbf K$ for a skew-symmetric $\mathbf K$ (a first-order, or Euler, step) gives $(\mathbf I + \mathbf K)^\top(\mathbf I + \mathbf K) = \mathbf I - \mathbf K^2$. For $\mathbf K = [\mathbf a]_\times$, $-\mathbf K^2 = \|\mathbf a\|^2\mathbf I - \mathbf a\mathbf a^\top$ is {term}`positive semidefinite`, so every step slightly *stretches* {term}`vectors <vector>` perpendicular to $\mathbf a$. Repeated over many steps, the attitude matrix drifts away from orthogonality ([Chapter 18](#ch18)).
     ///
     """)
     return
@@ -1945,23 +1945,23 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (First-Order Condition)**
         attrs: {class: lemma, id: appd-lem-first-order-condition}
-    If $f : \mathbb R^{m\times n} \to \mathbb R$ has a minimum at $\mathbf X_\star$ and all partial derivatives of $f$ exist at $\mathbf X_\star$, then $\dfrac{\partial f}{\partial\mathbf X}(\mathbf X_\star) = \mathbf 0$.
+    If $f : \mathbb R^{m\times n} \to \mathbb R$ has a minimum at $\mathbf X_\star$ and all {term}`partial derivatives <partial derivative>` of $f$ exist at $\mathbf X_\star$, then $\dfrac{\partial f}{\partial\mathbf X}(\mathbf X_\star) = \mathbf 0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Fix $(p, q)$ and let $\mathbf E_{pq} := \mathbf e_p\mathbf e_q^\top$, the matrix with a single $1$ in position $(p, q)$. The one-variable function $g(t) := f(\mathbf X_\star + t\mathbf E_{pq})$ has a minimum at $t = 0$, where its derivative is $\partial f/\partial x_{pq}(\mathbf X_\star)$. A differentiable function has zero derivative at an interior minimum ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). $\blacksquare$
+    Fix $(p, q)$ and let $\mathbf E_{pq} := \mathbf e_p\mathbf e_q^\top$, the {term}`matrix` with a single $1$ in position $(p, q)$. The one-variable {term}`function` $g(t) := f(\mathbf X_\star + t\mathbf E_{pq})$ has a minimum at $t = 0$, where its {term}`derivative` is $\partial f/\partial x_{pq}(\mathbf X_\star)$. A {term}`differentiable` function has zero derivative at an interior minimum ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). $\blacksquare$
     ///
 
     A zero derivative is necessary for a minimum, not sufficient. For the quadratic functions that appear in filtering, completing the square settles the question, and says more.
 
     /// admonition | 📐 **Theorem (Completing the Square for Matrices)**
         attrs: {class: theorem, id: appd-thm-completing-the-square-for-matrices}
-    Let $\mathbf S \in \mathbb R^{n\times n}$ be positive definite, $\mathbf M \in \mathbb R^{m\times n}$, and $\mathbf C \in \mathbb R^{m\times m}$. For $\mathbf X \in \mathbb R^{m\times n}$ define
+    Let $\mathbf S \in \mathbb R^{n\times n}$ be {term}`positive definite`, $\mathbf M \in \mathbb R^{m\times n}$, and $\mathbf C \in \mathbb R^{m\times m}$. For $\mathbf X \in \mathbb R^{m\times n}$ define
     $$f(\mathbf X) := \mathbf C - \mathbf X\mathbf M^\top - \mathbf M\mathbf X^\top + \mathbf X\mathbf S\mathbf X^\top, \qquad \mathbf X_\star := \mathbf M\mathbf S^{-1}.$$
     Then $f(\mathbf X) = f(\mathbf X_\star) + (\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top$ for every $\mathbf X$, with $f(\mathbf X_\star) = \mathbf C - \mathbf M\mathbf S^{-1}\mathbf M^\top$. Consequently:
 
-    1. $f(\mathbf X) - f(\mathbf X_\star)$ is positive semidefinite: $\mathbf w^\top f(\mathbf X)\mathbf w \ge \mathbf w^\top f(\mathbf X_\star)\mathbf w$ for every $\mathbf w \in \mathbb R^m$;
+    1. $f(\mathbf X) - f(\mathbf X_\star)$ is {term}`positive semidefinite`: $\mathbf w^\top f(\mathbf X)\mathbf w \ge \mathbf w^\top f(\mathbf X_\star)\mathbf w$ for every $\mathbf w \in \mathbb R^m$;
     2. $\operatorname{tr}f(\mathbf X) \ge \operatorname{tr}f(\mathbf X_\star)$, with equality only for $\mathbf X = \mathbf X_\star$;
     3. $\mathbf X_\star$ is the only zero of $\partial\operatorname{tr}f/\partial\mathbf X = 2\mathbf X\mathbf S - 2\mathbf M$.
     ///
@@ -1976,7 +1976,7 @@ def _(mo):
     \end{aligned}$$
     At $\mathbf X = \mathbf X_\star$ the left side is $\mathbf 0$, so $f(\mathbf X_\star) = \mathbf C - \mathbf M\mathbf S^{-1}\mathbf M^\top$, and the identity follows.
 
-    (1) $(\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top$ is positive semidefinite by the [Building Positive Definite Matrices lemma](#appd-lem-building-positive-definite-matrices). (2) Let $\mathbf Y := \mathbf X - \mathbf X_\star$ with rows $\mathbf y_1^\top, \ldots, \mathbf y_m^\top$. Then $\operatorname{tr}(\mathbf Y\mathbf S\mathbf Y^\top) = \sum_i\mathbf y_i^\top\mathbf S\mathbf y_i \ge 0$, with equality only if every $\mathbf y_i = \mathbf 0$. (3) $\operatorname{tr}(\mathbf M\mathbf X^\top) = \operatorname{tr}(\mathbf X\mathbf M^\top)$, so $\operatorname{tr}f(\mathbf X) = \operatorname{tr}\mathbf C - 2\operatorname{tr}(\mathbf X\mathbf M^\top) + \operatorname{tr}(\mathbf X\mathbf S\mathbf X^\top)$, whose derivative is $-2\mathbf M + 2\mathbf X\mathbf S$ by the Trace Derivatives theorem. It vanishes exactly when $\mathbf X = \mathbf M\mathbf S^{-1}$. $\blacksquare$
+    (1) $(\mathbf X - \mathbf X_\star)\mathbf S(\mathbf X - \mathbf X_\star)^\top$ is {term}`positive semidefinite` by the [Building Positive Definite Matrices lemma](#appd-lem-building-positive-definite-matrices). (2) Let $\mathbf Y := \mathbf X - \mathbf X_\star$ with rows $\mathbf y_1^\top, \ldots, \mathbf y_m^\top$. Then $\operatorname{tr}(\mathbf Y\mathbf S\mathbf Y^\top) = \sum_i\mathbf y_i^\top\mathbf S\mathbf y_i \ge 0$, with equality only if every $\mathbf y_i = \mathbf 0$. (3) $\operatorname{tr}(\mathbf M\mathbf X^\top) = \operatorname{tr}(\mathbf X\mathbf M^\top)$, so $\operatorname{tr}f(\mathbf X) = \operatorname{tr}\mathbf C - 2\operatorname{tr}(\mathbf X\mathbf M^\top) + \operatorname{tr}(\mathbf X\mathbf S\mathbf X^\top)$, whose {term}`derivative` is $-2\mathbf M + 2\mathbf X\mathbf S$ by the Trace Derivatives theorem. It vanishes exactly when $\mathbf X = \mathbf M\mathbf S^{-1}$. $\blacksquare$
     ///
 
     **Example (the Kalman gain).** With $\mathbf C = \mathbf P^-$, $\mathbf M = \mathbf P^-\mathbf H^\top$, and $\mathbf S = \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$ (so $\mathbf X\mathbf M^\top = \mathbf K\mathbf H\mathbf P^-$, since $\mathbf P^-$ is symmetric), $f(\mathbf K) = \mathbf P^- - \mathbf K\mathbf H\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf K^\top + \mathbf K\mathbf S\mathbf K^\top$ is the error covariance after an update with an arbitrary gain $\mathbf K$ ([Chapter 13](#ch13-thm-update-with-an-arbitrary-gain) derives this). The theorem gives the minimizer $\mathbf K_\star = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$ and the minimum $f(\mathbf K_\star) = (\mathbf I - \mathbf K_\star\mathbf H)\mathbf P^-$. For $m = n = 1$, $f(k) = P^- - 2kP^-h + k^2(h^2P^- + R)$ is minimized at $k_\star = P^-h/(h^2P^- + R)$, the gain of [Chapter 11](#ch11-thm-optimal-gain-with-a-measurement-function).
@@ -1984,7 +1984,7 @@ def _(mo):
     Part 1 resolves the unit problem raised under Vectors: the same $\mathbf K_\star$ minimizes $\mathbf w^\top f(\mathbf K)\mathbf w$, the error variance of every combination $\mathbf w^\top\mathbf e$, and hence also $\operatorname{tr}\big(\mathbf D f(\mathbf K)\mathbf D\big)$ for every diagonal rescaling $\mathbf D$ of the units. Minimizing the trace is a convenient way to find a gain that is optimal in every direction at once.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **$\mathbf S$ must be positive definite.** If $\mathbf S$ has a negative eigenvalue, $\operatorname{tr}f$ is unbounded below and has no minimum; if $\mathbf S$ is only semidefinite and singular, $\mathbf M\mathbf S^{-1}$ is undefined and the minimizer, if any, is not unique. In the Kalman filter, $\mathbf R$ positive definite guarantees that $\mathbf S$ is positive definite.
+    - **$\mathbf S$ must be {term}`positive definite`.** If $\mathbf S$ has a negative {term}`eigenvalue`, $\operatorname{tr}f$ is unbounded below and has no minimum; if $\mathbf S$ is only semidefinite and singular, $\mathbf M\mathbf S^{-1}$ is undefined and the minimizer, if any, is not unique. In the {term}`Kalman filter <kalman filter>`, $\mathbf R$ positive definite guarantees that $\mathbf S$ is positive definite.
     - **Layout conventions.** Formulas such as $\partial\operatorname{tr}(\mathbf A\mathbf X)/\partial\mathbf X = \mathbf A^\top$ hold for the "same shape as $\mathbf X$" convention used here; in the transposed convention the right side becomes $\mathbf A$.
     ///
 

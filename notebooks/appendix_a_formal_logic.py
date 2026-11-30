@@ -61,7 +61,7 @@ def _(mo):
     [Chapter 1](#ch1) treated logic as a working tool: statements, their meanings, and rules for proving them, all described in English. This appendix makes each of those notions exact, for the language of set theory used in [Chapter 2](#ch2). It is optional: nothing on the main path depends on it. It answers two questions the main path takes on trust: what exactly counts as a statement of set theory, and why the informal proofs of the book establish what they claim.
 
     /// attention | 🗝️ **Key Idea**
-    A formal language has three layers. **Syntax** says which strings of symbols are formulas and which sequences of formulas are proofs, without reference to meaning. **Semantics** says what a formula means in a given structure. The **Soundness and Completeness Theorem** says the two agree: a sentence is provable from a theory iff it is true in every structure in which the theory's axioms are true.
+    A formal language has three layers. **Syntax** says which strings of symbols are {term}`formulas <formula>` and which {term}`sequences <sequence>` of formulas are {term}`proofs <formal proof>`, without reference to meaning. **Semantics** says what a formula means in a given {term}`structure`. The **Soundness and Completeness Theorem** says the two agree: a {term}`sentence` is provable from a {term}`theory` iff it is true in every structure in which the theory's {term}`axioms <axiom>` are true.
     ///
 
     Throughout, we reason *about* the formal language in English and informal mathematics, the **metalanguage**. Symbols such as $\varphi$, $\psi$, $\mathfrak A$, $\models$, and $\vdash$ belong to the metalanguage: they name formulas, structures, and relations between them, and are not symbols of the formal language itself. The last section, The Metatheory, discusses what this informal background assumes.
@@ -103,12 +103,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Formula**</u>
 
-    A finite string of symbols obtained by finitely many applications of these rules:
+    A {term}`finite` string of symbols obtained by finitely many applications of these rules:
 
     1. **Atomic:** if $u$ and $v$ are variables (not necessarily distinct), then $u \in v$ and $u = v$ are formulas.
     2. **Negation:** if $\varphi$ is a formula, then $\lnot\varphi$ is a formula.
     3. **Conjunction:** if $\varphi$ and $\psi$ are formulas, then $(\varphi \land \psi)$ is a formula.
-    4. **Quantifier:** if $\varphi$ is a formula and $x$ is a variable, then $\exists x\,\varphi$ is a formula.
+    4. **{term}`Quantifier <quantifier>`:** if $\varphi$ is a formula and $x$ is a variable, then $\exists x\,\varphi$ is a formula.
     ///
 
     For example, $\exists x\,(x \in y \land \lnot\, x = y)$ is a formula. It is built in stages: the atomic formulas $x \in y$ and $x = y$, then $\lnot\, x = y$, then $(x \in y \land \lnot\, x = y)$, then the quantified formula. Since every formula is built in finitely many steps, a property can be proved for all formulas by *induction on formulas*: prove it for atomic formulas, and prove that rules 2–4 preserve it. (Formally, this is induction on the number of symbols.)
@@ -117,13 +117,13 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Unique Readability)**
         attrs: {class: lemma, id: appa-lem-unique-readability}
-    1. No formula is a proper initial segment of another formula.
+    1. No {term}`formula` is a proper initial segment of another formula.
     2. Every formula is either atomic, or equal to exactly one of $\lnot\varphi$, $(\varphi \land \psi)$, $\exists x\,\varphi$, and in that case $\varphi$, $\psi$, $x$ are uniquely determined.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Suppose $\chi'$ is a formula that is a proper initial segment of a formula $\chi$; we derive a contradiction by induction on the length of $\chi$. The two share their first symbol. If it is a variable, both are atomic, hence both have exactly three symbols, so they are equal. If it is $\lnot$, then $\chi = \lnot\alpha$ and $\chi' = \lnot\alpha'$ with $\alpha'$ a proper initial segment of $\alpha$, contradicting the induction hypothesis. The case $\exists$ is the same, since the variable after $\exists$ is also shared. If it is $($, then $\chi = (\alpha \land \beta)$ and $\chi' = (\alpha' \land \beta')$. One of $\alpha$, $\alpha'$ is an initial segment of the other, so by the induction hypothesis $\alpha = \alpha'$. Then one of $\beta$, $\beta'$ is an initial segment of the other, so $\beta = \beta'$, and $\chi' = \chi$, contradicting properness.
+    1. Suppose $\chi'$ is a {term}`formula` that is a proper initial segment of a formula $\chi$; we derive a contradiction by induction on the length of $\chi$. The two share their first symbol. If it is a variable, both are atomic, hence both have exactly three symbols, so they are equal. If it is $\lnot$, then $\chi = \lnot\alpha$ and $\chi' = \lnot\alpha'$ with $\alpha'$ a proper initial segment of $\alpha$, contradicting the induction hypothesis. The case $\exists$ is the same, since the variable after $\exists$ is also shared. If it is $($, then $\chi = (\alpha \land \beta)$ and $\chi' = (\alpha' \land \beta')$. One of $\alpha$, $\alpha'$ is an initial segment of the other, so by the induction hypothesis $\alpha = \alpha'$. Then one of $\beta$, $\beta'$ is an initial segment of the other, so $\beta = \beta'$, and $\chi' = \chi$, contradicting properness.
     2. The first symbol determines the form: a variable (atomic), $\lnot$, $($, or $\exists$. For $\lnot\varphi$ and $\exists x\,\varphi$, the parts are what follows the first one or two symbols. For $(\varphi \land \psi)$, if also $(\varphi \land \psi) = (\varphi' \land \psi')$, then one of $\varphi$, $\varphi'$ is an initial segment of the other, so $\varphi = \varphi'$ by part 1, and then $\psi = \psi'$. $\blacksquare$
     ///
 
@@ -150,13 +150,13 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Free variable**</u>
 
-    A variable $x$ is a free variable of a formula $\varphi$ iff at least one occurrence of $x$ in $\varphi$ is free.
+    A variable $x$ is a free variable of a {term}`formula` $\varphi$ iff at least one occurrence of $x$ in $\varphi$ is free.
     ///
 
     /// note | 📖 **Definition**
     <u>**Bound variable**</u>
 
-    A variable $x$ is a bound variable of a formula $\varphi$ iff at least one occurrence of $x$ in $\varphi$ is bound.
+    A variable $x$ is a bound variable of a {term}`formula` $\varphi$ iff at least one occurrence of $x$ in $\varphi$ is bound.
     ///
 
     A variable can be both free and bound in the same formula. In
@@ -266,12 +266,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Coincidence)**
         attrs: {class: lemma, id: appa-lem-coincidence}
-    If assignments $s$ and $s'$ agree on every free variable of $\varphi$, then $\mathfrak A \models \varphi[s]$ iff $\mathfrak A \models \varphi[s']$.
+    If assignments $s$ and $s'$ agree on every {term}`free variable` of $\varphi$, then $\mathfrak A \models \varphi[s]$ iff $\mathfrak A \models \varphi[s']$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction on formulas. For atomic $\varphi$, every variable in $\varphi$ is free, so $s$ and $s'$ give them the same values and clauses 1–2 agree. For $\lnot\varphi$ and $\varphi \land \psi$, the free variables of the parts are free in the whole, so the induction hypothesis applies to the parts and clauses 3–4 agree. For $\exists x\,\varphi$: its free variables are those of $\varphi$ other than $x$. For each $a \in A$, the assignments $s(x \mid a)$ and $s'(x \mid a)$ agree on $x$ (both give $a$) and on every other free variable of $\varphi$, so by the induction hypothesis $\mathfrak A \models \varphi[s(x \mid a)]$ iff $\mathfrak A \models \varphi[s'(x \mid a)]$. Hence the two sides of clause 5 agree. $\blacksquare$
+    By induction on {term}`formulas <formula>`. For atomic $\varphi$, every variable in $\varphi$ is free, so $s$ and $s'$ give them the same values and clauses 1–2 agree. For $\lnot\varphi$ and $\varphi \land \psi$, the {term}`free variables <free variable>` of the parts are free in the whole, so the induction hypothesis applies to the parts and clauses 3–4 agree. For $\exists x\,\varphi$: its free variables are those of $\varphi$ other than $x$. For each $a \in A$, the assignments $s(x \mid a)$ and $s'(x \mid a)$ agree on $x$ (both give $a$) and on every other free variable of $\varphi$, so by the induction hypothesis $\mathfrak A \models \varphi[s(x \mid a)]$ iff $\mathfrak A \models \varphi[s'(x \mid a)]$. Hence the two sides of clause 5 agree. $\blacksquare$
     ///
 
     A sentence has no free variables, so by the [Coincidence lemma](#appa-lem-coincidence) it is satisfied by all assignments or by none. (At least one assignment exists because $A$ is nonempty.) We say a sentence $\sigma$ is *true in* $\mathfrak A$, written $\mathfrak A \models \sigma$, if it is satisfied by every assignment, and *false in* $\mathfrak A$ otherwise. For example, $\exists x\,\lnot\exists y\,(y \in x)$ is true in $(\mathbb N, <)$, because nothing is less than $0$, while $\forall x\,\exists y\,(y \in x)$ is false there.
@@ -306,7 +306,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Model**</u>
 
-    A structure $\mathfrak A$ is a model of a collection $\Gamma$ of sentences, written $\mathfrak A \models \Gamma$, iff every sentence in $\Gamma$ is true in $\mathfrak A$.
+    A {term}`structure` $\mathfrak A$ is a model of a collection $\Gamma$ of {term}`sentences <sentence>`, written $\mathfrak A \models \Gamma$, iff every sentence in $\Gamma$ is true in $\mathfrak A$.
     ///
 
     For example, $(\mathbb N, <)$ is a model of $\{\exists x\,\lnot\exists y\,(y \in x)\}$ but not of $\{\forall x\,\exists y\,(y \in x)\}$. The checker at the end of the next section lets you build small structures and test which sentences they are models of.
@@ -323,7 +323,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Theory**</u>
 
-    A collection of {term}`sentences <sentence>`, called the axioms of the theory.
+    A collection of {term}`sentences <sentence>`, called the {term}`axioms <axiom>` of the theory.
     ///
 
     ZFC is a theory with infinitely many axioms, because Separation and Replacement are *schemas*: one axiom for each formula. (Some texts reserve "theory" for a collection of sentences closed under logical consequence; we do not.)
@@ -333,7 +333,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Logical consequence**</u>
 
-    A formula $\varphi$ is a logical consequence of a collection $\Gamma$ of formulas, written $\Gamma \models \varphi$, iff for every structure $\mathfrak A$ and every assignment $s$ such that $\mathfrak A$ satisfies every member of $\Gamma$ with $s$, also $\mathfrak A \models \varphi[s]$.
+    A {term}`formula` $\varphi$ is a logical consequence of a collection $\Gamma$ of formulas, written $\Gamma \models \varphi$, iff for every {term}`structure` $\mathfrak A$ and every assignment $s$ such that $\mathfrak A$ satisfies every member of $\Gamma$ with $s$, also $\mathfrak A \models \varphi[s]$.
     ///
 
     When $\Gamma$ is a theory and $\varphi$ a sentence, this says: $\varphi$ is true in every model of $\Gamma$. A formula with $\varnothing \models \varphi$ (written $\models \varphi$) is *logically valid*: true in every structure under every assignment. Logically valid formulas generalize the {term}`tautologies <tautology>` of Chapter 1. The symbol $\models$ is used in two ways, $\mathfrak A \models \varphi[s]$ (satisfaction) and $\Gamma \models \varphi$ (consequence); the left side always shows which is meant.
@@ -353,7 +353,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathfrak A = (A, E)$ be a model of the hypothesis and let $c \in A$ be arbitrary. Taking $x$ and $y$ both to be $c$, the hypothesis gives: if $c \mathrel{E} c$ then not $c \mathrel{E} c$. If $c \mathrel{E} c$ held, we would get both $c \mathrel{E} c$ and not $c \mathrel{E} c$; so not $c \mathrel{E} c$. Since $c$ was arbitrary, $\forall z\,(z \notin z)$ is true in $\mathfrak A$. $\blacksquare$
+    Let $\mathfrak A = (A, E)$ be a {term}`model` of the hypothesis and let $c \in A$ be arbitrary. Taking $x$ and $y$ both to be $c$, the hypothesis gives: if $c \mathrel{E} c$ then not $c \mathrel{E} c$. If $c \mathrel{E} c$ held, we would get both $c \mathrel{E} c$ and not $c \mathrel{E} c$; so not $c \mathrel{E} c$. Since $c$ was arbitrary, $\forall z\,(z \notin z)$ is true in $\mathfrak A$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Extensionality Does Not Imply Empty Set)**
@@ -558,7 +558,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Formal proof**</u>
 
-    A formal proof (or *deduction*) of a formula $\varphi$ from a collection $\Gamma$ of formulas is a finite sequence of formulas $\varphi_1, \ldots, \varphi_n$ with $\varphi_n = \varphi$, in which each $\varphi_i$ is a logical axiom, a member of $\Gamma$, or follows by modus ponens from earlier formulas $\varphi_j$ and $\varphi_k = (\varphi_j \rightarrow \varphi_i)$, with $j, k < i$.
+    A formal proof (or *deduction*) of a {term}`formula` $\varphi$ from a collection $\Gamma$ of formulas is a {term}`finite` {term}`sequence` of formulas $\varphi_1, \ldots, \varphi_n$ with $\varphi_n = \varphi$, in which each $\varphi_i$ is a logical {term}`axiom`, a member of $\Gamma$, or follows by modus ponens from earlier formulas $\varphi_j$ and $\varphi_k = (\varphi_j \rightarrow \varphi_i)$, with $j, k < i$.
     ///
 
     We write $\Gamma \vdash \varphi$, read "$\varphi$ is provable from $\Gamma$", if such a sequence exists, and $\vdash \varphi$ when $\Gamma$ is empty. Whether a given sequence is a formal proof can be checked mechanically, symbol by symbol. Note that there is no separate "generalization" rule: generalization is built into the axioms (every generalization of an axiom is an axiom) and recovered as the Generalization Lemma below.
@@ -616,21 +616,21 @@ def _(mo):
 
     $(\Rightarrow)$ Let $\varphi_1, \ldots, \varphi_n$ be a deduction from $\Gamma \cup \{\gamma\}$. We show $\Gamma \vdash \gamma \rightarrow \varphi_i$ for each $i$, by induction on $i$.
 
-    - If $\varphi_i$ is a logical axiom or in $\Gamma$, then $\Gamma \vdash \varphi_i$, and $\varphi_i \rightarrow (\gamma \rightarrow \varphi_i)$ is a tautology instance (of $Q \rightarrow (P \rightarrow Q)$), so modus ponens gives $\Gamma \vdash \gamma \rightarrow \varphi_i$.
+    - If $\varphi_i$ is a logical {term}`axiom` or in $\Gamma$, then $\Gamma \vdash \varphi_i$, and $\varphi_i \rightarrow (\gamma \rightarrow \varphi_i)$ is a {term}`tautology` instance (of $Q \rightarrow (P \rightarrow Q)$), so modus ponens gives $\Gamma \vdash \gamma \rightarrow \varphi_i$.
     - If $\varphi_i = \gamma$, then $\gamma \rightarrow \gamma$ is a tautology instance.
-    - If $\varphi_i$ follows by modus ponens from $\varphi_j$ and $\varphi_j \rightarrow \varphi_i$ with $j < i$, the induction hypothesis gives $\Gamma \vdash \gamma \rightarrow \varphi_j$ and $\Gamma \vdash \gamma \rightarrow (\varphi_j \rightarrow \varphi_i)$. The formula $(\gamma \rightarrow \varphi_j) \rightarrow \big((\gamma \rightarrow (\varphi_j \rightarrow \varphi_i)) \rightarrow (\gamma \rightarrow \varphi_i)\big)$ is a tautology instance, so two applications of modus ponens give $\Gamma \vdash \gamma \rightarrow \varphi_i$. $\blacksquare$
+    - If $\varphi_i$ follows by modus ponens from $\varphi_j$ and $\varphi_j \rightarrow \varphi_i$ with $j < i$, the induction hypothesis gives $\Gamma \vdash \gamma \rightarrow \varphi_j$ and $\Gamma \vdash \gamma \rightarrow (\varphi_j \rightarrow \varphi_i)$. The {term}`formula` $(\gamma \rightarrow \varphi_j) \rightarrow \big((\gamma \rightarrow (\varphi_j \rightarrow \varphi_i)) \rightarrow (\gamma \rightarrow \varphi_i)\big)$ is a tautology instance, so two applications of modus ponens give $\Gamma \vdash \gamma \rightarrow \varphi_i$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Generalization)**
         attrs: {class: lemma, id: appa-lem-generalization}
-    If $\Gamma \vdash \varphi$ and $x$ is not a free variable of any formula in $\Gamma$, then $\Gamma \vdash \forall x\,\varphi$.
+    If $\Gamma \vdash \varphi$ and $x$ is not a {term}`free variable` of any {term}`formula` in $\Gamma$, then $\Gamma \vdash \forall x\,\varphi$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Let $\varphi_1, \ldots, \varphi_n$ be a deduction of $\varphi$ from $\Gamma$. We show $\Gamma \vdash \forall x\,\varphi_i$ for each $i$, by induction on $i$.
 
-    - If $\varphi_i$ is a logical axiom, so is its generalization $\forall x\,\varphi_i$.
+    - If $\varphi_i$ is a logical {term}`axiom`, so is its generalization $\forall x\,\varphi_i$.
     - If $\varphi_i \in \Gamma$, then $x$ is not free in $\varphi_i$, so $\varphi_i \rightarrow \forall x\,\varphi_i$ is in axiom group 4, and modus ponens gives $\forall x\,\varphi_i$.
     - If $\varphi_i$ follows by modus ponens from $\varphi_j$ and $\varphi_j \rightarrow \varphi_i$, the induction hypothesis gives $\Gamma \vdash \forall x\,\varphi_j$ and $\Gamma \vdash \forall x\,(\varphi_j \rightarrow \varphi_i)$. Axiom group 3 gives $\forall x\,(\varphi_j \rightarrow \varphi_i) \rightarrow (\forall x\,\varphi_j \rightarrow \forall x\,\varphi_i)$, and two applications of modus ponens give $\Gamma \vdash \forall x\,\varphi_i$. $\blacksquare$
     ///
@@ -648,7 +648,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Soundness and Completeness)**
         attrs: {class: theorem, id: appa-thm-soundness-and-completeness}
-    For every collection $\Gamma$ of formulas and every formula $\varphi$:
+    For every collection $\Gamma$ of {term}`formulas <formula>` and every formula $\varphi$:
 
     $$\Gamma \vdash \varphi \quad\text{iff}\quad \Gamma \models \varphi.$$
 
@@ -657,27 +657,27 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here. Soundness is proved by induction along a deduction: every logical axiom is logically valid, and modus ponens preserves satisfaction. Completeness is proved by Henkin's method, which builds a model out of the formulas themselves for any collection from which no contradiction is provable. Both proofs are in @enderton2001 [§2.5]; see also [Gödel's completeness theorem (Wikipedia)](https://en.wikipedia.org/wiki/G%C3%B6del%27s_completeness_theorem). $\blacksquare$
+    Not given here. Soundness is proved by induction along a deduction: every logical {term}`axiom` is logically valid, and modus ponens preserves satisfaction. Completeness is proved by Henkin's method, which builds a {term}`model` out of the {term}`formulas <formula>` themselves for any collection from which no contradiction is provable. Both {term}`proofs <proof>` are in @enderton2001 [§2.5]; see also [Gödel's completeness theorem (Wikipedia)](https://en.wikipedia.org/wiki/G%C3%B6del%27s_completeness_theorem). $\blacksquare$
     ///
 
     So the mechanical notion $\vdash$ and the semantic notion $\models$ coincide. A collection $\Gamma$ of formulas is *consistent* if there is no formula $\varphi$ with both $\Gamma \vdash \varphi$ and $\Gamma \vdash \lnot\varphi$.
 
     /// admonition | 📐 **Corollary (Consistency and Models)**
         attrs: {class: corollary, id: appa-cor-consistency-and-models}
-    A theory is consistent iff it has a model.
+    A {term}`theory` is consistent iff it has a {term}`model`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $(\Leftarrow)$ If $\mathfrak A$ is a model of $T$ and $T \vdash \varphi$ and $T \vdash \lnot\varphi$ for some formula $\varphi$, then by soundness $\mathfrak A \models \varphi[s]$ and $\mathfrak A \models \lnot\varphi[s]$ for any assignment $s$, which clause 3 of satisfaction forbids. $(\Rightarrow)$ If $T$ has no model, then no structure and assignment satisfy every member of $T$, so $T \models \varphi$ and $T \models \lnot\varphi$ hold vacuously for any $\varphi$; by completeness both are provable, so $T$ is inconsistent. $\blacksquare$
+    $(\Leftarrow)$ If $\mathfrak A$ is a {term}`model` of $T$ and $T \vdash \varphi$ and $T \vdash \lnot\varphi$ for some {term}`formula` $\varphi$, then by soundness $\mathfrak A \models \varphi[s]$ and $\mathfrak A \models \lnot\varphi[s]$ for any assignment $s$, which clause 3 of satisfaction forbids. $(\Rightarrow)$ If $T$ has no model, then no {term}`structure` and assignment satisfy every member of $T$, so $T \models \varphi$ and $T \models \lnot\varphi$ hold vacuously for any $\varphi$; by completeness both are provable, so $T$ is inconsistent. $\blacksquare$
     ///
 
     This is what justifies the main path's informal proofs. Each of them could be expanded into a formal deduction from the ZFC axioms, and by soundness, whatever is formally provable from ZFC is true in every model of ZFC.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **First-order logic only.** Quantifiers here range over objects of the domain. In *second-order* logic, which also quantifies over all subsets of the domain, no deductive system is both sound and complete for the standard semantics; see [Second-order logic (Wikipedia)](https://en.wikipedia.org/wiki/Second-order_logic).
-    - **Checking is not finding.** A formal proof can be checked mechanically, but there is no algorithm that decides, for every formula, whether it is logically valid (Church and Turing, 1936; see [Entscheidungsproblem (Wikipedia)](https://en.wikipedia.org/wiki/Entscheidungsproblem)).
-    - **All models, not one.** Completeness concerns truth in *every* model of $\Gamma$. A sentence that is true in the intended structure but false in some other model of $\Gamma$ is not provable from $\Gamma$. The Metatheory below returns to this.
+    - **First-order logic only.** {term}`Quantifiers <quantifier>` here range over objects of the domain. In *second-order* logic, which also quantifies over all {term}`subsets <subset>` of the domain, no deductive system is both sound and complete for the standard semantics; see [Second-order logic (Wikipedia)](https://en.wikipedia.org/wiki/Second-order_logic).
+    - **Checking is not finding.** A {term}`formal proof` can be checked mechanically, but there is no algorithm that decides, for every {term}`formula`, whether it is logically valid (Church and Turing, 1936; see [Entscheidungsproblem (Wikipedia)](https://en.wikipedia.org/wiki/Entscheidungsproblem)).
+    - **All {term}`models <model>`, not one.** Completeness concerns truth in *every* model of $\Gamma$. A {term}`sentence` that is true in the intended {term}`structure` but false in some other model of $\Gamma$ is not provable from $\Gamma$. The Metatheory below returns to this.
     ///
     """)
     return
@@ -704,7 +704,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Operation**</u>
 
-    An operation of a theory $T$ is a new symbol $F$ together with a formula $\delta(x_1, \ldots, x_n, y)$, its *defining formula*, such that $T \vdash \forall x_1 \cdots \forall x_n\, \exists! y\, \delta(x_1, \ldots, x_n, y)$. The expression $F(x_1, \ldots, x_n)$ stands for "the unique $y$ such that $\delta(x_1, \ldots, x_n, y)$". An operation with $n = 0$ is a *constant*: a name for one particular object.
+    An operation of a {term}`theory` $T$ is a new symbol $F$ together with a {term}`formula` $\delta(x_1, \ldots, x_n, y)$, its *defining formula*, such that $T \vdash \forall x_1 \cdots \forall x_n\, \exists! y\, \delta(x_1, \ldots, x_n, y)$. The expression $F(x_1, \ldots, x_n)$ stands for "the unique $y$ such that $\delta(x_1, \ldots, x_n, y)$". An operation with $n = 0$ is a *constant*: a name for one particular object.
     ///
 
     In ZFC, each axiom that asserts the existence of a set with prescribed elements yields an operation, with Extensionality supplying uniqueness (Chapter 2's Uniqueness Lemma):
@@ -747,12 +747,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (The Two Unpackings Agree)**
         attrs: {class: lemma, id: appa-lem-the-two-unpackings-agree}
-    If $T \vdash \forall v_1 \cdots \forall v_n\, \exists! z\, \delta(v_1, \ldots, v_n, z)$, then $T \vdash \exists z\,(\delta \land \alpha') \leftrightarrow \forall z\,(\delta \rightarrow \alpha')$ for every formula $\alpha'$.
+    If $T \vdash \forall v_1 \cdots \forall v_n\, \exists! z\, \delta(v_1, \ldots, v_n, z)$, then $T \vdash \exists z\,(\delta \land \alpha') \leftrightarrow \forall z\,(\delta \rightarrow \alpha')$ for every {term}`formula` $\alpha'$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathfrak A$ be a model of $T$ and $s$ an assignment. By hypothesis exactly one object $b$ satisfies $\delta$ when $z$ is assigned $b$ (and the other variables as in $s$). The left side is true iff $\alpha'$ is true when $z$ is assigned $b$, since $b$ is the only candidate. The right side is true iff $\alpha'$ is true whenever $z$ is assigned an object satisfying $\delta$, that is, iff $\alpha'$ is true when $z$ is assigned $b$. So the biconditional is true in every model of $T$ under every assignment, and by the Completeness Theorem $T$ proves it. $\blacksquare$
+    Let $\mathfrak A$ be a {term}`model` of $T$ and $s$ an assignment. By hypothesis exactly one object $b$ satisfies $\delta$ when $z$ is assigned $b$ (and the other variables as in $s$). The left side is true iff $\alpha'$ is true when $z$ is assigned $b$, since $b$ is the only candidate. The right side is true iff $\alpha'$ is true whenever $z$ is assigned an object satisfying $\delta$, that is, iff $\alpha'$ is true when $z$ is assigned $b$. So the biconditional is true in every model of $T$ under every assignment, and by the Completeness Theorem $T$ proves it. $\blacksquare$
     ///
 
     So it makes no difference whether "the $F$ of $v$ has property $\alpha'$" is unpacked as "some object satisfying $\delta$ has property $\alpha'$" or "every object satisfying $\delta$ has property $\alpha'$".
@@ -782,20 +782,20 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Conservative extension**</u>
 
-    Let $T$ be a theory, and let $T'$ be a theory whose language contains every symbol of $T$'s language (and possibly more). $T'$ is a conservative extension of $T$ iff for every formula $\varphi$ of $T$'s language, $T' \vdash \varphi$ iff $T \vdash \varphi$.
+    Let $T$ be a {term}`theory`, and let $T'$ be a theory whose language contains every symbol of $T$'s language (and possibly more). $T'$ is a conservative extension of $T$ iff for every {term}`formula` $\varphi$ of $T$'s language, $T' \vdash \varphi$ iff $T \vdash \varphi$.
     ///
 
     Let $T'$ be $T$ together with a *defining axiom* for each new symbol: $\forall x_1 \cdots \forall x_n\,\big(P(x_1, \ldots, x_n) \leftrightarrow \varphi\big)$ for each defined relation $P$, and $\forall x_1 \cdots \forall x_n\, \forall y\,\big(y = F(x_1, \ldots, x_n) \leftrightarrow \delta\big)$ for each operation $F$. A structure for the extended language also interprets each new relation symbol by a relation on the domain and each operation symbol $F$ by a rule $F^{\mathfrak A}$ assigning an object to each $n$-tuple of objects. Terms are then evaluated recursively, and the satisfaction clauses are otherwise unchanged.
 
     /// admonition | 📐 **Theorem (Extension by Definitions)**
         attrs: {class: theorem, id: appa-thm-extension-by-definitions}
-    1. $T'$ is a conservative extension of $T$.
-    2. For every formula $\varphi'$ of the extended language, its unpacking $\varphi$ is a formula of $T$'s language with $T' \vdash \varphi' \leftrightarrow \varphi$.
+    1. $T'$ is a {term}`conservative extension` of $T$.
+    2. For every {term}`formula` $\varphi'$ of the extended language, its unpacking $\varphi$ is a formula of $T$'s language with $T' \vdash \varphi' \leftrightarrow \varphi$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. If $T \vdash \varphi$, then $T' \vdash \varphi$, because every axiom of $T$ is an axiom of $T'$. Conversely, suppose $T' \vdash \varphi$, with $\varphi$ in $T$'s language. Let $\mathfrak A$ be any model of $T$. Expand it to a structure $\mathfrak A'$ for the extended language, interpreting the new symbols in the order they were defined: each $P$ by the tuples satisfying its defining formula, and each $F$ by $F^{\mathfrak A}(a_1, \ldots, a_n) :=$ the unique $b$ such that $\delta$ is satisfied when $x_1, \ldots, x_n, y$ are assigned $a_1, \ldots, a_n, b$. That $b$ exists and is unique because $\forall x_1 \cdots \forall x_n\, \exists! y\, \delta$ is provable in $T$, hence (by soundness) true in $\mathfrak A$. Then $\mathfrak A'$ is a model of $T'$, so by soundness $\varphi$ is true in $\mathfrak A'$ under every assignment. Since $\varphi$ mentions no new symbol, the satisfaction clauses evaluate it in $\mathfrak A'$ exactly as in $\mathfrak A$, so $\varphi$ is true in $\mathfrak A$ under every assignment. As $\mathfrak A$ was an arbitrary model of $T$, $T \models \varphi$, and by completeness $T \vdash \varphi$.
+    1. If $T \vdash \varphi$, then $T' \vdash \varphi$, because every {term}`axiom` of $T$ is an axiom of $T'$. Conversely, suppose $T' \vdash \varphi$, with $\varphi$ in $T$'s language. Let $\mathfrak A$ be any {term}`model` of $T$. Expand it to a {term}`structure` $\mathfrak A'$ for the extended language, interpreting the new symbols in the order they were defined: each $P$ by the tuples satisfying its defining {term}`formula`, and each $F$ by $F^{\mathfrak A}(a_1, \ldots, a_n) :=$ the unique $b$ such that $\delta$ is satisfied when $x_1, \ldots, x_n, y$ are assigned $a_1, \ldots, a_n, b$. That $b$ exists and is unique because $\forall x_1 \cdots \forall x_n\, \exists! y\, \delta$ is provable in $T$, hence (by soundness) true in $\mathfrak A$. Then $\mathfrak A'$ is a model of $T'$, so by soundness $\varphi$ is true in $\mathfrak A'$ under every assignment. Since $\varphi$ mentions no new symbol, the satisfaction clauses evaluate it in $\mathfrak A'$ exactly as in $\mathfrak A$, so $\varphi$ is true in $\mathfrak A$ under every assignment. As $\mathfrak A$ was an arbitrary model of $T$, $T \models \varphi$, and by completeness $T \vdash \varphi$.
     2. In any model of $T'$, a defined relation $P(y_1, \ldots, y_n)$ is true exactly when its defining formula is (by its defining axiom). An atomic formula $\alpha$ containing $F(v_1, \ldots, v_n)$ is true exactly when $\alpha'$ is true with $z$ assigned the value of $F(v_1, \ldots, v_n)$, which, by the defining axiom of $F$, is exactly when $\exists z\,(\delta_F \land \alpha')$ is true. So each unpacking step replaces an atomic formula by one with the same truth value in every model of $T'$ under every assignment. Replacing a part of a formula by such an equivalent part preserves truth values (by induction on formulas, using the satisfaction clauses). Hence $\varphi'$ and $\varphi$ have the same truth value in every model of $T'$ under every assignment, and by completeness $T' \vdash \varphi' \leftrightarrow \varphi$. $\blacksquare$
     ///
 
@@ -833,9 +833,9 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Gödel's Incompleteness Theorems, 1931)**
         attrs: {class: theorem, id: appa-thm-godels-incompleteness-theorems-1931}
-    Let $T$ be a consistent theory whose axioms can be listed by an algorithm and which proves the basic facts of arithmetic (as ZFC does). Then:
+    Let $T$ be a consistent {term}`theory` whose {term}`axioms <axiom>` can be listed by an algorithm and which proves the basic facts of arithmetic (as ZFC does). Then:
 
-    1. There is a sentence $\sigma$ of $T$'s language such that neither $T \vdash \sigma$ nor $T \vdash \lnot\sigma$. (Gödel assumed slightly more than consistency; Rosser (1936) showed consistency suffices.)
+    1. There is a {term}`sentence` $\sigma$ of $T$'s language such that neither $T \vdash \sigma$ nor $T \vdash \lnot\sigma$. (Gödel assumed slightly more than consistency; Rosser (1936) showed consistency suffices.)
     2. $T$ does not prove the sentence $\text{Con}(T)$ that expresses, via coding, "$T$ is consistent".
     ///
 
@@ -852,9 +852,9 @@ def _(mo):
     By the Löwenheim–Skolem theorem, if ZFC has a model, it has one whose domain is {term}`countable` from the metatheory's point of view, even though ZFC proves that $\mathbb R$ is {term}`uncountable` ([Chapter 3](#ch3-thm-the-real-numbers-are-uncountable)). There is no contradiction: inside such a model, "uncountable" means that no bijection with $\mathbb N$ exists *among the objects of the model*, and the bijections the metatheory can see are not in the model. This is *Skolem's paradox*; see [Skolem's paradox (Wikipedia)](https://en.wikipedia.org/wiki/Skolem%27s_paradox). It is one more reason to read the main path's theorems as "provable from ZFC" rather than as facts about one fixed collection of sets.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The book assumes ZFC is consistent.** This cannot be proved in ZFC (second incompleteness theorem). If it failed, every statement would be provable, including every theorem of this book and its negation.
-    - **"Proved" means "provable from ZFC".** A sentence true in the intended structure but independent of ZFC (like the Continuum Hypothesis, if it is true there) is not a theorem.
-    - **The metatheory is informal.** The theorems of this appendix are proved in ordinary mathematics; formalizing that mathematics leads back to a theory like ZFC, whose consistency is again assumed.
+    - **The book assumes ZFC is consistent.** This cannot be proved in ZFC (second incompleteness theorem). If it failed, every {term}`statement` would be provable, including every theorem of this book and its negation.
+    - **"Proved" means "provable from ZFC".** A {term}`sentence` true in the intended {term}`structure` but independent of ZFC (like the Continuum Hypothesis, if it is true there) is not a theorem.
+    - **The metatheory is informal.** The theorems of this appendix are proved in ordinary mathematics; formalizing that mathematics leads back to a {term}`theory` like ZFC, whose consistency is again assumed.
     ///
     """)
     return

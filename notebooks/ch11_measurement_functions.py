@@ -62,7 +62,7 @@ def _(mo):
     - [Chapter 7](#ch7): [the optimal gain by completing the square](#ch7-sec-completing-the-square), and [what correlated errors do to an average](#ch7-sec-correlated-errors).
     - [Chapter 9](#ch9): [the scalar Kalman filter](#ch9-sec-the-scalar-kalman-filter) and the {term}`innovation variance`.
     - [Chapter 10](#ch10): {term}`system state`, {term}`process model`, and {term}`control input`.
-    - [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables) (optional; only for the partial-derivative route to the normal equations) and [Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem) (only for the preview of nonlinear measurement functions).
+    - [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables) (optional; only for the partial-derivative route to the normal equations) and [Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem) (only for the preview of nonlinear {term}`measurement functions <measurement function>`).
     ///
     """)
     return
@@ -76,7 +76,7 @@ def _(mo):
     The bridge between the two is a **measurement function**: the reading the sensor should produce for a given state. This chapter writes it down for the scale, estimates its unknown parameters from weights we know (calibration by least squares), and adds it to the Kalman filter. Along the way we meet a problem the scalar filter cannot solve. If the scale's offset drifts, it becomes a second unknown, and a reading cannot tell a heavier person on a scale with a low offset from a lighter person on a scale with a high one.
 
     /// attention | 🗝️ **Key Idea**
-    A measurement function $h$ predicts what the sensor should read for a given state. The filter compares the actual reading with that prediction and converts the surprise back into state units through the gain $K = P^-h/(h^2P^- + R)$. Errors in $h$ are not noise: they are bias, and no amount of averaging removes them.
+    A {term}`measurement function` $h$ predicts what the sensor should read for a given state. The {term}`filter` compares the actual reading with that {term}`prediction` and converts the surprise back into state units through the {term}`gain` $K = P^-h/(h^2P^- + R)$. Errors in $h$ are not {term}`noise`: they are bias, and no amount of averaging removes them.
     ///
     """)
     return
@@ -104,7 +104,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Measurement function**</u>
 
-    For a sensor that measures a system, the function $h$ that maps each possible state $x$ to the reading the sensor would produce in state $x$ if there were no noise.
+    For a sensor that measures a {term}`system`, the {term}`function` $h$ that maps each possible state $x$ to the reading the sensor would produce in state $x$ if there were no {term}`noise`.
     ///
 
     /// note | 📖 **Definition**
@@ -112,7 +112,7 @@ def _(mo):
 
     An equation that describes each measurement as the {term}`measurement function` of the state plus a random error:
     $$z_k = h(x_k) + v_k,$$
-    where $h$ is known and $v_k$ is a random variable with a specified distribution (the {term}`measurement noise`), usually with mean $0$ and variance $R$.
+    where $h$ is known and $v_k$ is a {term}`random variable` with a specified {term}`distribution` (the {term}`measurement noise`), usually with mean $0$ and {term}`variance` $R$.
     ///
 
     When the noise has mean $0$, $h(x)$ is the *average* reading in state $x$. For the scale we reuse the letter $h$: the measurement function is $x \mapsto hx + c$, and the number $h$ is its slope. Chapters 7–10 used the measurement model with $h(x) = x$. Together with a process model, a measurement model completes the description a Kalman filter needs: the process model says how the state moves, and the measurement model says what the sensor reports about it.
@@ -131,7 +131,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Calibration**</u>
 
-    The process of estimating the unknown parameters of a sensor's measurement function (such as $h$ and $c$ in $z = hx + c + v$) from readings taken while the measured quantity has known values.
+    The process of estimating the unknown parameters of a sensor's {term}`measurement function` (such as $h$ and $c$ in $z = hx + c + v$) from readings taken while the measured quantity has known values.
     ///
 
     To calibrate the scale we place known weights on it: an empty platform and plates of $20$, $40$, and $60$ kg, taking $m$ readings each. That gives $n = 4m$ pairs $(x_i, z_i)$, where $x_i$ is the known plate weight and $z_i = h x_i + c + v_i$. Each pair alone is noisy. Which line fits all of them best? The standard answer is to make the misfits, squared, as small as possible.
@@ -139,7 +139,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Least squares**</u>
 
-    A method of fitting a family of functions $g_\theta$, indexed by parameters $\theta$, to data pairs $(x_1, z_1), \ldots, (x_n, z_n)$: the *least-squares estimate* is a parameter value $\hat\theta$ that minimizes the sum of squared residuals
+    A method of fitting a family of {term}`functions <function>` $g_\theta$, indexed by parameters $\theta$, to data pairs $(x_1, z_1), \ldots, (x_n, z_n)$: the *least-squares estimate* is a parameter value $\hat\theta$ that minimizes the sum of squared residuals
     $$J(\theta) := \sum_{i=1}^{n}\big(z_i - g_\theta(x_i)\big)^2.$$
     ///
 
@@ -157,7 +157,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    We complete the square twice, first in $c$ and then in $h$, as Chapter 7 did for the gain.
+    We complete the square twice, first in $c$ and then in $h$, as Chapter 7 did for the {term}`gain`.
 
     *Step 1 (best $c$ for a fixed $h$).* Let $r_i := z_i - h x_i$ and $\bar r := \frac1n\sum_i r_i = \bar z - h\bar x$. Then $r_i - c = (r_i - \bar r) + (\bar r - c)$, and since $\sum_i (r_i - \bar r) = 0$, the cross term vanishes:
     $$J(h, c) = \sum_{i=1}^n (r_i - \bar r)^2 + n\,(\bar r - c)^2.$$
@@ -232,7 +232,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Accuracy of the Calibration)**
         attrs: {class: theorem, id: ch11-thm-accuracy-of-the-calibration}
-    Suppose the plate weights $x_i$ are known exactly, not all equal, and $z_i = h x_i + c + v_i$, where the $v_i$ have mean $0$, variance $R$, and are pairwise {term}`uncorrelated`. Then $\hat h$ and $\hat c$ are {term}`unbiased`, and
+    Suppose the plate weights $x_i$ are known exactly, not all equal, and $z_i = h x_i + c + v_i$, where the $v_i$ have mean $0$, {term}`variance` $R$, and are pairwise {term}`uncorrelated`. Then $\hat h$ and $\hat c$ are {term}`unbiased`, and
     $$\begin{aligned}
     \operatorname{Var}(\hat h) &= \frac{R}{S_{xx}},\\
     \operatorname{Var}(\hat c) &= R\Big(\frac1n + \frac{\bar x^2}{S_{xx}}\Big),\\
@@ -244,20 +244,20 @@ def _(mo):
         attrs: {class: proof}
     Since $\sum_i (x_i - \bar x) = 0$, we have $S_{xz} = \sum_i (x_i - \bar x)\,z_i$ and $\sum_i (x_i - \bar x)\,x_i = S_{xx}$. Substituting $z_i = h x_i + c + v_i$,
     $$\hat h = \frac{1}{S_{xx}}\sum_{i=1}^n (x_i - \bar x)(h x_i + c + v_i) = h + \frac{1}{S_{xx}}\sum_{i=1}^n (x_i - \bar x)\,v_i.$$
-    So $\mathbb E[\hat h] = h$, and, the $v_i$ being uncorrelated, $\operatorname{Var}(\hat h) = \frac{1}{S_{xx}^2}\sum_i (x_i - \bar x)^2 R = R/S_{xx}$ ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)). Next, with $\bar v := \frac1n\sum_i v_i$, we have $\bar z = h\bar x + c + \bar v$, so
+    So $\mathbb E[\hat h] = h$, and, the $v_i$ being {term}`uncorrelated`, $\operatorname{Var}(\hat h) = \frac{1}{S_{xx}^2}\sum_i (x_i - \bar x)^2 R = R/S_{xx}$ ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)). Next, with $\bar v := \frac1n\sum_i v_i$, we have $\bar z = h\bar x + c + \bar v$, so
     $$\hat c = \bar z - \hat h\,\bar x = c + \bar v - (\hat h - h)\,\bar x,$$
-    and $\mathbb E[\hat c] = c$. The covariance of $\bar v$ and $\hat h - h$ is $\frac{1}{n S_{xx}}\sum_i (x_i - \bar x)R = 0$. Hence $\operatorname{Var}(\hat c) = \operatorname{Var}(\bar v) + \bar x^2\operatorname{Var}(\hat h) = R/n + \bar x^2 R/S_{xx}$, and $\operatorname{Cov}(\hat h, \hat c) = \operatorname{Cov}(\hat h, \bar v) - \bar x\operatorname{Var}(\hat h) = -\bar x R/S_{xx}$. $\blacksquare$
+    and $\mathbb E[\hat c] = c$. The {term}`covariance` of $\bar v$ and $\hat h - h$ is $\frac{1}{n S_{xx}}\sum_i (x_i - \bar x)R = 0$. Hence $\operatorname{Var}(\hat c) = \operatorname{Var}(\bar v) + \bar x^2\operatorname{Var}(\hat h) = R/n + \bar x^2 R/S_{xx}$, and $\operatorname{Cov}(\hat h, \hat c) = \operatorname{Cov}(\hat h, \bar v) - \bar x\operatorname{Var}(\hat h) = -\bar x R/S_{xx}$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Calibration Error at a Given Weight)**
         attrs: {class: corollary, id: ch11-cor-calibration-error-at-a-given-weight}
-    Under the same assumptions, the calibrated line's error at a weight $x$, $(\hat h x + \hat c) - (hx + c)$, has mean $0$ and variance
+    Under the same assumptions, the calibrated line's error at a weight $x$, $(\hat h x + \hat c) - (hx + c)$, has mean $0$ and {term}`variance`
     $$R\Big(\frac1n + \frac{(x - \bar x)^2}{S_{xx}}\Big).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The error is $(\hat h - h)x + (\hat c - c)$, with mean $0$ and variance $x^2\operatorname{Var}(\hat h) + \operatorname{Var}(\hat c) + 2x\operatorname{Cov}(\hat h, \hat c) = R\big(x^2 + \bar x^2 - 2x\bar x\big)/S_{xx} + R/n$. $\blacksquare$
+    The error is $(\hat h - h)x + (\hat c - c)$, with mean $0$ and {term}`variance` $x^2\operatorname{Var}(\hat h) + \operatorname{Var}(\hat c) + 2x\operatorname{Cov}(\hat h, \hat c) = R\big(x^2 + \bar x^2 - 2x\bar x\big)/S_{xx} + R/n$. $\blacksquare$
     ///
 
     Three lessons follow. More readings (larger $n$) help, but so do plates that are far apart (larger $S_{xx}$). The line is most accurate in the middle of the plates, at $x = \bar x$, and gets worse the farther we extrapolate: a 70 kg person is beyond our heaviest plate. And $\hat h$ and $\hat c$ are negatively correlated when $\bar x > 0$: a line that is too steep must start too low to pass through the middle of the data. With our plates the correlation coefficient is $-\bar x/\sqrt{S_{xx}/n + \bar x^2} \approx -0.80$, whatever $m$ is. Uncertainties that are correlated like this are the subject of [Chapter 12](#ch12).
@@ -371,7 +371,7 @@ def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The plate weights are exact.** Certified calibration weights are accurate to a tiny fraction of a percent. If the $x_i$ themselves have random errors, the fitted slope is biased toward $0$ ([Wikipedia: Errors-in-variables models](https://en.wikipedia.org/wiki/Errors-in-variables_models)).
-    - **The noise has mean $0$, a common variance, and no correlation.** If some plates are read more noisily than others, least squares is still unbiased but no longer the most accurate; weighting each squared residual by the inverse of its noise variance is better ([Wikipedia: Weighted least squares](https://en.wikipedia.org/wiki/Weighted_least_squares)). If the offset drifts *during* the calibration, the readings share a slowly changing error, which biases $\hat c$, and the variance formulas no longer apply.
+    - **The {term}`noise` has mean $0$, a common {term}`variance`, and no correlation.** If some plates are read more noisily than others, {term}`least squares` is still {term}`unbiased` but no longer the most accurate; weighting each squared residual by the inverse of its noise variance is better ([Wikipedia: Weighted least squares](https://en.wikipedia.org/wiki/Weighted_least_squares)). If the offset drifts *during* the calibration, the readings share a slowly changing error, which biases $\hat c$, and the variance formulas no longer apply.
     - **The sensor is linear.** Real load cells deviate slightly from a straight line, and they show hysteresis (the reading depends on whether the load was increasing or decreasing) and creep (a slow drift under constant load). Use plates spanning the whole working range, since the corollary shows that extrapolation amplifies errors.
     - **At least two different plate weights.** With a single plate, $S_{xx} = 0$, and any line through the average reading fits equally well: one known weight cannot determine two parameters. This is the first appearance of this chapter's main obstacle.
     - **Outliers.** Squaring gives large residuals a large influence. One mistaken reading (say, someone leaning on the platform) can tilt the line.
@@ -394,31 +394,31 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Optimal Gain with a Measurement Function)**
         attrs: {class: theorem, id: ch11-thm-optimal-gain-with-a-measurement-function}
-    Suppose the prediction error $e_k^- := \hat x_k^- - x_k$ has mean $0$ and variance $P_k^- > 0$, and the measurement noise $v_k$ has mean $0$, variance $R > 0$, and is uncorrelated with $e_k^-$. Then:
+    Suppose the {term}`prediction` error $e_k^- := \hat x_k^- - x_k$ has mean $0$ and {term}`variance` $P_k^- > 0$, and the {term}`measurement noise` $v_k$ has mean $0$, variance $R > 0$, and is {term}`uncorrelated` with $e_k^-$. Then:
 
-    1. For every gain $K$, the updated estimate is unbiased, with error variance
+    1. For every {term}`gain` $K$, the updated {term}`estimate` is {term}`unbiased`, with {term}`error variance`
     $$P(K) = (1 - Kh)^2 P_k^- + K^2 R.$$
     2. $P(K)$ is minimized by exactly one gain,
     $$\begin{aligned}
     K_k &= \frac{P_k^-\,h}{h^2 P_k^- + R}, \qquad\text{which gives}\\
     P_k &= (1 - K_k h)\,P_k^- = \frac{P_k^- R}{h^2 P_k^- + R}.
     \end{aligned}$$
-    3. The innovation has mean $0$ and variance $S_k = h^2 P_k^- + R$.
+    3. The {term}`innovation` has mean $0$ and variance $S_k = h^2 P_k^- + R$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The estimation error is
+    The {term}`estimation error` is
     $$\begin{aligned}
     e_k &= \hat x_k^- + K\big(h x_k + c + v_k - h\hat x_k^- - c\big) - x_k\\
     &= e_k^- + K\,(v_k - h\,e_k^-) = (1 - Kh)\,e_k^- + K\,v_k.
     \end{aligned}$$
-    Its mean is $0$ by linearity, and since $e_k^-$ and $v_k$ are uncorrelated its variance is $(1 - Kh)^2 P_k^- + K^2 R$ ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)). Expanding and completing the square in $K$, with $S := h^2 P_k^- + R > 0$,
+    Its mean is $0$ by linearity, and since $e_k^-$ and $v_k$ are {term}`uncorrelated` its {term}`variance` is $(1 - Kh)^2 P_k^- + K^2 R$ ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)). Expanding and completing the square in $K$, with $S := h^2 P_k^- + R > 0$,
     $$\begin{aligned}
     P(K) &= S\,K^2 - 2h P_k^- K + P_k^-\\
     &= S\Big(K - \frac{h P_k^-}{S}\Big)^2 + P_k^- - \frac{h^2 (P_k^-)^2}{S},
     \end{aligned}$$
-    which is smallest exactly when $K = hP_k^-/S$, with minimum $P_k^-\big(S - h^2 P_k^-\big)/S = P_k^- R/S$. Since $1 - K_k h = (S - h^2P_k^-)/S = R/S$, this equals $(1 - K_k h)P_k^-$. Finally, the innovation is $\tilde y_k = h x_k + c + v_k - h\hat x_k^- - c = v_k - h\,e_k^-$, with mean $0$ and variance $h^2 P_k^- + R$. $\blacksquare$
+    which is smallest exactly when $K = hP_k^-/S$, with minimum $P_k^-\big(S - h^2 P_k^-\big)/S = P_k^- R/S$. Since $1 - K_k h = (S - h^2P_k^-)/S = R/S$, this equals $(1 - K_k h)P_k^-$. Finally, the {term}`innovation` is $\tilde y_k = h x_k + c + v_k - h\hat x_k^- - c = v_k - h\,e_k^-$, with mean $0$ and variance $h^2 P_k^- + R$. $\blacksquare$
     ///
 
     With $h = 1$ and $c = 0$ this is Chapter 7's {term}`optimal gain` $P^-/(P^- + R)$. The general formula makes sense in the limits: if the sensor is insensitive ($h \to 0$) the gain goes to $0$ and the reading is ignored; if the noise vanishes ($R \to 0$) the gain goes to $1/h$, which converts the reading straight into kilograms, $\hat x_k = (z_k - c)/h$.
@@ -427,12 +427,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Filtering in Counts Equals Filtering in Kilograms)**
         attrs: {class: theorem, id: ch11-thm-filtering-in-counts-equals-filtering-in-pounds}
-    Let $h \neq 0$. Running the filter above on the counts $z_k$ produces the same estimates and error variances as running Chapter 9's filter on the converted readings $y_k := (z_k - c)/h$ with measurement variance $R/h^2$, from the same $\hat x_0$ and $P_0$.
+    Let $h \neq 0$. Running the {term}`filter` above on the counts $z_k$ produces the same {term}`estimates <estimate>` and {term}`error variances <error variance>` as running Chapter 9's filter on the converted readings $y_k := (z_k - c)/h$ with measurement {term}`variance` $R/h^2$, from the same $\hat x_0$ and $P_0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The two filters share the prediction step, so it suffices to show that one update step gives the same result from the same $\hat x_k^-$ and $P_k^-$; the claim then follows by induction on $k$. Chapter 9's gain for $y_k$ is $K' = P_k^-/(P_k^- + R/h^2)$, and its estimate is
+    The two {term}`filters <filter>` share the {term}`prediction` step, so it suffices to show that one update step gives the same result from the same $\hat x_k^-$ and $P_k^-$; the claim then follows by induction on $k$. Chapter 9's {term}`gain` for $y_k$ is $K' = P_k^-/(P_k^- + R/h^2)$, and its {term}`estimate` is
     $$\hat x_k^- + K'\Big(\frac{z_k - c}{h} - \hat x_k^-\Big) = \hat x_k^- + \frac{K'}{h}\big(z_k - (h\hat x_k^- + c)\big).$$
     Now $K'/h = P_k^-/(hP_k^- + R/h) = hP_k^-/(h^2P_k^- + R) = K_k$, so the estimates agree, and $(1 - K')P_k^- = \frac{R/h^2}{P_k^- + R/h^2}P_k^- = \frac{P_k^- R}{h^2P_k^- + R} = P_k$. $\blacksquare$
     ///
@@ -507,7 +507,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sensor bias**</u>
 
-    Given the measurement function $h$ used to interpret a sensor, the sensor's *bias* at step $k$ is the mean difference between the actual reading and the reading $h$ predicts when the true state is $x_k$:
+    Given the {term}`measurement function` $h$ used to interpret a sensor, the sensor's *bias* at step $k$ is the mean difference between the actual reading and the reading $h$ predicts when the true state is $x_k$:
     $$b_k := \mathbb E[z_k] - h(x_k).$$
     The sensor is *unbiased* (with respect to $h$) iff $b_k = 0$ for every $k$.
     ///
@@ -516,13 +516,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Bias Does Not Average Out)**
         attrs: {class: theorem, id: ch11-thm-bias-does-not-average-out}
-    Let the true readings of a constant weight $x$ be $z_k = h x + c + v_k$ with $\mathbb E[v_k] = 0$, and let the filter use $\hat h \neq 0$ and $\hat c$ with $Q = 0$ and first-measurement initialization. Then for every number of readings $N$,
+    Let the true readings of a constant weight $x$ be $z_k = h x + c + v_k$ with $\mathbb E[v_k] = 0$, and let the {term}`filter` use $\hat h \neq 0$ and $\hat c$ with $Q = 0$ and first-measurement initialization. Then for every number of readings $N$,
     $$\mathbb E[\hat x_N] - x = \frac{(h - \hat h)\,x + (c - \hat c)}{\hat h}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the previous theorem, the filter's estimates are those of Chapter 9's filter applied to $y_k = (z_k - \hat c)/\hat h$. With $Q = 0$ and first-measurement initialization that filter's gains are $1/k$ ([Chapter 7](#ch7-thm-optimal-gains-for-a-constant), [Chapter 9](#ch9-thm-no-process-noise)), so $\hat x_N$ is the average $\frac1N\sum_{k=1}^N y_k$. By linearity of expectation, $\mathbb E[\hat x_N] = (hx + c - \hat c)/\hat h$; subtract $x = \hat h x/\hat h$. $\blacksquare$
+    By the previous theorem, the {term}`filter`'s {term}`estimates <estimate>` are those of Chapter 9's filter applied to $y_k = (z_k - \hat c)/\hat h$. With $Q = 0$ and first-measurement initialization that filter's {term}`gains <gain>` are $1/k$ ([Chapter 7](#ch7-thm-optimal-gains-for-a-constant), [Chapter 9](#ch9-thm-no-process-noise)), so $\hat x_N$ is the average $\frac1N\sum_{k=1}^N y_k$. By linearity of expectation, $\mathbb E[\hat x_N] = (hx + c - \hat c)/\hat h$; subtract $x = \hat h x/\hat h$. $\blacksquare$
     ///
 
     The filter's reported variance $P_N$ shrinks like $1/N$, but the bias stays. The filter becomes *confidently wrong*. A 1% error in $h$ is an error of about 0.7 kg at 70 kg; an offset that has drifted by 10,000 counts is a 0.25 kg error for everyone.
@@ -592,8 +592,8 @@ def _(
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The measurement function is known.** Calibration errors and offset drift are biases. They do not show up in $P_k$, so the filter reports more confidence than it deserves. Re-zeroing ("taring") the scale before each use removes offset drift; periodic recalibration catches changes in $h$.
-    - **The noise is white with known variance $R$.** Body sway is slow, so consecutive readings share part of their error. As in [Chapter 7](#ch7-thm-ignoring-correlation), ignoring that correlation makes the filter overconfident. Estimating $R$ from data ([Chapter 9](#ch9-sec-estimating-r)) at the sampling rate actually used helps; so does sampling more slowly.
+    - **The {term}`measurement function` is known.** {term}`Calibration <calibration>` errors and offset drift are biases. They do not show up in $P_k$, so the {term}`filter` reports more confidence than it deserves. Re-zeroing ("taring") the scale before each use removes offset drift; periodic recalibration catches changes in $h$.
+    - **The {term}`noise` is white with known {term}`variance` $R$.** Body sway is slow, so consecutive readings share part of their error. As in [Chapter 7](#ch7-thm-ignoring-correlation), ignoring that correlation makes the filter overconfident. Estimating $R$ from data ([Chapter 9](#ch9-sec-estimating-r)) at the sampling rate actually used helps; so does sampling more slowly.
     - **The sensor stays in its linear range.** The HX711's 24-bit output tops out at $2^{23} - 1 = 8{,}388{,}607$ counts, which on our scale is about $(8{,}388{,}607 - 85{,}000)/40{,}000 \approx 208$ kg. Beyond that every reading is the same, and the model fails silently.
     ///
     """)

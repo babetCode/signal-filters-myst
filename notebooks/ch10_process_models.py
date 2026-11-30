@@ -73,7 +73,7 @@ def _(mo):
     The rule that turns the previous state, and everything we know about outside influences, into a prediction of the next state is called a **process model**. Whatever the model gets wrong becomes process noise. So a better model means a smaller $Q$, a prediction the filter can trust more, and less need to trade noise against lag. A *wrong* model, on the other hand, quietly biases every estimate. We therefore also need a way to tell, from data alone, whether a model is wrong.
 
     /// attention | 🗝️ **Key Idea**
-    A process model predicts the next state from the current state and the known inputs. Everything the model does not capture becomes process noise. A good model makes $Q$ small; a biased model makes the innovations stop looking like white noise.
+    A {term}`process model` predicts the next state from the current state and the known inputs. Everything the model does not capture becomes {term}`process noise`. A good model makes $Q$ small; a biased model makes the {term}`innovations <innovation>` stop looking like {term}`white noise`.
     ///
 
     We start by making the words *system*, *state*, and *input* precise, because a model can only be as good as the choice of what goes into the state. Then we generalize the scalar Kalman filter from the random walk to every linear model, build an energy-balance model for the bulking example, compare it with the random walk, convert continuous-time physics into discrete-time models, and finally learn to test a model using nothing but its innovations.
@@ -108,7 +108,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Control input**</u>
 
-    A quantity outside a system that affects how the system's state changes, and whose value at each step is known to whoever is making the prediction, because it was either chosen (commanded) or measured.
+    A quantity outside a {term}`system` that affects how the system's state changes, and whose value at each step is known to whoever is making the {term}`prediction`, because it was either chosen (commanded) or measured.
     ///
 
     The energy you eat on day $k$, written $u_k$ (in kcal) and read from a food log, is a control input to your body. The temperature of your apartment also changes how much energy you burn, but you don't record it; in our model its effect will be part of the process noise. The test is *knowledge*, not *influence*: an outside influence whose value we don't know is not an input, it is noise. The word "control" is historical. It comes from control engineering, where the input is the command an engineer chooses; in filtering the input only has to be known, and nobody has to choose it.
@@ -124,7 +124,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**System state**</u>
 
-    A list of numbers $x_k$, defined at every step $k$, is a *state* of a system iff (1) every quantity of the system we care about at step $k$ is a function of $x_k$, and (2) for all steps $j > k$, the value of $x_j$ (or, if the system involves randomness, its conditional distribution) is determined by $x_k$ together with the control inputs $u_{k+1}, \ldots, u_j$, and would not change if we also knew $x_0, \ldots, x_{k-1}$ or any other information about the system's past.
+    A list of numbers $x_k$, defined at every step $k$, is a *state* of a {term}`system` iff (1) every quantity of the system we care about at step $k$ is a {term}`function` of $x_k$, and (2) for all steps $j > k$, the value of $x_j$ (or, if the system involves randomness, its conditional {term}`distribution`) is determined by $x_k$ together with the {term}`control inputs <control input>` $u_{k+1}, \ldots, u_j$, and would not change if we also knew $x_0, \ldots, x_{k-1}$ or any other information about the system's past.
     ///
 
     Some examples:
@@ -132,7 +132,7 @@ def _(mo):
     1. **A constant weight on a scale** ([Chapter 7](#ch7-thm-optimal-gains-for-a-constant)). The weight itself is a state: it never changes, so knowing it now determines it forever.
     2. **Bulking with a food log.** Under the energy-balance model built below, today's weight together with the food you will log determines the distribution of every future weight. Weight alone is a state.
     3. **A rolling cart.** Its position alone is *not* a state: two carts at the same position, one moving and one at rest, end up in different places. Position and velocity together are a state.
-    4. **Bulking without a food log, but with a steady rate of gain.** Two people who weigh the same today but gain at different rates will weigh different amounts next week, so weight alone is not a state; weight and rate together are. We return to this case at the end of the chapter.
+    4. **Bulking without a food log, but with a steady rate of change.** Two people who weigh the same today but put on weight at different rates will weigh different amounts next week, so weight alone is not a state; weight and rate together are. We return to this case at the end of the chapter.
 
     A state is a property of a *model*, not of the body itself: the same body has a one-number state under one model and a two-number state under another. Since every extra number is something more to estimate, we normally choose the shortest list that works, and "the state" means the list chosen in the model at hand. A state usually contains numbers we cannot measure directly. Estimating them is the filter's job.
     """)
@@ -147,9 +147,9 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Process model**</u>
 
-    A mathematical rule that determines how a system's state evolves, given its control inputs. In discrete time it is an equation
+    A mathematical rule that determines how a {term}`system`'s state evolves, given its {term}`control inputs <control input>`. In discrete time it is an equation
     $$x_k = f(x_{k-1}, u_k, w_k) \quad \text{for every step } k \ge 1,$$
-    where $f$ is a known {term}`function` and $w_k$ is a {term}`random variable` with a specified distribution (the {term}`process noise`). In continuous time it is a {term}`differential equation` for the state $x(t)$.
+    where $f$ is a known {term}`function` and $w_k$ is a {term}`random variable` with a specified {term}`distribution` (the {term}`process noise`). In continuous time it is a {term}`differential equation` for the state $x(t)$.
     ///
 
     Chapter 9's random-walk model $x_k = x_{k-1} + \Delta x_k + w_k$ is a process model, with the expected change $\Delta x_k$ playing the role of a known input. The constant-weight model of Chapter 7 is the process model $x_k = x_{k-1}$, which has no noise at all. That distinction has a name.
@@ -157,7 +157,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Deterministic**</u>
 
-    A process model is *deterministic* iff it contains no random term: the state at each step is a fixed function of the previous state and the input, so the initial state and the inputs determine every later state exactly. A process model that is not deterministic is called *stochastic*.
+    A {term}`process model` is *deterministic* iff it contains no random term: the state at each step is a fixed {term}`function` of the previous state and the input, so the initial state and the inputs determine every later state exactly. A process model that is not deterministic is called *stochastic*.
     ///
 
     Being deterministic is a property of a model, not of the world. In practice we write a deterministic model of how the state *would* move if there were no unknown influences, and then add process noise to account for everything else.
@@ -176,9 +176,9 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Linear system**</u>
 
-    A system whose process model has the form
+    A {term}`system` whose {term}`process model` has the form
     $$x_k = a_k\,x_{k-1} + b_k\,u_k + w_k \quad \text{for every step } k \ge 1,$$
-    where the coefficients $a_k$ and $b_k$ are known numbers that do not depend on the state, the inputs, or the noise. In continuous time the corresponding form is $\dot x(t) = \lambda(t)\,x(t) + g(t)\,u(t)$ plus noise. (Part III replaces the numbers by matrices.)
+    where the coefficients $a_k$ and $b_k$ are known numbers that do not depend on the state, the inputs, or the {term}`noise`. In continuous time the corresponding form is $\dot x(t) = \lambda(t)\,x(t) + g(t)\,u(t)$ plus noise. (Part III replaces the numbers by {term}`matrices <matrix>`.)
     ///
 
     The random walk is the case $a_k = b_k = 1$ with $u_k = \Delta x_k$. The constant model is $a_k = 1$, $b_k = 0$, $w_k = 0$. A model such as $x_k = x_{k-1}^2 + w_k$ is not linear, because the new state depends on the square of the old one; [Chapter 15](#ch15) deals with such models.
@@ -193,7 +193,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Superposition)**
         attrs: {class: theorem, id: ch10-thm-superposition}
-    Consider the deterministic linear model $x_k = a_k x_{k-1} + b_k u_k$. Suppose the initial state $x_0$ with inputs $u_1, u_2, \ldots$ produces the states $x_1, x_2, \ldots$, and the initial state $x_0'$ with inputs $u_1', u_2', \ldots$ produces $x_1', x_2', \ldots$. Then for all numbers $\alpha$ and $\beta$, the initial state $\alpha x_0 + \beta x_0'$ with inputs $\alpha u_k + \beta u_k'$ produces the states $\alpha x_k + \beta x_k'$.
+    Consider the {term}`deterministic` linear model $x_k = a_k x_{k-1} + b_k u_k$. Suppose the initial state $x_0$ with inputs $u_1, u_2, \ldots$ produces the states $x_1, x_2, \ldots$, and the initial state $x_0'$ with inputs $u_1', u_2', \ldots$ produces $x_1', x_2', \ldots$. Then for all numbers $\alpha$ and $\beta$, the initial state $\alpha x_0 + \beta x_0'$ with inputs $\alpha u_k + \beta u_k'$ produces the states $\alpha x_k + \beta x_k'$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -250,21 +250,21 @@ def _(mo):
         attrs: {class: theorem, id: ch10-thm-linear-prediction}
     Under (A1)–(A3), with $\mathbb E[e_{k-1}] = 0$ and $\operatorname{Var}(e_{k-1}) = P_{k-1}$:
 
-    1. The prediction $\hat x_k^- := a\,\hat x_{k-1} + b\,u_k$ has prediction error $e_k^- := \hat x_k^- - x_k$ with mean $0$ and variance
+    1. The {term}`prediction` $\hat x_k^- := a\,\hat x_{k-1} + b\,u_k$ has prediction error $e_k^- := \hat x_k^- - x_k$ with mean $0$ and {term}`variance`
     $$P_k^- = a^2 P_{k-1} + Q.$$
     2. Among all predictions of the form $\theta_1\hat x_{k-1} + \theta_2 u_k + \theta_3$ with numbers $\theta_1, \theta_2, \theta_3$, it is the only one whose error has mean $0$ whatever the mean of $x_{k-1}$ and whatever the input $u_k$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Subtracting the process model from the prediction,
+    1. Subtracting the {term}`process model` from the {term}`prediction`,
     $$e_k^- = a\,\hat x_{k-1} + b\,u_k - (a\,x_{k-1} + b\,u_k + w_k) = a\,e_{k-1} - w_k.$$
-    By linearity of expectation, $\mathbb E[e_k^-] = a\cdot 0 - 0 = 0$. By the rule for the variance of a sum ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)),
+    By linearity of expectation, $\mathbb E[e_k^-] = a\cdot 0 - 0 = 0$. By the rule for the {term}`variance` of a sum ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)),
     $$\begin{aligned}
     \operatorname{Var}(e_k^-) &= a^2\operatorname{Var}(e_{k-1}) + \operatorname{Var}(w_k) - 2a\operatorname{Cov}(e_{k-1}, w_k)\\
     &= a^2 P_{k-1} + Q,
     \end{aligned}$$
-    because the covariance is $0$ by (A3).
+    because the {term}`covariance` is $0$ by (A3).
 
     2. Write $\hat x_{k-1} = x_{k-1} + e_{k-1}$. The error of $\theta_1\hat x_{k-1} + \theta_2 u_k + \theta_3$ is
     $$\theta_1 e_{k-1} + (\theta_1 - a)\,x_{k-1} + (\theta_2 - b)\,u_k + \theta_3 - w_k,$$
@@ -278,10 +278,10 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **(A1) fails: the coefficients or the input are not known exactly.** Then the prediction uses the wrong numbers. If the error is random and unbiased (for example, an imperfect food log), move it into $w_k$ and increase $Q$ accordingly; the next section does exactly this. If the error is systematic (for example, a wrong value of $a$), the prediction is biased, as in the next bullet.
-    - **(A2) fails: the process noise has a nonzero mean $\mu_w$.** Then $\mathbb E[e_k^-] = a\,\mathbb E[e_{k-1}] - \mu_w \neq 0$. The bias enters at every step, so the estimate lags behind the truth, just like the exponential moving average lags behind a ramp ([Chapter 6](#ch6-thm-ema-on-a-ramp)). The last section of this chapter shows how to detect this from the innovations.
+    - **(A1) fails: the coefficients or the input are not known exactly.** Then the {term}`prediction` uses the wrong numbers. If the error is random and {term}`unbiased` (for example, an imperfect food log), move it into $w_k$ and increase $Q$ accordingly; the next section does exactly this. If the error is systematic (for example, a wrong value of $a$), the prediction is biased, as in the next bullet.
+    - **(A2) fails: the {term}`process noise` has a nonzero mean $\mu_w$.** Then $\mathbb E[e_k^-] = a\,\mathbb E[e_{k-1}] - \mu_w \neq 0$. The bias enters at every step, so the {term}`estimate` lags behind the truth, just like the {term}`exponential moving average` lags behind a ramp ([Chapter 6](#ch6-thm-ema-on-a-ramp)). The last section of this chapter shows how to detect this from the {term}`innovations <innovation>`.
     - **(A3) fails: the process noise is correlated with past errors.** This happens when the same unmodeled effect pushes the state on several consecutive steps, so that $w_k$ is correlated with $w_{k-1}$. Then $P_k^-$ is wrong (usually too small), and the innovations become correlated in time.
-    - **$Q$ is wrong.** The prediction is still unbiased, but the filter weighs it incorrectly: too small a $Q$ makes the filter overconfident and slow to follow real changes; too large a $Q$ makes it follow the measurement noise ([Chapter 9](#ch9-sec-the-scale-with-a-shifting-load)).
+    - **$Q$ is wrong.** The prediction is still unbiased, but the {term}`filter` weighs it incorrectly: too small a $Q$ makes the filter overconfident and slow to follow real changes; too large a $Q$ makes it follow the {term}`measurement noise` ([Chapter 9](#ch9-sec-the-scale-with-a-shifting-load)).
     ///
     """)
     return
@@ -412,7 +412,7 @@ def _(mo):
     <!-- label: ch10-sec-the-energy-balance-model -->
     ## The Energy-Balance Model
 
-    The Introduction's footnote estimated a daily weight gain from the energy you eat and the energy you burn. Let us turn that recipe into a process model for the 28-day bulk: a 23-year-old man, 175 cm tall, with a moderate activity level, starting at 70 kg. Weight $x_k$ is in kilograms and is measured each morning; the input $u_k$ is the energy eaten on day $k$, in kcal.
+    The Introduction's footnote estimated the daily weight change from the energy you eat and the energy you burn. Let us turn that recipe into a process model for the 28-day bulk: a 23-year-old man, 175 cm tall, with a moderate activity level, starting at 70 kg. Weight $x_k$ is in kilograms and is measured each morning; the input $u_k$ is the energy eaten on day $k$, in kcal.
 
     1. **Basal metabolic rate.** The Mifflin–St Jeor equation for men [@mifflin1990] estimates
     $$\text{BMR} = 10\,m + 6.25\,H - 5\,A + 5 \ \text{kcal/day},$$
@@ -495,7 +495,7 @@ def _(a_bulk, b_bulk, c_bulk, delta_bulk, gamma_bulk, mo):
 
     $$a = {a_bulk:.6f}, \qquad b = 1/7700 \approx {b_bulk*1e4:.4f}\times 10^{{-4}}\ \text{{kg/kcal}}, \qquad c = {c_bulk:.4f}\ \text{{kg}}.$$
 
-    At 70 kg, TDEE is ${_tdee70:.0f}$ kcal/day, so gaining $0.1$ kg/day (the 0.7 kg/week target) takes an intake of about ${_u_01:.0f}$ kcal/day.
+    At 70 kg, TDEE is ${_tdee70:.0f}$ kcal/day, so putting on $0.1$ kg/day (the 0.7 kg/week target) takes an intake of about ${_u_01:.0f}$ kcal/day.
     """)
     return
 
@@ -509,7 +509,7 @@ def _(mo):
 
     **It has an equilibrium.** Since $a < 1$, a heavier body burns more, so a constant intake $u$ cannot make the weight grow forever. Solving $x^* = a\,x^* + b\,u + c$ gives the equilibrium weight
     $$x^* = \frac{b\,u + c}{1 - a} = \frac{u - \delta}{\gamma},$$
-    and subtracting $x^* = a x^* + bu + c$ from the model gives $x_k - x^* = a\,(x_{k-1} - x^*)$, so by induction $x_k - x^* = a^k(x_0 - x^*)$. With $a = 0.998052$ the gap shrinks by only about $0.19\%$ per day; it takes $1/(1 - a) \approx 513$ days to shrink by a factor of $e$. Over four weeks the gain is therefore almost a straight line, but it slows slightly as TDEE rises (to about $0.095$ kg/day after four weeks at a constant $3300$ kcal/day).
+    and subtracting $x^* = a x^* + bu + c$ from the model gives $x_k - x^* = a\,(x_{k-1} - x^*)$, so by induction $x_k - x^* = a^k(x_0 - x^*)$. With $a = 0.998052$ the gap shrinks by only about $0.19\%$ per day; it takes $1/(1 - a) \approx 513$ days to shrink by a factor of $e$. Over four weeks the weight therefore rises almost in a straight line, but the rise slows slightly as TDEE rises (to about $0.095$ kg/day after four weeks at a constant $3300$ kcal/day).
 
     **Logging error becomes process noise.** Suppose the true intake is $u_k^{\text{true}}$ but the food log records $u_k = u_k^{\text{true}} + \varepsilon_k$, where the logging errors $\varepsilon_k$ have mean $0$ and variance $\sigma_u^2$. Suppose also that the true weight follows $x_k = a\,x_{k-1} + b\,u_k^{\text{true}} + c + w_k^{\text{m}}$, where $w_k^{\text{m}}$ (variance $q_{\text{m}}$) collects everything else the model misses. Written in terms of what we know,
     $$x_k = a\,x_{k-1} + b\,u_k + c + \underbrace{\big(w_k^{\text{m}} - b\,\varepsilon_k\big)}_{w_k},$$
@@ -524,11 +524,11 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Population formulas.** Mifflin–St Jeor predicts the *average* BMR of people with your age, height, and weight. Individuals typically differ by around 10%. A wrong $\gamma$ or $\delta$ is a *bias*, not noise: it adds the same error every day, so the estimate drifts away from the truth instead of scattering around it. The last section shows how to detect this.
+    - **Population formulas.** Mifflin–St Jeor predicts the *average* BMR of people with your age, height, and weight. Individuals typically differ by around 10%. A wrong $\gamma$ or $\delta$ is a *bias*, not {term}`noise`: it adds the same error every day, so the {term}`estimate` drifts away from the truth instead of scattering around it. The last section shows how to detect this.
     - **The activity multiplier is a guess,** and it changes when your training changes.
-    - **The 7700 kcal/kg rule** treats every kilogram gained or lost as the same tissue. Over months it overestimates weight change, because expenditure adapts and the composition of the change varies [@hall2011]. For four weeks it is a reasonable approximation.
+    - **The 7700 kcal/kg rule** treats every kilogram of weight change as the same tissue. Over months it overestimates weight change, because expenditure adapts and the {term}`composition` of the change varies [@hall2011]. For four weeks it is a reasonable approximation.
     - **Logging errors are rarely zero-mean.** People tend to under-report what they eat. A systematic under-report is a bias in $u_k$, with the same effect as a wrong TDEE.
-    - **Day-to-day water and food-content swings** (about $\pm 0.5$ kg) are not in the model. They make the *reading* differ from the tissue weight we model, so they belong in the measurement noise $R$, not in $Q$.
+    - **Day-to-day water and food-content swings** (about $\pm 0.5$ kg) are not in the model. They make the *reading* differ from the tissue weight we model, so they belong in the {term}`measurement noise` $R$, not in $Q$.
     ///
     """)
     return
@@ -545,7 +545,7 @@ def _(mo):
     - **Truth.** The true weight follows the energy-balance model, starting from $x_0 \sim \mathcal N(70, 0.25)$. The planned intake is $2910$ kcal/day for days 1–14 and $3680$ kcal/day for days 15–28, a surplus of about $385$ and then $1155$ kcal/day at 70 kg (about $0.05$ and then $0.15$ kg/day, so $0.1$ kg/day on average). The actual intake varies around the plan from day to day with a standard deviation of $300$ kcal, and the model misses a little extra (process noise $w_k^{\text{m}}$ with standard deviation $0.025$ kg).
     - **Measurements.** One weigh-in each morning, $z_k = x_k + v_k$ with $v_k \sim \mathcal N(0, 0.25)$, so $R = 0.25$ kg$^2$, displayed to 0.1 kg.
     - **Food log.** The logged intake is the actual intake plus a logging error with standard deviation $\sigma_u$ (the slider).
-    - **Random-walk filter** (Chapter 9): $\hat x_k^- = \hat x_{k-1} + 0.1$, using the plan's average gain. Its $Q$ is set to the value that gives the smallest error on these simulations, found by trying a grid of values. This is an advantage it would not have in practice, since there we cannot compare with the truth.
+    - **Random-walk filter** (Chapter 9): $\hat x_k^- = \hat x_{k-1} + 0.1$, using the plan's average daily change. Its $Q$ is set to the value that gives the smallest error on these simulations, found by trying a grid of values. This is an advantage it would not have in practice, since there we cannot compare with the truth.
     - **Energy-balance filter:** $a$, $b$, $c$ from above, the logged intake, and $Q = q_{\text{m}} + b^2\sigma_u^2$.
 
     Both filters start from $\hat x_0 = 70$ with $P_0 = 0.25$. The plot shows one simulated month; the error figures below it are root-mean-square errors over 2000 simulated months.
@@ -716,7 +716,7 @@ def _(Q_rw, mo, sigma_u_crossover):
     mo.md(rf"""
     Some things to notice:
 
-    - **The random walk lags the diet change.** It predicts $0.1$ kg/day throughout, so in the first two weeks it overestimates the gain and in the last two it underestimates it. To keep up, it needs a large $Q$ (its best value here is $Q \approx {Q_rw:.4f}$ kg$^2$), which in turn makes it follow the noise more.
+    - **The random walk lags the diet change.** It predicts $0.1$ kg/day throughout, so in the first two weeks it overestimates the rate of increase and in the last two it underestimates it. To keep up, it needs a large $Q$ (its best value here is $Q \approx {Q_rw:.4f}$ kg$^2$), which in turn makes it follow the noise more.
     - **The energy-balance model knows about the change the day it happens,** because the change is in the input. A known input can do the work of a quantity we would otherwise have to estimate.
     - **A model is only as good as its inputs.** As $\sigma_u$ grows, so does the energy-balance model's $Q = q_{{\text{{m}}}} + b^2\sigma_u^2$. Beyond a logging error of about ${sigma_u_crossover:.0f}$ kcal/day, the simple random walk wins in these simulations, even though the energy model is the "true" one, because a very noisy input carries less information than a well-tuned constant drift.
     """)
@@ -739,16 +739,16 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Discretization**</u>
 
-    Given a continuous-time process model and a sample period $\Delta t > 0$, a *discretization* is a discrete-time process model whose state $x_k$ is meant to represent the continuous-time state at the sample times $t_k := t_0 + k\,\Delta t$. A discretization is *exact* if $x_k = x(t_k)$ for every $k$ (under stated assumptions about the input between samples); otherwise it is an approximation, and its error $x_k - x(t_k)$ must be analyzed.
+    Given a continuous-time {term}`process model` and a sample period $\Delta t > 0$, a *discretization* is a discrete-time process model whose state $x_k$ is meant to represent the continuous-time state at the sample times $t_k := t_0 + k\,\Delta t$. A discretization is *exact* if $x_k = x(t_k)$ for every $k$ (under stated assumptions about the input between samples); otherwise it is an approximation, and its error $x_k - x(t_k)$ must be analyzed.
     ///
 
     The daily bookkeeping we did above, which uses the weight at the *start* of each day for the whole day, is one discretization. The [Exact Discretization theorem](#ch10-thm-exact-discretization) below gives the exact one.
 
     /// admonition | 📐 **Theorem (Exact Discretization)**
         attrs: {class: theorem, id: ch10-thm-exact-discretization}
-    Let $\lambda \neq 0$ and $g$ be numbers, and let $\tilde u$ be constant on each sample interval: $\tilde u(t) = \tilde u_k$ for $t_{k-1} < t < t_k$. If $x$ is continuous on $[t_{k-1}, t_k]$ and satisfies $\dot x(t) = \lambda\,x(t) + g\,\tilde u_k$ for $t_{k-1} < t < t_k$, then
+    Let $\lambda \neq 0$ and $g$ be numbers, and let $\tilde u$ be constant on each sample {term}`interval`: $\tilde u(t) = \tilde u_k$ for $t_{k-1} < t < t_k$. If $x$ is {term}`continuous` on $[t_{k-1}, t_k]$ and satisfies $\dot x(t) = \lambda\,x(t) + g\,\tilde u_k$ for $t_{k-1} < t < t_k$, then
     $$x(t_k) = e^{\lambda\Delta t}\,x(t_{k-1}) + \frac{e^{\lambda\Delta t} - 1}{\lambda}\,g\,\tilde u_k.$$
-    So the exact discretization is $x_k = a\,x_{k-1} + b\,\tilde u_k$ with $a = e^{\lambda\Delta t}$ and $b = g\,(e^{\lambda\Delta t} - 1)/\lambda$. (For $\lambda = 0$ it is $x_k = x_{k-1} + g\,\Delta t\,\tilde u_k$.)
+    So the exact {term}`discretization` is $x_k = a\,x_{k-1} + b\,\tilde u_k$ with $a = e^{\lambda\Delta t}$ and $b = g\,(e^{\lambda\Delta t} - 1)/\lambda$. (For $\lambda = 0$ it is $x_k = x_{k-1} + g\,\Delta t\,\tilde u_k$.)
     ///
 
     /// admonition | ✍️ **Proof**
@@ -757,7 +757,7 @@ def _(mo):
     $$G(t) := e^{-\lambda t}\,x(t) + \frac{g\,\tilde u_k}{\lambda}\,e^{-\lambda t}.$$
     By the product and chain rules and $\tfrac{d}{dt}e^{-\lambda t} = -\lambda e^{-\lambda t}$ ([Appendix C: Derivatives](#appc-sec-derivatives), [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), for $t_{k-1} < t < t_k$
     $$G'(t) = e^{-\lambda t}\big(\dot x(t) - \lambda\,x(t)\big) - g\,\tilde u_k\,e^{-\lambda t} = e^{-\lambda t}\,g\,\tilde u_k - g\,\tilde u_k\,e^{-\lambda t} = 0.$$
-    $G$ is continuous on $[t_{k-1}, t_k]$ (because $x$ is) and has derivative $0$ inside, so it is constant there by the mean value theorem ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). Hence $G(t_k) = G(t_{k-1})$, that is,
+    $G$ is {term}`continuous` on $[t_{k-1}, t_k]$ (because $x$ is) and has {term}`derivative` $0$ inside, so it is constant there by the mean value theorem ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). Hence $G(t_k) = G(t_{k-1})$, that is,
     $$e^{-\lambda t_k}\,x(t_k) - e^{-\lambda t_{k-1}}\,x(t_{k-1}) = \frac{g\,\tilde u_k}{\lambda}\big(e^{-\lambda t_{k-1}} - e^{-\lambda t_k}\big).$$
     Multiplying by $e^{\lambda t_k}$ and using $t_k - t_{k-1} = \Delta t$ gives the claim. For $\lambda = 0$, $\dot x$ is the constant $g\,\tilde u_k$, and the same argument with $G(t) := x(t) - g\,\tilde u_k\,t$ applies. $\blacksquare$
     ///
@@ -780,7 +780,7 @@ def _(mo):
         attrs: {class: theorem, id: ch10-thm-stability-of-the-two-discretizations}
     Let $\lambda < 0$, $\tau = -1/\lambda$, and $\tilde u_k = 0$ for every $k$ (equivalently, look at the deviation from an equilibrium), with $x_0 \neq 0$. Then:
 
-    1. the exact discretization gives $x_k = e^{-k\Delta t/\tau}x_0$, which decays to $0$ without changing sign, for every $\Delta t > 0$;
+    1. the exact {term}`discretization` gives $x_k = e^{-k\Delta t/\tau}x_0$, which decays to $0$ without changing sign, for every $\Delta t > 0$;
     2. Euler's method gives $x_k = (1 - \Delta t/\tau)^k x_0$, which
        - decays without changing sign if $\Delta t < \tau$,
        - is exactly $0$ after one step if $\Delta t = \tau$,
@@ -854,9 +854,9 @@ def _(a_bulk, b_bulk, c_bulk, delta_bulk, gamma_bulk, mo, np):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Constant input between samples.** The exact discretization assumes $\tilde u$ is constant on each interval (a *zero-order hold*). Meals are not spread evenly over the day, so this is an approximation too. For a linear system it hardly matters when $|\lambda|\Delta t \ll 1$, because then essentially only the total energy eaten during the interval affects $x(t_k)$.
+    - **Constant input between samples.** The exact {term}`discretization` assumes $\tilde u$ is constant on each {term}`interval` (a *zero-order hold*). Meals are not spread evenly over the day, so this is an approximation too. For a {term}`linear system` it hardly matters when $|\lambda|\Delta t \ll 1$, because then essentially only the total energy eaten during the interval affects $x(t_k)$.
     - **Euler needs $\Delta t \ll \tau$** for accuracy and $\Delta t < 2\tau$ for stability. A model can be correct in continuous time and still produce nonsense after a careless discretization.
-    - **The noise must be discretized too.** If continuous-time disturbances act throughout the interval, the variance $Q$ of the discrete-time process noise depends on $\Delta t$; [Chapter 14](#ch14-sec-choosing-q) derives it.
+    - **The {term}`noise` must be discretized too.** If continuous-time disturbances act throughout the interval, the {term}`variance` $Q$ of the discrete-time {term}`process noise` depends on $\Delta t$; [Chapter 14](#ch14-sec-choosing-q) derives it.
     - **Nonlinear models** generally have no closed-form solution, so they are discretized numerically, for example with the Runge–Kutta method used for the pendulum in [Chapter 15](#ch15-sec-the-model).
     ///
     """)
@@ -902,7 +902,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Autocorrelation**</u>
 
-    For a {term}`stochastic process` $(y_k)$ whose terms have finite, positive variances, the autocorrelation between steps $j$ and $k$ is the {term}`correlation coefficient` of $y_j$ and $y_k$:
+    For a {term}`stochastic process` $(y_k)$ whose terms have finite, positive {term}`variances <variance>`, the autocorrelation between steps $j$ and $k$ is the {term}`correlation coefficient` of $y_j$ and $y_k$:
     $$\rho_y(j, k) := \frac{\operatorname{Cov}(y_j, y_k)}{\sqrt{\operatorname{Var}(y_j)\operatorname{Var}(y_k)}}.$$
     When it depends only on the lag $\ell := k - j$, we write $\rho_y(\ell)$.
     ///
@@ -915,13 +915,13 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Sample Autocorrelation of White Noise)**
         attrs: {class: lemma, id: ch10-lem-sample-autocorrelation-of-white-noise}
-    Let $\nu_1, \ldots, \nu_N$ be {term}`independent <independent random variables>`, each with mean $0$ and variance $\sigma^2 > 0$. For every lag $1 \le \ell < N$, the numerator $C_\ell := \sum_{k=1}^{N-\ell}\nu_k\nu_{k+\ell}$ satisfies
+    Let $\nu_1, \ldots, \nu_N$ be {term}`independent <independent random variables>`, each with mean $0$ and {term}`variance` $\sigma^2 > 0$. For every lag $1 \le \ell < N$, the numerator $C_\ell := \sum_{k=1}^{N-\ell}\nu_k\nu_{k+\ell}$ satisfies
     $$\mathbb E[C_\ell] = 0, \qquad \operatorname{Var}(C_\ell) = (N - \ell)\,\sigma^4.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since $\ell \ge 1$, the two factors of each term $\nu_k\nu_{k+\ell}$ are independent, so $\mathbb E[\nu_k\nu_{k+\ell}] = \mathbb E[\nu_k]\,\mathbb E[\nu_{k+\ell}] = 0$ ([Chapter 6](#ch6-thm-expectation-of-a-product)), and $\mathbb E[C_\ell] = 0$ by linearity. Each term has variance $\mathbb E[\nu_k^2\nu_{k+\ell}^2] = \mathbb E[\nu_k^2]\,\mathbb E[\nu_{k+\ell}^2] = \sigma^4$. Two different terms, with $j < k$, are uncorrelated: the index $j$ is smaller than each of $j + \ell$, $k$, and $k + \ell$, so $\nu_j$ is independent of the product $\nu_{j+\ell}\nu_k\nu_{k+\ell}$ (the $\nu$'s are mutually independent, so $\nu_j$ is independent of any function of the others), and
+    Since $\ell \ge 1$, the two factors of each term $\nu_k\nu_{k+\ell}$ are independent, so $\mathbb E[\nu_k\nu_{k+\ell}] = \mathbb E[\nu_k]\,\mathbb E[\nu_{k+\ell}] = 0$ ([Chapter 6](#ch6-thm-expectation-of-a-product)), and $\mathbb E[C_\ell] = 0$ by linearity. Each term has {term}`variance` $\mathbb E[\nu_k^2\nu_{k+\ell}^2] = \mathbb E[\nu_k^2]\,\mathbb E[\nu_{k+\ell}^2] = \sigma^4$. Two different terms, with $j < k$, are {term}`uncorrelated`: the index $j$ is smaller than each of $j + \ell$, $k$, and $k + \ell$, so $\nu_j$ is independent of the product $\nu_{j+\ell}\nu_k\nu_{k+\ell}$ (the $\nu$'s are mutually independent, so $\nu_j$ is independent of any {term}`function` of the others), and
     $$\mathbb E\big[\nu_j\nu_{j+\ell}\,\nu_k\nu_{k+\ell}\big] = \mathbb E[\nu_j]\;\mathbb E\big[\nu_{j+\ell}\nu_k\nu_{k+\ell}\big] = 0.$$
     The variance of a sum of uncorrelated terms is the sum of their variances, which is $(N - \ell)\sigma^4$. $\blacksquare$
     ///
@@ -935,7 +935,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// tip | **The whiteness test**
-    1. Run the filter and compute the normalized innovations $\nu_k = \tilde y_k/\sqrt{S_k}$.
+    1. Run the {term}`filter` and compute the normalized {term}`innovations <innovation>` $\nu_k = \tilde y_k/\sqrt{S_k}$.
     2. Compute $r(\ell)$ for the first few lags, say $\ell = 1, \ldots, 20$.
     3. If the model is right, about 95% of these values should lie within $\pm 1.96/\sqrt N$. Many values outside the band, or a run of values with the same sign at small lags, is evidence that the model is wrong.
     4. Check the mean and the {term}`normalized innovation squared` too: $\bar\nu$ should lie within about $\pm 1.96/\sqrt N$ of $0$, and the average of $\nu_k^2$ should be close to $1$ ([Chapter 9](#ch9-sec-checking-the-noise-levels)).
@@ -1086,9 +1086,9 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Passing is not proof.** White innovations mean the data do not contradict the model; they do not show that the model is right. Small errors (here, a few percent in TDEE) pass easily, and the test has little power with little data.
-    - **Failing does not say what is wrong.** A wrong model, a wrong $Q$, a wrong $R$, or correlated measurement noise all produce correlated innovations. Combine the test with the mean and NIS checks, and with what we know about the system.
-    - **The band is approximate.** It relies on a large-$N$ approximation and on the innovations being independent with a common distribution. With 20 lags, about one value outside the band is expected by chance alone.
+    - **Passing is not proof.** White {term}`innovations <innovation>` mean the data do not contradict the model; they do not show that the model is right. Small errors (here, a few percent in TDEE) pass easily, and the test has little power with little data.
+    - **Failing does not say what is wrong.** A wrong model, a wrong $Q$, a wrong $R$, or correlated {term}`measurement noise` all produce correlated innovations. Combine the test with the mean and NIS checks, and with what we know about the {term}`system`.
+    - **The band is approximate.** It relies on a large-$N$ approximation and on the innovations being independent with a common {term}`distribution`. With 20 lags, about one value outside the band is expected by chance alone.
     - **Early innovations** depend on the initial guess $\hat x_0$ and $P_0$. If those are badly wrong, discard the first few innovations before testing.
     ///
     """)

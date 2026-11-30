@@ -61,7 +61,7 @@ def _(mo):
     - [Chapter 8](#ch8): the {term}`minimum mean squared error estimator` and the {term}`Bayes filter` (only for the cross-check section).
     - [Chapter 9](#ch9): [the scalar Kalman filter](#ch9-sec-the-scalar-kalman-filter), {term}`process noise`, {term}`white noise`, {term}`steady-state gain`, {term}`innovation variance`.
     - [Chapter 10](#ch10): {term}`process models <process model>`, {term}`control inputs <control input>`, [rate models](#ch10-sec-rate-models-when-the-state-needs-two-numbers).
-    - [Chapter 11](#ch11): {term}`measurement models <measurement model>`, the gain $P^-h/(h^2P^- + R)$, [the tare-offset example](#ch11-sec-two-unknowns-one-reading).
+    - [Chapter 11](#ch11): {term}`measurement models <measurement model>`, the {term}`gain` $P^-h/(h^2P^- + R)$, [the tare-offset example](#ch11-sec-two-unknowns-one-reading).
     - [Chapter 12](#ch12): {term}`random vectors <random vector>`, {term}`mean vectors <mean vector>`, [covariance and cross-covariance matrices](#ch12-sec-covariance-matrices), $\operatorname{Cov}(\mathbf A\mathbf x + \mathbf b) = \mathbf A\boldsymbol\Sigma\mathbf A^\top$, the {term}`multivariate normal distribution`, [conditioning a joint Gaussian](#ch12-thm-conditioning-a-joint-normal-distribution).
     - [Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema): [at an interior minimum the derivative vanishes](#appc-lem-interior-extremum).
     - Appendix D: [Matrix Multiplication](#appd-sec-matrix-multiplication); [Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse); [Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank); [Trace](#appd-sec-trace); [Symmetric and Positive Definite Matrices](#appd-sec-symmetric-and-positive-definite-matrices); [Derivatives with Respect to Matrices](#appd-sec-derivatives-with-respect-to-matrices).
@@ -73,10 +73,10 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    In Part II the state was a single number. Many quantities we care about are not. The bulking example needs a weight *and* a rate of gain; a moving cart needs a position and a velocity; a foot-mounted inertial sensor (Part VI) needs fifteen numbers. This chapter generalizes the scalar {term}`Kalman filter` of [Chapter 9](#ch9-sec-the-scalar-kalman-filter) to a state *vector*. Every scalar becomes a vector or a matrix, every proof becomes a few lines of matrix algebra, and the whole filter follows from one idea: choose the gain that minimizes the total error variance.
+    In Part II the state was a single number. Many quantities we care about are not. The bulking example needs a weight *and* its rate of change; a moving cart needs a position and a velocity; a foot-mounted inertial sensor (Part VI) needs fifteen numbers. This chapter generalizes the scalar {term}`Kalman filter` of [Chapter 9](#ch9-sec-the-scalar-kalman-filter) to a state *vector*. Every scalar becomes a vector or a matrix, every proof becomes a few lines of matrix algebra, and the whole filter follows from one idea: choose the gain that minimizes the total error variance.
 
     /// attention | 🗝️ **Key Idea**
-    The multivariate Kalman filter predicts with $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, then corrects the prediction with the gain $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the unique gain that minimizes the error variance of every component of the state at once. Each step is the matrix version of a scalar step we already know.
+    The multivariate {term}`Kalman filter <kalman filter>` predicts with $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, then corrects the {term}`prediction` with the {term}`gain` $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the unique gain that minimizes the {term}`error variance` of every component of the state at once. Each step is the {term}`matrix` version of a scalar step we already know.
     ///
     """)
     return
@@ -92,7 +92,7 @@ def _(mo):
 
     $$\mathbf x_k = \begin{bmatrix} x_k \\ r_k \end{bmatrix},$$
 
-    where $x_k$ is the true weight on day $k$ (kg), as in Parts I and II, and $r_k$ is the true rate of gain (kg/day). If the rate stayed constant during each day of length $\Delta t = 1$ day, then $x_k = x_{k-1} + \Delta t\, r_{k-1}$ and $r_k = r_{k-1}$, that is,
+    where $x_k$ is the true weight on day $k$ (kg), as in Parts I and II, and $r_k$ is the true rate of weight change (kg/day). If the rate stayed constant during each day of length $\Delta t = 1$ day, then $x_k = x_{k-1} + \Delta t\, r_{k-1}$ and $r_k = r_{k-1}$, that is,
 
     $$\mathbf x_k = \mathbf F\mathbf x_{k-1}, \qquad \mathbf F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1\end{bmatrix}.$$
 
@@ -121,33 +121,33 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**State-space model**</u>
 
-    A pair of equations indexed by the time step $k \in \mathbb N^+$: a {term}`process model` that gives a state vector $\mathbf x_k \in \mathbb R^n$ in terms of $\mathbf x_{k-1}$, a known {term}`control input` $\mathbf u_k \in \mathbb R^l$, and a process-noise vector $\mathbf w_k \in \mathbb R^n$; and a {term}`measurement model` that gives a measurement vector $\mathbf z_k \in \mathbb R^m$ in terms of $\mathbf x_k$ and a measurement-noise vector $\mathbf v_k \in \mathbb R^m$. A state-space model is *linear* if it has the form
+    A pair of equations indexed by the time step $k \in \mathbb N^+$: a {term}`process model` that gives a state {term}`vector` $\mathbf x_k \in \mathbb R^n$ in terms of $\mathbf x_{k-1}$, a known {term}`control input` $\mathbf u_k \in \mathbb R^l$, and a process-noise vector $\mathbf w_k \in \mathbb R^n$; and a {term}`measurement model` that gives a measurement vector $\mathbf z_k \in \mathbb R^m$ in terms of $\mathbf x_k$ and a measurement-noise vector $\mathbf v_k \in \mathbb R^m$. A state-space model is *linear* if it has the form
     $$\mathbf x_k = \mathbf F_k\mathbf x_{k-1} + \mathbf B_k\mathbf u_k + \mathbf w_k, \qquad \mathbf z_k = \mathbf H_k\mathbf x_k + \mathbf v_k$$
-    for matrices $\mathbf F_k \in \mathbb R^{n\times n}$, $\mathbf B_k \in \mathbb R^{n\times l}$, and $\mathbf H_k \in \mathbb R^{m\times n}$.
+    for {term}`matrices <matrix>` $\mathbf F_k \in \mathbb R^{n\times n}$, $\mathbf B_k \in \mathbb R^{n\times l}$, and $\mathbf H_k \in \mathbb R^{m\times n}$.
     ///
 
     /// note | 📖 **Definition**
     <u>**State transition matrix**</u>
 
-    In a linear state-space model, the matrix $\mathbf F_k \in \mathbb R^{n\times n}$ that multiplies $\mathbf x_{k-1}$ in the process model.
+    In a linear {term}`state-space model`, the {term}`matrix` $\mathbf F_k \in \mathbb R^{n\times n}$ that multiplies $\mathbf x_{k-1}$ in the {term}`process model`.
     ///
 
     /// note | 📖 **Definition**
     <u>**Measurement matrix**</u>
 
-    In a linear state-space model, the matrix $\mathbf H_k \in \mathbb R^{m\times n}$ that multiplies $\mathbf x_k$ in the measurement model.
+    In a linear {term}`state-space model`, the {term}`matrix` $\mathbf H_k \in \mathbb R^{m\times n}$ that multiplies $\mathbf x_k$ in the {term}`measurement model`.
     ///
 
     /// note | 📖 **Definition**
     <u>**Process noise covariance**</u>
 
-    The covariance matrix $\mathbf Q_k := \operatorname{Cov}(\mathbf w_k)$ of the process-noise vector of a state-space model.
+    The {term}`covariance matrix` $\mathbf Q_k := \operatorname{Cov}(\mathbf w_k)$ of the process-noise {term}`vector` of a {term}`state-space model`.
     ///
 
     /// note | 📖 **Definition**
     <u>**Measurement noise covariance**</u>
 
-    The covariance matrix $\mathbf R_k := \operatorname{Cov}(\mathbf v_k)$ of the measurement-noise vector of a state-space model.
+    The {term}`covariance matrix` $\mathbf R_k := \operatorname{Cov}(\mathbf v_k)$ of the measurement-noise {term}`vector` of a {term}`state-space model`.
     ///
 
     The matrix $\mathbf B_k$ is called the *control-input matrix*. In the bulking example $n = 2$, $m = 1$, there is no control input ($\mathbf B_k = \mathbf 0$), $\mathbf F_k = \mathbf F$, $\mathbf H_k = \mathbf H$, and $\mathbf R_k = \sigma_v^2 = 0.25\ \text{kg}^2$. Its $\mathbf Q_k$ is derived in the example below.
@@ -176,10 +176,10 @@ def _(mo):
     - **(A6) Gaussian.** All randomness comes from independent Gaussian sources: $\mathbf x_0 = \hat{\mathbf x}_0 + \mathbf G_0\boldsymbol\xi_0$, $\mathbf w_k = \mathbf G_k\boldsymbol\xi_k$, and $\mathbf v_k = \boldsymbol\eta_k$ for constant matrices $\mathbf G_k$ and independent random vectors $\boldsymbol\xi_0, \boldsymbol\xi_1, \ldots, \boldsymbol\eta_1, \boldsymbol\eta_2, \ldots$, each with a {term}`multivariate normal distribution`. (The matrices $\mathbf G_k$ allow a singular $\mathbf Q$, as in the bulking example below, where $\mathbf w_k = \boldsymbol\Gamma a_k$ comes from a single scalar $a_k$.)
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **(A1) fails** when the model is wrong (wrong $\mathbf F$ or $\mathbf H$) or when an input is not known. The filter then becomes biased, and its reported covariance no longer describes its errors. An unknown input can be moved into the noise (Chapter 10 did this with logging error) or estimated as an extra state. [Chapter 14](#ch14-sec-consistency-tests) shows how to detect a wrong model with consistency tests.
-    - **(A2) fails** when a noise has a nonzero mean, such as a {term}`sensor bias`. The estimates inherit the bias. The fix is to add the bias to the state, which works only if the enlarged model is observable (see Observability below); Chapter 14 does this for an accelerometer.
+    - **(A1) fails** when the model is wrong (wrong $\mathbf F$ or $\mathbf H$) or when an input is not known. The {term}`filter` then becomes biased, and its reported {term}`covariance` no longer describes its errors. An unknown input can be moved into the {term}`noise` (Chapter 10 did this with logging error) or estimated as an extra state. [Chapter 14](#ch14-sec-consistency-tests) shows how to detect a wrong model with consistency tests.
+    - **(A2) fails** when a noise has a nonzero mean, such as a {term}`sensor bias`. The {term}`estimates <estimate>` inherit the bias. The fix is to add the bias to the state, which works only if the enlarged model is observable (see Observability below); Chapter 14 does this for an {term}`accelerometer`.
     - **(A3) fails** when noise is correlated in time, for example slow drift. The filter then treats repeated errors as independent evidence and becomes overconfident. The fixes are to model the correlated part as an extra state, or to inflate $\mathbf Q$ or $\mathbf R$.
-    - **(A4) fails** when the same disturbance affects both the process and the sensor. The cross terms that vanish in the proofs below then survive, and the optimal gain changes, just as Chapter 7's correlated-errors gain $(P^- - c)/(P^- + R - 2c)$ differs from $P^-/(P^- + R)$.
+    - **(A4) fails** when the same disturbance affects both the process and the sensor. The cross terms that vanish in the proofs below then survive, and the {term}`optimal gain` changes, just as Chapter 7's correlated-errors {term}`gain` $(P^- - c)/(P^- + R - 2c)$ differs from $P^-/(P^- + R)$.
     - **(A5) fails** when $\hat{\mathbf x}_0$ or $\mathbf P_0$ is wrong. The early estimates are then poor, but for observable models the effect fades (Chapter 14, Initialization).
     - **Nonlinear models** are not covered at all; they are the subject of Part IV.
     ///
@@ -197,7 +197,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Covariance Rules)**
         attrs: {class: lemma, id: ch13-lem-covariance-rules}
-    Let $\mathbf a_1, \ldots, \mathbf a_p$ and $\mathbf b_1, \ldots, \mathbf b_q$ be random vectors with finite second moments, $\mathbf A_i$ and $\mathbf C_j$ constant matrices, and $\mathbf c$, $\mathbf d$ constant vectors of compatible sizes. Then
+    Let $\mathbf a_1, \ldots, \mathbf a_p$ and $\mathbf b_1, \ldots, \mathbf b_q$ be {term}`random vectors <random vector>` with finite second moments, $\mathbf A_i$ and $\mathbf C_j$ constant {term}`matrices <matrix>`, and $\mathbf c$, $\mathbf d$ constant {term}`vectors <vector>` of compatible sizes. Then
 
     1. $\operatorname{Cov}\Big(\sum_i \mathbf A_i\mathbf a_i + \mathbf c,\ \sum_j \mathbf C_j\mathbf b_j + \mathbf d\Big) = \sum_i\sum_j \mathbf A_i\operatorname{Cov}(\mathbf a_i, \mathbf b_j)\mathbf C_j^\top$;
     2. $\operatorname{Cov}(\mathbf b, \mathbf a) = \operatorname{Cov}(\mathbf a, \mathbf b)^\top$, and $\operatorname{Cov}(\mathbf a + \mathbf b) = \operatorname{Cov}(\mathbf a) + \operatorname{Cov}(\mathbf a, \mathbf b) + \operatorname{Cov}(\mathbf a, \mathbf b)^\top + \operatorname{Cov}(\mathbf b)$.
@@ -207,7 +207,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Each entry of $\mathbf A\mathbf X\mathbf C^\top$ is a fixed linear combination of the entries of $\mathbf X$, so linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) gives $\mathbb E[\mathbf A\mathbf X\mathbf C^\top] = \mathbf A\,\mathbb E[\mathbf X]\,\mathbf C^\top$ for a random matrix $\mathbf X$ and, in the same way, $\mathbb E[\sum_i\mathbf A_i\mathbf a_i + \mathbf c] = \sum_i\mathbf A_i\bar{\mathbf a}_i + \mathbf c$ with $\bar{\mathbf a}_i := \mathbb E\mathbf a_i$. Hence the centered first argument is $\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)$, and likewise the centered second argument is $\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)$. Multiplying out,
+    Each entry of $\mathbf A\mathbf X\mathbf C^\top$ is a fixed linear combination of the entries of $\mathbf X$, so linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) gives $\mathbb E[\mathbf A\mathbf X\mathbf C^\top] = \mathbf A\,\mathbb E[\mathbf X]\,\mathbf C^\top$ for a random {term}`matrix` $\mathbf X$ and, in the same way, $\mathbb E[\sum_i\mathbf A_i\mathbf a_i + \mathbf c] = \sum_i\mathbf A_i\bar{\mathbf a}_i + \mathbf c$ with $\bar{\mathbf a}_i := \mathbb E\mathbf a_i$. Hence the centered first argument is $\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)$, and likewise the centered second argument is $\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)$. Multiplying out,
 
     $$\begin{aligned}
     &\mathbb E\Big[\Big(\sum_i\mathbf A_i(\mathbf a_i - \bar{\mathbf a}_i)\Big)\Big(\sum_j\mathbf C_j(\mathbf b_j - \bar{\mathbf b}_j)\Big)^\top\Big]\\
@@ -250,12 +250,12 @@ def _(mo):
     With $\mathbf z_k = \mathbf H\mathbf x_k + \mathbf v_k$,
     $$\mathbf e_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf H\mathbf x_k + \mathbf v_k - \mathbf H\hat{\mathbf x}_k^-) - \mathbf x_k = \mathbf e_k^- - \mathbf K_k\mathbf H\mathbf e_k^- + \mathbf K_k\mathbf v_k.$$
 
-    By induction on $k$, these two formulas show that $\mathbf e_{k-1}$ is a sum of constant matrices times $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_{k-1}, \mathbf v_1, \ldots, \mathbf v_{k-1}$, and that $\mathbf e_k^-$ is such a sum of $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_{k-1}$. (The gains are deterministic, so the coefficients are constant.) Since $\hat{\mathbf x}_0$ is constant, part 1 of the Covariance Rules gives $\operatorname{Cov}(\mathbf e_0, \mathbf w_k) = -\operatorname{Cov}(\mathbf x_0, \mathbf w_k) = \mathbf 0$ by (A4). Each remaining term in $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k)$ contains $\operatorname{Cov}(\mathbf w_j, \mathbf w_k)$ with $j < k$, which is $\mathbf 0$ by (A3), or $\operatorname{Cov}(\mathbf v_j, \mathbf w_k)$, which is $\mathbf 0$ by (A4). The same argument, with the roles of $\mathbf w$ and $\mathbf v$ exchanged, gives $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$, because $\mathbf e_k^-$ involves only $\mathbf v_j$ with $j < k$. $\blacksquare$
+    By induction on $k$, these two formulas show that $\mathbf e_{k-1}$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_{k-1}, \mathbf v_1, \ldots, \mathbf v_{k-1}$, and that $\mathbf e_k^-$ is such a sum of $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_{k-1}$. (The {term}`gains <gain>` are {term}`deterministic`, so the coefficients are constant.) Since $\hat{\mathbf x}_0$ is constant, part 1 of the Covariance Rules gives $\operatorname{Cov}(\mathbf e_0, \mathbf w_k) = -\operatorname{Cov}(\mathbf x_0, \mathbf w_k) = \mathbf 0$ by (A4). Each remaining term in $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k)$ contains $\operatorname{Cov}(\mathbf w_j, \mathbf w_k)$ with $j < k$, which is $\mathbf 0$ by (A3), or $\operatorname{Cov}(\mathbf v_j, \mathbf w_k)$, which is $\mathbf 0$ by (A4). The same argument, with the roles of $\mathbf w$ and $\mathbf v$ exchanged, gives $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$, because $\mathbf e_k^-$ involves only $\mathbf v_j$ with $j < k$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Predict)**
         attrs: {class: theorem, id: ch13-thm-predict}
-    Assume (A1)–(A4). If $\mathbb E\mathbf e_{k-1} = \mathbf 0$ and $\operatorname{Cov}(\mathbf e_{k-1}) = \mathbf P_{k-1}$, then the prediction $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ satisfies
+    Assume (A1)–(A4). If $\mathbb E\mathbf e_{k-1} = \mathbf 0$ and $\operatorname{Cov}(\mathbf e_{k-1}) = \mathbf P_{k-1}$, then the {term}`prediction` $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ satisfies
     $$\mathbb E\mathbf e_k^- = \mathbf 0, \qquad \mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q.$$
     ///
 
@@ -281,34 +281,34 @@ def _(mo):
         attrs: {class: theorem, id: ch13-thm-innovation-covariance}
     Assume (A1)–(A4) and $\mathbb E\mathbf e_k^- = \mathbf 0$. Then $\mathbb E\tilde{\mathbf y}_k = \mathbf 0$ and
     $$\operatorname{Cov}(\tilde{\mathbf y}_k) = \mathbf S_k := \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R.$$
-    Moreover, $\mathbf S_k$ is symmetric and positive definite, hence invertible.
+    Moreover, $\mathbf S_k$ is symmetric and {term}`positive definite`, hence invertible.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     $\tilde{\mathbf y}_k = \mathbf H\mathbf x_k + \mathbf v_k - \mathbf H\hat{\mathbf x}_k^- = -\mathbf H\mathbf e_k^- + \mathbf v_k$, so its mean is $\mathbf 0$. Since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ (Lemma), the Covariance Rules give $\operatorname{Cov}(\tilde{\mathbf y}_k) = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$. Both terms are symmetric. For $\mathbf a \ne \mathbf 0$,
     $$\mathbf a^\top\mathbf S_k\mathbf a = (\mathbf H^\top\mathbf a)^\top\mathbf P_k^-(\mathbf H^\top\mathbf a) + \mathbf a^\top\mathbf R\mathbf a > 0,$$
-    because the first term is $\ge 0$ ($\mathbf P_k^-$ is a covariance matrix, hence positive semidefinite by [Chapter 12](#ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite)) and the second is $> 0$ by (A2). Finally, if $\mathbf S_k\mathbf a = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$; a square matrix whose only null vector is $\mathbf 0$ has full rank and is invertible ([Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)). $\blacksquare$
+    because the first term is $\ge 0$ ($\mathbf P_k^-$ is a {term}`covariance matrix`, hence {term}`positive semidefinite` by [Chapter 12](#ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite)) and the second is $> 0$ by (A2). Finally, if $\mathbf S_k\mathbf a = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$; a square {term}`matrix` whose only null {term}`vector` is $\mathbf 0$ has full {term}`rank` and is invertible ([Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)). $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Innovation covariance**</u>
 
-    The covariance matrix $\mathbf S_k := \operatorname{Cov}(\tilde{\mathbf y}_k)$ of the innovation $\tilde{\mathbf y}_k = \mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-$ of a linear state-space model. Under (A1)–(A4), $\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R_k$.
+    The {term}`covariance matrix` $\mathbf S_k := \operatorname{Cov}(\tilde{\mathbf y}_k)$ of the {term}`innovation` $\tilde{\mathbf y}_k = \mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-$ of a linear {term}`state-space model`. Under (A1)–(A4), $\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R_k$.
     ///
 
     For $m = 1$ this is the {term}`innovation variance` of [Chapter 9](#ch9-sec-innovations). Now the update error, for *any* gain:
 
     /// admonition | 📐 **Theorem (Update with an Arbitrary Gain)**
         attrs: {class: theorem, id: ch13-thm-update-with-an-arbitrary-gain}
-    Assume (A1)–(A4) and $\mathbb E\mathbf e_k^- = \mathbf 0$. For every deterministic $\mathbf K_k \in \mathbb R^{n\times m}$, the update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k$ satisfies $\mathbb E\mathbf e_k = \mathbf 0$ and
+    Assume (A1)–(A4) and $\mathbb E\mathbf e_k^- = \mathbf 0$. For every {term}`deterministic` $\mathbf K_k \in \mathbb R^{n\times m}$, the update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k$ satisfies $\mathbb E\mathbf e_k = \mathbf 0$ and
     $$\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-(\mathbf I - \mathbf K_k\mathbf H)^\top + \mathbf K_k\mathbf R\mathbf K_k^\top.$$
-    This matrix is symmetric and positive semidefinite.
+    This {term}`matrix` is symmetric and {term}`positive semidefinite`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf e_k^- + \mathbf K_k\mathbf v_k$, so $\mathbb E\mathbf e_k = \mathbf 0$, and since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ the Covariance Rules give the formula. Each term has the form $\mathbf M\mathbf A\mathbf M^\top$ with $\mathbf A$ symmetric positive semidefinite, and $\mathbf a^\top\mathbf M\mathbf A\mathbf M^\top\mathbf a = (\mathbf M^\top\mathbf a)^\top\mathbf A(\mathbf M^\top\mathbf a) \ge 0$; a sum of symmetric positive semidefinite matrices is symmetric positive semidefinite. $\blacksquare$
+    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf e_k^- + \mathbf K_k\mathbf v_k$, so $\mathbb E\mathbf e_k = \mathbf 0$, and since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ the Covariance Rules give the formula. Each term has the form $\mathbf M\mathbf A\mathbf M^\top$ with $\mathbf A$ symmetric {term}`positive semidefinite`, and $\mathbf a^\top\mathbf M\mathbf A\mathbf M^\top\mathbf a = (\mathbf M^\top\mathbf a)^\top\mathbf A(\mathbf M^\top\mathbf a) \ge 0$; a sum of symmetric positive semidefinite {term}`matrices <matrix>` is symmetric positive semidefinite. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
@@ -316,7 +316,7 @@ def _(mo):
 
     The expression
     $$\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H_k)\mathbf P_k^-(\mathbf I - \mathbf K_k\mathbf H_k)^\top + \mathbf K_k\mathbf R_k\mathbf K_k^\top$$
-    for the error covariance after an update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-)$ with an arbitrary deterministic gain $\mathbf K_k$.
+    for the error {term}`covariance` after an update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-)$ with an arbitrary {term}`deterministic` {term}`gain` $\mathbf K_k$.
     ///
 
     The name honors Peter Joseph, whose book with Richard Bucy popularized it [@bucy1968]. Two consequences matter already. Every gain gives an **unbiased** estimate; the gain only decides how large the error covariance is. And the update never needs the measurement to compute $\mathbf P_k$: the whole covariance sequence can be computed before any data arrive.
@@ -340,44 +340,44 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Kalman Gain)**
         attrs: {class: theorem, id: ch13-thm-kalman-gain}
-    Let $\mathbf P^-$ be symmetric positive semidefinite and $\mathbf R$ symmetric positive definite. Then $\operatorname{tr}\mathbf P(\mathbf K)$ has exactly one minimizer over all $\mathbf K \in \mathbb R^{n\times m}$, namely
+    Let $\mathbf P^-$ be symmetric {term}`positive semidefinite` and $\mathbf R$ symmetric {term}`positive definite`. Then $\operatorname{tr}\mathbf P(\mathbf K)$ has exactly one minimizer over all $\mathbf K \in \mathbb R^{n\times m}$, namely
     $$\mathbf K^* = \mathbf P^-\mathbf H^\top\mathbf S^{-1}.$$
     Moreover, for every $\mathbf K$,
     $$\mathbf P(\mathbf K) = \mathbf P(\mathbf K^*) + (\mathbf K - \mathbf K^*)\,\mathbf S\,(\mathbf K - \mathbf K^*)^\top,$$
-    so $\mathbf a^\top\mathbf P(\mathbf K)\mathbf a \ge \mathbf a^\top\mathbf P(\mathbf K^*)\mathbf a$ for every $\mathbf a \in \mathbb R^n$: no other gain gives a smaller error variance for any linear combination $\mathbf a^\top\mathbf e_k$ of the state errors.
+    so $\mathbf a^\top\mathbf P(\mathbf K)\mathbf a \ge \mathbf a^\top\mathbf P(\mathbf K^*)\mathbf a$ for every $\mathbf a \in \mathbb R^n$: no other {term}`gain` gives a smaller {term}`error variance` for any linear combination $\mathbf a^\top\mathbf e_k$ of the state errors.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     *Step 1 (expand).* Multiplying out and using $\mathbf H\mathbf P^-\mathbf H^\top + \mathbf R = \mathbf S$,
     $$\mathbf P(\mathbf K) = \mathbf P^- - \mathbf K\mathbf H\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf K^\top + \mathbf K\mathbf S\mathbf K^\top.$$
-    Since $\mathbf P^-$ is symmetric, $\mathbf P^-\mathbf H^\top\mathbf K^\top = (\mathbf K\mathbf H\mathbf P^-)^\top$, and a matrix and its transpose have the same trace, so
+    Since $\mathbf P^-$ is symmetric, $\mathbf P^-\mathbf H^\top\mathbf K^\top = (\mathbf K\mathbf H\mathbf P^-)^\top$, and a {term}`matrix` and its {term}`transpose` have the same {term}`trace`, so
     $$\operatorname{tr}\mathbf P(\mathbf K) = \operatorname{tr}\mathbf P^- - 2\operatorname{tr}(\mathbf H\mathbf P^-\mathbf K) + \operatorname{tr}(\mathbf K\mathbf S\mathbf K^\top),$$
     where we also used the cyclic property $\operatorname{tr}(\mathbf K\mathbf H\mathbf P^-) = \operatorname{tr}(\mathbf H\mathbf P^-\mathbf K)$ ([Appendix D: Trace](#appd-sec-trace)).
 
-    *Step 2 (find the candidate).* $\operatorname{tr}\mathbf P(\mathbf K)$ is a polynomial in the $nm$ entries of $\mathbf K$, defined on all of $\mathbb R^{n\times m}$. At a minimizer, each partial derivative $\partial/\partial K_{ij}$ must vanish: fixing all other entries leaves a differentiable function of one variable with a minimum at an interior point, whose derivative is zero ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). [Appendix D: Derivatives with Respect to Matrices](#appd-sec-derivatives-with-respect-to-matrices) proves $\partial\operatorname{tr}(\mathbf A\mathbf X)/\partial\mathbf X = \mathbf A^\top$ and $\partial\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top)/\partial\mathbf X = \mathbf X(\mathbf A + \mathbf A^\top)$, where $\partial f/\partial\mathbf X$ is the matrix of partial derivatives $\partial f/\partial X_{ij}$. With $\mathbf A = \mathbf H\mathbf P^-$ in the first and $\mathbf A = \mathbf S = \mathbf S^\top$ in the second,
+    *Step 2 (find the candidate).* $\operatorname{tr}\mathbf P(\mathbf K)$ is a polynomial in the $nm$ entries of $\mathbf K$, defined on all of $\mathbb R^{n\times m}$. At a minimizer, each {term}`partial derivative` $\partial/\partial K_{ij}$ must vanish: fixing all other entries leaves a {term}`differentiable` {term}`function` of one variable with a minimum at an interior point, whose {term}`derivative` is zero ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). [Appendix D: Derivatives with Respect to Matrices](#appd-sec-derivatives-with-respect-to-matrices) proves $\partial\operatorname{tr}(\mathbf A\mathbf X)/\partial\mathbf X = \mathbf A^\top$ and $\partial\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top)/\partial\mathbf X = \mathbf X(\mathbf A + \mathbf A^\top)$, where $\partial f/\partial\mathbf X$ is the matrix of partial derivatives $\partial f/\partial X_{ij}$. With $\mathbf A = \mathbf H\mathbf P^-$ in the first and $\mathbf A = \mathbf S = \mathbf S^\top$ in the second,
     $$\frac{\partial\operatorname{tr}\mathbf P(\mathbf K)}{\partial\mathbf K} = -2\mathbf P^-\mathbf H^\top + 2\mathbf K\mathbf S.$$
     This is $\mathbf 0$ exactly when $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1} = \mathbf K^*$ ($\mathbf S$ is invertible by the Innovation Covariance theorem). So $\mathbf K^*$ is the only candidate.
 
-    *Step 3 (it is the minimum: complete the square).* The inverse of a symmetric matrix is symmetric, so $\mathbf K^{*\top} = \mathbf S^{-1}\mathbf H\mathbf P^-$. Hence $\mathbf K\mathbf S\mathbf K^{*\top} = \mathbf K\mathbf H\mathbf P^-$ and $\mathbf K^*\mathbf S\mathbf K^\top = (\mathbf K\mathbf S\mathbf K^{*\top})^\top = \mathbf P^-\mathbf H^\top\mathbf K^\top$, and therefore
+    *Step 3 (it is the minimum: complete the square).* The inverse of a {term}`symmetric matrix` is symmetric, so $\mathbf K^{*\top} = \mathbf S^{-1}\mathbf H\mathbf P^-$. Hence $\mathbf K\mathbf S\mathbf K^{*\top} = \mathbf K\mathbf H\mathbf P^-$ and $\mathbf K^*\mathbf S\mathbf K^\top = (\mathbf K\mathbf S\mathbf K^{*\top})^\top = \mathbf P^-\mathbf H^\top\mathbf K^\top$, and therefore
     $$\begin{aligned}
     &(\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top\\
     &\quad= \mathbf K\mathbf S\mathbf K^\top - \mathbf K\mathbf H\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf K^\top + \mathbf K^*\mathbf S\mathbf K^{*\top}.
     \end{aligned}$$
-    Comparing with Step 1, $\mathbf P(\mathbf K) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top} + (\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top$. Setting $\mathbf K = \mathbf K^*$ shows $\mathbf P(\mathbf K^*) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top}$, which proves the displayed identity. For any $\mathbf a$, with $\mathbf b := (\mathbf K - \mathbf K^*)^\top\mathbf a$, the extra term contributes $\mathbf b^\top\mathbf S\mathbf b \ge 0$. Summing over the standard basis vectors $\mathbf a = \mathbf e_1, \ldots, \mathbf e_n$, the extra trace is $\sum_i\mathbf b_i^\top\mathbf S\mathbf b_i$, where $\mathbf b_i^\top$ is the $i$-th row of $\mathbf K - \mathbf K^*$. Since $\mathbf S$ is positive definite, this is $> 0$ unless every row is zero, that is, unless $\mathbf K = \mathbf K^*$. $\blacksquare$
+    Comparing with Step 1, $\mathbf P(\mathbf K) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top} + (\mathbf K - \mathbf K^*)\mathbf S(\mathbf K - \mathbf K^*)^\top$. Setting $\mathbf K = \mathbf K^*$ shows $\mathbf P(\mathbf K^*) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top}$, which proves the displayed identity. For any $\mathbf a$, with $\mathbf b := (\mathbf K - \mathbf K^*)^\top\mathbf a$, the extra term contributes $\mathbf b^\top\mathbf S\mathbf b \ge 0$. Summing over the standard {term}`basis` {term}`vectors <vector>` $\mathbf a = \mathbf e_1, \ldots, \mathbf e_n$, the extra trace is $\sum_i\mathbf b_i^\top\mathbf S\mathbf b_i$, where $\mathbf b_i^\top$ is the $i$-th row of $\mathbf K - \mathbf K^*$. Since $\mathbf S$ is {term}`positive definite`, this is $> 0$ unless every row is zero, that is, unless $\mathbf K = \mathbf K^*$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Kalman gain**</u>
 
-    The gain $\mathbf K_k := \mathbf P_k^-\mathbf H_k^\top\mathbf S_k^{-1}$ in the update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-)$, where $\mathbf P_k^-$ is the error covariance of the prediction and $\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R_k$ is the innovation covariance.
+    The {term}`gain` $\mathbf K_k := \mathbf P_k^-\mathbf H_k^\top\mathbf S_k^{-1}$ in the update $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \mathbf H_k\hat{\mathbf x}_k^-)$, where $\mathbf P_k^-$ is the error {term}`covariance` of the {term}`prediction` and $\mathbf S_k = \mathbf H_k\mathbf P_k^-\mathbf H_k^\top + \mathbf R_k$ is the {term}`innovation covariance`.
     ///
 
     The Kalman gain is the vector version of the {term}`optimal gain`. For $n = m = 1$ and $\mathbf H = h$ it is [Chapter 11](#ch11-thm-optimal-gain-with-a-measurement-function)'s $K = P^-h/(h^2P^- + R)$, and for $h = 1$ it is Chapter 7's $P^-/(P^- + R)$. Step 3 is Chapter 7's completing-the-square argument with matrices.
 
     /// admonition | 📐 **Corollary (Simplified Covariance Update)**
         attrs: {class: corollary, id: ch13-cor-simplified-covariance-update}
-    At the Kalman gain, and only there in general,
+    At the {term}`Kalman gain <kalman gain>`, and only there in general,
     $$\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^- = \mathbf P_k^- - \mathbf K_k\mathbf S_k\mathbf K_k^\top.$$
     ///
 
@@ -465,10 +465,10 @@ def _(gain_mc_rel_err, gain_perturbation_rows, mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **"Optimal" means optimal among filters of this form**: linear updates $\hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k$ with deterministic gains, under (A1)–(A5). Under the Gaussian assumption (A6) it is optimal among *all* estimators (next section). Without (A6), a nonlinear estimator can do better, for example when the noise contains outliers (Chapter 8's counterexample).
-    - **Data-dependent gains** break the proofs. If the gain depends on the measurements (for example, by skipping measurements that look like outliers, as in Chapter 14), the errors are no longer linear in the noise, and $\mathbf P_k$ is only an approximation of the error covariance.
-    - **Wrong $\mathbf Q$ or $\mathbf R$.** If the filter computes its gain from incorrect noise covariances, the gain is not optimal for the true system, but every gain gives an unbiased estimate, so the filter stays unbiased. The covariance it *reports*, however, is wrong. The true covariance follows from the Joseph form with the true $\mathbf Q$ and $\mathbf R$ and the gains actually used. Chapter 14 shows how to detect this from data.
-    - **$\mathbf R$ only positive semidefinite** (a perfect measurement of some combination of states): $\mathbf S$ can be singular when $\mathbf P^-$ is too. Then the inverse must be replaced, or the perfectly measured combination removed from the state.
+    - **"Optimal" means optimal among {term}`filters <filter>` of this form**: linear updates $\hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k$ with {term}`deterministic` {term}`gains <gain>`, under (A1)–(A5). Under the Gaussian assumption (A6) it is optimal among *all* {term}`estimators <estimator>` (next section). Without (A6), a nonlinear estimator can do better, for example when the {term}`noise` contains outliers (Chapter 8's {term}`counterexample`).
+    - **Data-dependent gains** break the proofs. If the gain depends on the measurements (for example, by skipping measurements that look like outliers, as in Chapter 14), the errors are no longer linear in the noise, and $\mathbf P_k$ is only an approximation of the error {term}`covariance`.
+    - **Wrong $\mathbf Q$ or $\mathbf R$.** If the filter computes its gain from incorrect noise covariances, the gain is not optimal for the true {term}`system`, but every gain gives an {term}`unbiased` {term}`estimate`, so the filter stays unbiased. The covariance it *reports*, however, is wrong. The true covariance follows from the {term}`Joseph form <joseph form>` with the true $\mathbf Q$ and $\mathbf R$ and the gains actually used. Chapter 14 shows how to detect this from data.
+    - **$\mathbf R$ only {term}`positive semidefinite`** (a perfect measurement of some combination of states): $\mathbf S$ can be singular when $\mathbf P^-$ is too. Then the inverse must be replaced, or the perfectly measured combination removed from the state.
     ///
     """)
     return
@@ -486,12 +486,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Update Is Gaussian Conditioning)**
         attrs: {class: theorem, id: ch13-thm-the-update-is-gaussian-conditioning}
-    Let $\mathbf x \sim \mathcal N(\hat{\mathbf x}^-, \mathbf P^-)$ and $\mathbf v \sim \mathcal N(\mathbf 0, \mathbf R)$ be independent, with $\mathbf P^-$ and $\mathbf R$ positive definite, and let $\mathbf z = \mathbf H\mathbf x + \mathbf v$. Then, given $\mathbf z = \boldsymbol\zeta$, $\mathbf x$ is normal with mean $\hat{\mathbf x}^- + \mathbf K(\boldsymbol\zeta - \mathbf H\hat{\mathbf x}^-)$ and covariance $(\mathbf I - \mathbf K\mathbf H)\mathbf P^-$, where $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$ is the Kalman gain.
+    Let $\mathbf x \sim \mathcal N(\hat{\mathbf x}^-, \mathbf P^-)$ and $\mathbf v \sim \mathcal N(\mathbf 0, \mathbf R)$ be independent, with $\mathbf P^-$ and $\mathbf R$ {term}`positive definite`, and let $\mathbf z = \mathbf H\mathbf x + \mathbf v$. Then, given $\mathbf z = \boldsymbol\zeta$, $\mathbf x$ is normal with mean $\hat{\mathbf x}^- + \mathbf K(\boldsymbol\zeta - \mathbf H\hat{\mathbf x}^-)$ and {term}`covariance` $(\mathbf I - \mathbf K\mathbf H)\mathbf P^-$, where $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1}$ is the {term}`Kalman gain <kalman gain>`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Independent normal vectors stack into a normal vector (Chapter 12, Corollary: Stacking Independent Normal Vectors), so $(\mathbf x, \mathbf v)$ is multivariate normal with mean $(\hat{\mathbf x}^-, \mathbf 0)$ and block-diagonal covariance $\operatorname{diag}(\mathbf P^-, \mathbf R)$. Now
+    Independent normal {term}`vectors <vector>` stack into a normal vector (Chapter 12, Corollary: Stacking Independent Normal Vectors), so $(\mathbf x, \mathbf v)$ is multivariate normal with mean $(\hat{\mathbf x}^-, \mathbf 0)$ and block-diagonal {term}`covariance` $\operatorname{diag}(\mathbf P^-, \mathbf R)$. Now
     $$\begin{bmatrix}\mathbf x \\ \mathbf z\end{bmatrix} = \mathbf T\begin{bmatrix}\mathbf x \\ \mathbf v\end{bmatrix}, \qquad \mathbf T := \begin{bmatrix}\mathbf I & \mathbf 0 \\ \mathbf H & \mathbf I\end{bmatrix},$$
     and $\mathbf T$ is invertible (its inverse replaces $\mathbf H$ by $-\mathbf H$). An invertible linear image of a normal vector is normal (Chapter 12, Theorem: Invertible Affine Maps Preserve Normality), here with mean $(\hat{\mathbf x}^-, \mathbf H\hat{\mathbf x}^-)$ and, by $\operatorname{Cov}(\mathbf T\mathbf y) = \mathbf T\operatorname{Cov}(\mathbf y)\mathbf T^\top$, covariance
     $$\begin{bmatrix}\mathbf I & \mathbf 0 \\ \mathbf H & \mathbf I\end{bmatrix}\begin{bmatrix}\mathbf P^- & \mathbf 0 \\ \mathbf 0 & \mathbf R\end{bmatrix}\begin{bmatrix}\mathbf I & \mathbf H^\top \\ \mathbf 0 & \mathbf I\end{bmatrix} = \begin{bmatrix}\mathbf P^- & \mathbf P^-\mathbf H^\top \\ \mathbf H\mathbf P^- & \mathbf S\end{bmatrix}.$$
@@ -660,7 +660,7 @@ def _(mo):
     <!-- label: ch13-sec-example-a-bulk-then-a-cut -->
     ## Example: A Bulk, Then a Cut
 
-    Back to the 28 daily weigh-ins of the bulking example: you weigh 70 kg on day 1 and gain 0.7 kg/week (0.1 kg/day), and each morning's reading has noise with $\sigma_v = 0.5$ kg. This time the diet changes halfway: after the weigh-in on day 15 you switch to a cut and *lose* 0.7 kg/week from then on. The readings on days 1 to 15 are exactly the Introduction's (same true weights, same noise); from day 16 on, the true weight falls instead of rising. The Introduction's alpha-beta filter, with its hand-picked gains, can only follow such a change slowly. The Kalman filter with state $\mathbf x_k = [x_k, r_k]^\top$ chooses its gains itself.
+    Back to the 28 daily weigh-ins of the bulking example: you weigh 70 kg on day 1 and put on 0.7 kg/week (0.1 kg/day), and each morning's reading has noise with $\sigma_v = 0.5$ kg. This time the diet changes halfway: after the weigh-in on day 15 you switch to a cut and *lose* 0.7 kg/week from then on. The readings on days 1 to 15 are exactly the Introduction's (same true weights, same noise); from day 16 on, the true weight falls instead of rising. The Introduction's alpha-beta filter, with its hand-picked gains, can only follow such a change slowly. The Kalman filter with state $\mathbf x_k = [x_k, r_k]^\top$ chooses its gains itself.
 
     **Process noise.** The model $\mathbf x_k = \mathbf F\mathbf x_{k-1}$ says the rate never changes. To allow change, suppose that during day $k$ the rate changes at an unknown constant "acceleration" $a_k$ (kg/day$^2$), with the $a_k$ uncorrelated across days, mean $0$, and variance $\sigma_a^2$. Over one day,
     $$r_k = r_{k-1} + a_k\Delta t, \qquad x_k = x_{k-1} + r_{k-1}\Delta t + \tfrac12 a_k\Delta t^2,$$
@@ -763,7 +763,7 @@ def bulk_interactive(
     _ax2.set_xlabel("day")
     _ax2.set_ylim(-0.9, 0.9)
     _ax2.legend(loc="upper right", fontsize=8)
-    _ax2.set_title("Rate of gain", style="italic")
+    _ax2.set_title("Rate of weight change", style="italic")
     for _ax in (_ax1, _ax2):
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
@@ -807,7 +807,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Observability**</u>
 
-    The property of a linear state-space model that, when all noise and control inputs are zero, the measurements $\mathbf z_1, \ldots, \mathbf z_N$ determine the state $\mathbf x_1$ uniquely for some $N \in \mathbb N^+$; that is, the linear map $\mathbf x_1 \mapsto (\mathbf z_1, \ldots, \mathbf z_N)$ is injective for some $N$. A model with this property is called *observable*.
+    The property of a linear {term}`state-space model` that, when all {term}`noise` and {term}`control inputs <control input>` are zero, the measurements $\mathbf z_1, \ldots, \mathbf z_N$ determine the state $\mathbf x_1$ uniquely for some $N \in \mathbb N^+$; that is, the {term}`linear map` $\mathbf x_1 \mapsto (\mathbf z_1, \ldots, \mathbf z_N)$ is {term}`injective` for some $N$. A model with this property is called *observable*.
     ///
 
     Setting the inputs to zero loses nothing: a known input adds a known vector to each $\mathbf z_k$, which can be subtracted. Setting the noise to zero is the point: if two different states produce the same noise-free measurements, they produce measurements with the same distribution, and no estimator can tell them apart from any amount of data.
@@ -831,14 +831,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Rank Test for Observability)**
         attrs: {class: theorem, id: ch13-thm-rank-test-for-observability}
-    A time-invariant linear state-space model is observable if and only if its *observability matrix*
+    A time-invariant linear {term}`state-space model` is observable if and only if its *observability {term}`matrix`*
     $$\mathcal O := \begin{bmatrix}\mathbf H \\ \mathbf H\mathbf F \\ \vdots \\ \mathbf H\mathbf F^{n-1}\end{bmatrix} \in \mathbb R^{nm\times n}$$
     has {term}`rank` $n$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The map $\mathbf x_1 \mapsto (\mathbf z_1, \ldots, \mathbf z_N)$ is linear, so it is injective exactly when its null space, which is $\mathcal N_N$, is $\{\mathbf 0\}$ (if two states give equal outputs, their difference gives zero output). By the [Null-Space Chain Stops by Step $n$ lemma](#ch13-lem-the-null-space-chain-stops-by-step-n), $\mathcal N_N \supseteq \mathcal N_n$ for $N \le n$ and $\mathcal N_N = \mathcal N_n$ for $N \ge n$, so some $N$ works if and only if $\mathcal N_n = \{\mathbf 0\}$. And $\mathcal N_n$ is the null space of $\mathcal O$, which is $\{\mathbf 0\}$ exactly when the $n$ columns of $\mathcal O$ are linearly independent, that is, when $\operatorname{rank}\mathcal O = n$ (Appendix D). $\blacksquare$
+    The map $\mathbf x_1 \mapsto (\mathbf z_1, \ldots, \mathbf z_N)$ is linear, so it is {term}`injective` exactly when its null space, which is $\mathcal N_N$, is $\{\mathbf 0\}$ (if two states give equal outputs, their difference gives zero output). By the [Null-Space Chain Stops by Step $n$ lemma](#ch13-lem-the-null-space-chain-stops-by-step-n), $\mathcal N_N \supseteq \mathcal N_n$ for $N \le n$ and $\mathcal N_N = \mathcal N_n$ for $N \ge n$, so some $N$ works if and only if $\mathcal N_n = \{\mathbf 0\}$. And $\mathcal N_n$ is the null space of $\mathcal O$, which is $\{\mathbf 0\}$ exactly when the $n$ columns of $\mathcal O$ are linearly independent, that is, when $\operatorname{rank}\mathcal O = n$ (Appendix D). $\blacksquare$
     ///
 
     For a time-varying model the same argument without the Lemma shows: $\mathbf x_1$ is determined by $\mathbf z_1, \ldots, \mathbf z_N$ if and only if the stacked matrix with rows $\mathbf H_1$, $\mathbf H_2\mathbf F_2$, $\mathbf H_3\mathbf F_3\mathbf F_2$, …, $\mathbf H_N\mathbf F_N\cdots\mathbf F_2$ has rank $n$.
@@ -943,8 +943,8 @@ def _(mo, n_empty_slider, tare_est, tare_sd):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Observability is a yes-or-no property; information is a matter of degree.** A model can be observable and still learn a state very slowly when $\mathcal O$ is nearly rank deficient. Chapter 14 estimates an accelerometer bias that is observable but takes seconds to learn.
-    - **Unobservable directions are never corrected.** The filter's covariance in an unobservable direction never shrinks below what the prior and the prediction step give it. If $\mathbf Q$ adds uncertainty in that direction, the covariance grows without bound. Part VI meets this for real: zero-velocity updates cannot observe the heading of a walking foot, so heading drift must be bounded by another sensor.
+    - **{term}`Observability <observability>` is a yes-or-no property; information is a matter of degree.** A model can be observable and still learn a state very slowly when $\mathcal O$ is nearly {term}`rank` deficient. Chapter 14 estimates an {term}`accelerometer` bias that is observable but takes seconds to learn.
+    - **Unobservable directions are never corrected.** The {term}`filter`'s {term}`covariance` in an unobservable direction never shrinks below what the {term}`prior` and the {term}`prediction` step give it. If $\mathbf Q$ adds uncertainty in that direction, the covariance grows without bound. Part VI meets this for real: {term}`zero-velocity updates <zero-velocity update>` cannot observe the {term}`heading` of a walking foot, so heading {term}`drift` must be bounded by another sensor.
     - **The rank test assumes the model is right.** A state that is observable in the model but not in reality, for example because $\mathbf H$ is wrong, is "observed" incorrectly.
     ///
     """)
@@ -962,7 +962,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Alpha-beta filter**</u>
 
-    A filter for a scalar quantity that keeps an estimate $\hat x_k$ and an estimated change per step $\widehat{\Delta x}_{k+1}$ and, for constants $\alpha$ and $\beta$, computes for each step $k$
+    A {term}`filter` for a scalar quantity that keeps an {term}`estimate` $\hat x_k$ and an estimated change per step $\widehat{\Delta x}_{k+1}$ and, for constants $\alpha$ and $\beta$, computes for each step $k$
     $$\begin{aligned}
     \hat x_k^- &:= \hat x_{k-1} + \widehat{\Delta x}_k, & \tilde y_k &:= z_k - \hat x_k^-,\\
     \hat x_k &:= \hat x_k^- + \alpha\,\tilde y_k, & \widehat{\Delta x}_{k+1} &:= \widehat{\Delta x}_k + \beta\,\tilde y_k.
@@ -971,12 +971,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Alpha-Beta Filter Is a Constant-Gain Kalman Filter)**
         attrs: {class: theorem, id: ch13-thm-the-alpha-beta-filter-is-a-constant-gain-kalman-filter}
-    Let $\mathbf F = \begin{bmatrix}1 & \Delta t \\ 0 & 1\end{bmatrix}$ and $\mathbf H = [1\ \ 0]$, and run the Kalman filter's mean equations $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1}$, $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K\tilde{\mathbf y}_k$ with a *constant* gain $\mathbf K = [\alpha,\ \beta/\Delta t]^\top$ in place of $\mathbf K_k$. Write $\hat{\mathbf x}_k = [\hat x_k, \hat r_k]^\top$ and $\widehat{\Delta x}_{k+1} := \hat r_k\Delta t$. Then $\hat x_k$ and $\widehat{\Delta x}_{k+1}$ satisfy exactly the alpha-beta recursion.
+    Let $\mathbf F = \begin{bmatrix}1 & \Delta t \\ 0 & 1\end{bmatrix}$ and $\mathbf H = [1\ \ 0]$, and run the {term}`Kalman filter <kalman filter>`'s mean equations $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1}$, $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K\tilde{\mathbf y}_k$ with a *constant* {term}`gain` $\mathbf K = [\alpha,\ \beta/\Delta t]^\top$ in place of $\mathbf K_k$. Write $\hat{\mathbf x}_k = [\hat x_k, \hat r_k]^\top$ and $\widehat{\Delta x}_{k+1} := \hat r_k\Delta t$. Then $\hat x_k$ and $\widehat{\Delta x}_{k+1}$ satisfy exactly the alpha-beta recursion.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The prediction is $\hat{\mathbf x}_k^- = [\hat x_{k-1} + \hat r_{k-1}\Delta t,\ \hat r_{k-1}]^\top = [\hat x_{k-1} + \widehat{\Delta x}_k,\ \hat r_{k-1}]^\top$, whose first entry is the alpha-beta prediction $\hat x_k^-$. The innovation $z_k - \mathbf H\hat{\mathbf x}_k^- = z_k - \hat x_k^-$ is the alpha-beta $\tilde y_k$. The update gives $\hat x_k = \hat x_k^- + \alpha\tilde y_k$ and $\hat r_k = \hat r_{k-1} + (\beta/\Delta t)\tilde y_k$; multiplying the latter by $\Delta t$ gives $\widehat{\Delta x}_{k+1} = \widehat{\Delta x}_k + \beta\tilde y_k$. $\blacksquare$
+    The {term}`prediction` is $\hat{\mathbf x}_k^- = [\hat x_{k-1} + \hat r_{k-1}\Delta t,\ \hat r_{k-1}]^\top = [\hat x_{k-1} + \widehat{\Delta x}_k,\ \hat r_{k-1}]^\top$, whose first entry is the alpha-beta prediction $\hat x_k^-$. The {term}`innovation` $z_k - \mathbf H\hat{\mathbf x}_k^- = z_k - \hat x_k^-$ is the alpha-beta $\tilde y_k$. The update gives $\hat x_k = \hat x_k^- + \alpha\tilde y_k$ and $\hat r_k = \hat r_{k-1} + (\beta/\Delta t)\tilde y_k$; multiplying the latter by $\Delta t$ gives $\widehat{\Delta x}_{k+1} = \widehat{\Delta x}_k + \beta\tilde y_k$. $\blacksquare$
     ///
 
     So the alpha-beta filter is a Kalman filter whose gain has been frozen. The bulking example showed that the Kalman filter's own gains settle to constants. Freezing them at those limits gives the alpha-beta filter that is *optimal in steady state*: the vector version of [Chapter 9](#ch9-thm-the-steady-state-kalman-filter-is-an-ema)'s theorem that the steady-state scalar Kalman filter is an exponential moving average with $\alpha = K_\infty$.
@@ -987,12 +987,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Convergence of the Riccati Recursion)**
         attrs: {class: theorem, id: ch13-thm-convergence-of-the-riccati-recursion}
-    Suppose the model is time-invariant and observable, $\mathbf R$ is positive definite, and $\mathbf Q = \mathbf G\mathbf G^\top$ for a matrix $\mathbf G$ with $\operatorname{rank}[\mathbf G,\ \mathbf F\mathbf G,\ \ldots,\ \mathbf F^{n-1}\mathbf G] = n$ (the noise can push the state in every direction). Then for every symmetric positive semidefinite $\mathbf P_0$, the sequence $\mathbf P_k^-$ converges to the same limit $\mathbf P_\infty^-$, and therefore $\mathbf K_k$ converges to $\mathbf K_\infty = \mathbf P_\infty^-\mathbf H^\top(\mathbf H\mathbf P_\infty^-\mathbf H^\top + \mathbf R)^{-1}$.
+    Suppose the model is time-invariant and observable, $\mathbf R$ is {term}`positive definite`, and $\mathbf Q = \mathbf G\mathbf G^\top$ for a {term}`matrix` $\mathbf G$ with $\operatorname{rank}[\mathbf G,\ \mathbf F\mathbf G,\ \ldots,\ \mathbf F^{n-1}\mathbf G] = n$ (the {term}`noise` can push the state in every direction). Then for every symmetric {term}`positive semidefinite` $\mathbf P_0$, the {term}`sequence` $\mathbf P_k^-$ converges to the same limit $\mathbf P_\infty^-$, and therefore $\mathbf K_k$ converges to $\mathbf K_\infty = \mathbf P_\infty^-\mathbf H^\top(\mathbf H\mathbf P_\infty^-\mathbf H^\top + \mathbf R)^{-1}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here; this is a standard result of linear estimation theory. See, for example, @barshalom2002 [Ch. 5], which also proves that the resulting steady-state filter is stable.
+    Not given here; this is a standard result of linear estimation theory. See, for example, @barshalom2002 [Ch. 5], which also proves that the resulting steady-state {term}`filter` is stable.
     ///
 
     For the bulking model, observability was checked above, and with $\mathbf G = \sigma_a\boldsymbol\Gamma$,
@@ -1003,16 +1003,16 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Steady-State Alpha-Beta Gains)**
         attrs: {class: theorem, id: ch13-thm-steady-state-alpha-beta-gains}
-    For the model with $\mathbf F$ and $\mathbf H$ as above, $\mathbf Q = \sigma_a^2\boldsymbol\Gamma\boldsymbol\Gamma^\top$, $R = \sigma_v^2$, and $\sigma_a, \sigma_v, \Delta t > 0$, let $\mathbf K_\infty = [\alpha,\ \beta/\Delta t]^\top$ be the steady-state gain. Then $0 < \alpha < 1$, $\beta > 0$, and
+    For the model with $\mathbf F$ and $\mathbf H$ as above, $\mathbf Q = \sigma_a^2\boldsymbol\Gamma\boldsymbol\Gamma^\top$, $R = \sigma_v^2$, and $\sigma_a, \sigma_v, \Delta t > 0$, let $\mathbf K_\infty = [\alpha,\ \beta/\Delta t]^\top$ be the {term}`steady-state gain`. Then $0 < \alpha < 1$, $\beta > 0$, and
 
     1. $\dfrac{\beta^2}{1 - \alpha} = \Lambda^2$;
     2. $\alpha = \sqrt{2\beta} - \dfrac{\beta}{2}$;
-    3. the steady-state error covariance is $\mathbf P_\infty = \sigma_v^2\begin{bmatrix}\alpha & \beta/\Delta t \\ \beta/\Delta t & \dfrac{\beta(\alpha - \beta/2)}{(1 - \alpha)\Delta t^2}\end{bmatrix}$.
+    3. the steady-state error {term}`covariance` is $\mathbf P_\infty = \sigma_v^2\begin{bmatrix}\alpha & \beta/\Delta t \\ \beta/\Delta t & \dfrac{\beta(\alpha - \beta/2)}{(1 - \alpha)\Delta t^2}\end{bmatrix}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $T := \Delta t$, $r := \sigma_v^2$, $q := \sigma_a^2$, and let $\mathbf M = \begin{bmatrix}m_{11} & m_{12} \\ m_{12} & m_{22}\end{bmatrix}$ be the steady-state predicted covariance, $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$ the steady-state updated covariance, and $\mathbf K = [k_1, k_2]^\top$. Since $\mathbf S = m_{11} + r$, the gain is $k_1 = m_{11}/(m_{11} + r)$, $k_2 = m_{12}/(m_{11} + r)$, so $1 - k_1 = r/(m_{11} + r)$ and $m_{11} + r = r/(1 - k_1)$. Multiplying out $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$:
+    Write $T := \Delta t$, $r := \sigma_v^2$, $q := \sigma_a^2$, and let $\mathbf M = \begin{bmatrix}m_{11} & m_{12} \\ m_{12} & m_{22}\end{bmatrix}$ be the steady-state predicted {term}`covariance`, $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$ the steady-state updated covariance, and $\mathbf K = [k_1, k_2]^\top$. Since $\mathbf S = m_{11} + r$, the {term}`gain` is $k_1 = m_{11}/(m_{11} + r)$, $k_2 = m_{12}/(m_{11} + r)$, so $1 - k_1 = r/(m_{11} + r)$ and $m_{11} + r = r/(1 - k_1)$. Multiplying out $\mathbf P = (\mathbf I - \mathbf K\mathbf H)\mathbf M$:
     $$\begin{aligned}
     P_{11} &= (1 - k_1)m_{11} = k_1r,\\
     P_{12} &= (1 - k_1)m_{12} = k_2r,\\
@@ -1024,7 +1024,7 @@ def _(mo):
     - (b) $m_{12} = P_{12} + TP_{22} + \tfrac12qT^3$,
     - (c) $m_{11} = P_{11} + 2TP_{12} + T^2P_{22} + \tfrac14qT^4$.
 
-    *Signs.* By (b), $k_1m_{12} = m_{12} - P_{12} = TP_{22} + \tfrac12qT^3 > 0$, since $P_{22} \ge 0$ ($\mathbf P$ is a covariance matrix). Also $k_1 \ge 0$, so $k_1 > 0$ and $m_{12} > 0$, hence $k_2 > 0$. And $k_1 < 1$ because $r > 0$. With $\alpha = k_1$ and $\beta = k_2T$ this gives $0 < \alpha < 1$ and $\beta > 0$.
+    *Signs.* By (b), $k_1m_{12} = m_{12} - P_{12} = TP_{22} + \tfrac12qT^3 > 0$, since $P_{22} \ge 0$ ($\mathbf P$ is a {term}`covariance matrix`). Also $k_1 \ge 0$, so $k_1 > 0$ and $m_{12} > 0$, hence $k_2 > 0$. And $k_1 < 1$ because $r > 0$. With $\alpha = k_1$ and $\beta = k_2T$ this gives $0 < \alpha < 1$ and $\beta > 0$.
 
     *Part 1.* From (a) and $P_{22} = m_{22} - k_2m_{12}$: $k_2m_{12} = qT^2$. Substituting $m_{12} = k_2(m_{11} + r) = k_2r/(1 - k_1)$ gives $k_2^2r/(1 - k_1) = qT^2$, that is, $(k_2T)^2/(1 - k_1) = qT^4/r = \Lambda^2$.
 
@@ -1182,8 +1182,8 @@ def _(
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Steady state only.** The frozen gains are optimal only after the Kalman filter's transient has died out. Early on, the Kalman filter uses *larger* gains (it knows it does not know much yet), so an alpha-beta filter started from a poor guess converges more slowly than the Kalman filter would.
-    - **The process-noise model matters.** Kalata's relations assume the piecewise-constant acceleration $\mathbf Q$ used here. With the continuous white-noise acceleration $\mathbf Q$ of [Chapter 14](#ch14-sec-continuous-white-noise-acceleration), the steady-state gains satisfy different relations; see @barshalom2002 [Ch. 6].
+    - **Steady state only.** The frozen {term}`gains <gain>` are optimal only after the {term}`Kalman filter <kalman filter>`'s transient has died out. Early on, the Kalman filter uses *larger* gains (it knows it does not know much yet), so an {term}`alpha-beta filter` started from a poor guess converges more slowly than the Kalman filter would.
+    - **The process-noise model matters.** Kalata's relations assume the piecewise-constant acceleration $\mathbf Q$ used here. With the continuous white-noise acceleration $\mathbf Q$ of [Chapter 14](#ch14-sec-continuous-white-noise-acceleration), the {term}`steady-state gains <steady-state gain>` satisfy different relations; see @barshalom2002 [Ch. 6].
     - **Regular sampling and a position-only measurement.** The relations assume a fixed $\Delta t$ and $\mathbf H = [1\ \ 0]$. With irregular or missing samples, the Kalman filter's time-varying gains adapt; frozen gains do not.
     - **Model violations still hurt.** The diet change in the example is not a small white acceleration. Neither the Kalman filter nor its frozen version handles a sudden jump optimally; Chapter 14 shows what happens when $\mathbf Q$ is too small for such a maneuver.
     ///

@@ -60,7 +60,7 @@ def _(mo):
     - [Chapter 4](#ch4): {term}`almost surely`, and [continuity of probability from below](#ch4-thm-continuity-from-below) (one lemma only).
     - [Chapter 5](#ch5): {term}`random variables <random variable>`, [joint and marginal densities](#ch5-sec-joint-distributions), [independence as factorization of the joint density](#ch5-thm-factorization-criteria), and the {term}`normal distribution`.
     - [Chapter 6](#ch6): [linearity of expectation](#ch6-thm-linearity-and-positivity-of-expectation), {term}`variance`, {term}`covariance`, the {term}`correlation coefficient`, and [Chebyshev's inequality](#ch6-thm-chebyshevs-inequality).
-    - [Chapter 7](#ch7) and [Chapter 11](#ch11): the optimal gains $P^-/(P^- + R)$ and $P^-h/(h^2P^- + R)$, and [the tare-offset example](#ch11-sec-two-unknowns-one-reading).
+    - [Chapter 7](#ch7) and [Chapter 11](#ch11): the {term}`optimal gains <optimal gain>` $P^-/(P^- + R)$ and $P^-h/(h^2P^- + R)$, and [the tare-offset example](#ch11-sec-two-unknowns-one-reading).
     - [Chapter 8](#ch8): {term}`conditional densities <conditional density>` and the {term}`minimum mean squared error estimator`.
     - [Chapter 9](#ch9): the {term}`chi-squared distribution` and the {term}`normalized innovation squared`.
     - [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals): [iterated integrals](#appc-thm-tonelli-and-fubini), [the change-of-variables formula](#appc-thm-change-of-variables), and [polar coordinates](#appc-cor-polar-coordinates).
@@ -78,7 +78,7 @@ def _(mo):
     That organization is the **covariance matrix**, and the distribution built on it is the **multivariate normal distribution**. This chapter develops both. Its payoff is one formula: what a jointly normal vector's distribution becomes once part of it has been observed. That formula turns out to be the Kalman filter's update step.
 
     /// attention | 🗝️ **Key Idea**
-    A covariance matrix records the variance of every component of a random vector and the covariance of every pair. When jointly normal quantities are partly observed, the mean of the rest moves by (cross-covariance) $\times$ (covariance of the observed part)$^{-1}$ $\times$ (surprise), and their covariance shrinks by a Schur complement. That is the Kalman update.
+    A {term}`covariance matrix` records the {term}`variance` of every component of a {term}`random vector` and the {term}`covariance` of every pair. When jointly normal quantities are partly observed, the mean of the rest moves by (cross-covariance) $\times$ (covariance of the observed part)$^{-1}$ $\times$ (surprise), and their covariance shrinks by a {term}`Schur complement <schur complement>`. That is the Kalman update.
     ///
     """)
     return
@@ -104,7 +104,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Positive Definite Matrices)**
         attrs: {class: lemma, id: ch12-lem-positive-definite-matrices}
-    Let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be positive definite.
+    Let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be {term}`positive definite`.
 
     1. $\boldsymbol\Sigma$ is invertible, and $\boldsymbol\Sigma^{-1}$ is positive definite.
     2. If $\mathbf A \in \mathbb R^{n\times n}$ is invertible, then $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is positive definite.
@@ -114,7 +114,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. If $\boldsymbol\Sigma\mathbf a = \mathbf 0$ then $\mathbf a^\top\boldsymbol\Sigma\mathbf a = 0$, so $\mathbf a = \mathbf 0$; hence $\boldsymbol\Sigma$ is invertible. Its inverse is symmetric, since $(\boldsymbol\Sigma^{-1})^\top = (\boldsymbol\Sigma^\top)^{-1} = \boldsymbol\Sigma^{-1}$. For $\mathbf a \neq \mathbf 0$, let $\mathbf b := \boldsymbol\Sigma^{-1}\mathbf a \neq \mathbf 0$; then $\mathbf a^\top\boldsymbol\Sigma^{-1}\mathbf a = \mathbf b^\top\boldsymbol\Sigma\mathbf b > 0$.
-    2. $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is symmetric, and for $\mathbf a \neq \mathbf 0$ the vector $\mathbf A^\top\mathbf a$ is nonzero (because $\mathbf A^\top$ is invertible), so $\mathbf a^\top\mathbf A\boldsymbol\Sigma\mathbf A^\top\mathbf a = (\mathbf A^\top\mathbf a)^\top\boldsymbol\Sigma(\mathbf A^\top\mathbf a) > 0$.
+    2. $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is symmetric, and for $\mathbf a \neq \mathbf 0$ the {term}`vector` $\mathbf A^\top\mathbf a$ is nonzero (because $\mathbf A^\top$ is invertible), so $\mathbf a^\top\mathbf A\boldsymbol\Sigma\mathbf A^\top\mathbf a = (\mathbf A^\top\mathbf a)^\top\boldsymbol\Sigma(\mathbf A^\top\mathbf a) > 0$.
     3. With the Cholesky factor, $\det\boldsymbol\Sigma = \det\mathbf L\,\det\mathbf L^\top = (\det\mathbf L)^2$, and $\det\mathbf L \neq 0$ because $\mathbf L$ is invertible (if $\mathbf L$ were not, neither would $\mathbf L\mathbf L^\top = \boldsymbol\Sigma$ be). $\blacksquare$
     ///
     """)
@@ -132,7 +132,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Random vector**</u>
 
-    A list $\mathbf x = [x_1, \ldots, x_n]^\top$ of {term}`random variables <random variable>` defined on the same probability space. Equivalently, a function $\mathbf x: \Omega \to \mathbb R^n$ each of whose components is a random variable.
+    A list $\mathbf x = [x_1, \ldots, x_n]^\top$ of {term}`random variables <random variable>` defined on the same {term}`probability space`. Equivalently, a {term}`function` $\mathbf x: \Omega \to \mathbb R^n$ each of whose components is a random variable.
     ///
 
     The *distribution* of a random vector is the {term}`joint distribution` of its components ([Chapter 5](#ch5-sec-joint-distributions)). When it has a {term}`joint density` $f_{\mathbf x}: \mathbb R^n \to [0, \infty)$, probabilities are integrals over regions of $\mathbb R^n$: $\mathbb P(\mathbf x \in B) = \int_B f_{\mathbf x}(\mathbf x)\,d\mathbf x$. As in the scalar case, we use the same letter for a random vector and for a point where its density is evaluated when no confusion can arise.
@@ -142,7 +142,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Mean vector**</u>
 
-    For a random vector $\mathbf x = [x_1, \ldots, x_n]^\top$ whose components all have finite {term}`expected values <expected value>`, the vector
+    For a {term}`random vector` $\mathbf x = [x_1, \ldots, x_n]^\top$ whose components all have finite {term}`expected values <expected value>`, the {term}`vector`
     $$\boldsymbol\mu = \mathbb E[\mathbf x] := \big[\mathbb E[x_1], \ldots, \mathbb E[x_n]\big]^\top.$$
     ///
 
@@ -150,12 +150,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Linearity for Random Matrices)**
         attrs: {class: lemma, id: ch12-lem-linearity-for-random-matrices}
-    Let $\mathbf X$ be an $m\times n$ matrix of random variables with finite expected values, and let $\mathbf A \in \mathbb R^{p\times m}$, $\mathbf B \in \mathbb R^{n\times q}$, $\mathbf C \in \mathbb R^{p\times q}$ be constant. Then $\mathbb E[\mathbf A\mathbf X\mathbf B + \mathbf C] = \mathbf A\,\mathbb E[\mathbf X]\,\mathbf B + \mathbf C$ and $\mathbb E[\mathbf X^\top] = \mathbb E[\mathbf X]^\top$. In particular, $\mathbb E[\mathbf A\mathbf x + \mathbf b] = \mathbf A\boldsymbol\mu + \mathbf b$ for a random vector $\mathbf x$ with mean $\boldsymbol\mu$.
+    Let $\mathbf X$ be an $m\times n$ {term}`matrix` of {term}`random variables <random variable>` with finite {term}`expected values <expected value>`, and let $\mathbf A \in \mathbb R^{p\times m}$, $\mathbf B \in \mathbb R^{n\times q}$, $\mathbf C \in \mathbb R^{p\times q}$ be constant. Then $\mathbb E[\mathbf A\mathbf X\mathbf B + \mathbf C] = \mathbf A\,\mathbb E[\mathbf X]\,\mathbf B + \mathbf C$ and $\mathbb E[\mathbf X^\top] = \mathbb E[\mathbf X]^\top$. In particular, $\mathbb E[\mathbf A\mathbf x + \mathbf b] = \mathbf A\boldsymbol\mu + \mathbf b$ for a {term}`random vector` $\mathbf x$ with mean $\boldsymbol\mu$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Entry $(i, j)$ of $\mathbf A\mathbf X\mathbf B + \mathbf C$ is $\sum_{k=1}^m\sum_{l=1}^n A_{ik}X_{kl}B_{lj} + C_{ij}$, a linear combination of entries of $\mathbf X$ plus a constant. By linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) its expected value is $\sum_{k,l} A_{ik}\,\mathbb E[X_{kl}]\,B_{lj} + C_{ij}$, which is entry $(i, j)$ of $\mathbf A\,\mathbb E[\mathbf X]\,\mathbf B + \mathbf C$. Transposition only relabels entries. $\blacksquare$
+    Entry $(i, j)$ of $\mathbf A\mathbf X\mathbf B + \mathbf C$ is $\sum_{k=1}^m\sum_{l=1}^n A_{ik}X_{kl}B_{lj} + C_{ij}$, a linear combination of entries of $\mathbf X$ plus a constant. By linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) its {term}`expected value` is $\sum_{k,l} A_{ik}\,\mathbb E[X_{kl}]\,B_{lj} + C_{ij}$, which is entry $(i, j)$ of $\mathbf A\,\mathbb E[\mathbf X]\,\mathbf B + \mathbf C$. Transposition only relabels entries. $\blacksquare$
     ///
     """)
     return
@@ -170,7 +170,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Covariance matrix**</u>
 
-    For a random vector $\mathbf x \in \mathbb R^n$ with mean $\boldsymbol\mu$ whose components all have finite {term}`variances <variance>`, the $n \times n$ matrix
+    For a {term}`random vector` $\mathbf x \in \mathbb R^n$ with mean $\boldsymbol\mu$ whose components all have finite {term}`variances <variance>`, the $n \times n$ {term}`matrix`
     $$\operatorname{Cov}(\mathbf x) := \mathbb E\big[(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\big],$$
     whose entry $(i, j)$ is the {term}`covariance` $\operatorname{Cov}(x_i, x_j)$.
     ///
@@ -182,7 +182,7 @@ def _(mo):
         attrs: {class: theorem, id: ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite}
     Let $\boldsymbol\Sigma = \operatorname{Cov}(\mathbf x)$. Then $\boldsymbol\Sigma$ is symmetric, and for every $\mathbf a \in \mathbb R^n$
     $$\mathbf a^\top\boldsymbol\Sigma\,\mathbf a = \operatorname{Var}(\mathbf a^\top\mathbf x) \ge 0.$$
-    So $\boldsymbol\Sigma$ is positive semidefinite.
+    So $\boldsymbol\Sigma$ is {term}`positive semidefinite`.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -192,37 +192,37 @@ def _(mo):
     \mathbf a^\top\boldsymbol\Sigma\,\mathbf a &= \mathbb E\big[\mathbf a^\top(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf a\big]\\
     &= \mathbb E\big[(\mathbf a^\top\mathbf x - \mathbf a^\top\boldsymbol\mu)^2\big] = \operatorname{Var}(\mathbf a^\top\mathbf x),
     \end{aligned}$$
-    because $(\mathbf x - \boldsymbol\mu)^\top\mathbf a$ is the same number as $\mathbf a^\top(\mathbf x - \boldsymbol\mu)$. A variance is never negative. $\blacksquare$
+    because $(\mathbf x - \boldsymbol\mu)^\top\mathbf a$ is the same number as $\mathbf a^\top(\mathbf x - \boldsymbol\mu)$. A {term}`variance` is never negative. $\blacksquare$
     ///
 
     When is a covariance matrix positive *definite*? The answer needs one fact about variances.
 
     /// admonition | 📐 **Lemma (Zero Variance)**
         attrs: {class: lemma, id: ch12-lem-zero-variance}
-    A random variable $y$ with finite variance has $\operatorname{Var}(y) = 0$ iff $y = \mathbb E[y]$ {term}`almost surely`.
+    A {term}`random variable` $y$ with finite {term}`variance` has $\operatorname{Var}(y) = 0$ iff $y = \mathbb E[y]$ {term}`almost surely`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Leftarrow$) If $y = \mathbb E[y]$ almost surely, then $(y - \mathbb E[y])^2$ has the same distribution as the constant $0$, so its expected value, $\operatorname{Var}(y)$, is $0$.
-    ($\Rightarrow$) By Chebyshev's inequality ([Chapter 6](#ch6-thm-chebyshevs-inequality)), the events $A_j := \{|y - \mathbb E[y]| \ge 1/j\}$ have $\mathbb P(A_j) \le j^2\operatorname{Var}(y) = 0$ for every $j \in \mathbb N^+$. They increase with $j$, and their union is $\{y \neq \mathbb E[y]\}$, so by continuity from below ([Chapter 4](#ch4-thm-continuity-from-below)) $\mathbb P(y \neq \mathbb E[y]) = \lim_{j\to\infty}\mathbb P(A_j) = 0$. $\blacksquare$
+    ($\Leftarrow$) If $y = \mathbb E[y]$ {term}`almost surely`, then $(y - \mathbb E[y])^2$ has the same {term}`distribution` as the constant $0$, so its {term}`expected value`, $\operatorname{Var}(y)$, is $0$.
+    ($\Rightarrow$) By Chebyshev's inequality ([Chapter 6](#ch6-thm-chebyshevs-inequality)), the {term}`events <event>` $A_j := \{|y - \mathbb E[y]| \ge 1/j\}$ have $\mathbb P(A_j) \le j^2\operatorname{Var}(y) = 0$ for every $j \in \mathbb N^+$. They increase with $j$, and their {term}`union` is $\{y \neq \mathbb E[y]\}$, so by continuity from below ([Chapter 4](#ch4-thm-continuity-from-below)) $\mathbb P(y \neq \mathbb E[y]) = \lim_{j\to\infty}\mathbb P(A_j) = 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (When a Covariance Matrix Is Positive Definite)**
         attrs: {class: theorem, id: ch12-thm-when-a-covariance-matrix-is-positive-definite}
-    $\operatorname{Cov}(\mathbf x)$ is positive definite iff no linear combination $\mathbf a^\top\mathbf x$ with $\mathbf a \neq \mathbf 0$ is almost surely constant.
+    $\operatorname{Cov}(\mathbf x)$ is {term}`positive definite` iff no linear combination $\mathbf a^\top\mathbf x$ with $\mathbf a \neq \mathbf 0$ is {term}`almost surely` constant.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\operatorname{Cov}(\mathbf x)$ is positive semidefinite, so it is positive definite iff $\mathbf a^\top\operatorname{Cov}(\mathbf x)\,\mathbf a \neq 0$ for every $\mathbf a \neq \mathbf 0$. By the [Covariance Matrices Are Symmetric and Positive Semidefinite theorem](#ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite) and the [Zero Variance lemma](#ch12-lem-zero-variance), $\mathbf a^\top\operatorname{Cov}(\mathbf x)\,\mathbf a = \operatorname{Var}(\mathbf a^\top\mathbf x) = 0$ iff $\mathbf a^\top\mathbf x$ is almost surely constant. $\blacksquare$
+    $\operatorname{Cov}(\mathbf x)$ is {term}`positive semidefinite`, so it is {term}`positive definite` iff $\mathbf a^\top\operatorname{Cov}(\mathbf x)\,\mathbf a \neq 0$ for every $\mathbf a \neq \mathbf 0$. By the [Covariance Matrices Are Symmetric and Positive Semidefinite theorem](#ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite) and the [Zero Variance lemma](#ch12-lem-zero-variance), $\mathbf a^\top\operatorname{Cov}(\mathbf x)\,\mathbf a = \operatorname{Var}(\mathbf a^\top\mathbf x) = 0$ iff $\mathbf a^\top\mathbf x$ is {term}`almost surely` constant. $\blacksquare$
     ///
 
     For example, if $x$ is a weight, $c$ an offset, and $y = x + c$ a noise-free reading, then $[1, 1, -1]\,[x, c, y]^\top = 0$ always, so $\operatorname{Cov}([x, c, y]^\top)$ is singular. Measurement noise prevents this for a state and its measurement. For two components the condition is easy to read off.
 
     /// admonition | 📐 **Corollary (Two Components)**
         attrs: {class: corollary, id: ch12-cor-two-components}
-    Let $\sigma_x, \sigma_y > 0$. The matrix $\begin{bmatrix}\sigma_x^2 & \rho\sigma_x\sigma_y\\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ is positive semidefinite iff $|\rho| \le 1$, and positive definite iff $|\rho| < 1$. In particular, every correlation coefficient lies in $[-1, 1]$, which gives a second proof of Chapter 6's bound.
+    Let $\sigma_x, \sigma_y > 0$. The {term}`matrix` $\begin{bmatrix}\sigma_x^2 & \rho\sigma_x\sigma_y\\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ is {term}`positive semidefinite` iff $|\rho| \le 1$, and {term}`positive definite` iff $|\rho| < 1$. In particular, every {term}`correlation coefficient` lies in $[-1, 1]$, which gives a second proof of Chapter 6's bound.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -232,7 +232,7 @@ def _(mo):
     \mathbf a^\top\boldsymbol\Sigma\,\mathbf a &= \sigma_x^2a_1^2 + 2\rho\sigma_x\sigma_y a_1a_2 + \sigma_y^2a_2^2\\
     &= (\sigma_x a_1 + \rho\sigma_y a_2)^2 + (1 - \rho^2)\,\sigma_y^2a_2^2.
     \end{aligned}$$
-    If $|\rho| \le 1$ both terms are $\ge 0$. If $|\rho| < 1$ the sum is $0$ only if $a_2 = 0$ and then $\sigma_x a_1 = 0$, that is, only if $\mathbf a = \mathbf 0$. For $\mathbf a = [-\rho\sigma_y, \sigma_x]^\top \neq \mathbf 0$ the first term is $0$ and the second is $(1 - \rho^2)\sigma_y^2\sigma_x^2$, which is $< 0$ if $|\rho| > 1$ and $= 0$ if $|\rho| = 1$. The last claim follows because every covariance matrix is positive semidefinite. $\blacksquare$
+    If $|\rho| \le 1$ both terms are $\ge 0$. If $|\rho| < 1$ the sum is $0$ only if $a_2 = 0$ and then $\sigma_x a_1 = 0$, that is, only if $\mathbf a = \mathbf 0$. For $\mathbf a = [-\rho\sigma_y, \sigma_x]^\top \neq \mathbf 0$ the first term is $0$ and the second is $(1 - \rho^2)\sigma_y^2\sigma_x^2$, which is $< 0$ if $|\rho| > 1$ and $= 0$ if $|\rho| = 1$. The last claim follows because every {term}`covariance matrix` is {term}`positive semidefinite`. $\blacksquare$
     ///
     """)
     return
@@ -245,7 +245,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Affine Transformation of Mean and Covariance)**
         attrs: {class: theorem, id: ch12-thm-affine-transformation-of-mean-and-covariance}
-    Let $\mathbf x \in \mathbb R^n$ have mean $\boldsymbol\mu$ and covariance $\boldsymbol\Sigma$, and let $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf b \in \mathbb R^m$ be constant. Then $\mathbf y := \mathbf A\mathbf x + \mathbf b$ has
+    Let $\mathbf x \in \mathbb R^n$ have mean $\boldsymbol\mu$ and {term}`covariance` $\boldsymbol\Sigma$, and let $\mathbf A \in \mathbb R^{m\times n}$ and $\mathbf b \in \mathbb R^m$ be constant. Then $\mathbf y := \mathbf A\mathbf x + \mathbf b$ has
     $$\mathbb E[\mathbf y] = \mathbf A\boldsymbol\mu + \mathbf b, \qquad \operatorname{Cov}(\mathbf y) = \mathbf A\boldsymbol\Sigma\mathbf A^\top.$$
     ///
 
@@ -267,7 +267,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cross-covariance matrix**</u>
 
-    For random vectors $\mathbf x \in \mathbb R^n$ and $\mathbf y \in \mathbb R^m$ on the same probability space, with means $\boldsymbol\mu_x, \boldsymbol\mu_y$ and components of finite variance, the $n\times m$ matrix
+    For {term}`random vectors <random vector>` $\mathbf x \in \mathbb R^n$ and $\mathbf y \in \mathbb R^m$ on the same {term}`probability space`, with means $\boldsymbol\mu_x, \boldsymbol\mu_y$ and components of finite {term}`variance`, the $n\times m$ {term}`matrix`
     $$\operatorname{Cov}(\mathbf x, \mathbf y) := \mathbb E\big[(\mathbf x - \boldsymbol\mu_x)(\mathbf y - \boldsymbol\mu_y)^\top\big],$$
     whose entry $(i, j)$ is $\operatorname{Cov}(x_i, y_j)$.
     ///
@@ -276,21 +276,21 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Rules for Cross-Covariances)**
         attrs: {class: lemma, id: ch12-lem-rules-for-cross-covariances}
-    For random vectors $\mathbf x, \mathbf y$ as above and constant $\mathbf A, \mathbf B, \mathbf a, \mathbf b$ of compatible sizes:
+    For {term}`random vectors <random vector>` $\mathbf x, \mathbf y$ as above and constant $\mathbf A, \mathbf B, \mathbf a, \mathbf b$ of compatible sizes:
 
     1. $\operatorname{Cov}(\mathbf x, \mathbf x) = \operatorname{Cov}(\mathbf x)$ and $\operatorname{Cov}(\mathbf y, \mathbf x) = \operatorname{Cov}(\mathbf x, \mathbf y)^\top$.
     2. $\operatorname{Cov}(\mathbf A\mathbf x + \mathbf a, \mathbf B\mathbf y + \mathbf b) = \mathbf A\operatorname{Cov}(\mathbf x, \mathbf y)\mathbf B^\top$.
-    3. If $n = m$: $\operatorname{Cov}(\mathbf x + \mathbf y) = \operatorname{Cov}(\mathbf x) + \operatorname{Cov}(\mathbf y) + \operatorname{Cov}(\mathbf x, \mathbf y) + \operatorname{Cov}(\mathbf y, \mathbf x)$; if $\mathbf x, \mathbf y$ are uncorrelated, $\operatorname{Cov}(\mathbf x + \mathbf y) = \operatorname{Cov}(\mathbf x) + \operatorname{Cov}(\mathbf y)$.
+    3. If $n = m$: $\operatorname{Cov}(\mathbf x + \mathbf y) = \operatorname{Cov}(\mathbf x) + \operatorname{Cov}(\mathbf y) + \operatorname{Cov}(\mathbf x, \mathbf y) + \operatorname{Cov}(\mathbf y, \mathbf x)$; if $\mathbf x, \mathbf y$ are {term}`uncorrelated`, $\operatorname{Cov}(\mathbf x + \mathbf y) = \operatorname{Cov}(\mathbf x) + \operatorname{Cov}(\mathbf y)$.
     4. If every $x_i$ is independent of every $y_j$, then $\mathbf x$ and $\mathbf y$ are uncorrelated.
-    5. The stacked vector $\begin{bmatrix}\mathbf x\\ \mathbf y\end{bmatrix}$ has covariance $\begin{bmatrix}\operatorname{Cov}(\mathbf x) & \operatorname{Cov}(\mathbf x, \mathbf y)\\ \operatorname{Cov}(\mathbf y, \mathbf x) & \operatorname{Cov}(\mathbf y)\end{bmatrix}$.
+    5. The stacked {term}`vector` $\begin{bmatrix}\mathbf x\\ \mathbf y\end{bmatrix}$ has {term}`covariance` $\begin{bmatrix}\operatorname{Cov}(\mathbf x) & \operatorname{Cov}(\mathbf x, \mathbf y)\\ \operatorname{Cov}(\mathbf y, \mathbf x) & \operatorname{Cov}(\mathbf y)\end{bmatrix}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. The first is the definition; for the second, transpose the matrix inside the expectation, using $(\mathbf u\mathbf v^\top)^\top = \mathbf v\mathbf u^\top$.
-    2. The centered vectors are $\mathbf A(\mathbf x - \boldsymbol\mu_x)$ and $\mathbf B(\mathbf y - \boldsymbol\mu_y)$; pull $\mathbf A$ and $\mathbf B^\top$ out of the expectation with the linearity lemma.
+    1. The first is the definition; for the second, {term}`transpose` the {term}`matrix` inside the expectation, using $(\mathbf u\mathbf v^\top)^\top = \mathbf v\mathbf u^\top$.
+    2. The centered {term}`vectors <vector>` are $\mathbf A(\mathbf x - \boldsymbol\mu_x)$ and $\mathbf B(\mathbf y - \boldsymbol\mu_y)$; pull $\mathbf A$ and $\mathbf B^\top$ out of the expectation with the linearity lemma.
     3. Expand $\mathbb E\big[(\mathbf u + \mathbf v)(\mathbf u + \mathbf v)^\top\big]$ for the centered vectors $\mathbf u = \mathbf x - \boldsymbol\mu_x$, $\mathbf v = \mathbf y - \boldsymbol\mu_y$ into four terms and use linearity.
-    4. Each entry $\operatorname{Cov}(x_i, y_j)$ is $0$, because independent random variables are uncorrelated ([Chapter 6](#ch6-thm-independent-implies-uncorrelated)).
+    4. Each entry $\operatorname{Cov}(x_i, y_j)$ is $0$, because {term}`independent random variables` are {term}`uncorrelated` ([Chapter 6](#ch6-thm-independent-implies-uncorrelated)).
     5. Compare entries block by block with the definitions. $\blacksquare$
     ///
     """)
@@ -301,9 +301,9 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Finite variances.** Covariance matrices exist only when every component has a finite variance. Some heavy-tailed noise models (the Cauchy distribution, for example) have none, and then nothing in this chapter applies.
-    - **Positive semidefinite, not always definite.** A covariance matrix is singular exactly when some combination of the components is constant. In a filter this happens when a quantity is known exactly (for example, a state with zero initial uncertainty that never receives process noise); formulas that invert such a matrix then fail.
-    - **Numerically computed covariances** can lose symmetry or positive semidefiniteness through rounding. A covariance estimated from fewer samples than its dimension is always singular. Chapter 13 and [Chapter 14](#ch14-sec-numerical-stability) discuss remedies.
+    - **Finite {term}`variances <variance>`.** {term}`Covariance matrices <covariance matrix>` exist only when every component has a finite variance. Some heavy-tailed {term}`noise` models (the Cauchy {term}`distribution`, for example) have none, and then nothing in this chapter applies.
+    - **{term}`Positive semidefinite <positive semidefinite>`, not always definite.** A covariance matrix is singular exactly when some combination of the components is constant. In a {term}`filter` this happens when a quantity is known exactly (for example, a state with zero initial uncertainty that never receives {term}`process noise`); formulas that invert such a {term}`matrix` then fail.
+    - **Numerically computed {term}`covariances <covariance>`** can lose symmetry or positive semidefiniteness through rounding. A covariance estimated from fewer samples than its dimension is always singular. Chapter 13 and [Chapter 14](#ch14-sec-numerical-stability) discuss remedies.
     ///
     """)
     return
@@ -322,12 +322,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Multivariate normal distribution**</u>
 
-    Let $\boldsymbol\mu \in \mathbb R^n$ and let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be positive definite. A random vector $\mathbf x$ has the multivariate normal distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ iff it has the joint density defined, for every $\mathbf x \in \mathbb R^n$, by
+    Let $\boldsymbol\mu \in \mathbb R^n$ and let $\boldsymbol\Sigma \in \mathbb R^{n\times n}$ be {term}`positive definite`. A {term}`random vector` $\mathbf x$ has the multivariate normal distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ iff it has the {term}`joint density` defined, for every $\mathbf x \in \mathbb R^n$, by
     $$\begin{aligned}
     f(\mathbf x) &= (2\pi)^{-n/2}(\det\boldsymbol\Sigma)^{-1/2}\\
     &\quad\times\exp\Big(-\tfrac12(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu)\Big).
     \end{aligned}$$
-    Random vectors $\mathbf x$ and $\mathbf z$ are *jointly normal* iff the stacked vector $[\mathbf x; \mathbf z]$ has a multivariate normal distribution.
+    Random vectors $\mathbf x$ and $\mathbf z$ are *jointly normal* iff the stacked {term}`vector` $[\mathbf x; \mathbf z]$ has a multivariate normal distribution.
     ///
 
     For $n = 1$ and $\boldsymbol\Sigma = [\sigma^2]$ this is Chapter 5's $\mathcal N(\mu, \sigma^2)$. The formula makes sense because $\det\boldsymbol\Sigma > 0$ and $\boldsymbol\Sigma^{-1}$ exists (lemma above). Some authors also allow singular $\boldsymbol\Sigma$, defining a random vector to be multivariate normal iff every linear combination $\mathbf a^\top\mathbf x$ is normal or constant; such a vector has no density when $\boldsymbol\Sigma$ is singular ([Wikipedia: Multivariate normal distribution](https://en.wikipedia.org/wiki/Multivariate_normal_distribution)). We will not need that generality.
@@ -336,13 +336,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Densities Under Invertible Affine Maps)**
         attrs: {class: theorem, id: ch12-thm-densities-under-invertible-affine-maps}
-    Let $\mathbf y$ have joint density $f_{\mathbf y}$ on $\mathbb R^n$, let $\mathbf A \in \mathbb R^{n\times n}$ be invertible, and $\mathbf b \in \mathbb R^n$. Then $\mathbf x := \mathbf A\mathbf y + \mathbf b$ has the joint density
+    Let $\mathbf y$ have {term}`joint density` $f_{\mathbf y}$ on $\mathbb R^n$, let $\mathbf A \in \mathbb R^{n\times n}$ be invertible, and $\mathbf b \in \mathbb R^n$. Then $\mathbf x := \mathbf A\mathbf y + \mathbf b$ has the joint density
     $$f_{\mathbf x}(\mathbf x) = \frac{f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)}{|\det\mathbf A|}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proven here. For every Borel set $B \subseteq \mathbb R^n$, $\mathbb P(\mathbf x \in B) = \mathbb P\big(\mathbf y \in \mathbf A^{-1}(B - \mathbf b)\big) = \int_{\mathbf A^{-1}(B - \mathbf b)} f_{\mathbf y}(\mathbf y)\,d\mathbf y$. The change-of-variables theorem for multiple integrals, applied to the invertible map $\mathbf y = \mathbf A^{-1}(\mathbf x - \mathbf b)$ whose Jacobian determinant is the constant $\det\mathbf A^{-1} = 1/\det\mathbf A$, turns this into $\int_B f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)\,|\det\mathbf A|^{-1}\,d\mathbf x$. See [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) and [Wikipedia: Integration by substitution (substitution for multiple variables)](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables). $\blacksquare$
+    Not proven here. For every Borel set $B \subseteq \mathbb R^n$, $\mathbb P(\mathbf x \in B) = \mathbb P\big(\mathbf y \in \mathbf A^{-1}(B - \mathbf b)\big) = \int_{\mathbf A^{-1}(B - \mathbf b)} f_{\mathbf y}(\mathbf y)\,d\mathbf y$. The change-of-variables theorem for multiple integrals, applied to the invertible map $\mathbf y = \mathbf A^{-1}(\mathbf x - \mathbf b)$ whose {term}`Jacobian <jacobian>` {term}`determinant` is the constant $\det\mathbf A^{-1} = 1/\det\mathbf A$, turns this into $\int_B f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)\,|\det\mathbf A|^{-1}\,d\mathbf x$. See [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) and [Wikipedia: Integration by substitution (substitution for multiple variables)](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables). $\blacksquare$
     ///
     """)
     return
@@ -353,25 +353,25 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Existence, Mean, and Covariance of the Multivariate Normal)**
         attrs: {class: theorem, id: ch12-thm-existence-mean-and-covariance-of-the-multivariate-normal}
-    Let $\boldsymbol\mu \in \mathbb R^n$, let $\boldsymbol\Sigma$ be positive definite with Cholesky factor $\mathbf L$ ($\boldsymbol\Sigma = \mathbf L\mathbf L^\top$), and let $\mathbf y$ be a standard normal vector as above. Then:
+    Let $\boldsymbol\mu \in \mathbb R^n$, let $\boldsymbol\Sigma$ be {term}`positive definite` with Cholesky factor $\mathbf L$ ($\boldsymbol\Sigma = \mathbf L\mathbf L^\top$), and let $\mathbf y$ be a standard normal {term}`vector` as above. Then:
 
-    1. $\mathbf x := \mathbf L\mathbf y + \boldsymbol\mu$ has the distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$; in particular, the density in the definition integrates to $1$;
-    2. every random vector with distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ has mean $\boldsymbol\mu$ and covariance $\boldsymbol\Sigma$.
+    1. $\mathbf x := \mathbf L\mathbf y + \boldsymbol\mu$ has the {term}`distribution` $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$; in particular, the density in the definition integrates to $1$;
+    2. every {term}`random vector` with distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ has mean $\boldsymbol\mu$ and {term}`covariance` $\boldsymbol\Sigma$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $\mathbf L$ is invertible (lemma above), so by the previous theorem $\mathbf x$ has density
     $$f_{\mathbf x}(\mathbf x) = \frac{(2\pi)^{-n/2}}{|\det\mathbf L|}\exp\Big(-\tfrac12\big(\mathbf L^{-1}(\mathbf x - \boldsymbol\mu)\big)^\top\big(\mathbf L^{-1}(\mathbf x - \boldsymbol\mu)\big)\Big).$$
-    The exponent is $-\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = -\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L\mathbf L^\top)^{-1}(\mathbf x - \boldsymbol\mu)$, and $|\det\mathbf L| = (\det\boldsymbol\Sigma)^{1/2}$ because $\det\boldsymbol\Sigma = (\det\mathbf L)^2$. So $f_{\mathbf x}$ is exactly the density in the definition. Being the density of a random vector, it integrates to $1$.
-    2. For $\mathbf x$ from part 1, the affine-transformation theorem gives mean $\mathbf L\mathbf 0 + \boldsymbol\mu = \boldsymbol\mu$ and covariance $\mathbf L\mathbf I\mathbf L^\top = \boldsymbol\Sigma$. Means and covariances are computed from the density alone ([Chapter 6](#ch6-thm-lotus)), so every random vector with this density has the same mean and covariance. $\blacksquare$
+    The exponent is $-\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = -\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L\mathbf L^\top)^{-1}(\mathbf x - \boldsymbol\mu)$, and $|\det\mathbf L| = (\det\boldsymbol\Sigma)^{1/2}$ because $\det\boldsymbol\Sigma = (\det\mathbf L)^2$. So $f_{\mathbf x}$ is exactly the density in the definition. Being the density of a {term}`random vector`, it integrates to $1$.
+    2. For $\mathbf x$ from part 1, the affine-transformation theorem gives mean $\mathbf L\mathbf 0 + \boldsymbol\mu = \boldsymbol\mu$ and {term}`covariance` $\mathbf L\mathbf I\mathbf L^\top = \boldsymbol\Sigma$. Means and covariances are computed from the density alone ([Chapter 6](#ch6-thm-lotus)), so every random vector with this density has the same mean and covariance. $\blacksquare$
     ///
 
     Part 1 is also how simulations draw samples from $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$: draw independent standard normals and compute $\mathbf L\mathbf y + \boldsymbol\mu$ with `np.linalg.cholesky`. The [Normalization lemma](#ch12-lem-normalization) below lets us recognize a multivariate normal density from the shape of its exponent alone, without computing determinants.
 
     /// admonition | 📐 **Lemma (Normalization)**
         attrs: {class: lemma, id: ch12-lem-normalization}
-    Let $f$ be a joint density on $\mathbb R^n$, $\mathbf m \in \mathbb R^n$, and $\boldsymbol\Sigma$ positive definite. If there is a constant $\kappa$ such that $f(\mathbf x) = \kappa\exp\big(-\tfrac12(\mathbf x - \mathbf m)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \mathbf m)\big)$ for all $\mathbf x$, then $f$ is the $\mathcal N(\mathbf m, \boldsymbol\Sigma)$ density.
+    Let $f$ be a {term}`joint density` on $\mathbb R^n$, $\mathbf m \in \mathbb R^n$, and $\boldsymbol\Sigma$ {term}`positive definite`. If there is a constant $\kappa$ such that $f(\mathbf x) = \kappa\exp\big(-\tfrac12(\mathbf x - \mathbf m)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \mathbf m)\big)$ for all $\mathbf x$, then $f$ is the $\mathcal N(\mathbf m, \boldsymbol\Sigma)$ density.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -391,7 +391,7 @@ def _(mo):
     &-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A^{-1})^\top\boldsymbol\Sigma^{-1}\mathbf A^{-1}(\mathbf y - \mathbf m)\\
     &\quad= -\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m).
     \end{aligned}$$
-    So the density of $\mathbf y$ is a constant times $\exp\big(-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m)\big)$, where $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is positive definite (lemma above). By the normalization lemma, $\mathbf y \sim \mathcal N(\mathbf m, \mathbf A\boldsymbol\Sigma\mathbf A^\top)$. $\blacksquare$
+    So the density of $\mathbf y$ is a constant times $\exp\big(-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m)\big)$, where $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is {term}`positive definite` (lemma above). By the normalization lemma, $\mathbf y \sim \mathcal N(\mathbf m, \mathbf A\boldsymbol\Sigma\mathbf A^\top)$. $\blacksquare$
     ///
 
     The same conclusion holds for any $\mathbf A \in \mathbb R^{m\times n}$ whose $m$ rows are linearly independent, so that $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is still positive definite. One proof extends $\mathbf A$ to an invertible matrix by adding rows and then keeps only the first $m$ components, using the marginal theorem below ([Wikipedia: Multivariate normal distribution](https://en.wikipedia.org/wiki/Multivariate_normal_distribution)). We only need the invertible case.
@@ -400,13 +400,13 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Stacking Independent Normal Vectors)**
         attrs: {class: corollary, id: ch12-cor-stacking-independent-normal-vectors}
-    If $\mathbf x \sim \mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_x)$ and $\mathbf v \sim \mathcal N(\boldsymbol\mu_v, \boldsymbol\Sigma_v)$ are independent (their joint density is the product of their densities), then
+    If $\mathbf x \sim \mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_x)$ and $\mathbf v \sim \mathcal N(\boldsymbol\mu_v, \boldsymbol\Sigma_v)$ are independent (their {term}`joint density` is the product of their densities), then
     $$\begin{bmatrix}\mathbf x\\ \mathbf v\end{bmatrix} \sim \mathcal N\left(\begin{bmatrix}\boldsymbol\mu_x\\ \boldsymbol\mu_v\end{bmatrix}, \begin{bmatrix}\boldsymbol\Sigma_x & \mathbf 0\\ \mathbf 0 & \boldsymbol\Sigma_v\end{bmatrix}\right).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathbf D$ be the block-diagonal matrix above. It is positive definite, since $[\mathbf a; \mathbf b]^\top\mathbf D[\mathbf a; \mathbf b] = \mathbf a^\top\boldsymbol\Sigma_x\mathbf a + \mathbf b^\top\boldsymbol\Sigma_v\mathbf b > 0$ unless $\mathbf a$ and $\mathbf b$ are both $\mathbf 0$, and multiplying block by block shows that its inverse is block diagonal with blocks $\boldsymbol\Sigma_x^{-1}$ and $\boldsymbol\Sigma_v^{-1}$. So the product of the two densities is a constant times
+    Let $\mathbf D$ be the block-diagonal {term}`matrix` above. It is {term}`positive definite`, since $[\mathbf a; \mathbf b]^\top\mathbf D[\mathbf a; \mathbf b] = \mathbf a^\top\boldsymbol\Sigma_x\mathbf a + \mathbf b^\top\boldsymbol\Sigma_v\mathbf b > 0$ unless $\mathbf a$ and $\mathbf b$ are both $\mathbf 0$, and multiplying block by block shows that its inverse is block diagonal with blocks $\boldsymbol\Sigma_x^{-1}$ and $\boldsymbol\Sigma_v^{-1}$. So the product of the two densities is a constant times
     $$\begin{aligned}
     &\exp\Big(-\tfrac12\big[(\mathbf x - \boldsymbol\mu_x)^\top\boldsymbol\Sigma_x^{-1}(\mathbf x - \boldsymbol\mu_x)\\
     &\qquad + (\mathbf v - \boldsymbol\mu_v)^\top\boldsymbol\Sigma_v^{-1}(\mathbf v - \boldsymbol\mu_v)\big]\Big)\\
@@ -429,7 +429,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Mahalanobis distance**</u>
 
-    For $\boldsymbol\mu \in \mathbb R^n$ and a positive definite $\boldsymbol\Sigma \in \mathbb R^{n\times n}$, the Mahalanobis distance of $\mathbf x \in \mathbb R^n$ from $\boldsymbol\mu$ with respect to $\boldsymbol\Sigma$ is
+    For $\boldsymbol\mu \in \mathbb R^n$ and a {term}`positive definite` $\boldsymbol\Sigma \in \mathbb R^{n\times n}$, the Mahalanobis distance of $\mathbf x \in \mathbb R^n$ from $\boldsymbol\mu$ with respect to $\boldsymbol\Sigma$ is
     $$d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu) := \sqrt{(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu)}.$$
     ///
 
@@ -437,12 +437,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Squared Mahalanobis Distance Is Chi-Squared)**
         attrs: {class: theorem, id: ch12-thm-squared-mahalanobis-distance-is-chi-squared}
-    If $\mathbf x \sim \mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ in $\mathbb R^n$, then $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2$ has the {term}`chi-squared distribution` with $n$ degrees of freedom, the distribution of a sum of squares of $n$ independent standard normal random variables.
+    If $\mathbf x \sim \mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ in $\mathbb R^n$, then $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2$ has the {term}`chi-squared distribution` with $n$ degrees of freedom, the {term}`distribution` of a sum of squares of $n$ independent standard normal {term}`random variables <random variable>`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the invertible-affine-map theorem, $\mathbf y := \mathbf L^{-1}(\mathbf x - \boldsymbol\mu) \sim \mathcal N\big(\mathbf 0, \mathbf L^{-1}\boldsymbol\Sigma(\mathbf L^{-1})^\top\big) = \mathcal N(\mathbf 0, \mathbf I)$. The $\mathcal N(\mathbf 0, \mathbf I)$ density is the product of $n$ standard normal densities, so $y_1, \ldots, y_n$ are independent standard normal random variables ([Chapter 5](#ch5-thm-factorization-criteria)). And $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2 = (\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf y^\top\mathbf y = \sum_{i=1}^n y_i^2$. $\blacksquare$
+    By the invertible-affine-map theorem, $\mathbf y := \mathbf L^{-1}(\mathbf x - \boldsymbol\mu) \sim \mathcal N\big(\mathbf 0, \mathbf L^{-1}\boldsymbol\Sigma(\mathbf L^{-1})^\top\big) = \mathcal N(\mathbf 0, \mathbf I)$. The $\mathcal N(\mathbf 0, \mathbf I)$ density is the product of $n$ standard normal densities, so $y_1, \ldots, y_n$ are independent standard normal {term}`random variables <random variable>` ([Chapter 5](#ch5-thm-factorization-criteria)). And $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2 = (\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf y^\top\mathbf y = \sum_{i=1}^n y_i^2$. $\blacksquare$
     ///
 
     For $n = 1$ this is [Chapter 9](#ch9-sec-checking-the-noise-levels)'s normalized innovation squared, $\tilde y_k^2/S_k$. In two dimensions the distribution has a simple closed form.
@@ -483,14 +483,14 @@ def _(mo):
 
     1. $\lambda_1, \lambda_2 > 0$, and in the rotated coordinates $\mathbf u := \mathbf Q^\top(\mathbf x - \boldsymbol\mu)$,
     $$E_p = \Big\{\boldsymbol\mu + \mathbf Q\mathbf u : \frac{u_1^2}{\lambda_1} + \frac{u_2^2}{\lambda_2} \le r_p^2\Big\}.$$
-    So $E_p$ is an ellipse centered at $\boldsymbol\mu$ whose semi-axes point along the eigenvectors $\mathbf q_i$ and have lengths $r_p\sqrt{\lambda_i}$.
+    So $E_p$ is an ellipse centered at $\boldsymbol\mu$ whose semi-axes point along the {term}`eigenvectors <eigenvector>` $\mathbf q_i$ and have lengths $r_p\sqrt{\lambda_i}$.
     2. Every region $B \subseteq \mathbb R^2$ with $\mathbb P(\mathbf x \in B) = p$ has at least the area of $E_p$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. Since $\boldsymbol\Sigma\mathbf q_i = \lambda_i\mathbf q_i$ and $\mathbf q_i^\top\mathbf q_i = 1$, we get $\lambda_i = \mathbf q_i^\top\boldsymbol\Sigma\mathbf q_i > 0$. Next, $\boldsymbol\Sigma^{-1} = \mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top$, because $\mathbf Q\boldsymbol\Lambda\mathbf Q^\top\mathbf Q\boldsymbol\Lambda^{-1}\mathbf Q^\top = \mathbf Q\mathbf Q^\top = \mathbf I$. Hence $(\mathbf x - \boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf u^\top\boldsymbol\Lambda^{-1}\mathbf u = u_1^2/\lambda_1 + u_2^2/\lambda_2$, and $\mathbf x = \boldsymbol\mu + \mathbf Q\mathbf u$. The map $\mathbf u \mapsto \boldsymbol\mu + \mathbf Q\mathbf u$ preserves lengths and angles (it is a rotation, possibly with a reflection, followed by a shift), so it carries the axis-aligned ellipse onto $E_p$ with the coordinate axes going to the directions $\mathbf q_i$.
-    2. The density $f$ of $\mathbf x$ is a decreasing function of $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)$, so with $t := (2\pi)^{-1}(\det\boldsymbol\Sigma)^{-1/2}e^{-r_p^2/2} > 0$ we have $f \ge t$ on $E_p$ and $f < t$ outside it. If $B$ has infinite area there is nothing to prove. Otherwise
+    2. The density $f$ of $\mathbf x$ is a decreasing {term}`function` of $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)$, so with $t := (2\pi)^{-1}(\det\boldsymbol\Sigma)^{-1/2}e^{-r_p^2/2} > 0$ we have $f \ge t$ on $E_p$ and $f < t$ outside it. If $B$ has infinite area there is nothing to prove. Otherwise
     $$\begin{aligned}
     0 &= \mathbb P(\mathbf x \in B) - \mathbb P(\mathbf x \in E_p) = \int_{B\setminus E_p} f - \int_{E_p\setminus B} f\\
     &\le t\,\big(\operatorname{area}(B\setminus E_p) - \operatorname{area}(E_p\setminus B)\big)\\
@@ -617,9 +617,9 @@ def _(
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Normality.** The probability $1 - e^{-r^2/2}$ and the chi-squared law hold for normal vectors. For other distributions with the same covariance, the ellipse still has the same shape, but the probability inside it can be quite different (heavy tails put more mass outside).
+    - **Normality.** The probability $1 - e^{-r^2/2}$ and the chi-squared law hold for normal {term}`vectors <vector>`. For other {term}`distributions <distribution>` with the same {term}`covariance`, the ellipse still has the same shape, but the probability inside it can be quite different (heavy tails put more mass outside).
     - **The dimension matters.** In $n$ dimensions the radius for probability $p$ is the square root of the chi-squared quantile with $n$ degrees of freedom, which grows with $n$. Using the two-dimensional radius for a higher-dimensional state undercovers.
-    - **Estimated covariances.** An ellipse drawn from a covariance matrix that was itself estimated, or computed by a mis-tuned filter, inherits those errors. Checking whether true errors actually fall inside the filter's ellipses at the advertised rate is the consistency test of [Chapter 14](#ch14-sec-consistency-tests).
+    - **Estimated covariances.** An ellipse drawn from a {term}`covariance matrix` that was itself estimated, or computed by a mis-tuned {term}`filter`, inherits those errors. Checking whether true errors actually fall inside the filter's ellipses at the advertised rate is the consistency test of [Chapter 14](#ch14-sec-consistency-tests).
     ///
     """)
     return
@@ -639,7 +639,7 @@ def _(mo):
         attrs: {class: lemma, id: ch12-lem-completing-the-square-with-a-schur-complement}
     With $\boldsymbol\Sigma$ as above:
 
-    1. $\boldsymbol\Sigma_{zz}$ is positive definite, hence invertible;
+    1. $\boldsymbol\Sigma_{zz}$ is {term}`positive definite`, hence invertible;
     2. with $\mathbf G := \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}$, the {term}`Schur complement` $\boldsymbol\Sigma_{x\mid z} := \boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$ of $\boldsymbol\Sigma_{zz}$ in $\boldsymbol\Sigma$ is positive definite;
     3. for all $\mathbf d_x \in \mathbb R^n$ and $\mathbf d_z \in \mathbb R^m$,
     $$\begin{bmatrix}\mathbf d_x\\ \mathbf d_z\end{bmatrix}^\top\boldsymbol\Sigma^{-1}\begin{bmatrix}\mathbf d_x\\ \mathbf d_z\end{bmatrix} = (\mathbf d_x - \mathbf G\mathbf d_z)^\top\boldsymbol\Sigma_{x\mid z}^{-1}(\mathbf d_x - \mathbf G\mathbf d_z) + \mathbf d_z^\top\boldsymbol\Sigma_{zz}^{-1}\mathbf d_z.$$
@@ -653,7 +653,7 @@ def _(mo):
     $$\mathbf T\boldsymbol\Sigma = \begin{bmatrix}\boldsymbol\Sigma_{xx} - \mathbf G\boldsymbol\Sigma_{zx} & \boldsymbol\Sigma_{xz} - \mathbf G\boldsymbol\Sigma_{zz}\\ \boldsymbol\Sigma_{zx} & \boldsymbol\Sigma_{zz}\end{bmatrix} = \begin{bmatrix}\boldsymbol\Sigma_{x\mid z} & \mathbf 0\\ \boldsymbol\Sigma_{zx} & \boldsymbol\Sigma_{zz}\end{bmatrix}.$$
     Since $\boldsymbol\Sigma_{zz}^{-1}$ is symmetric, $\mathbf G^\top = \boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$, so $\boldsymbol\Sigma_{zz}\mathbf G^\top = \boldsymbol\Sigma_{zx}$. Multiplying on the right by $\mathbf T^\top = \begin{bmatrix}\mathbf I & \mathbf 0\\ -\mathbf G^\top & \mathbf I\end{bmatrix}$ therefore gives
     $$\mathbf T\boldsymbol\Sigma\mathbf T^\top = \begin{bmatrix}\boldsymbol\Sigma_{x\mid z} & \mathbf 0\\ \boldsymbol\Sigma_{zx} - \boldsymbol\Sigma_{zz}\mathbf G^\top & \boldsymbol\Sigma_{zz}\end{bmatrix} = \begin{bmatrix}\boldsymbol\Sigma_{x\mid z} & \mathbf 0\\ \mathbf 0 & \boldsymbol\Sigma_{zz}\end{bmatrix} =: \mathbf D.$$
-    $\mathbf T$ is invertible, with $\mathbf T^{-1} = \begin{bmatrix}\mathbf I & \mathbf G\\ \mathbf 0 & \mathbf I\end{bmatrix}$ (multiply to check), so $\mathbf D$ is positive definite by the [Positive Definite Matrices lemma](#ch12-lem-positive-definite-matrices), and so is its block $\boldsymbol\Sigma_{x\mid z}$ (test $\mathbf D$ with vectors $[\mathbf a; \mathbf 0]$).
+    $\mathbf T$ is invertible, with $\mathbf T^{-1} = \begin{bmatrix}\mathbf I & \mathbf G\\ \mathbf 0 & \mathbf I\end{bmatrix}$ (multiply to check), so $\mathbf D$ is {term}`positive definite` by the [Positive Definite Matrices lemma](#ch12-lem-positive-definite-matrices), and so is its block $\boldsymbol\Sigma_{x\mid z}$ (test $\mathbf D$ with {term}`vectors <vector>` $[\mathbf a; \mathbf 0]$).
 
     3. From $\mathbf T\boldsymbol\Sigma\mathbf T^\top = \mathbf D$ we get $\boldsymbol\Sigma = \mathbf T^{-1}\mathbf D(\mathbf T^\top)^{-1}$ and so $\boldsymbol\Sigma^{-1} = \mathbf T^\top\mathbf D^{-1}\mathbf T$, where $\mathbf D^{-1}$ is block diagonal with blocks $\boldsymbol\Sigma_{x\mid z}^{-1}$ and $\boldsymbol\Sigma_{zz}^{-1}$. With $\mathbf d := [\mathbf d_x; \mathbf d_z]$, $\mathbf d^\top\boldsymbol\Sigma^{-1}\mathbf d = (\mathbf T\mathbf d)^\top\mathbf D^{-1}(\mathbf T\mathbf d)$ and $\mathbf T\mathbf d = [\mathbf d_x - \mathbf G\mathbf d_z;\ \mathbf d_z]$. Expanding block by block gives the claim. $\blacksquare$
     ///
@@ -682,19 +682,19 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The marginal density of $\mathbf z$ is $f_{\mathbf z}(\mathbf z) = \int_{\mathbb R^n} f(\mathbf x, \mathbf z)\,d\mathbf x$ ([Chapter 5](#ch5-thm-the-marginal-density-is-a-density), with $n$ variables integrated out). In $(\ast)$, for fixed $\mathbf z$ the last factor is $1/\kappa_{x\mid z}$ times the $\mathcal N(\mathbf m(\mathbf z), \boldsymbol\Sigma_{x\mid z})$ density in $\mathbf x$, so its integral over $\mathbf x$ is $1/\kappa_{x\mid z}$, whatever $\mathbf z$ is. Hence
+    The {term}`marginal density` of $\mathbf z$ is $f_{\mathbf z}(\mathbf z) = \int_{\mathbb R^n} f(\mathbf x, \mathbf z)\,d\mathbf x$ ([Chapter 5](#ch5-thm-the-marginal-density-is-a-density), with $n$ variables integrated out). In $(\ast)$, for fixed $\mathbf z$ the last factor is $1/\kappa_{x\mid z}$ times the $\mathcal N(\mathbf m(\mathbf z), \boldsymbol\Sigma_{x\mid z})$ density in $\mathbf x$, so its integral over $\mathbf x$ is $1/\kappa_{x\mid z}$, whatever $\mathbf z$ is. Hence
     $$f_{\mathbf z}(\mathbf z) = \frac{\kappa}{\kappa_{x\mid z}}\exp\Big(-\tfrac12(\mathbf z - \boldsymbol\mu_z)^\top\boldsymbol\Sigma_{zz}^{-1}(\mathbf z - \boldsymbol\mu_z)\Big),$$
-    and the normalization lemma gives $\mathbf z \sim \mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$. For $\mathbf x$, note that $[\mathbf z; \mathbf x]$ is obtained from $[\mathbf x; \mathbf z]$ by an invertible linear map (a reordering of components), so it is normal with mean $[\boldsymbol\mu_z; \boldsymbol\mu_x]$ and the blocks of $\boldsymbol\Sigma$ rearranged accordingly; apply the first part with the roles exchanged. $\blacksquare$
+    and the normalization lemma gives $\mathbf z \sim \mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$. For $\mathbf x$, note that $[\mathbf z; \mathbf x]$ is obtained from $[\mathbf x; \mathbf z]$ by an invertible {term}`linear map` (a reordering of components), so it is normal with mean $[\boldsymbol\mu_z; \boldsymbol\mu_x]$ and the blocks of $\boldsymbol\Sigma$ rearranged accordingly; apply the first part with the roles exchanged. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Uncorrelated Jointly Normal Vectors Are Independent)**
         attrs: {class: corollary, id: ch12-cor-uncorrelated-jointly-normal-vectors-are-independent}
-    If $\mathbf x$ and $\mathbf z$ are jointly normal and $\operatorname{Cov}(\mathbf x, \mathbf z) = \mathbf 0$, then $\mathbf x$ and $\mathbf z$ are independent: their joint density is the product of their marginal densities.
+    If $\mathbf x$ and $\mathbf z$ are jointly normal and $\operatorname{Cov}(\mathbf x, \mathbf z) = \mathbf 0$, then $\mathbf x$ and $\mathbf z$ are independent: their {term}`joint density` is the product of their {term}`marginal densities <marginal density>`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With $\boldsymbol\Sigma_{xz} = \mathbf 0$ we have $\mathbf G = \mathbf 0$, $\mathbf m(\mathbf z) = \boldsymbol\mu_x$, and $\boldsymbol\Sigma_{x\mid z} = \boldsymbol\Sigma_{xx}$, so by $(\ast)$ the joint density is a constant times the product of the exponentials of the $\mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$ and $\mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_{xx})$ densities. By the theorem these are the marginal densities, so $f(\mathbf x, \mathbf z) = c\,f_{\mathbf x}(\mathbf x)f_{\mathbf z}(\mathbf z)$ for a constant $c$; integrating both sides over $\mathbb R^{n+m}$ gives $c = 1$. $\blacksquare$
+    With $\boldsymbol\Sigma_{xz} = \mathbf 0$ we have $\mathbf G = \mathbf 0$, $\mathbf m(\mathbf z) = \boldsymbol\mu_x$, and $\boldsymbol\Sigma_{x\mid z} = \boldsymbol\Sigma_{xx}$, so by $(\ast)$ the {term}`joint density` is a constant times the product of the exponentials of the $\mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$ and $\mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_{xx})$ densities. By the theorem these are the {term}`marginal densities <marginal density>`, so $f(\mathbf x, \mathbf z) = c\,f_{\mathbf x}(\mathbf x)f_{\mathbf z}(\mathbf z)$ for a constant $c$; integrating both sides over $\mathbb R^{n+m}$ gives $c = 1$. $\blacksquare$
     ///
 
     Chapter 6 showed that uncorrelated random variables need not be independent. For *jointly* normal ones they must be.
@@ -709,7 +709,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Conditioning a Joint Normal Distribution)**
         attrs: {class: theorem, id: ch12-thm-conditioning-a-joint-normal-distribution}
-    For every $\mathbf z \in \mathbb R^m$, the conditional distribution of $\mathbf x$ given $\mathbf z = \mathbf z$ is
+    For every $\mathbf z \in \mathbb R^m$, the conditional {term}`distribution` of $\mathbf x$ given $\mathbf z = \mathbf z$ is
     $$\mathcal N\Big(\boldsymbol\mu_x + \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}(\mathbf z - \boldsymbol\mu_z),\ \ \boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}\Big).$$
     ///
 
@@ -792,12 +792,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Best Linear Estimator)**
         attrs: {class: theorem, id: ch12-thm-best-linear-estimator}
-    Let $\mathbf x, \mathbf z$ be random vectors (not necessarily normal) with finite variances, means $\boldsymbol\mu_x, \boldsymbol\mu_z$, covariances $\boldsymbol\Sigma_{xx}, \boldsymbol\Sigma_{xz}, \boldsymbol\Sigma_{zz}$, and $\boldsymbol\Sigma_{zz}$ positive definite. For every matrix $\mathbf A \in \mathbb R^{n\times m}$ and vector $\mathbf b \in \mathbb R^n$, the error $\mathbf e := \mathbf x - (\mathbf A\mathbf z + \mathbf b)$ satisfies
+    Let $\mathbf x, \mathbf z$ be {term}`random vectors <random vector>` (not necessarily normal) with finite {term}`variances <variance>`, means $\boldsymbol\mu_x, \boldsymbol\mu_z$, {term}`covariances <covariance>` $\boldsymbol\Sigma_{xx}, \boldsymbol\Sigma_{xz}, \boldsymbol\Sigma_{zz}$, and $\boldsymbol\Sigma_{zz}$ {term}`positive definite`. For every {term}`matrix` $\mathbf A \in \mathbb R^{n\times m}$ and {term}`vector` $\mathbf b \in \mathbb R^n$, the error $\mathbf e := \mathbf x - (\mathbf A\mathbf z + \mathbf b)$ satisfies
     $$\begin{aligned}
     \mathbb E[\mathbf e\mathbf e^\top] &= \boldsymbol\Sigma_{x\mid z} + (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\,\mathbf c^\top,\\
     \mathbf c &:= \boldsymbol\mu_x - \mathbf A\boldsymbol\mu_z - \mathbf b.
     \end{aligned}$$
-    Hence every component's mean squared error $\mathbb E[e_i^2]$ is at least the $i$-th diagonal entry of $\boldsymbol\Sigma_{x\mid z}$, with equality for all components iff $\mathbf A = \mathbf G$ and $\mathbf b = \boldsymbol\mu_x - \mathbf G\boldsymbol\mu_z$.
+    Hence every component's {term}`mean squared error` $\mathbb E[e_i^2]$ is at least the $i$-th diagonal entry of $\boldsymbol\Sigma_{x\mid z}$, with equality for all components iff $\mathbf A = \mathbf G$ and $\mathbf b = \boldsymbol\mu_x - \mathbf G\boldsymbol\mu_z$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -808,7 +808,7 @@ def _(mo):
     \operatorname{Cov}(\mathbf e^*) &= \boldsymbol\Sigma_{xx} - \mathbf G\boldsymbol\Sigma_{zx} - \boldsymbol\Sigma_{xz}\mathbf G^\top + \mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top\\
     &= \boldsymbol\Sigma_{x\mid z},
     \end{aligned}$$
-    because $\mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx} = \mathbf G\boldsymbol\Sigma_{zx}$. Rearranging, $\mathbf e = \mathbf e^* + \mathbf g$ with $\mathbf g := (\mathbf G - \mathbf A)(\mathbf z - \boldsymbol\mu_z) + \mathbf c$. The cross terms vanish: $\mathbb E[\mathbf e^*\mathbf g^\top] = \operatorname{Cov}(\mathbf e^*, \mathbf z)(\mathbf G - \mathbf A)^\top + \mathbb E[\mathbf e^*]\,\mathbf c^\top = \mathbf 0$. And $\mathbb E[\mathbf g\mathbf g^\top] = (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\mathbf c^\top$, because $\mathbf z - \boldsymbol\mu_z$ has mean $\mathbf 0$. This proves the formula. Both added matrices are positive semidefinite, so their diagonal entries are $\ge 0$. They are all $0$ iff $\mathbf c = \mathbf 0$ and every row $\mathbf r$ of $\mathbf G - \mathbf A$ has $\mathbf r\boldsymbol\Sigma_{zz}\mathbf r^\top = 0$, that is, $\mathbf r = \mathbf 0$ since $\boldsymbol\Sigma_{zz}$ is positive definite. $\blacksquare$
+    because $\mathbf G\boldsymbol\Sigma_{zz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\mathbf G^\top = \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx} = \mathbf G\boldsymbol\Sigma_{zx}$. Rearranging, $\mathbf e = \mathbf e^* + \mathbf g$ with $\mathbf g := (\mathbf G - \mathbf A)(\mathbf z - \boldsymbol\mu_z) + \mathbf c$. The cross terms vanish: $\mathbb E[\mathbf e^*\mathbf g^\top] = \operatorname{Cov}(\mathbf e^*, \mathbf z)(\mathbf G - \mathbf A)^\top + \mathbb E[\mathbf e^*]\,\mathbf c^\top = \mathbf 0$. And $\mathbb E[\mathbf g\mathbf g^\top] = (\mathbf G - \mathbf A)\boldsymbol\Sigma_{zz}(\mathbf G - \mathbf A)^\top + \mathbf c\mathbf c^\top$, because $\mathbf z - \boldsymbol\mu_z$ has mean $\mathbf 0$. This proves the formula. Both added {term}`matrices <matrix>` are {term}`positive semidefinite`, so their diagonal entries are $\ge 0$. They are all $0$ iff $\mathbf c = \mathbf 0$ and every row $\mathbf r$ of $\mathbf G - \mathbf A$ has $\mathbf r\boldsymbol\Sigma_{zz}\mathbf r^\top = 0$, that is, $\mathbf r = \mathbf 0$ since $\boldsymbol\Sigma_{zz}$ is {term}`positive definite`. $\blacksquare$
     ///
 
     This is Chapter 7's "optimal among linear combinations", now for vectors: the conditioning formula is the best linear update whatever the distributions, and for jointly normal vectors it is the best update, linear or not.
@@ -820,10 +820,10 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Joint normality, not just normal components.** Let $x \sim \mathcal N(0, 1)$ and let $s = \pm 1$ with probability $\tfrac12$ each, independent of $x$. Then $z := s\,x$ is also $\mathcal N(0, 1)$ and $\operatorname{Cov}(x, z) = \mathbb E[s]\,\mathbb E[x^2] = 0$, yet $|z| = |x|$, so they are far from independent. By the corollary, $[x; z]$ cannot be jointly normal. The conditioning theorem needs the *joint* distribution to be normal.
-    - **Without normality** the formula still gives the best linear estimate, but it is no longer the conditional distribution. With outliers or multimodal errors the best nonlinear estimate can be much better ([Chapter 8](#ch8-sec-when-the-noise-is-not-normal)), and the reported covariance $\boldsymbol\Sigma_{x\mid z}$ no longer describes the actual spread given the observed value.
-    - **The covariances must be right.** The update uses $\boldsymbol\Sigma_{xz}$ and $\boldsymbol\Sigma_{zz}$ as given. If they are wrong (a mis-tuned filter), the mean moves by the wrong amount and the reported covariance is wrong, even though the formula is applied perfectly.
-    - **Numerics.** Computing $\boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$ by subtraction can lose symmetry or positive definiteness through rounding when the result is much smaller than $\boldsymbol\Sigma_{xx}$. Chapter 13's Joseph form is the standard remedy.
+    - **Joint normality, not just normal components.** Let $x \sim \mathcal N(0, 1)$ and let $s = \pm 1$ with probability $\tfrac12$ each, independent of $x$. Then $z := s\,x$ is also $\mathcal N(0, 1)$ and $\operatorname{Cov}(x, z) = \mathbb E[s]\,\mathbb E[x^2] = 0$, yet $|z| = |x|$, so they are far from independent. By the corollary, $[x; z]$ cannot be jointly normal. The conditioning theorem needs the *joint* {term}`distribution` to be normal.
+    - **Without normality** the formula still gives the best linear {term}`estimate`, but it is no longer the conditional distribution. With outliers or multimodal errors the best nonlinear estimate can be much better ([Chapter 8](#ch8-sec-when-the-noise-is-not-normal)), and the reported {term}`covariance` $\boldsymbol\Sigma_{x\mid z}$ no longer describes the actual spread given the observed value.
+    - **The covariances must be right.** The update uses $\boldsymbol\Sigma_{xz}$ and $\boldsymbol\Sigma_{zz}$ as given. If they are wrong (a mis-tuned {term}`filter`), the mean moves by the wrong amount and the reported covariance is wrong, even though the formula is applied perfectly.
+    - **Numerics.** Computing $\boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$ by subtraction can lose symmetry or positive definiteness through rounding when the result is much smaller than $\boldsymbol\Sigma_{xx}$. Chapter 13's {term}`Joseph form <joseph form>` is the standard remedy.
     ///
     """)
     return

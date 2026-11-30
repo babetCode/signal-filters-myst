@@ -64,7 +64,7 @@ def _(mo):
     A filter turns measurements $z_1, \ldots, z_k$ into estimates $\hat x_1, \ldots, \hat x_k$, and we want to know things about those estimates for certain: that an estimate never overshoots the measurement, that its error variance is as small as possible, that it settles down as data accumulates. "For certain" means *proved*. A proof is only as reliable as the statements it connects, so this chapter builds the language for writing statements with exactly one meaning, and the rules for proving them. Every later chapter is written in this language.
 
     /// attention | 🗝️ **Key Idea**
-    A mathematical statement has exactly one meaning, and a proof is a chain of steps, each justified by a rule that never leads from true statements to a false one.
+    A mathematical {term}`statement` has exactly one meaning, and a {term}`proof` is a chain of steps, each justified by a rule that never leads from true statements to a false one.
     ///
 
     We discuss mathematics in English, which plays the role of a *metalanguage*: the informal language we use to talk *about* mathematical statements. This chapter treats logic as a working tool: what the logical symbols mean, and how proofs are built. The fully formal version (a precise grammar of formulas, a precise definition of truth, and a mechanical notion of proof) is in [Appendix A](#appa). Nothing on the main path depends on it.
@@ -111,7 +111,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Truth table**</u>
 
-    A table with one row for each way of assigning a truth value ($\text{T}$ or $\text{F}$) to each of the statement letters $P, Q, \ldots$ in a compound statement, listing the truth value of the compound statement under that assignment.
+    A table with one row for each way of assigning a truth value ($\text{T}$ or $\text{F}$) to each of the {term}`statement` letters $P, Q, \ldots$ in a compound statement, listing the truth value of the compound statement under that assignment.
     ///
 
     With $n$ statement letters there are $2^n$ assignments, so $2^n$ rows. The five connectives used in this book are defined by this truth table:
@@ -191,7 +191,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Tautology**</u>
 
-    A statement form that is true under every assignment of truth values to its statement letters.
+    A {term}`statement` form that is true under every assignment of truth values to its statement letters.
     ///
 
     A statement form that is false under every assignment, such as $P \land \lnot P$, is called a *contradiction*.
@@ -199,7 +199,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Logically equivalent**</u>
 
-    Two statement forms $A$ and $B$ are logically equivalent, written $A \equiv B$, iff they have the same truth value under every assignment of truth values to their statement letters. Equivalently, $A \leftrightarrow B$ is a {term}`tautology`.
+    Two {term}`statement` forms $A$ and $B$ are logically equivalent, written $A \equiv B$, iff they have the same truth value under every assignment of truth values to their statement letters. Equivalently, $A \leftrightarrow B$ is a {term}`tautology`.
     ///
 
     The two versions agree because $A \leftrightarrow B$ is true exactly when $A$ and $B$ have the same truth value. The symbol $\equiv$ is not a connective: like the English around it, it belongs to the metalanguage and makes a claim *about* two statement forms. Logical equivalence is useful for two reasons:
@@ -596,7 +596,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Quantifier**</u>
 
-    Either of the symbols $\forall$ ("for all") and $\exists$ ("there exists"), which form statements from a {term}`predicate` $P(x)$ as follows:
+    Either of the symbols $\forall$ ("for all") and $\exists$ ("there exists"), which form {term}`statements <statement>` from a {term}`predicate` $P(x)$ as follows:
 
     - $\forall x\, P(x)$ is true iff $P(a)$ is true for every object $a$ in the domain of discourse;
     - $\exists x\, P(x)$ is true iff $P(a)$ is true for at least one object $a$ in the domain of discourse.
@@ -735,7 +735,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Axiom**</u>
 
-    A {term}`statement` assumed without proof as one of the starting points of a mathematical theory, where a *theory* is the subject determined by a chosen list of axioms.
+    A {term}`statement` assumed without {term}`proof` as one of the starting points of a mathematical theory, where a *theory* is the subject determined by a chosen list of axioms.
     ///
 
     For example, set theory (ZFC) is determined by the axioms[^axioms-are-sentences] in [Chapter 2](#ch2-sec-the-axioms-of-zfc), and the theory of complete ordered fields by the axioms in [Chapter 3](#ch3-sec-the-real-numbers). An axiom is not claimed to be "self-evident", only assumed. Whether it is actually true depends on what objects we interpret it to be about. For instance, the axioms of a complete ordered field are all true of the real numbers, but not all true of the rational numbers. A theorem of the theory is then guaranteed to be true of any objects of which all the axioms are true. [Appendix A: Theories and Logical Consequence](#appa-sec-theories-and-logical-consequence) makes this precise.
@@ -764,7 +764,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Proof**</u>
 
-    A proof of a statement $S$ in a theory is a finite sequence of statements ending with $S$, in which every statement is an {term}`axiom` of the theory, a statement proved earlier, an instance of a definition, an assumption in force, or the conclusion of a valid rule of inference applied to earlier statements in the sequence.
+    A proof of a {term}`statement` $S$ in a {term}`theory <axiom>` is a {term}`finite` {term}`sequence` of statements ending with $S$, in which every statement is an {term}`axiom` of the theory, a statement proved earlier, an instance of a {term}`definition`, an assumption in force, or the conclusion of a valid rule of inference applied to earlier statements in the sequence.
     ///
 
     Proofs in this book are *rigorous informal arguments*: written in English and standard notation, with each step justified by a rule above, a definition, an axiom, or an earlier result, and with routine steps combined when the justification is clear. Each could be expanded into a fully formal proof, a sequence of formulas that a computer could check, in the deductive system of [Appendix A: Formal Proofs](#appa-sec-formal-proofs). The Soundness and Completeness Theorem stated there shows that formal proofs establish exactly the statements that are true in every situation where the axioms are true.
@@ -781,7 +781,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Theorem**</u>
 
-    A {term}`statement` that has a {term}`proof` from the axioms of the theory under consideration.
+    A {term}`statement` that has a {term}`proof` from the {term}`axioms <axiom>` of the {term}`theory <axiom>` under consideration.
     ///
 
     /// note | 📖 **Definition**
@@ -800,12 +800,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Name)**
         attrs: {class: theorem, id: ch1-thm-name}
-    The statement being proved.
+    The {term}`statement` being proved.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The argument, ending with the symbol $\blacksquare$, which marks the end of a proof. $\blacksquare$
+    The argument, ending with the symbol $\blacksquare$, which marks the end of a {term}`proof`. $\blacksquare$
     ///
 
     When a proof is not given, the proof box says so and links to one.
@@ -828,12 +828,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Squares of Even Integers)**
         attrs: {class: theorem, id: ch1-thm-squares-of-even-integers}
-    For every integer $n$, if $n$ is even, then $n^2$ is even.
+    For every {term}`integer <integers>` $n$, if $n$ is even, then $n^2$ is even.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $n$ be an arbitrary integer, and assume $n$ is even. By the definition of even, there is an integer $m$ with $n = 2m$ (existential instantiation). Then $n^2 = 4m^2 = 2(2m^2)$, and $2m^2$ is an integer, so $n^2$ is even by the definition of even (existential generalization, with $2m^2$ as the witness). Since $n$ was arbitrary, the statement holds for every integer. $\blacksquare$
+    Let $n$ be an arbitrary {term}`integer <integers>`, and assume $n$ is even. By the {term}`definition` of even, there is an integer $m$ with $n = 2m$ (existential instantiation). Then $n^2 = 4m^2 = 2(2m^2)$, and $2m^2$ is an integer, so $n^2$ is even by the definition of even (existential generalization, with $2m^2$ as the witness). Since $n$ was arbitrary, the {term}`statement` holds for every integer. $\blacksquare$
     ///
 
     <!-- label: ch1-sec-proof-by-contrapositive -->
@@ -907,7 +907,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (A Solution of $n^2 = n + 2$)**
         attrs: {class: theorem, id: ch1-thm-a-solution-of-n-2-n-2}
-    There is a natural number $n$ with $n^2 = n + 2$.
+    There is a {term}`natural number <natural numbers>` $n$ with $n^2 = n + 2$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -925,17 +925,17 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Counterexample**</u>
 
-    For a statement $\forall x\, P(x)$, an object $a$ in the domain of discourse such that $P(a)$ is false. (For a bounded statement $\forallin{x}{A} P(x)$, the object must also satisfy $a \in A$.)
+    For a {term}`statement` $\forall x\, P(x)$, an object $a$ in the domain of discourse such that $P(a)$ is false. (For a bounded statement $\forallin{x}{A} P(x)$, the object must also satisfy $a \in A$.)
     ///
 
     /// admonition | 📐 **Theorem (Squaring Does Not Distribute over Addition)**
         attrs: {class: theorem, id: ch1-thm-squaring-does-not-distribute-over-addition}
-    The statement "for all real numbers $a$ and $b$, $(a + b)^2 = a^2 + b^2$" is false.
+    The {term}`statement` "for all real numbers $a$ and $b$, $(a + b)^2 = a^2 + b^2$" is false.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The pair $a = b = 1$ is a counterexample: $(1 + 1)^2 = 4$, but $1^2 + 1^2 = 2$. $\blacksquare$
+    The pair $a = b = 1$ is a {term}`counterexample`: $(1 + 1)^2 = 4$, but $1^2 + 1^2 = 2$. $\blacksquare$
     ///
 
     The value $n = 40$ above is a counterexample to "$n^2 + n + 41$ is prime for every natural number $n$".
@@ -947,12 +947,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Even and Odd Neighbors)**
         attrs: {class: theorem, id: ch1-thm-even-and-odd-neighbors}
-    For every integer $n$: $n$ is even iff $n + 1$ is odd.
+    For every {term}`integer <integers>` $n$: $n$ is even iff $n + 1$ is odd.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $n$ be an arbitrary integer.
+    Let $n$ be an arbitrary {term}`integer <integers>`.
 
     - $(\Rightarrow)$ If $n$ is even, then $n = 2m$ for some integer $m$, so $n + 1 = 2m + 1$ is odd.
     - $(\Leftarrow)$ If $n + 1$ is odd, then $n + 1 = 2m + 1$ for some integer $m$, so $n = 2m$ is even. $\blacksquare$
@@ -973,7 +973,7 @@ def _(mo):
         attrs: {class: theorem, id: ch1-thm-the-update-lies-between}
     Let $\alpha$ be a real number with $0 \le \alpha \le 1$. For all real numbers $a$ and $z$, the number $u := a + \alpha(z - a)$ lies between $a$ and $z$.
 
-    In particular, with $a = \hat x_{k-1}$ and $z = z_k$, the estimate $\hat x_k$ lies between $\hat x_{k-1}$ and $z_k$.
+    In particular, with $a = \hat x_{k-1}$ and $z = z_k$, the {term}`estimate` $\hat x_k$ lies between $\hat x_{k-1}$ and $z_k$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -991,7 +991,7 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Estimates Lie Between Prediction and Measurement)**
         attrs: {class: corollary, id: ch1-cor-estimates-lie-between-prediction-and-measurement}
-    If $0 \le \alpha \le 1$, the alpha-filter estimate $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ lies between the prediction $\hat x_k^-$ and the measurement $z_k$.
+    If $0 \le \alpha \le 1$, the alpha-filter {term}`estimate` $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ lies between the {term}`prediction` $\hat x_k^-$ and the measurement $z_k$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1014,7 +1014,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    We prove the contrapositive. Assume $\lnot(0 \le \alpha \le 1)$, which by De Morgan's law means $\alpha < 0$ or $\alpha > 1$. We exhibit a counterexample to the universal statement: take $a = 0$ and $z = 1$, so that $a + \alpha(z - a) = \alpha$, $\min(a, z) = 0$, and $\max(a, z) = 1$.
+    We prove the contrapositive. Assume $\lnot(0 \le \alpha \le 1)$, which by De Morgan's law means $\alpha < 0$ or $\alpha > 1$. We exhibit a {term}`counterexample` to the universal {term}`statement`: take $a = 0$ and $z = 1$, so that $a + \alpha(z - a) = \alpha$, $\min(a, z) = 0$, and $\max(a, z) = 1$.
 
     - *Case $\alpha < 0$:* the update $\alpha$ is less than $0$, so it is not between $0$ and $1$.
     - *Case $\alpha > 1$:* the update $\alpha$ is greater than $1$, so it is not between $0$ and $1$.
@@ -1025,8 +1025,8 @@ def _(mo):
     Together the two theorems say: the update lies between its inputs for all inputs **iff** $0 \le \alpha \le 1$. The proofs used direct proof, cases, the contrapositive, and a counterexample.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **$0 \le \alpha \le 1$.** This is necessary, not just convenient. With $\alpha > 1$ the estimate overshoots past the measurement; with $\alpha < 0$ it moves away from the measurement.
-    - **"Between" is not "accurate".** The theorems say nothing about the true value $x_k$. If $z_k$ is an outlier, $\hat x_k$ is pulled a fraction $\alpha$ of the way toward it. How close estimates are to the truth is a question about noise, answered with probability in [Chapter 6](#ch6) and [Chapter 7](#ch7).
+    - **$0 \le \alpha \le 1$.** This is necessary, not just convenient. With $\alpha > 1$ the {term}`estimate` overshoots past the measurement; with $\alpha < 0$ it moves away from the measurement.
+    - **"Between" is not "accurate".** The theorems say nothing about the true value $x_k$. If $z_k$ is an outlier, $\hat x_k$ is pulled a fraction $\alpha$ of the way toward it. How close estimates are to the truth is a question about {term}`noise`, answered with probability in [Chapter 6](#ch6) and [Chapter 7](#ch7).
     ///
     """)
     return

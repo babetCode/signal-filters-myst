@@ -56,7 +56,7 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 2](#ch2): {term}`functions <function>`, the {term}`natural numbers` $\mathbb N = \{0, 1, 2, \ldots\}$, [induction](#ch2-thm-induction), and [the Recursion Theorem](#ch2-thm-recursion).
-    - [Chapter 3](#ch3): {term}`sequences <sequence>`, [finite sums](#ch3-sec-finite-sums-and-products) $\sum$, [countable sets](#ch3-sec-countable-and-uncountable-sets), $\mathbb R$ as a {term}`complete ordered field` (every nonempty subset of $\mathbb R$ that is bounded above has a supremum), [the Archimedean property](#ch3-thm-archimedean-property) and [the density of](#ch3-thm-density-of-the-rationals) $\mathbb Q$, [absolute value and the triangle inequality](#ch3-lem-properties-of-absolute-value), {term}`intervals <interval>`, and the {term}`extended real numbers` $[0, \infty]$.
+    - [Chapter 3](#ch3): {term}`sequences <sequence>`, [finite sums](#ch3-sec-finite-sums-and-products) $\sum$, [countable sets](#ch3-sec-countable-and-uncountable-sets), $\mathbb R$ as a {term}`complete ordered field` (every nonempty {term}`subset` of $\mathbb R$ that is bounded above has a {term}`supremum`), [the Archimedean property](#ch3-thm-archimedean-property) and [the density of](#ch3-thm-density-of-the-rationals) $\mathbb Q$, [absolute value and the triangle inequality](#ch3-lem-properties-of-absolute-value), {term}`intervals <interval>`, and the {term}`extended real numbers` $[0, \infty]$.
     ///
 
     <!-- label: appc-sec-how-to-read-this-appendix -->
@@ -91,7 +91,7 @@ def _(mo):
     This appendix builds all of these from the axioms of the real numbers in [Chapter 3](#ch3-sec-the-real-numbers). Every result is either proven or stated precisely with a link to a proof. (The italicized words above are used informally here; each is defined precisely below.)
 
     /// attention | 🗝️ **Key Idea**
-    A limit is the exact value that a family of approximations approaches: every tolerance, however small, is eventually met. Every concept in this appendix (the sum of a series, the derivative, the integral, the exponential function) is a limit.
+    A limit is the exact value that a family of approximations approaches: every tolerance, however small, is eventually met. Every concept in this appendix (the sum of a {term}`series`, the {term}`derivative`, the integral, the {term}`exponential function`) is a limit.
     ///
     """)
     return
@@ -121,7 +121,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Uniqueness of Limits)**
         attrs: {class: lemma, id: appc-lem-uniqueness-of-limits}
-    A sequence has at most one limit.
+    A {term}`sequence` has at most one limit.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -134,7 +134,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Convergent**</u>
 
-    A sequence of real numbers is convergent if and only if it has a {term}`limit <limit of a sequence>` that is a real number. A sequence that is not convergent is called *divergent*.
+    A {term}`sequence` of real numbers is convergent if and only if it has a {term}`limit <limit of a sequence>` that is a real number. A sequence that is not convergent is called *divergent*.
     ///
 
     A sequence $(a_n)$ **diverges to $\infty$**, written $a_n \to \infty$, if for every $M \in \mathbb R$ there is $N$ with $a_n > M$ for all $n \ge N$; divergence to $-\infty$ is defined symmetrically. Such a sequence is divergent, because $\infty$ is not a real number. The notation $\lim a_n = \infty$ is still useful, and it matches the extended real numbers of Chapter 3.
@@ -149,7 +149,7 @@ def _(mo):
         attrs: {class: lemma, id: appc-lem-three-basic-sequences}
     1. $\lim_{n\to\infty} 1/n = 0$ (for $n \ge 1$).
     2. If $|q| < 1$, then $\lim_{n\to\infty} q^n = 0$.
-    3. The sequence $\big((-1)^n\big)_{n\in\mathbb N}$ is divergent.
+    3. The {term}`sequence` $\big((-1)^n\big)_{n\in\mathbb N}$ is divergent.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -292,15 +292,15 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Monotone Convergence)**
         attrs: {class: theorem, id: appc-thm-monotone-convergence}
-    1. An increasing sequence that is bounded above converges, and its limit is $\sup\{a_n : n \in \mathbb N\}$.
+    1. An increasing {term}`sequence` that is bounded above converges, and its limit is $\sup\{a_n : n \in \mathbb N\}$.
     2. A decreasing sequence that is bounded below converges, and its limit is $\inf\{a_n : n \in \mathbb N\}$.
     3. An increasing sequence that is not bounded above diverges to $\infty$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. The set $\{a_n\}$ is nonempty and bounded above, so its {term}`supremum` $S$ exists because $\mathbb R$ is a {term}`complete ordered field`. Let $\varepsilon > 0$. Since $S$ is the *least* upper bound, $S - \varepsilon$ is not an upper bound, so $a_N > S - \varepsilon$ for some $N$. For $n \ge N$, monotonicity gives $S - \varepsilon < a_N \le a_n \le S$, so $|a_n - S| < \varepsilon$.
-    2. Apply part 1 to the increasing sequence $(-a_n)$, using $\inf A = -\sup(-A)$.
+    1. The set $\{a_n\}$ is nonempty and bounded above, so its {term}`supremum` $S$ exists because $\mathbb R$ is a {term}`complete ordered field`. Let $\varepsilon > 0$. Since $S$ is the *least* {term}`upper bound`, $S - \varepsilon$ is not an upper bound, so $a_N > S - \varepsilon$ for some $N$. For $n \ge N$, monotonicity gives $S - \varepsilon < a_N \le a_n \le S$, so $|a_n - S| < \varepsilon$.
+    2. Apply part 1 to the increasing {term}`sequence` $(-a_n)$, using $\inf A = -\sup(-A)$.
     3. Given $M$, some $a_N > M$ because $M$ is not an upper bound, and then $a_n \ge a_N > M$ for every $n \ge N$. $\blacksquare$
     ///
 
@@ -331,7 +331,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Monotone Subsequence)**
         attrs: {class: lemma, id: appc-lem-monotone-subsequence}
-    Every sequence of real numbers has a monotone subsequence.
+    Every {term}`sequence` of real numbers has a monotone subsequence.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -345,12 +345,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Bolzano–Weierstrass)**
         attrs: {class: theorem, id: appc-thm-bolzanoweierstrass}
-    Every bounded sequence of real numbers has a convergent subsequence.
+    Every bounded {term}`sequence` of real numbers has a {term}`convergent` subsequence.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [Monotone Subsequence lemma](#appc-lem-monotone-subsequence) the sequence has a monotone subsequence, which is bounded because the sequence is. By Monotone Convergence it converges. $\blacksquare$
+    By the [Monotone Subsequence lemma](#appc-lem-monotone-subsequence) the {term}`sequence` has a monotone subsequence, which is bounded because the sequence is. By Monotone Convergence it converges. $\blacksquare$
     ///
 
     To prove that a sequence converges using the definition, we must already know the limit. The next definition tests convergence using only the terms themselves.
@@ -358,12 +358,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Cauchy sequence**</u>
 
-    A sequence $(a_n)$ of real numbers is a Cauchy sequence if and only if for every $\varepsilon > 0$ there exists $N \in \mathbb N$ such that $|a_m - a_n| < \varepsilon$ for all $m, n \ge N$.
+    A {term}`sequence` $(a_n)$ of real numbers is a Cauchy sequence if and only if for every $\varepsilon > 0$ there exists $N \in \mathbb N$ such that $|a_m - a_n| < \varepsilon$ for all $m, n \ge N$.
     ///
 
     /// admonition | 📐 **Theorem (Cauchy Criterion)**
         attrs: {class: theorem, id: appc-thm-cauchy-criterion}
-    A sequence of real numbers is {term}`convergent` if and only if it is a {term}`Cauchy sequence`.
+    A {term}`sequence` of real numbers is {term}`convergent` if and only if it is a {term}`Cauchy sequence`.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -380,14 +380,14 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Convergence says nothing about speed.** For the EMA error $(1-\alpha)^k$, the index $N$ needed for a given $\varepsilon$ grows roughly like $1/\alpha$ as $\alpha$ shrinks. A convergent filter can still take an impractically long time to forget a bad initial value.
-    - **Limits preserve $\le$, not $<$.** A sequence of positive numbers may have limit $0$.
-    - **Completeness is essential.** In $\mathbb Q$, Monotone Convergence, Bolzano–Weierstrass, and the Cauchy criterion all fail; the decimal truncations of $\sqrt 2$ are a Cauchy sequence of rationals with no rational limit.
+    - **Convergence says nothing about speed.** For the EMA error $(1-\alpha)^k$, the index $N$ needed for a given $\varepsilon$ grows roughly like $1/\alpha$ as $\alpha$ shrinks. A {term}`convergent` {term}`filter` can still take an impractically long time to forget a bad initial value.
+    - **Limits preserve $\le$, not $<$.** A {term}`sequence` of positive numbers may have limit $0$.
+    - **Completeness is essential.** In $\mathbb Q$, Monotone Convergence, Bolzano–Weierstrass, and the Cauchy criterion all fail; the decimal truncations of $\sqrt 2$ are a {term}`Cauchy sequence <cauchy sequence>` of rationals with no rational limit.
     - **A convergent subsequence does not make the sequence convergent**, as $(-1)^n$ shows.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    $a_n \to L$ means that every tolerance $\varepsilon > 0$ is eventually met forever. The limit laws combine limits; the completeness of $\mathbb R$ guarantees limits for bounded monotone sequences and for Cauchy sequences, even when we cannot name the limit in advance.
+    $a_n \to L$ means that every tolerance $\varepsilon > 0$ is eventually met forever. The limit laws combine limits; the completeness of $\mathbb R$ guarantees limits for bounded monotone {term}`sequences <sequence>` and for {term}`Cauchy sequences <cauchy sequence>`, even when we cannot name the limit in advance.
     ///
     """)
     return
@@ -408,7 +408,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Series**</u>
 
-    Let $(a_n)_{n\in\mathbb N}$ be a sequence of real numbers. The series $\sum_{n=0}^\infty a_n$ is the sequence $(s_N)_{N\in\mathbb N}$ of its *partial sums* $s_N := \sum_{n=0}^{N} a_n$. The series converges if and only if $(s_N)$ is {term}`convergent`; its limit $S$ is then called the *sum* of the series, and we write $\sum_{n=0}^\infty a_n = S$. Otherwise the series diverges. Series that start at another index are defined in the same way.
+    Let $(a_n)_{n\in\mathbb N}$ be a {term}`sequence` of real numbers. The series $\sum_{n=0}^\infty a_n$ is the sequence $(s_N)_{N\in\mathbb N}$ of its *partial sums* $s_N := \sum_{n=0}^{N} a_n$. The series converges if and only if $(s_N)$ is {term}`convergent`; its limit $S$ is then called the *sum* of the series, and we write $\sum_{n=0}^\infty a_n = S$. Otherwise the series diverges. Series that start at another index are defined in the same way.
     ///
 
     The symbol $\sum_{n=0}^\infty a_n$ thus names both the series and, when it exists, its sum. Two consequences of the limit laws are used constantly:
@@ -423,7 +423,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $s_N \to S$. The shifted sequence $(s_{N-1})_{N \ge 1}$ also converges to $S$, so $a_N = s_N - s_{N-1} \to S - S = 0$ by the limit laws. $\blacksquare$
+    Let $s_N \to S$. The shifted {term}`sequence` $(s_{N-1})_{N \ge 1}$ also converges to $S$, so $a_N = s_N - s_{N-1} \to S - S = 0$ by the limit laws. $\blacksquare$
     ///
 
     The term test gives a {term}`necessary condition` for convergence. The harmonic series below shows that it is not a {term}`sufficient condition`.
@@ -441,13 +441,13 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Geometric Series)**
         attrs: {class: theorem, id: appc-thm-geometric-series}
-    The series $\sum_{n=0}^\infty q^n$ converges if and only if $|q| < 1$, and then
+    The {term}`series` $\sum_{n=0}^\infty q^n$ converges if and only if $|q| < 1$, and then
     $$\sum_{n=0}^\infty q^n = \frac{1}{1 - q}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    If $|q| < 1$, then $q^{N+1} \to 0$ (Lemma: Three Basic Sequences), so by the limit laws $s_N = (1 - q^{N+1})/(1-q) \to 1/(1-q)$. If $|q| \ge 1$, then $|q^n| \ge 1$ for every $n$, so $q^n \not\to 0$ and the series diverges by the term test. $\blacksquare$
+    If $|q| < 1$, then $q^{N+1} \to 0$ (Lemma: Three Basic Sequences), so by the limit laws $s_N = (1 - q^{N+1})/(1-q) \to 1/(1-q)$. If $|q| \ge 1$, then $|q^n| \ge 1$ for every $n$, so $q^n \not\to 0$ and the {term}`series` diverges by the term test. $\blacksquare$
     ///
 
     **Back to the EMA.** With $q = 1 - \alpha \in (0, 1)$, the finite geometric sum gives $\sum_{n=0}^{k-1} \alpha(1-\alpha)^n = \alpha\cdot\frac{1 - (1-\alpha)^k}{\alpha} = 1 - (1-\alpha)^k$, and the initial value receives the remaining weight $(1-\alpha)^k$, so the $k + 1$ weights always add up to exactly $1$. The infinite list of measurement weights adds up to $1$ in the sense of the definition: $\sum_{n=0}^\infty \alpha(1-\alpha)^n = \alpha\cdot\frac{1}{1 - (1-\alpha)} = 1$. The weight on the initial value, $(1-\alpha)^k \to 0$, is exactly the forgetting we found in Sequences and Limits.
@@ -459,7 +459,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For each $j \ge 1$ there are $2^{j-1}$ integers $n$ with $2^{j-1} < n \le 2^j$, and each has $\frac1n \ge \frac{1}{2^j}$, so their terms add up to at least $\frac12$. Hence the partial sum up to $n = 2^m$ is at least $1 + \frac m2$. The partial sums are increasing and unbounded, so they diverge to $\infty$ by Monotone Convergence. $\blacksquare$
+    For each $j \ge 1$ there are $2^{j-1}$ {term}`integers` $n$ with $2^{j-1} < n \le 2^j$, and each has $\frac1n \ge \frac{1}{2^j}$, so their terms add up to at least $\frac12$. Hence the partial sum up to $n = 2^m$ is at least $1 + \frac m2$. The partial sums are increasing and unbounded, so they diverge to $\infty$ by Monotone Convergence. $\blacksquare$
     ///
     """)
     return
@@ -482,7 +482,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For every $N$, $\sum_{n=0}^N a_n \le \sum_{n=0}^N b_n \le \sup_M \sum_{n=0}^M b_n = \sum b_n$. Taking the supremum over $N$ gives $\sum a_n \le \sum b_n$. $\blacksquare$
+    For every $N$, $\sum_{n=0}^N a_n \le \sum_{n=0}^N b_n \le \sup_M \sum_{n=0}^M b_n = \sum b_n$. Taking the {term}`supremum` over $N$ gives $\sum a_n \le \sum b_n$. $\blacksquare$
     ///
 
     **Example.** $\sum_{n=1}^\infty \frac{1}{n^2}$ converges and is at most $2$. For $n \ge 2$, $\frac{1}{n^2} \le \frac{1}{n(n-1)} = \frac{1}{n-1} - \frac1n$, and the partial sums of the right side *telescope*: $\sum_{n=2}^N \big(\frac{1}{n-1} - \frac1n\big) = 1 - \frac1N \le 1$. By comparison, $\sum_{n=2}^\infty \frac{1}{n^2} \le 1$; adding the term for $n = 1$ gives at most $2$. (The exact value is $\pi^2/6 \approx 1.645$.)
@@ -511,7 +511,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction, $|a_n| \le |a_N|\,q^{n-N}$ for every $n \ge N$. The series $\sum_{n \ge N} |a_N|\,q^{n-N} = |a_N|/(1-q)$ converges (geometric series and linearity), so $\sum_{n \ge N} |a_n|$ converges by comparison. The first $N$ terms don't affect convergence. $\blacksquare$
+    By induction, $|a_n| \le |a_N|\,q^{n-N}$ for every $n \ge N$. The {term}`series` $\sum_{n \ge N} |a_N|\,q^{n-N} = |a_N|/(1-q)$ converges (geometric series and linearity), so $\sum_{n \ge N} |a_n|$ converges by comparison. The first $N$ terms don't affect convergence. $\blacksquare$
     ///
 
     **Example (the exponential series).** Let $n! := 1 \cdot 2 \cdots n$, defined by the recursion $0! := 1$, $(n+1)! := (n+1)\,n!$. For every real $x$, the series $\sum_{n=0}^\infty \frac{x^n}{n!}$ converges absolutely. This is trivial for $x = 0$; otherwise the ratio of consecutive terms is $\frac{|x|^{n+1}/(n+1)!}{|x|^n/n!} = \frac{|x|}{n+1} \le \frac12$ for every $n \ge 2|x|$, so the ratio test applies with $q = \frac12$. This series will define the exponential function.
@@ -535,18 +535,18 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Nonnegative Sums in Any Order)**
         attrs: {class: theorem, id: appc-thm-nonnegative-sums-in-any-order}
-    Let $I$ be a countable set and $a: I \to [0, \infty]$.
+    Let $I$ be a {term}`countable` set and $a: I \to [0, \infty]$.
     1. *(Order)* If $I$ is infinite and $\sigma: \mathbb N \to I$ is a {term}`bijection <bijective>`, then $\sum_{n=0}^\infty a_{\sigma(n)} = \sum_{i \in I} a_i$.
-    2. *(Grouping)* If $J$ is countable and $(I_j)_{j \in J}$ is an {term}`indexed family` of pairwise disjoint sets with $\bigcup_{j \in J} I_j = I$, then
+    2. *(Grouping)* If $J$ is countable and $(I_j)_{j \in J}$ is an {term}`indexed family` of pairwise {term}`disjoint` sets with $\bigcup_{j \in J} I_j = I$, then
     $$\sum_{i \in I} a_i = \sum_{j \in J} \Big(\sum_{i \in I_j} a_i\Big).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Let $S := \sum_{i\in I} a_i$ and $s_N := \sum_{n=0}^N a_{\sigma(n)}$. Because $\sigma$ is injective, $s_N$ is the sum over the finite set $F_N := \sigma[\{0, \ldots, N\}]$, so $s_N \le S$, and therefore $\sum_n a_{\sigma(n)} = \sup_N s_N \le S$. Conversely, a finite $F \subseteq I$ is contained in $F_N$ for $N := \max \sigma^{-1}[F]$ (any $N$ if $F = \emptyset$), so $\sum_{i\in F} a_i \le s_N \le \sup_N s_N$. Taking the supremum over $F$ gives $S \le \sup_N s_N$.
+    1. Let $S := \sum_{i\in I} a_i$ and $s_N := \sum_{n=0}^N a_{\sigma(n)}$. Because $\sigma$ is {term}`injective`, $s_N$ is the sum over the {term}`finite` set $F_N := \sigma[\{0, \ldots, N\}]$, so $s_N \le S$, and therefore $\sum_n a_{\sigma(n)} = \sup_N s_N \le S$. Conversely, a finite $F \subseteq I$ is contained in $F_N$ for $N := \max \sigma^{-1}[F]$ (any $N$ if $F = \emptyset$), so $\sum_{i\in F} a_i \le s_N \le \sup_N s_N$. Taking the {term}`supremum` over $F$ gives $S \le \sup_N s_N$.
     2. Let $b_j := \sum_{i\in I_j} a_i$, $S := \sum_{i \in I} a_i$, and $T := \sum_{j \in J} b_j$.
         - $S \le T$: Let $F \subseteq I$ be finite. Each $i \in F$ lies in exactly one $I_j$, so $F$ meets $I_j$ only for $j$ in a finite set $G \subseteq J$. Regrouping the finite sum, $\sum_{i \in F} a_i = \sum_{j \in G} \sum_{i \in F \cap I_j} a_i \le \sum_{j\in G} b_j \le T$.
-        - $T \le S$: Let $G \subseteq J$ be finite and, for each $j \in G$, let $F_j \subseteq I_j$ be finite. The $F_j$ are disjoint, so $\sum_{j \in G}\sum_{i \in F_j} a_i = \sum_{i \in \bigcup_j F_j} a_i \le S$. Taking the supremum over each $F_j$ in turn gives $\sum_{j \in G} b_j \le S$, and the supremum over $G$ gives $T \le S$. $\blacksquare$
+        - $T \le S$: Let $G \subseteq J$ be finite and, for each $j \in G$, let $F_j \subseteq I_j$ be finite. The $F_j$ are {term}`disjoint`, so $\sum_{j \in G}\sum_{i \in F_j} a_i = \sum_{i \in \bigcup_j F_j} a_i \le S$. Taking the supremum over each $F_j$ in turn gives $\sum_{j \in G} b_j \le S$, and the supremum over $G$ gives $T \le S$. $\blacksquare$
     ///
 
     For real terms of both signs, write $a_i^+ := \max(a_i, 0)$ and $a_i^- := \max(-a_i, 0)$, so that $a_i = a_i^+ - a_i^-$, $|a_i| = a_i^+ + a_i^-$, and $0 \le a_i^\pm \le |a_i|$. A family $a: I \to \mathbb R$ is **absolutely summable** if $\sum_{i \in I} |a_i| < \infty$. Then $\sum_{i\in I} a_i^\pm \le \sum_{i\in I}|a_i| < \infty$, and we define $\sum_{i \in I} a_i := \sum_{i\in I} a_i^+ - \sum_{i\in I} a_i^-$. For an absolutely summable family, writing it as a difference of *any* two summable nonnegative families gives the same sum, by enumerating the index set and using part 1 together with the linearity of series.
@@ -554,13 +554,13 @@ def _(mo):
     /// admonition | 📐 **Corollary (Absolutely Convergent Sums in Any Order)**
         attrs: {class: corollary, id: appc-cor-absolutely-convergent-sums-in-any-order}
     Let $a: I \to \mathbb R$ be absolutely summable.
-    1. For every bijection $\sigma: \mathbb N \to I$, the series $\sum_n a_{\sigma(n)}$ converges absolutely, with sum $\sum_{i\in I} a_i$. In particular, rearranging an absolutely convergent series does not change its sum.
+    1. For every bijection $\sigma: \mathbb N \to I$, the {term}`series` $\sum_n a_{\sigma(n)}$ converges absolutely, with sum $\sum_{i\in I} a_i$. In particular, rearranging an absolutely {term}`convergent` series does not change its sum.
     2. Under the hypotheses of part 2 of the theorem, each family $(a_i)_{i \in I_j}$ and the family of inner sums $\big(\sum_{i\in I_j} a_i\big)_{j\in J}$ are absolutely summable, and $\sum_{i\in I} a_i = \sum_{j\in J}\sum_{i\in I_j} a_i$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. By part 1 of the theorem, $\sum_n |a_{\sigma(n)}| = \sum_{i\in I}|a_i| < \infty$ and $\sum_n a^\pm_{\sigma(n)} = \sum_{i\in I} a_i^\pm$. Subtracting these two convergent series gives $\sum_n a_{\sigma(n)} = \sum_{i \in I} a_i$.
+    1. By part 1 of the theorem, $\sum_n |a_{\sigma(n)}| = \sum_{i\in I}|a_i| < \infty$ and $\sum_n a^\pm_{\sigma(n)} = \sum_{i\in I} a_i^\pm$. Subtracting these two {term}`convergent` {term}`series` gives $\sum_n a_{\sigma(n)} = \sum_{i \in I} a_i$.
     2. Each $\sum_{i\in I_j}|a_i| \le \sum_{i\in I}|a_i| < \infty$. The inner sums $b_j := \sum_{i \in I_j} a_i = b_j^+ - b_j^-$, with $b_j^\pm := \sum_{i\in I_j} a_i^\pm$, satisfy $|b_j| \le \sum_{i\in I_j} |a_i|$, so by part 2 of the theorem (applied to $|a|$) $\sum_j |b_j| \le \sum_{i\in I} |a_i| < \infty$. Applying part 2 of the theorem to $a^+$ and to $a^-$ and subtracting, $\sum_{j} b_j = \sum_j b_j^+ - \sum_j b_j^- = \sum_{i\in I} a_i^+ - \sum_{i\in I} a_i^- = \sum_{i\in I} a_i$. $\blacksquare$
     ///
 
@@ -573,9 +573,9 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The index set $\mathbb N \times \mathbb N$ is countable by Chapter 3.
+    The index set $\mathbb N \times \mathbb N$ is {term}`countable` by Chapter 3.
     1. Let $B := \sum_m b_m$. Group by rows $\{k\}\times\mathbb N$. Each row sum is $\sum_m a_k b_m = a_k B$: by linearity if $B < \infty$, and because both sides are $0$ (if $a_k = 0$) or $\infty$ (if $a_k > 0$) when $B = \infty$. In the same way, $\sum_k a_k B = \big(\sum_k a_k\big)B$.
-    2. By part 1 applied to $|a_n|$ and $|b_n|$, the family $(a_k b_m)$ is absolutely summable. By the previous corollary, grouping by rows gives $\sum_{(k,m)} a_k b_m = \sum_k a_k \sum_m b_m$ (using linearity for each row), while grouping by the finite diagonals $\{(k, m) : k + m = n\}$ gives $\sum_n c_n$, which converges absolutely. $\blacksquare$
+    2. By part 1 applied to $|a_n|$ and $|b_n|$, the family $(a_k b_m)$ is absolutely summable. By the previous corollary, grouping by rows gives $\sum_{(k,m)} a_k b_m = \sum_k a_k \sum_m b_m$ (using linearity for each row), while grouping by the {term}`finite` diagonals $\{(k, m) : k + m = n\}$ gives $\sum_n c_n$, which converges absolutely. $\blacksquare$
     ///
     """)
     return
@@ -585,14 +585,14 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Terms tending to $0$ is not enough.** The harmonic series diverges although $\frac1n \to 0$.
+    - **Terms tending to $0$ is not enough.** The harmonic {term}`series` diverges although $\frac1n \to 0$.
     - **The geometric series needs $|q| < 1$.** For an EMA-style recursion $e_k = (1-\alpha)e_{k-1}$ with $\alpha \le 0$ or $\alpha \ge 2$, we have $|1 - \alpha| \ge 1$: the weights never decay, and an initial error is never forgotten.
     - **The comparison test needs nonnegative terms.** $-n \le 0$ for every $n$ and $\sum 0$ converges, but $\sum(-n)$ diverges.
-    - **Without absolute convergence, order matters.** The alternating harmonic series $1 - \frac12 + \frac13 - \cdots$ converges (by the [alternating series test](https://en.wikipedia.org/wiki/Alternating_series_test)) but not absolutely, and [Riemann's rearrangement theorem](https://en.wikipedia.org/wiki/Riemann_series_theorem) shows that its terms can be reordered to sum to any real number at all. This is why [Chapter 6](#ch6-sec-expected-value) defines an expected value only when the defining sum converges absolutely.
+    - **Without absolute convergence, order matters.** The alternating harmonic series $1 - \frac12 + \frac13 - \cdots$ converges (by the [alternating series test](https://en.wikipedia.org/wiki/Alternating_series_test)) but not absolutely, and [Riemann's rearrangement theorem](https://en.wikipedia.org/wiki/Riemann_series_theorem) shows that its terms can be reordered to sum to any real number at all. This is why [Chapter 6](#ch6-sec-expected-value) defines an {term}`expected value` only when the defining sum converges absolutely.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    A series is the sequence of its partial sums, and its sum is their limit. The geometric series $\sum q^n = \frac{1}{1-q}$ for $|q| < 1$ explains why the EMA's weights add up to $1$. Sums of nonnegative terms, and absolutely convergent sums, do not depend on order or grouping, which is exactly what countable additivity in probability needs.
+    A {term}`series` is the {term}`sequence` of its partial sums, and its sum is their limit. The geometric series $\sum q^n = \frac{1}{1-q}$ for $|q| < 1$ explains why the EMA's weights add up to $1$. Sums of nonnegative terms, and absolutely {term}`convergent` sums, do not depend on order or grouping, which is exactly what {term}`countable` additivity in probability needs.
     ///
     """)
     return
@@ -627,7 +627,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Sequential Characterization of Limits)**
         attrs: {class: lemma, id: appc-lem-sequential-characterization-of-limits}
-    Let $a$ be an accumulation point of $D$, $f: D \to \mathbb R$, and $L \in \mathbb R$. Then $\lim_{x\to a} f(x) = L$ if and only if $f(x_n) \to L$ for every sequence $(x_n)$ in $D \setminus\{a\}$ with $x_n \to a$. The analogous statement holds at $\pm\infty$, with sequences $x_n \to \pm\infty$.
+    Let $a$ be an accumulation point of $D$, $f: D \to \mathbb R$, and $L \in \mathbb R$. Then $\lim_{x\to a} f(x) = L$ if and only if $f(x_n) \to L$ for every {term}`sequence` $(x_n)$ in $D \setminus\{a\}$ with $x_n \to a$. The analogous statement holds at $\pm\infty$, with sequences $x_n \to \pm\infty$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -641,12 +641,12 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Limit Laws for Functions)**
         attrs: {class: corollary, id: appc-cor-limit-laws-for-functions}
-    The Limit Laws for Sequences (sums, scalar multiples, products, quotients with nonzero limit and nonvanishing denominator, order, and squeeze) hold for limits of functions at a point, at $\pm\infty$, and for one-sided limits.
+    The Limit Laws for Sequences (sums, scalar multiples, products, quotients with nonzero limit and nonvanishing denominator, order, and squeeze) hold for limits of {term}`functions <function>` at a point, at $\pm\infty$, and for one-sided limits.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For example, if $f(x) \to A$ and $g(x) \to B$ as $x \to a$, then for every sequence $x_n \to a$ in $D\setminus\{a\}$ we have $f(x_n) \to A$ and $g(x_n) \to B$, so $f(x_n) + g(x_n) \to A + B$ by the sequence laws; by the [Sequential Characterization of Limits lemma](#appc-lem-sequential-characterization-of-limits), $f(x) + g(x) \to A + B$. The other laws follow in the same way. $\blacksquare$
+    For example, if $f(x) \to A$ and $g(x) \to B$ as $x \to a$, then for every {term}`sequence` $x_n \to a$ in $D\setminus\{a\}$ we have $f(x_n) \to A$ and $g(x_n) \to B$, so $f(x_n) + g(x_n) \to A + B$ by the sequence laws; by the [Sequential Characterization of Limits lemma](#appc-lem-sequential-characterization-of-limits), $f(x) + g(x) \to A + B$. The other laws follow in the same way. $\blacksquare$
     ///
 
     [^countable-choice]: Choosing one $x_n$ for every $n$ at once uses the axiom of countable choice, as in [Chapter 3](#ch3-lem-countable-choice). The same remark applies to the proofs of uniform continuity and the extreme value theorem below.
@@ -663,14 +663,14 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Continuous**</u>
 
-    Let $D \subseteq \mathbb R$, $f: D \to \mathbb R$, and $a \in D$. The function $f$ is continuous at $a$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that $|f(x) - f(a)| < \varepsilon$ for every $x \in D$ with $|x - a| < \delta$. It is continuous (on $D$) if and only if it is continuous at every point of $D$.
+    Let $D \subseteq \mathbb R$, $f: D \to \mathbb R$, and $a \in D$. The {term}`function` $f$ is continuous at $a$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that $|f(x) - f(a)| < \varepsilon$ for every $x \in D$ with $|x - a| < \delta$. It is continuous (on $D$) if and only if it is continuous at every point of $D$.
     ///
 
     If $a \in D$ is an accumulation point of $D$, continuity at $a$ says exactly that $\lim_{x\to a} f(x) = f(a)$: the limit exists *and* equals the value. (At a point of $D$ that is not an accumulation point, every function is continuous.) The proof of the Sequential Characterization gives: $f$ is continuous at $a$ if and only if $f(x_n) \to f(a)$ for every sequence $(x_n)$ in $D$ with $x_n \to a$.
 
     /// admonition | 📐 **Lemma (Building Continuous Functions)**
         attrs: {class: lemma, id: appc-lem-building-continuous-functions}
-    1. Constant functions, the identity $x \mapsto x$, and $x \mapsto |x|$ are continuous on $\mathbb R$.
+    1. Constant {term}`functions <function>`, the identity $x \mapsto x$, and $x \mapsto |x|$ are {term}`continuous` on $\mathbb R$.
     2. If $f, g: D \to \mathbb R$ are continuous at $a$ and $c \in \mathbb R$, then $f + g$, $cf$, and $fg$ are continuous at $a$, and so is $f/g$ if $g(x) \ne 0$ for every $x \in D$.
     3. If $g: D \to E$ is continuous at $a$ and $f: E \to \mathbb R$ is continuous at $g(a)$, then the {term}`composition` $f \circ g$ is continuous at $a$.
 
@@ -697,14 +697,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Intermediate Value Theorem)**
         attrs: {class: theorem, id: appc-thm-intermediate-value-theorem}
-    Let $f: [a, b] \to \mathbb R$ be continuous and let $y$ lie between $f(a)$ and $f(b)$ (inclusive). Then $f(c) = y$ for some $c \in [a, b]$.
+    Let $f: [a, b] \to \mathbb R$ be {term}`continuous` and let $y$ lie between $f(a)$ and $f(b)$ (inclusive). Then $f(c) = y$ for some $c \in [a, b]$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Replacing $f$ and $y$ by $-f$ and $-y$ if necessary, assume $f(a) \le y \le f(b)$. The set $S := \{x \in [a,b] : f(x) \le y\}$ contains $a$ and is bounded above by $b$, so $c := \sup S$ exists and $c \in [a, b]$.
 
-    - *$f(c) \le y$:* Suppose $f(c) > y$. Continuity at $c$ with $\varepsilon := f(c) - y$ gives $\delta > 0$ with $f(x) > y$ for every $x \in [a,b]$ with $|x - c| < \delta$. Since $c$ is the least upper bound of $S$, some $x \in S$ has $c - \delta < x \le c$; then $f(x) > y$, contradicting $x \in S$.
+    - *$f(c) \le y$:* Suppose $f(c) > y$. Continuity at $c$ with $\varepsilon := f(c) - y$ gives $\delta > 0$ with $f(x) > y$ for every $x \in [a,b]$ with $|x - c| < \delta$. Since $c$ is the least {term}`upper bound` of $S$, some $x \in S$ has $c - \delta < x \le c$; then $f(x) > y$, contradicting $x \in S$.
     - *$f(c) \ge y$:* Suppose $f(c) < y$. Then $c \ne b$ because $f(b) \ge y$, so $c < b$. Continuity with $\varepsilon := y - f(c)$ gives $\delta > 0$ with $f(x) < y$ for every $x \in [a, b]$ with $|x - c| < \delta$. The point $x := \min(c + \delta/2, b)$ is then in $S$ and greater than $c = \sup S$, a contradiction.
 
     Hence $f(c) = y$. $\blacksquare$
@@ -717,19 +717,19 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $b := \max(1, y)$. The polynomial $x \mapsto x^2$ is continuous on $[0, b]$, with $0^2 = 0 \le y$ and $b^2 \ge b \ge y$, so the intermediate value theorem gives existence. Uniqueness: if $0 \le x < x'$ then $x^2 < x'^2$, so $x \mapsto x^2$ is strictly increasing on $[0, \infty)$. $\blacksquare$
+    Let $b := \max(1, y)$. The polynomial $x \mapsto x^2$ is {term}`continuous` on $[0, b]$, with $0^2 = 0 \le y$ and $b^2 \ge b \ge y$, so the intermediate value theorem gives existence. Uniqueness: if $0 \le x < x'$ then $x^2 < x'^2$, so $x \mapsto x^2$ is strictly increasing on $[0, \infty)$. $\blacksquare$
     ///
 
     The [Continuous Inverse lemma](#appc-lem-continuous-inverse) below shows that inverses of strictly increasing functions between intervals are automatically continuous. We use it for $\sqrt{\phantom{y}}$ now and for the natural logarithm later.
 
     /// admonition | 📐 **Lemma (Continuous Inverse)**
         attrs: {class: lemma, id: appc-lem-continuous-inverse}
-    Let $I$ and $J$ be intervals and let $f: I \to J$ be a strictly increasing bijection. Then the {term}`inverse function` $f^{-1}: J \to I$ is strictly increasing and continuous.
+    Let $I$ and $J$ be {term}`intervals <interval>` and let $f: I \to J$ be a strictly increasing bijection. Then the {term}`inverse function` $f^{-1}: J \to I$ is strictly increasing and {term}`continuous`.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    If $y < y'$ in $J$, then $f^{-1}(y) \ge f^{-1}(y')$ would give $y \ge y'$ because $f$ is increasing; so $f^{-1}$ is strictly increasing. For continuity, let $y_0 \in J$, $x_0 := f^{-1}(y_0)$, and $\varepsilon > 0$. If $x_0$ is not the least element of $I$, pick $p \in I$ with $p < x_0$ and set $x_- := \max(p, x_0 - \varepsilon/2)$; it lies in $I$ because $I$ is an interval, and $x_0 - \varepsilon < x_- < x_0$. Set $\delta_- := y_0 - f(x_-) > 0$. Symmetrically, if $x_0$ is not the greatest element of $I$, pick $x_+ \in I$ with $x_0 < x_+ < x_0 + \varepsilon$ and set $\delta_+ := f(x_+) - y_0 > 0$. Let $\delta$ be the smaller of the $\delta_\pm$ that are defined (if neither is, $I = \{x_0\}$ and there is nothing to prove).
+    If $y < y'$ in $J$, then $f^{-1}(y) \ge f^{-1}(y')$ would give $y \ge y'$ because $f$ is increasing; so $f^{-1}$ is strictly increasing. For continuity, let $y_0 \in J$, $x_0 := f^{-1}(y_0)$, and $\varepsilon > 0$. If $x_0$ is not the least element of $I$, pick $p \in I$ with $p < x_0$ and set $x_- := \max(p, x_0 - \varepsilon/2)$; it lies in $I$ because $I$ is an {term}`interval`, and $x_0 - \varepsilon < x_- < x_0$. Set $\delta_- := y_0 - f(x_-) > 0$. Symmetrically, if $x_0$ is not the greatest element of $I$, pick $x_+ \in I$ with $x_0 < x_+ < x_0 + \varepsilon$ and set $\delta_+ := f(x_+) - y_0 > 0$. Let $\delta$ be the smaller of the $\delta_\pm$ that are defined (if neither is, $I = \{x_0\}$ and there is nothing to prove).
 
     Let $y \in J$ with $|y - y_0| < \delta$. If $y < y_0$, then $x_0 = f^{-1}(y_0)$ is not the least element of $I$ (since $f^{-1}(y) < x_0$), so $x_-$ is defined, and $f(x_-) = y_0 - \delta_- < y < y_0$ gives $x_- < f^{-1}(y) < x_0$. The case $y > y_0$ is symmetric. In every case $|f^{-1}(y) - x_0| < \varepsilon$. $\blacksquare$
     ///
@@ -749,23 +749,23 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Uniform Continuity on Closed Bounded Intervals)**
         attrs: {class: theorem, id: appc-thm-uniform-continuity-on-closed-bounded-intervals}
-    Every continuous function $f: [a, b] \to \mathbb R$ is uniformly continuous.
+    Every {term}`continuous` {term}`function` $f: [a, b] \to \mathbb R$ is uniformly continuous.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose not. Then there is an $\varepsilon > 0$ such that for every $n \ge 1$ there are $x_n, x_n' \in [a, b]$ with $|x_n - x_n'| < 1/n$ but $|f(x_n) - f(x_n')| \ge \varepsilon$. The sequence $(x_n)$ is bounded, so by Bolzano–Weierstrass some subsequence $x_{n_k} \to c$, and $c \in [a, b]$ by the order law. Also $|x'_{n_k} - c| \le 1/n_k + |x_{n_k} - c| \to 0$, so $x'_{n_k} \to c$. By continuity at $c$, $f(x_{n_k}) - f(x'_{n_k}) \to f(c) - f(c) = 0$, contradicting $|f(x_{n_k}) - f(x'_{n_k})| \ge \varepsilon$. $\blacksquare$
+    Suppose not. Then there is an $\varepsilon > 0$ such that for every $n \ge 1$ there are $x_n, x_n' \in [a, b]$ with $|x_n - x_n'| < 1/n$ but $|f(x_n) - f(x_n')| \ge \varepsilon$. The {term}`sequence` $(x_n)$ is bounded, so by Bolzano–Weierstrass some subsequence $x_{n_k} \to c$, and $c \in [a, b]$ by the order law. Also $|x'_{n_k} - c| \le 1/n_k + |x_{n_k} - c| \to 0$, so $x'_{n_k} \to c$. By continuity at $c$, $f(x_{n_k}) - f(x'_{n_k}) \to f(c) - f(c) = 0$, contradicting $|f(x_{n_k}) - f(x'_{n_k})| \ge \varepsilon$. $\blacksquare$
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The intermediate value theorem needs continuity.** The display $Q$ jumps from $70.0$ to $70.1$ but never shows $70.05$.
-    - **It also needs an interval.** $f(x) = 1/x$ is continuous on $[-1, 0) \cup (0, 1]$ with $f(-1) < 0 < f(1)$, yet it is never $0$.
+    - **It also needs an {term}`interval`.** $f(x) = 1/x$ is {term}`continuous` on $[-1, 0) \cup (0, 1]$ with $f(-1) < 0 < f(1)$, yet it is never $0$.
     - **Uniform continuity needs a closed bounded interval.** $x^2$ on $\mathbb R$ fails (shown above), and so does $1/x$ on $(0, 1]$: near $0$, inputs $\frac1n$ and $\frac{1}{2n}$ are close but their values differ by $n$.
-    - **Completeness again.** Over $\mathbb Q$, the function $x^2 - 2$ is continuous on $\{q \in \mathbb Q : 0 \le q \le 2\}$, negative at $0$ and positive at $2$, but never $0$.
+    - **Completeness again.** Over $\mathbb Q$, the {term}`function` $x^2 - 2$ is continuous on $\{q \in \mathbb Q : 0 \le q \le 2\}$, negative at $0$ and positive at $2$, but never $0$.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    $\lim_{x\to a} f(x) = L$ means $f(x)$ is eventually within any tolerance of $L$ once $x \ne a$ is close enough to $a$; continuity at $a$ means the limit is the value $f(a)$. On a closed bounded interval, a continuous function takes every intermediate value and is uniformly continuous; both facts rest on the completeness of $\mathbb R$.
+    $\lim_{x\to a} f(x) = L$ means $f(x)$ is eventually within any tolerance of $L$ once $x \ne a$ is close enough to $a$; continuity at $a$ means the limit is the value $f(a)$. On a closed bounded {term}`interval`, a {term}`continuous` {term}`function` takes every intermediate value and is uniformly continuous; both facts rest on the completeness of $\mathbb R$.
     ///
     """)
     return
@@ -788,13 +788,13 @@ def _(mo):
 
     Let $D \subseteq \mathbb R$, $f: D \to \mathbb R$, and let $a \in D$ be an accumulation point of $D$. The derivative of $f$ at $a$ is the {term}`limit <limit of a function>`
     $$f'(a) := \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},$$
-    taken over the nonzero $h$ with $a + h \in D$, provided this limit exists as a real number. If $f'(a)$ exists for every $a$ in a set $E \subseteq D$, the function $f': E \to \mathbb R$, $a \mapsto f'(a)$, is also called the derivative of $f$ on $E$.
+    taken over the nonzero $h$ with $a + h \in D$, provided this limit exists as a real number. If $f'(a)$ exists for every $a$ in a set $E \subseteq D$, the {term}`function` $f': E \to \mathbb R$, $a \mapsto f'(a)$, is also called the derivative of $f$ on $E$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Differentiable**</u>
 
-    A function $f: D \to \mathbb R$ is differentiable at $a \in D$ if and only if $a$ is an accumulation point of $D$ and the {term}`derivative` $f'(a)$ exists. It is differentiable on a set $E \subseteq D$ if and only if it is differentiable at every point of $E$, and differentiable if and only if it is differentiable on $D$.
+    A {term}`function` $f: D \to \mathbb R$ is differentiable at $a \in D$ if and only if $a$ is an accumulation point of $D$ and the {term}`derivative` $f'(a)$ exists. It is differentiable on a set $E \subseteq D$ if and only if it is differentiable at every point of $E$, and differentiable if and only if it is differentiable on $D$.
     ///
 
     Some notation and vocabulary:
@@ -807,26 +807,26 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Carathéodory's Criterion)**
         attrs: {class: lemma, id: appc-lem-caratheodorys-criterion}
-    Let $f: D \to \mathbb R$ and let $a \in D$ be an accumulation point of $D$. Then $f$ is differentiable at $a$ if and only if there is a function $\varphi: D \to \mathbb R$ that is continuous at $a$ and satisfies
+    Let $f: D \to \mathbb R$ and let $a \in D$ be an accumulation point of $D$. Then $f$ is {term}`differentiable` at $a$ if and only if there is a {term}`function` $\varphi: D \to \mathbb R$ that is {term}`continuous` at $a$ and satisfies
     $$f(x) - f(a) = \varphi(x)\,(x - a) \qquad \text{for every } x \in D.$$
     In that case $f'(a) = \varphi(a)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Rightarrow$) Define $\varphi(x) := \frac{f(x) - f(a)}{x - a}$ for $x \ne a$ and $\varphi(a) := f'(a)$. The identity holds for $x \ne a$ by construction and for $x = a$ because both sides are $0$. Writing $x = a + h$, the statement $\lim_{x\to a}\varphi(x) = \varphi(a)$ is exactly the definition of $f'(a)$, so $\varphi$ is continuous at $a$.
+    ($\Rightarrow$) Define $\varphi(x) := \frac{f(x) - f(a)}{x - a}$ for $x \ne a$ and $\varphi(a) := f'(a)$. The identity holds for $x \ne a$ by construction and for $x = a$ because both sides are $0$. Writing $x = a + h$, the statement $\lim_{x\to a}\varphi(x) = \varphi(a)$ is exactly the definition of $f'(a)$, so $\varphi$ is {term}`continuous` at $a$.
 
     ($\Leftarrow$) For $x \ne a$, $\frac{f(x) - f(a)}{x - a} = \varphi(x)$, which tends to $\varphi(a)$ as $x \to a$ because $\varphi$ is continuous at $a$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Differentiable Implies Continuous)**
         attrs: {class: corollary, id: appc-cor-differentiable-implies-continuous}
-    If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+    If $f$ is {term}`differentiable` at $a$, then $f$ is {term}`continuous` at $a$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $f(x) = f(a) + \varphi(x)(x - a)$, and the right side is continuous at $a$ by the Building Continuous Functions lemma. $\blacksquare$
+    $f(x) = f(a) + \varphi(x)(x - a)$, and the right side is {term}`continuous` at $a$ by the Building Continuous Functions lemma. $\blacksquare$
     ///
 
     Writing $r(h) := f(a + h) - f(a) - f'(a)\,h$, the definition of the derivative says exactly that $r(h)/h \to 0$ as $h \to 0$:
@@ -846,7 +846,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Differentiation Rules)**
         attrs: {class: theorem, id: appc-thm-differentiation-rules}
-    Let $f, g: D \to \mathbb R$ be differentiable at $a \in D$ and let $c \in \mathbb R$.
+    Let $f, g: D \to \mathbb R$ be {term}`differentiable` at $a \in D$ and let $c \in \mathbb R$.
     1. *(Linearity)* $(f + g)'(a) = f'(a) + g'(a)$ and $(cf)'(a) = c\,f'(a)$.
     2. *(Product rule)* $(fg)'(a) = f'(a)\,g(a) + f(a)\,g'(a)$.
     3. *(Quotient rule)* If $g(x) \ne 0$ for every $x \in D$, then $\left(\frac fg\right)'(a) = \frac{f'(a)\,g(a) - f(a)\,g'(a)}{g(a)^2}$.
@@ -855,7 +855,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Carathéodory's criterion, write $f(x) - f(a) = \varphi(x)(x - a)$ and $g(x) - g(a) = \psi(x)(x - a)$ with $\varphi, \psi$ continuous at $a$, $\varphi(a) = f'(a)$, and $\psi(a) = g'(a)$. In each part we exhibit a function that is continuous at $a$ (by the Building Continuous Functions lemma, using that $g$ is continuous at $a$) and apply the criterion again.
+    By Carathéodory's criterion, write $f(x) - f(a) = \varphi(x)(x - a)$ and $g(x) - g(a) = \psi(x)(x - a)$ with $\varphi, \psi$ {term}`continuous` at $a$, $\varphi(a) = f'(a)$, and $\psi(a) = g'(a)$. In each part we exhibit a {term}`function` that is continuous at $a$ (by the Building Continuous Functions lemma, using that $g$ is continuous at $a$) and apply the criterion again.
     1. $(f+g)(x) - (f+g)(a) = (\varphi + \psi)(x)\,(x - a)$ and $(cf)(x) - (cf)(a) = c\,\varphi(x)\,(x - a)$.
     2. $f(x)g(x) - f(a)g(a) = \big(f(x) - f(a)\big)g(x) + f(a)\big(g(x) - g(a)\big) = \big[\varphi(x)\,g(x) + f(a)\,\psi(x)\big](x - a)$, and the bracket has value $f'(a)g(a) + f(a)g'(a)$ at $a$.
     3. First, $\frac{1}{g(x)} - \frac{1}{g(a)} = -\frac{g(x) - g(a)}{g(x)\,g(a)} = \left[-\frac{\psi(x)}{g(x)\,g(a)}\right](x - a)$, so $(1/g)'(a) = -g'(a)/g(a)^2$. Then apply the product rule to $f \cdot \frac1g$.
@@ -864,44 +864,44 @@ def _(mo):
     f(g(x)) - f(g(a)) &= \chi(g(x))\,\big(g(x) - g(a)\big)\\
     &= \big[\chi(g(x))\,\psi(x)\big](x - a).
     \end{aligned}$$
-    The bracket is continuous at $a$ (a composition and a product of functions continuous at the relevant points) with value $f'(g(a))\,g'(a)$. $\blacksquare$
+    The bracket is continuous at $a$ (a {term}`composition` and a product of functions continuous at the relevant points) with value $f'(g(a))\,g'(a)$. $\blacksquare$
     ///
 
     The tempting proof of the chain rule, multiplying and dividing by $g(x) - g(a)$, fails when $g(x) = g(a)$ for $x$ arbitrarily close to $a$ (for example, when $g$ is constant). Carathéodory's criterion avoids dividing by anything.
 
     /// admonition | 📐 **Corollary (Power Rule for Integer Exponents)**
         attrs: {class: corollary, id: appc-cor-power-rule-for-integer-exponents}
-    For every $n \in \mathbb N^+$, $\frac{d}{dx}x^n = n\,x^{n-1}$ on $\mathbb R$, and $\frac{d}{dx}x^{-n} = -n\,x^{-n-1}$ for $x \ne 0$. Consequently, every polynomial is differentiable with $\frac{d}{dx}\sum_{k=0}^m c_k x^k = \sum_{k=1}^m k\,c_k\,x^{k-1}$.
+    For every $n \in \mathbb N^+$, $\frac{d}{dx}x^n = n\,x^{n-1}$ on $\mathbb R$, and $\frac{d}{dx}x^{-n} = -n\,x^{-n-1}$ for $x \ne 0$. Consequently, every polynomial is {term}`differentiable` with $\frac{d}{dx}\sum_{k=0}^m c_k x^k = \sum_{k=1}^m k\,c_k\,x^{k-1}$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Constants have derivative $0$ (the difference quotient is $0$), and $\frac{d}{dx}x = 1$ (the difference quotient is $h/h = 1$). By induction with the product rule, $\frac{d}{dx}x^{n+1} = \frac{d}{dx}(x^n \cdot x) = n x^{n-1}\cdot x + x^n \cdot 1 = (n+1)x^n$. For negative exponents, the quotient rule gives $\frac{d}{dx}\frac{1}{x^n} = \frac{0 \cdot x^n - 1\cdot n x^{n-1}}{x^{2n}} = -n x^{-n-1}$. The statement about polynomials follows by linearity. $\blacksquare$
+    Constants have {term}`derivative` $0$ (the difference quotient is $0$), and $\frac{d}{dx}x = 1$ (the difference quotient is $h/h = 1$). By induction with the product rule, $\frac{d}{dx}x^{n+1} = \frac{d}{dx}(x^n \cdot x) = n x^{n-1}\cdot x + x^n \cdot 1 = (n+1)x^n$. For negative exponents, the quotient rule gives $\frac{d}{dx}\frac{1}{x^n} = \frac{0 \cdot x^n - 1\cdot n x^{n-1}}{x^{2n}} = -n x^{-n-1}$. The statement about polynomials follows by linearity. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Derivative of an Inverse Function)**
         attrs: {class: theorem, id: appc-thm-derivative-of-an-inverse-function}
-    Let $I$ and $J$ be intervals with more than one point, let $f: I \to J$ be a strictly increasing bijection, let $a \in I$, and let $b := f(a)$. If $f$ is differentiable at $a$ with $f'(a) \ne 0$, then $f^{-1}$ is differentiable at $b$ and
+    Let $I$ and $J$ be {term}`intervals <interval>` with more than one point, let $f: I \to J$ be a strictly increasing bijection, let $a \in I$, and let $b := f(a)$. If $f$ is {term}`differentiable` at $a$ with $f'(a) \ne 0$, then $f^{-1}$ is differentiable at $b$ and
     $$(f^{-1})'(b) = \frac{1}{f'(a)}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the Continuous Inverse lemma, $f^{-1}$ is continuous. Write $f(x) - f(a) = \varphi(x)(x - a)$ with $\varphi$ continuous at $a$ and $\varphi(a) = f'(a) \ne 0$. For $x \ne a$, $\varphi(x) = \frac{f(x) - f(a)}{x - a} \ne 0$ because $f$ is injective, so $\varphi$ is nonzero on all of $I$. Substituting $x = f^{-1}(y)$ for $y \in J$ gives $y - b = \varphi(f^{-1}(y))\,\big(f^{-1}(y) - f^{-1}(b)\big)$, that is,
+    By the Continuous Inverse lemma, $f^{-1}$ is {term}`continuous`. Write $f(x) - f(a) = \varphi(x)(x - a)$ with $\varphi$ continuous at $a$ and $\varphi(a) = f'(a) \ne 0$. For $x \ne a$, $\varphi(x) = \frac{f(x) - f(a)}{x - a} \ne 0$ because $f$ is {term}`injective`, so $\varphi$ is nonzero on all of $I$. Substituting $x = f^{-1}(y)$ for $y \in J$ gives $y - b = \varphi(f^{-1}(y))\,\big(f^{-1}(y) - f^{-1}(b)\big)$, that is,
     $$f^{-1}(y) - f^{-1}(b) = \left[\frac{1}{\varphi(f^{-1}(y))}\right](y - b).$$
-    The bracket is continuous at $b$ (composition of $f^{-1}$, continuous at $b$, with $1/\varphi$, continuous at $a = f^{-1}(b)$), with value $1/f'(a)$. Apply Carathéodory's criterion. $\blacksquare$
+    The bracket is continuous at $b$ ({term}`composition` of $f^{-1}$, continuous at $b$, with $1/\varphi$, continuous at $a = f^{-1}(b)$), with value $1/f'(a)$. Apply Carathéodory's criterion. $\blacksquare$
     ///
 
     **Example.** With $f(x) = x^2$ on $I = J = [0, \infty)$, for every $y > 0$ we get $\frac{d}{dy}\sqrt y = \frac{1}{2\sqrt y}$. At $y = 0$ the theorem does not apply because $f'(0) = 0$, and indeed $\sqrt{\phantom{y}}$ is not differentiable at $0$: the difference quotient $\frac{\sqrt h - 0}{h} = \frac{1}{\sqrt h}$ tends to $\infty$ as $h \to 0^+$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Continuous does not imply differentiable.** $|x|$ is continuous at $0$, but its difference quotient $|h|/h$ is $1$ for $h > 0$ and $-1$ for $h < 0$, so it has no limit.
-    - **Differentiating noisy data amplifies noise.** If $z_k = x(t_k) + v_k$ with noise of typical size $\sigma$, the difference quotient $(z_k - z_{k-1})/\Delta t$ contains the noise term $(v_k - v_{k-1})/\Delta t$, whose typical size grows like $\sigma/\Delta t$ as the sample period shrinks[^typical-size]. Rates must be estimated, not differentiated, which is what the alpha–beta filter and the Kalman filter do.
-    - **Quantized signals are useless for slopes.** The display $Q$ has derivative $0$ wherever it is differentiable and is not differentiable at the jumps.
+    - **{term}`Continuous <continuous>` does not imply {term}`differentiable`.** $|x|$ is continuous at $0$, but its difference quotient $|h|/h$ is $1$ for $h > 0$ and $-1$ for $h < 0$, so it has no limit.
+    - **Differentiating noisy data amplifies {term}`noise`.** If $z_k = x(t_k) + v_k$ with noise of typical size $\sigma$, the difference quotient $(z_k - z_{k-1})/\Delta t$ contains the noise term $(v_k - v_{k-1})/\Delta t$, whose typical size grows like $\sigma/\Delta t$ as the sample period shrinks[^typical-size]. Rates must be estimated, not differentiated, which is what the alpha–beta filter and the {term}`Kalman filter <kalman filter>` do.
+    - **Quantized {term}`signals <signal>` are useless for slopes.** The display $Q$ has {term}`derivative` $0$ wherever it is differentiable and is not differentiable at the jumps.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The derivative $f'(a)$ is the limit of the difference quotients $\frac{f(a+h) - f(a)}{h}$. Equivalently, $f(a + h) = f(a) + f'(a)h + r(h)$ with $r(h)/h \to 0$: the tangent line is the best linear approximation near $a$. The sum, product, quotient, and chain rules all follow from writing $f(x) - f(a) = \varphi(x)(x - a)$.
+    The {term}`derivative` $f'(a)$ is the limit of the difference quotients $\frac{f(a+h) - f(a)}{h}$. Equivalently, $f(a + h) = f(a) + f'(a)h + r(h)$ with $r(h)/h \to 0$: the tangent line is the best linear approximation near $a$. The sum, product, quotient, and chain rules all follow from writing $f(x) - f(a) = \varphi(x)(x - a)$.
     ///
 
     [^typical-size]: Used informally here; [Chapter 6](#ch6-sec-variance-and-standard-deviation) makes "typical size" precise as the standard deviation.
@@ -925,31 +925,31 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Extreme Value Theorem)**
         attrs: {class: theorem, id: appc-thm-extreme-value-theorem}
-    Let $a \le b$ and let $f: [a, b] \to \mathbb R$ be continuous. Then $f$ is bounded, and there are $c_1, c_2 \in [a, b]$ with $f(c_1) \le f(x) \le f(c_2)$ for every $x \in [a, b]$.
+    Let $a \le b$ and let $f: [a, b] \to \mathbb R$ be {term}`continuous`. Then $f$ is bounded, and there are $c_1, c_2 \in [a, b]$ with $f(c_1) \le f(x) \le f(c_2)$ for every $x \in [a, b]$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Bounded above:* otherwise, for every $n$ there is $x_n \in [a, b]$ with $f(x_n) > n$. By Bolzano–Weierstrass some subsequence $x_{n_k} \to c$, and $c \in [a, b]$ by the order law. By continuity $f(x_{n_k}) \to f(c)$, so the convergent sequence $(f(x_{n_k}))$ is bounded; but $f(x_{n_k}) > n_k \ge k$, a contradiction.
+    *Bounded above:* otherwise, for every $n$ there is $x_n \in [a, b]$ with $f(x_n) > n$. By Bolzano–Weierstrass some subsequence $x_{n_k} \to c$, and $c \in [a, b]$ by the order law. By continuity $f(x_{n_k}) \to f(c)$, so the {term}`convergent` {term}`sequence` $(f(x_{n_k}))$ is bounded; but $f(x_{n_k}) > n_k \ge k$, a contradiction.
 
-    *Maximum attained:* let $M := \sup\{f(x) : x \in [a, b]\}$. For every $n \ge 1$, $M - \frac1n$ is not an upper bound, so there is $x_n$ with $M - \frac1n < f(x_n) \le M$. Again some subsequence $x_{n_k} \to c_2 \in [a,b]$. By the squeeze law $f(x_{n_k}) \to M$, and by continuity $f(x_{n_k}) \to f(c_2)$. By uniqueness of limits, $f(c_2) = M$.
+    *Maximum attained:* let $M := \sup\{f(x) : x \in [a, b]\}$. For every $n \ge 1$, $M - \frac1n$ is not an {term}`upper bound`, so there is $x_n$ with $M - \frac1n < f(x_n) \le M$. Again some subsequence $x_{n_k} \to c_2 \in [a,b]$. By the squeeze law $f(x_{n_k}) \to M$, and by continuity $f(x_{n_k}) \to f(c_2)$. By uniqueness of limits, $f(c_2) = M$.
 
     Applying both parts to $-f$ gives boundedness below and $c_1$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Interior Extremum)**
         attrs: {class: lemma, id: appc-lem-interior-extremum}
-    If $f: D \to \mathbb R$ has a local maximum or local minimum at an interior point $c$ of $D$ and is differentiable at $c$, then $f'(c) = 0$.
+    If $f: D \to \mathbb R$ has a local maximum or local minimum at an interior point $c$ of $D$ and is {term}`differentiable` at $c$, then $f'(c) = 0$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Consider a local maximum (for a minimum, apply this to $-f$). Choose $\delta > 0$ with $(c - \delta, c + \delta) \subseteq D$ and $f(x) \le f(c)$ on that interval. For $0 < h < \delta$ the difference quotient $\frac{f(c + h) - f(c)}{h}$ is $\le 0$, and for $-\delta < h < 0$ it is $\ge 0$. Both one-sided limits of the difference quotient equal $f'(c)$, so the order law for limits of functions gives $f'(c) \le 0$ and $f'(c) \ge 0$. $\blacksquare$
+    Consider a local maximum (for a minimum, apply this to $-f$). Choose $\delta > 0$ with $(c - \delta, c + \delta) \subseteq D$ and $f(x) \le f(c)$ on that {term}`interval`. For $0 < h < \delta$ the difference quotient $\frac{f(c + h) - f(c)}{h}$ is $\le 0$, and for $-\delta < h < 0$ it is $\ge 0$. Both one-sided limits of the difference quotient equal $f'(c)$, so the order law for limits of {term}`functions <function>` gives $f'(c) \le 0$ and $f'(c) \ge 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Rolle's Theorem)**
         attrs: {class: theorem, id: appc-thm-rolles-theorem}
-    Let $a < b$, and let $f: [a, b] \to \mathbb R$ be continuous on $[a,b]$ and differentiable on $(a, b)$, with $f(a) = f(b)$. Then $f'(c) = 0$ for some $c \in (a, b)$.
+    Let $a < b$, and let $f: [a, b] \to \mathbb R$ be {term}`continuous` on $[a,b]$ and {term}`differentiable` on $(a, b)$, with $f(a) = f(b)$. Then $f'(c) = 0$ for some $c \in (a, b)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -959,20 +959,20 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Mean Value Theorem)**
         attrs: {class: theorem, id: appc-thm-mean-value-theorem}
-    Let $a < b$, and let $f: [a, b] \to \mathbb R$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then there is $c \in (a, b)$ with
+    Let $a < b$, and let $f: [a, b] \to \mathbb R$ be {term}`continuous` on $[a,b]$ and {term}`differentiable` on $(a,b)$. Then there is $c \in (a, b)$ with
     $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $m := \frac{f(b) - f(a)}{b - a}$ and $g(x) := f(x) - f(a) - m(x - a)$. Then $g$ is continuous on $[a,b]$, differentiable on $(a, b)$ with $g' = f' - m$, and $g(a) = g(b) = 0$. Rolle's Theorem gives $c \in (a,b)$ with $0 = g'(c) = f'(c) - m$. $\blacksquare$
+    Let $m := \frac{f(b) - f(a)}{b - a}$ and $g(x) := f(x) - f(a) - m(x - a)$. Then $g$ is {term}`continuous` on $[a,b]$, {term}`differentiable` on $(a, b)$ with $g' = f' - m$, and $g(a) = g(b) = 0$. Rolle's Theorem gives $c \in (a,b)$ with $0 = g'(c) = f'(c) - m$. $\blacksquare$
     ///
 
     In words: a cart that travels 100 m in 10 s has velocity exactly 10 m/s at some instant, whatever it does in between.
 
     /// admonition | 📐 **Corollary (Monotonicity and Constant Functions)**
         attrs: {class: corollary, id: appc-cor-monotonicity-and-constant-functions}
-    Let $I$ be an interval and let $f: I \to \mathbb R$ be continuous and differentiable at every interior point of $I$.
+    Let $I$ be an {term}`interval` and let $f: I \to \mathbb R$ be {term}`continuous` and {term}`differentiable` at every interior point of $I$.
     1. If $f'(x) = 0$ for every interior point $x$, then $f$ is constant.
     2. If $f'(x) \ge 0$ for every interior point $x$, then $f$ is increasing ($x < y \Rightarrow f(x) \le f(y)$); if $f'(x) > 0$, then $f$ is strictly increasing. The analogous statements hold for $\le 0$ and $< 0$ with decreasing.
     3. If $g: I \to \mathbb R$ satisfies the same hypotheses as $f$ and $f'(x) = g'(x)$ at every interior point $x$, then $f - g$ is constant.
@@ -980,7 +980,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $x < y$ in $I$. Since $I$ is an interval, $[x, y] \subseteq I$, and every point of $(x, y)$ is an interior point of $I$. The Mean Value Theorem gives $c \in (x, y)$ with $f(y) - f(x) = f'(c)\,(y - x)$, whose sign is the sign of $f'(c)$. This proves parts 1 and 2. For part 3, apply part 1 to $f - g$. $\blacksquare$
+    Let $x < y$ in $I$. Since $I$ is an {term}`interval`, $[x, y] \subseteq I$, and every point of $(x, y)$ is an interior point of $I$. The Mean Value Theorem gives $c \in (x, y)$ with $f(y) - f(x) = f'(c)\,(y - x)$, whose sign is the sign of $f'(c)$. This proves parts 1 and 2. For part 3, apply part 1 to $f - g$. $\blacksquare$
     ///
 
     **The optimal gain by calculus.** $P$ is a polynomial in $\alpha$ with
@@ -988,15 +988,15 @@ def _(mo):
     Let $\alpha^* := \frac{P^-}{P^- + R}$. Then $P' < 0$ on $(-\infty, \alpha^*)$ and $P' > 0$ on $(\alpha^*, \infty)$, so by the corollary $P$ is strictly decreasing on $(-\infty, \alpha^*]$ and strictly increasing on $[\alpha^*, \infty)$. Hence $\alpha^*$ is the unique minimizer of $P$ over all of $\mathbb R$. Substituting $1 - \alpha^* = \frac{R}{P^- + R}$ gives the minimum value $P(\alpha^*) = \frac{R^2 P^- + (P^-)^2 R}{(P^- + R)^2} = \frac{P^- R}{P^- + R}$, in agreement with Chapter 7.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **A zero derivative does not imply an extremum.** $f(x) = x^3$ has $f'(0) = 0$, but it is strictly increasing. The Interior Extremum lemma gives a necessary condition only.
+    - **A zero {term}`derivative` does not imply an extremum.** $f(x) = x^3$ has $f'(0) = 0$, but it is strictly increasing. The Interior Extremum lemma gives a {term}`necessary condition` only.
     - **Extrema on the boundary need not be critical points.** On $[0, 1]$, $f(x) = x$ has its maximum at $1$ where $f'(1) = 1$. The lemma requires an interior point.
-    - **The Extreme Value Theorem needs a closed bounded interval and continuity.** $f(x) = x$ on $(0,1)$ has no maximum, $1/x$ on $(0, 1]$ is unbounded, and $f(x) = x$ for $x < 1$ with $f(1) := 0$ has supremum $1$ on $[0, 1]$ but never reaches it.
+    - **The Extreme Value Theorem needs a closed bounded {term}`interval` and continuity.** $f(x) = x$ on $(0,1)$ has no maximum, $1/x$ on $(0, 1]$ is unbounded, and $f(x) = x$ for $x < 1$ with $f(1) := 0$ has {term}`supremum` $1$ on $[0, 1]$ but never reaches it.
     - **The Mean Value Theorem needs differentiability on all of $(a,b)$.** For $|x|$ on $[-1, 1]$ the average slope is $0$, but the derivative is never $0$.
-    - **"Zero derivative implies constant" needs an interval.** On $\mathbb R\setminus\{0\}$, the function that is $-1$ for $x < 0$ and $1$ for $x > 0$ has derivative $0$ everywhere but is not constant. This is why two antiderivatives differ by a constant only on an interval.
+    - **"Zero derivative implies constant" needs an interval.** On $\mathbb R\setminus\{0\}$, the {term}`function` that is $-1$ for $x < 0$ and $1$ for $x > 0$ has derivative $0$ everywhere but is not constant. This is why two {term}`antiderivatives <antiderivative>` differ by a constant only on an interval.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    Continuous functions on closed bounded intervals attain their extremes, and at an interior extremum the derivative vanishes. The Mean Value Theorem, $f(b) - f(a) = f'(c)(b - a)$, converts knowledge of the derivative into knowledge of the function: its sign gives monotonicity, and a zero derivative on an interval means a constant function.
+    {term}`Continuous <continuous>` {term}`functions <function>` on closed bounded {term}`intervals <interval>` attain their extremes, and at an interior extremum the {term}`derivative` vanishes. The Mean Value Theorem, $f(b) - f(a) = f'(c)(b - a)$, converts knowledge of the derivative into knowledge of the function: its sign gives monotonicity, and a zero derivative on an interval means a constant function.
     ///
 
     [^variance-informal]: Variance is defined in [Chapter 6](#ch6-sec-variance-and-standard-deviation). Here $P^-$ and $R$ are simply positive numbers, and nothing in this section depends on what they mean.
@@ -1017,7 +1017,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Taylor polynomial**</u>
 
-    Let $n \in \mathbb N$ and let $f$ be a function whose derivatives $f', f'', \ldots, f^{(n)}$ exist at the point $a$ (with $f^{(0)} := f$). The Taylor polynomial of degree $n$ of $f$ at $a$ is
+    Let $n \in \mathbb N$ and let $f$ be a {term}`function` whose {term}`derivatives <derivative>` $f', f'', \ldots, f^{(n)}$ exist at the point $a$ (with $f^{(0)} := f$). The Taylor polynomial of degree $n$ of $f$ at $a$ is
     $$\begin{aligned}
     T_{n,a}f(x) &:= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k\\
     &= f(a) + f'(a)(x - a) + \frac{f''(a)}{2}(x-a)^2\\
@@ -1029,7 +1029,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Taylor's Theorem with Lagrange Remainder)**
         attrs: {class: theorem, id: appc-thm-taylors-theorem-with-lagrange-remainder}
-    Let $I$ be an interval, $n \in \mathbb N$, and $f: I \to \mathbb R$ be $n + 1$ times differentiable on $I$. For all $a, x \in I$ with $x \ne a$, there is a $\xi$ strictly between $a$ and $x$ with
+    Let $I$ be an {term}`interval`, $n \in \mathbb N$, and $f: I \to \mathbb R$ be $n + 1$ times {term}`differentiable` on $I$. For all $a, x \in I$ with $x \ne a$, there is a $\xi$ strictly between $a$ and $x$ with
     $$f(x) = T_{n,a}f(x) + \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1}.$$
     ///
 
@@ -1037,14 +1037,14 @@ def _(mo):
         attrs: {class: proof}
     Fix $x$. For $t \in I$ define
     $$G(t) := f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(t)}{k!}(x - t)^k - K\,\frac{(x - t)^{n+1}}{(n+1)!},$$
-    with the constant $K$ chosen so that $G(a) = 0$ (possible because $(x - a)^{n+1} \ne 0$). Also $G(x) = 0$, because at $t = x$ only the $k = 0$ term survives and it equals $f(x)$. Each $f^{(k)}$ with $k \le n$ is differentiable on $I$, so the product and chain rules give, for $k \ge 1$,
+    with the constant $K$ chosen so that $G(a) = 0$ (possible because $(x - a)^{n+1} \ne 0$). Also $G(x) = 0$, because at $t = x$ only the $k = 0$ term survives and it equals $f(x)$. Each $f^{(k)}$ with $k \le n$ is {term}`differentiable` on $I$, so the product and chain rules give, for $k \ge 1$,
     $$\frac{d}{dt}\Big[\frac{f^{(k)}(t)}{k!}(x - t)^k\Big] = \frac{f^{(k+1)}(t)}{k!}(x-t)^k - \frac{f^{(k)}(t)}{(k-1)!}(x - t)^{k-1},$$
     and $f'(t)$ for $k = 0$. Summing over $k = 0, \ldots, n$, consecutive terms cancel (the sum *telescopes*), leaving $\frac{f^{(n+1)}(t)}{n!}(x - t)^n$. Therefore
     $$\begin{aligned}
     G'(t) &= -\frac{f^{(n+1)}(t)}{n!}(x - t)^n + K\,\frac{(x - t)^n}{n!}\\
     &= \frac{(x - t)^n}{n!}\big(K - f^{(n+1)}(t)\big).
     \end{aligned}$$
-    Rolle's Theorem on the closed interval between $a$ and $x$ gives a $\xi$ strictly between them with $G'(\xi) = 0$. Since $(x - \xi)^n \ne 0$, $K = f^{(n+1)}(\xi)$, and $G(a) = 0$ is exactly the claimed formula. $\blacksquare$
+    Rolle's Theorem on the closed {term}`interval` between $a$ and $x$ gives a $\xi$ strictly between them with $G'(\xi) = 0$. Since $(x - \xi)^n \ne 0$, $K = f^{(n+1)}(\xi)$, and $G(a) = 0$ is exactly the claimed formula. $\blacksquare$
     ///
 
     For $n = 0$ the theorem is the Mean Value Theorem. Its main use is an error bound:
@@ -1057,7 +1057,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Take absolute values in the theorem. $\blacksquare$
+    Take {term}`absolute values <absolute value>` in the theorem. $\blacksquare$
     ///
 
     **The EMA variance approximation.** With $n = 1$ and $a = 0$, for $0 < \alpha < 1$ there is $\xi \in (0, \alpha)$ with
@@ -1070,7 +1070,7 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Second-Derivative Test)**
         attrs: {class: corollary, id: appc-cor-second-derivative-test}
-    Let $I$ be an interval, let $f: I \to \mathbb R$ be twice differentiable on $I$, and let $c \in I$ with $f'(c) = 0$. If $f''(t) \ge 0$ for every $t \in I$, then $f$ has a global minimum on $I$ at $c$.
+    Let $I$ be an {term}`interval`, let $f: I \to \mathbb R$ be twice {term}`differentiable` on $I$, and let $c \in I$ with $f'(c) = 0$. If $f''(t) \ge 0$ for every $t \in I$, then $f$ has a global minimum on $I$ at $c$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1081,14 +1081,14 @@ def _(mo):
     For Chapter 7's error variance, $P''(\alpha) = 2(P^- + R) > 0$ on all of $\mathbb R$, which confirms once more that the critical point $\alpha^*$ is the global minimizer. An interactive comparison of Taylor polynomials of different degrees appears in Exponential and Logarithm, once the exponential, sine, and cosine functions have been defined; that section also derives the power series of $\sin$ and $\cos$ and remainder bounds such as $|\sin x - x| \le |x|^3/6$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Taylor polynomials are local.** The error bound grows like $|x - a|^{n+1}$, so it says nothing useful far from $a$. For $\frac{1}{1-x}$ the polynomials never converge when $x \le -1$, however large the degree.
+    - **{term}`Taylor polynomials <taylor polynomial>` are local.** The error bound grows like $|x - a|^{n+1}$, so it says nothing useful far from $a$. For $\frac{1}{1-x}$ the polynomials never converge when $x \le -1$, however large the degree.
     - **The bound needs a bound on $f^{(n+1)}$** between $a$ and $x$. For $\frac{\alpha}{2-\alpha}$, $g''$ blows up as $\alpha \to 2$, and so does the error.
-    - **The theorem needs $n+1$ derivatives on the whole interval.** $f(x) = x|x|$ is differentiable with $f'(x) = 2|x|$, but $f''(0)$ does not exist, so the degree-$1$ remainder formula is unavailable on intervals containing $0$.
+    - **The theorem needs $n+1$ {term}`derivatives <derivative>` on the whole {term}`interval`.** $f(x) = x|x|$ is {term}`differentiable` with $f'(x) = 2|x|$, but $f''(0)$ does not exist, so the degree-$1$ remainder formula is unavailable on intervals containing $0$.
     - **Even infinitely many derivatives may not be enough** to make the Taylor polynomials converge to $f$; see the example in Exponential and Logarithm.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The Taylor polynomial $T_{n,a}f$ is the polynomial of degree $n$ that matches $f$ and its first $n$ derivatives at $a$. Its error is $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$ for some $\xi$ between $a$ and $x$, so a bound on the next derivative turns "approximately" into a guaranteed error bar.
+    The {term}`Taylor polynomial <taylor polynomial>` $T_{n,a}f$ is the polynomial of degree $n$ that matches $f$ and its first $n$ {term}`derivatives <derivative>` at $a$. Its error is $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$ for some $\xi$ between $a$ and $x$, so a bound on the next derivative turns "approximately" into a guaranteed error bar.
     ///
     """)
     return
@@ -1121,7 +1121,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Riemann integral**</u>
 
-    Let $a < b$ and $f: [a, b] \to \mathbb R$. The function $f$ is *Riemann integrable* on $[a, b]$ with Riemann integral $I \in \mathbb R$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that, for every tagged subdivision $(P, t)$ of $[a, b]$ with $\operatorname{mesh}(P) < \delta$,
+    Let $a < b$ and $f: [a, b] \to \mathbb R$. The {term}`function` $f$ is *Riemann integrable* on $[a, b]$ with Riemann integral $I \in \mathbb R$ if and only if for every $\varepsilon > 0$ there exists $\delta > 0$ such that, for every tagged subdivision $(P, t)$ of $[a, b]$ with $\operatorname{mesh}(P) < \delta$,
     $$|R(f, P, t) - I| < \varepsilon.$$
     We then write $\int_a^b f(x)\,dx := I$. By convention, $\int_a^a f(x)\,dx := 0$ and $\int_b^a f(x)\,dx := -\int_a^b f(x)\,dx$.
     ///
@@ -1205,19 +1205,19 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Cauchy Criterion for Integrals)**
         attrs: {class: lemma, id: appc-lem-cauchy-criterion-for-integrals}
-    A function $f: [a, b] \to \mathbb R$ is Riemann integrable if and only if for every $\varepsilon > 0$ there is $\delta > 0$ such that $|R(f, P, t) - R(f, P', t')| < \varepsilon$ for all tagged subdivisions $(P, t)$ and $(P', t')$ of $[a,b]$ with meshes below $\delta$.
+    A {term}`function` $f: [a, b] \to \mathbb R$ is Riemann integrable if and only if for every $\varepsilon > 0$ there is $\delta > 0$ such that $|R(f, P, t) - R(f, P', t')| < \varepsilon$ for all tagged subdivisions $(P, t)$ and $(P', t')$ of $[a,b]$ with meshes below $\delta$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     ($\Rightarrow$) Take $\delta$ for $\varepsilon/2$ in the definition and use the triangle inequality.
 
-    ($\Leftarrow$) For each $n \ge 1$, let $\delta_n$ be a $\delta$ that works for $\varepsilon = \frac1n$. Let $(P_n, t^{(n)})$ be a uniform subdivision with mesh below $\min(\delta_1, \ldots, \delta_n)$, tagged at the left endpoints, and let $r_n := R(f, P_n, t^{(n)})$. For $m \ge n$, both $P_m$ and $P_n$ have mesh below $\delta_n$, so $|r_m - r_n| < \frac1n$. Thus $(r_n)$ is a Cauchy sequence and converges to some $I$. Given $\varepsilon > 0$, choose $n$ with $\frac1n < \frac\varepsilon2$ and $|r_n - I| < \frac\varepsilon2$. Every tagged subdivision $(P, t)$ with mesh below $\delta_n$ satisfies $|R(f, P, t) - I| \le |R(f, P, t) - r_n| + |r_n - I| < \frac1n + \frac\varepsilon2 < \varepsilon$. $\blacksquare$
+    ($\Leftarrow$) For each $n \ge 1$, let $\delta_n$ be a $\delta$ that works for $\varepsilon = \frac1n$. Let $(P_n, t^{(n)})$ be a uniform subdivision with mesh below $\min(\delta_1, \ldots, \delta_n)$, tagged at the left endpoints, and let $r_n := R(f, P_n, t^{(n)})$. For $m \ge n$, both $P_m$ and $P_n$ have mesh below $\delta_n$, so $|r_m - r_n| < \frac1n$. Thus $(r_n)$ is a {term}`Cauchy sequence <cauchy sequence>` and converges to some $I$. Given $\varepsilon > 0$, choose $n$ with $\frac1n < \frac\varepsilon2$ and $|r_n - I| < \frac\varepsilon2$. Every tagged subdivision $(P, t)$ with mesh below $\delta_n$ satisfies $|R(f, P, t) - I| \le |R(f, P, t) - r_n| + |r_n - I| < \frac1n + \frac\varepsilon2 < \varepsilon$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Continuous Functions Are Integrable)**
         attrs: {class: theorem, id: appc-thm-continuous-functions-are-integrable}
-    Every continuous function $f: [a, b] \to \mathbb R$ is Riemann integrable on $[a, b]$.
+    Every {term}`continuous` {term}`function` $f: [a, b] \to \mathbb R$ is Riemann integrable on $[a, b]$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1234,12 +1234,12 @@ def _(mo):
     Let $f, g: [a,b] \to \mathbb R$ be Riemann integrable and $c \in \mathbb R$.
     1. *(Linearity)* $f + g$ and $cf$ are integrable, with $\int_a^b (f + g) = \int_a^b f + \int_a^b g$ and $\int_a^b cf = c\int_a^b f$.
     2. *(Monotonicity)* If $f(x) \le g(x)$ for every $x$, then $\int_a^b f \le \int_a^b g$. In particular, constants $m \le f \le M$ give $m(b - a) \le \int_a^b f \le M(b - a)$.
-    3. If $|f|$ is also integrable (for example, if $f$ is continuous), then $\left|\int_a^b f\right| \le \int_a^b |f|$.
+    3. If $|f|$ is also integrable (for example, if $f$ is {term}`continuous`), then $\left|\int_a^b f\right| \le \int_a^b |f|$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Riemann sums are linear in the function: $R(f + g, P, t) = R(f, P, t) + R(g, P, t)$ and $R(cf, P, t) = c\,R(f, P, t)$. Use the smaller of the two $\delta$'s, as in the limit laws.
+    1. {term}`Riemann sums <riemann sum>` are linear in the {term}`function`: $R(f + g, P, t) = R(f, P, t) + R(g, P, t)$ and $R(cf, P, t) = c\,R(f, P, t)$. Use the smaller of the two $\delta$'s, as in the limit laws.
     2. A constant function $m$ has every Riemann sum equal to $m(b - a)$, so $\int_a^b m = m(b-a)$. Suppose $\int f > \int g$ and let $\varepsilon := \frac12(\int f - \int g)$. A tagged subdivision with mesh below both $\delta$'s has $R(f, P, t) > \int f - \varepsilon = \int g + \varepsilon > R(g, P, t)$, contradicting $R(f, P, t) \le R(g, P, t)$, which holds term by term.
     3. Apply part 2 to $-|f| \le f \le |f|$. $\blacksquare$
     ///
@@ -1260,19 +1260,19 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Take $\varepsilon = 1$ with its $\delta$, and fix a tagged subdivision $(P, t)$ with mesh below $\delta$. For any $i$ and any $s \in [x_{i-1}, x_i]$, replacing the tag $t_i$ by $s$ gives another admissible tagged subdivision whose Riemann sum differs by $(f(s) - f(t_i))\,\Delta x_i$. Both sums are within $1$ of the integral, so $|f(s) - f(t_i)|\,\Delta x_i < 2$, that is, $|f(s)| < |f(t_i)| + 2/\Delta x_i$. The largest of these finitely many bounds bounds $|f|$ on $[a, b]$. $\blacksquare$
+    Take $\varepsilon = 1$ with its $\delta$, and fix a tagged subdivision $(P, t)$ with mesh below $\delta$. For any $i$ and any $s \in [x_{i-1}, x_i]$, replacing the tag $t_i$ by $s$ gives another admissible tagged subdivision whose {term}`Riemann sum <riemann sum>` differs by $(f(s) - f(t_i))\,\Delta x_i$. Both sums are within $1$ of the integral, so $|f(s) - f(t_i)|\,\Delta x_i < 2$, that is, $|f(s)| < |f(t_i)| + 2/\Delta x_i$. The largest of these finitely many bounds bounds $|f|$ on $[a, b]$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Additivity over Intervals)**
         attrs: {class: lemma, id: appc-lem-additivity-over-intervals}
     Let $a < b < c$ and $f: [a, c] \to \mathbb R$. Then $f$ is integrable on $[a, c]$ if and only if it is integrable on $[a, b]$ and on $[b, c]$, and in that case
     $$\int_a^c f(x)\,dx = \int_a^b f(x)\,dx + \int_b^c f(x)\,dx.$$
-    Consequently, if $f$ is integrable on every closed bounded subinterval of an interval $J$, this formula holds for all $a, b, c \in J$ in any order.
+    Consequently, if $f$ is integrable on every closed bounded subinterval of an {term}`interval` $J$, this formula holds for all $a, b, c \in J$ in any order.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\Leftarrow$) Let $I_1$ and $I_2$ be the integrals over $[a, b]$ and $[b, c]$. By the [Integrable Functions Are Bounded lemma](#appc-lem-integrable-functions-are-bounded), $|f| \le M$ on $[a, c]$ for some $M > 0$. Given $\varepsilon > 0$, let $\delta_1, \delta_2$ work for $\varepsilon/3$ on the two pieces, and let $\delta := \min(\delta_1, \delta_2, \varepsilon/(6M))$. Let $(P, t)$ be a tagged subdivision of $[a, c]$ with mesh below $\delta$. If $b$ is one of its points, $(P, t)$ splits into tagged subdivisions of $[a, b]$ and $[b, c]$ with mesh below $\delta$, and its Riemann sum, the sum of theirs, is within $\frac{2\varepsilon}3$ of $I_1 + I_2$. Otherwise $b$ lies inside exactly one subinterval $[x_{j-1}, x_j]$. Inserting $b$ as a new point and tagging both new pieces with $b$ changes the Riemann sum by $(f(b) - f(t_j))\,\Delta x_j$, which has absolute value below $2M\delta \le \frac\varepsilon3$, and produces a tagged subdivision that splits as before. Either way, $|R(f, P, t) - (I_1 + I_2)| < \varepsilon$.
+    ($\Leftarrow$) Let $I_1$ and $I_2$ be the integrals over $[a, b]$ and $[b, c]$. By the [Integrable Functions Are Bounded lemma](#appc-lem-integrable-functions-are-bounded), $|f| \le M$ on $[a, c]$ for some $M > 0$. Given $\varepsilon > 0$, let $\delta_1, \delta_2$ work for $\varepsilon/3$ on the two pieces, and let $\delta := \min(\delta_1, \delta_2, \varepsilon/(6M))$. Let $(P, t)$ be a tagged subdivision of $[a, c]$ with mesh below $\delta$. If $b$ is one of its points, $(P, t)$ splits into tagged subdivisions of $[a, b]$ and $[b, c]$ with mesh below $\delta$, and its {term}`Riemann sum <riemann sum>`, the sum of theirs, is within $\frac{2\varepsilon}3$ of $I_1 + I_2$. Otherwise $b$ lies inside exactly one subinterval $[x_{j-1}, x_j]$. Inserting $b$ as a new point and tagging both new pieces with $b$ changes the Riemann sum by $(f(b) - f(t_j))\,\Delta x_j$, which has {term}`absolute value` below $2M\delta \le \frac\varepsilon3$, and produces a tagged subdivision that splits as before. Either way, $|R(f, P, t) - (I_1 + I_2)| < \varepsilon$.
 
     ($\Rightarrow$) We check the Cauchy criterion on $[a, b]$ (the case $[b, c]$ is symmetric). Given $\varepsilon > 0$, let $\delta$ work for $\varepsilon/2$ on $[a, c]$, and fix a tagged subdivision $(Q, s)$ of $[b, c]$ with mesh below $\delta$. If $(P, t)$ and $(P', t')$ are tagged subdivisions of $[a, b]$ with meshes below $\delta$, appending $(Q, s)$ to each gives two tagged subdivisions of $[a, c]$ with meshes below $\delta$. Their Riemann sums are within $\frac\varepsilon2$ of the integral over $[a, c]$, so they differ by less than $\varepsilon$; and their difference is exactly $R(f, P, t) - R(f, P', t')$. The formula then follows from the first part.
 
@@ -1293,32 +1293,32 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Piecewise Continuous Functions Are Integrable)**
         attrs: {class: corollary, id: appc-cor-piecewise-continuous-functions-are-integrable}
-    A piecewise continuous $f$ as above is integrable on $[a, b]$, and $\int_a^b f(x)\,dx = \sum_{j=1}^m \int_{c_{j-1}}^{c_j} g_j(x)\,dx$.
+    A piecewise {term}`continuous` $f$ as above is integrable on $[a, b]$, and $\int_a^b f(x)\,dx = \sum_{j=1}^m \int_{c_{j-1}}^{c_j} g_j(x)\,dx$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    On $[c_{j-1}, c_j]$, $f$ differs from the continuous (hence integrable) $g_j$ at most at the two endpoints, so it is integrable there with the same integral. Additivity, applied $m - 1$ times, finishes the proof. $\blacksquare$
+    On $[c_{j-1}, c_j]$, $f$ differs from the {term}`continuous` (hence integrable) $g_j$ at most at the two endpoints, so it is integrable there with the same integral. Additivity, applied $m - 1$ times, finishes the proof. $\blacksquare$
     ///
 
     /// admonition | 📐 **Lemma (Mean Value Theorem for Integrals)**
         attrs: {class: lemma, id: appc-lem-mean-value-theorem-for-integrals}
-    If $f: [a, b] \to \mathbb R$ is continuous, then $\int_a^b f(x)\,dx = f(c)\,(b - a)$ for some $c \in [a, b]$.
+    If $f: [a, b] \to \mathbb R$ is {term}`continuous`, then $\int_a^b f(x)\,dx = f(c)\,(b - a)$ for some $c \in [a, b]$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the Extreme Value Theorem, $f(c_1) \le f(x) \le f(c_2)$ for all $x$, for some $c_1, c_2 \in [a, b]$. By monotonicity, $y := \frac{1}{b - a}\int_a^b f$ lies in $[f(c_1), f(c_2)]$, and the intermediate value theorem on the closed interval between $c_1$ and $c_2$ gives a $c$ with $f(c) = y$. $\blacksquare$
+    By the Extreme Value Theorem, $f(c_1) \le f(x) \le f(c_2)$ for all $x$, for some $c_1, c_2 \in [a, b]$. By monotonicity, $y := \frac{1}{b - a}\int_a^b f$ lies in $[f(c_1), f(c_2)]$, and the intermediate value theorem on the closed {term}`interval` between $c_1$ and $c_2$ gives a $c$ with $f(c) = y$. $\blacksquare$
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Too many discontinuities.** Let $f(x) = 1$ for rational $x$ and $0$ for irrational $x$, on $[0, 1]$. Every subinterval contains rationals and irrationals[^irrationals], so for every subdivision, all-rational tags give Riemann sum $1$ and all-irrational tags give $0$. The Cauchy criterion fails, so $f$ is not Riemann integrable. The exact condition is [Lebesgue's criterion](https://en.wikipedia.org/wiki/Riemann_integral#Integrability): a bounded function is Riemann integrable if and only if its set of discontinuities has measure zero (it can be covered by countably many intervals of total length as small as we like). The [Lebesgue integral](https://en.wikipedia.org/wiki/Lebesgue_integral) integrates this $f$ (to $0$) and is the general tool of probability theory; Chapters 5 and 6 only need the Riemann integral.
+    - **Too many discontinuities.** Let $f(x) = 1$ for rational $x$ and $0$ for irrational $x$, on $[0, 1]$. Every subinterval contains rationals and irrationals[^irrationals], so for every subdivision, all-rational tags give {term}`Riemann sum <riemann sum>` $1$ and all-irrational tags give $0$. The Cauchy criterion fails, so $f$ is not Riemann integrable. The exact condition is [Lebesgue's criterion](https://en.wikipedia.org/wiki/Riemann_integral#Integrability): a bounded {term}`function` is Riemann integrable if and only if its set of discontinuities has measure zero (it can be covered by countably many {term}`intervals <interval>` of total length as small as we like). The [Lebesgue integral](https://en.wikipedia.org/wiki/Lebesgue_integral) integrates this $f$ (to $0$) and is the general tool of probability theory; Chapters 5 and 6 only need the {term}`Riemann integral <riemann integral>`.
     - **Unbounded functions** are never Riemann integrable, by the boundedness lemma; $1/\sqrt x$ on $(0, 1]$ needs an *improper* integral.
-    - **Infinite intervals** are not covered by the definition; $\int_{-\infty}^\infty e^{-x^2/2}\,dx$ also needs an improper integral.
+    - **Infinite intervals** are not covered by the definition; $\int_{-\infty}^\infty e^{-x^2/2}\,dx$ also needs an {term}`improper integral`.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The Riemann integral $\int_a^b f(x)\,dx$ is the limit of Riemann sums $\sum f(t_i)\,\Delta x_i$ as the mesh tends to $0$, uniformly over all choices of tags. Continuous and piecewise continuous functions are integrable, and the integral is linear, monotone, and additive over adjacent intervals.
+    The {term}`Riemann integral <riemann integral>` $\int_a^b f(x)\,dx$ is the limit of {term}`Riemann sums <riemann sum>` $\sum f(t_i)\,\Delta x_i$ as the mesh tends to $0$, uniformly over all choices of tags. {term}`Continuous <continuous>` and piecewise continuous {term}`functions <function>` are integrable, and the integral is linear, monotone, and additive over adjacent {term}`intervals <interval>`.
     ///
 
     [^irrationals]: Chapter 3 shows every interval $(p, q)$ contains a rational. It also contains an irrational: pick a rational $r \in (p - \sqrt2, q - \sqrt2)$; then $r + \sqrt 2 \in (p, q)$, and it is irrational because $\sqrt2$ is ([Appendix B: Incompleteness of the Rationals](#appb-sec-incompleteness-of-the-rationals)).
@@ -1337,21 +1337,21 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Antiderivative**</u>
 
-    Let $J$ be an interval with more than one point and $f: J \to \mathbb R$. A function $F: J \to \mathbb R$ is an antiderivative of $f$ on $J$ if and only if $F$ is {term}`differentiable` on $J$ and $F'(x) = f(x)$ for every $x \in J$.
+    Let $J$ be an {term}`interval` with more than one point and $f: J \to \mathbb R$. A {term}`function` $F: J \to \mathbb R$ is an antiderivative of $f$ on $J$ if and only if $F$ is {term}`differentiable` on $J$ and $F'(x) = f(x)$ for every $x \in J$.
     ///
 
     By the Monotonicity and Constant Functions corollary, two antiderivatives of the same $f$ on an interval differ by a constant. The *indefinite integral* notation $\int f(x)\,dx = F(x) + C$ expresses this: it stands for "$F$ is an antiderivative of $f$, and so is $F + C$ for every constant $C$, and these are all of them".
 
     /// admonition | 📐 **Theorem (Fundamental Theorem of Calculus, Part 1)**
         attrs: {class: theorem, id: appc-thm-fundamental-theorem-of-calculus-part-1}
-    Let $J$ be an interval with more than one point, $f: J \to \mathbb R$ continuous, and $c \in J$. Then
+    Let $J$ be an {term}`interval` with more than one point, $f: J \to \mathbb R$ {term}`continuous`, and $c \in J$. Then
     $$F(x) := \int_c^x f(s)\,ds \qquad (x \in J)$$
-    is an antiderivative of $f$ on $J$: $F'(x) = f(x)$ for every $x \in J$.
+    is an {term}`antiderivative` of $f$ on $J$: $F'(x) = f(x)$ for every $x \in J$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $F$ is defined because $f$ is continuous, hence integrable, on every closed bounded subinterval of $J$. Let $x \in J$ and $\varepsilon > 0$. Continuity of $f$ at $x$ gives $\delta > 0$ with $|f(s) - f(x)| < \varepsilon$ for $s \in J$ with $|s - x| < \delta$. Let $h \ne 0$ with $x + h \in J$ and $|h| < \delta$. By additivity, $F(x + h) - F(x) = \int_x^{x+h} f(s)\,ds$, and $\int_x^{x+h} f(x)\,ds = f(x)\,h$ (the integral of a constant). Therefore, using parts 2 and 3 of Properties of the Integral on the interval between $x$ and $x + h$,
+    $F$ is defined because $f$ is {term}`continuous`, hence integrable, on every closed bounded subinterval of $J$. Let $x \in J$ and $\varepsilon > 0$. Continuity of $f$ at $x$ gives $\delta > 0$ with $|f(s) - f(x)| < \varepsilon$ for $s \in J$ with $|s - x| < \delta$. Let $h \ne 0$ with $x + h \in J$ and $|h| < \delta$. By additivity, $F(x + h) - F(x) = \int_x^{x+h} f(s)\,ds$, and $\int_x^{x+h} f(x)\,ds = f(x)\,h$ (the integral of a constant). Therefore, using parts 2 and 3 of Properties of the Integral on the {term}`interval` between $x$ and $x + h$,
     $$\begin{aligned}
     \left|\frac{F(x+h) - F(x)}{h} - f(x)\right| &= \frac{1}{|h|}\left|\int_x^{x+h} \big(f(s) - f(x)\big)\,ds\right|\\
     &\le \frac{1}{|h|}\,\varepsilon\,|h| = \varepsilon.
@@ -1363,23 +1363,23 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Integrals Are Continuous in Their Limits)**
         attrs: {class: lemma, id: appc-lem-integrals-are-continuous-in-their-limits}
-    Let $J$ be an interval, let $f$ be Riemann integrable on every closed bounded subinterval of $J$, and let $c \in J$. Then $F(x) := \int_c^x f(s)\,ds$ is continuous on $J$.
+    Let $J$ be an {term}`interval`, let $f$ be Riemann integrable on every closed bounded subinterval of $J$, and let $c \in J$. Then $F(x) := \int_c^x f(s)\,ds$ is {term}`continuous` on $J$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $x \in J$ and $\varepsilon > 0$. Choose $\eta > 0$ smaller than the distance from $x$ to each endpoint of $J$ that does not belong to $J$; then $[p, q] := J \cap [x - \eta, x + \eta]$ is a closed bounded interval. By the boundedness lemma, $|f| \le M$ on $[p, q]$ for some $M > 0$. For $y \in J$ with $|y - x| < \min(\eta, \varepsilon/M)$, we have $y \in [p, q]$, and additivity and monotonicity give $|F(y) - F(x)| = \left|\int_x^y f\right| \le M|y - x| < \varepsilon$. $\blacksquare$
+    Let $x \in J$ and $\varepsilon > 0$. Choose $\eta > 0$ smaller than the distance from $x$ to each endpoint of $J$ that does not belong to $J$; then $[p, q] := J \cap [x - \eta, x + \eta]$ is a closed bounded {term}`interval`. By the boundedness lemma, $|f| \le M$ on $[p, q]$ for some $M > 0$. For $y \in J$ with $|y - x| < \min(\eta, \varepsilon/M)$, we have $y \in [p, q]$, and additivity and monotonicity give $|F(y) - F(x)| = \left|\int_x^y f\right| \le M|y - x| < \varepsilon$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Fundamental Theorem of Calculus, Part 2)**
         attrs: {class: theorem, id: appc-thm-fundamental-theorem-of-calculus-part-2}
-    Let $a < b$, let $f: [a, b] \to \mathbb R$ be Riemann integrable, and let $F: [a, b] \to \mathbb R$ be continuous on $[a, b]$ and differentiable on $(a, b)$ with $F'(x) = f(x)$ for every $x \in (a, b)$. Then
+    Let $a < b$, let $f: [a, b] \to \mathbb R$ be Riemann integrable, and let $F: [a, b] \to \mathbb R$ be {term}`continuous` on $[a, b]$ and {term}`differentiable` on $(a, b)$ with $F'(x) = f(x)$ for every $x \in (a, b)$. Then
     $$\int_a^b f(x)\,dx = F(b) - F(a) =: \Big[F(x)\Big]_a^b.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\varepsilon > 0$ and take $\delta$ from the definition of the integral. Let $P$ be any subdivision with mesh below $\delta$. On each $[x_{i-1}, x_i]$, the Mean Value Theorem gives a $t_i \in (x_{i-1}, x_i)$ with $F(x_i) - F(x_{i-1}) = F'(t_i)\,\Delta x_i = f(t_i)\,\Delta x_i$. With these tags the Riemann sum telescopes:
+    Let $\varepsilon > 0$ and take $\delta$ from the definition of the integral. Let $P$ be any subdivision with mesh below $\delta$. On each $[x_{i-1}, x_i]$, the Mean Value Theorem gives a $t_i \in (x_{i-1}, x_i)$ with $F(x_i) - F(x_{i-1}) = F'(t_i)\,\Delta x_i = f(t_i)\,\Delta x_i$. With these tags the {term}`Riemann sum <riemann sum>` telescopes:
     $$R(f, P, t) = \sum_{i=1}^n \big(F(x_i) - F(x_{i-1})\big) = F(b) - F(a).$$
     Hence $\left|F(b) - F(a) - \int_a^b f\right| < \varepsilon$ for every $\varepsilon > 0$, so the two numbers are equal. $\blacksquare$
     ///
@@ -1403,24 +1403,24 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Integration by Parts)**
         attrs: {class: theorem, id: appc-thm-integration-by-parts}
-    Let $f, g: [a, b] \to \mathbb R$ be continuously differentiable. Then
+    Let $f, g: [a, b] \to \mathbb R$ be continuously {term}`differentiable`. Then
     $$\int_a^b f(x)\,g'(x)\,dx = \Big[f(x)\,g(x)\Big]_a^b - \int_a^b f'(x)\,g(x)\,dx.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the product rule, $fg$ is an antiderivative of $f'g + fg'$, which is continuous and hence integrable. By Part 2, $\int_a^b (f'g + fg') = [fg]_a^b$. Since $f'g$ and $fg'$ are continuous, linearity splits the left side, and rearranging gives the claim. $\blacksquare$
+    By the product rule, $fg$ is an {term}`antiderivative` of $f'g + fg'$, which is {term}`continuous` and hence integrable. By Part 2, $\int_a^b (f'g + fg') = [fg]_a^b$. Since $f'g$ and $fg'$ are continuous, linearity splits the left side, and rearranging gives the claim. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Integration by Substitution)**
         attrs: {class: theorem, id: appc-thm-integration-by-substitution}
-    Let $\varphi: [a, b] \to \mathbb R$ be continuously differentiable, and let $f$ be continuous on an interval $J$ that contains $\varphi(t)$ for every $t \in [a, b]$. Then
+    Let $\varphi: [a, b] \to \mathbb R$ be continuously {term}`differentiable`, and let $f$ be {term}`continuous` on an {term}`interval` $J$ that contains $\varphi(t)$ for every $t \in [a, b]$. Then
     $$\int_a^b f(\varphi(t))\,\varphi'(t)\,dt = \int_{\varphi(a)}^{\varphi(b)} f(x)\,dx.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Part 1, $F(y) := \int_{\varphi(a)}^y f(x)\,dx$ is an antiderivative of $f$ on $J$. By the chain rule, $(F \circ \varphi)'(t) = f(\varphi(t))\,\varphi'(t)$, which is continuous and hence integrable on $[a, b]$. By Part 2, the left side equals $F(\varphi(b)) - F(\varphi(a)) = \int_{\varphi(a)}^{\varphi(b)} f(x)\,dx$. $\blacksquare$
+    By Part 1, $F(y) := \int_{\varphi(a)}^y f(x)\,dx$ is an {term}`antiderivative` of $f$ on $J$. By the chain rule, $(F \circ \varphi)'(t) = f(\varphi(t))\,\varphi'(t)$, which is {term}`continuous` and hence integrable on $[a, b]$. By Part 2, the left side equals $F(\varphi(b)) - F(\varphi(a)) = \int_{\varphi(a)}^{\varphi(b)} f(x)\,dx$. $\blacksquare$
     ///
 
     In Leibniz notation, substitution is the bookkeeping rule "$x = \varphi(t)$, $dx = \varphi'(t)\,dt$, and the limits move with $x$". The most frequent case in this book is an affine change of scale: for $\mu \in \mathbb R$ and $\sigma > 0$, the substitution $x = \mu + \sigma u$ gives
@@ -1428,13 +1428,13 @@ def _(mo):
     which [Chapter 5](#ch5-thm-density-of-ax-b) uses to reduce every normal density to the standard one.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Part 1 needs continuity.** For the step function $f = 0$ on $[-1, 0]$ and $f = 1$ on $(0, 1]$, the accumulated integral is $F(x) = \int_{-1}^x f = \max(x, 0)$, which has a corner at $0$: $F'(0)$ does not exist.
+    - **Part 1 needs continuity.** For the step {term}`function` $f = 0$ on $[-1, 0]$ and $f = 1$ on $(0, 1]$, the accumulated integral is $F(x) = \int_{-1}^x f = \max(x, 0)$, which has a corner at $0$: $F'(0)$ does not exist.
     - **Part 2 needs $F' = f$ at every point of $(a, b)$, and an integrable $f$.** $F(x) = -1/x$ has $F'(x) = 1/x^2 > 0$ for every $x \ne 0$, yet $F(1) - F(-1) = -2 < 0$. There is no contradiction: $F$ is undefined at $0$, and $1/x^2$ is unbounded on $[-1, 1]$, so it is not Riemann integrable there.
-    - **"$+ C$" is only valid on an interval**, for the reason given in the Mean Value Theorem section.
+    - **"$+ C$" is only valid on an {term}`interval`**, for the reason given in the Mean Value Theorem section.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    Accumulating a continuous $f$ produces an antiderivative ($\frac{d}{dx}\int_c^x f = f$), and integrating a derivative recovers the net change ($\int_a^b F' = F(b) - F(a)$). Integrals are therefore computed by finding antiderivatives, and the product and chain rules become integration by parts and substitution.
+    Accumulating a {term}`continuous` $f$ produces an {term}`antiderivative` ($\frac{d}{dx}\int_c^x f = f$), and integrating a {term}`derivative` recovers the net change ($\int_a^b F' = F(b) - F(a)$). Integrals are therefore computed by finding antiderivatives, and the product and chain rules become integration by parts and substitution.
     ///
     """)
     return
@@ -1452,10 +1452,10 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Differentiating a Power Series)**
         attrs: {class: lemma, id: appc-lem-differentiating-a-power-series}
-    Let $(c_n)$ be a sequence of real numbers such that $\sum_n |c_n|\,r^n$ converges for every $r \ge 0$. Then:
-    1. For every $x \in \mathbb R$ the series $\sum_n c_n x^n$ converges absolutely, so $f(x) := \sum_{n=0}^\infty c_n x^n$ defines a function $f: \mathbb R \to \mathbb R$.
-    2. The coefficients $c'_n := (n+1)\,c_{n+1}$ of the term-by-term derivative satisfy the same hypothesis.
-    3. $f$ is differentiable on $\mathbb R$, with $f'(x) = \sum_{n=1}^\infty n\,c_n\,x^{n-1} = \sum_{n=0}^\infty c'_n\,x^n$.
+    Let $(c_n)$ be a {term}`sequence` of real numbers such that $\sum_n |c_n|\,r^n$ converges for every $r \ge 0$. Then:
+    1. For every $x \in \mathbb R$ the {term}`series` $\sum_n c_n x^n$ converges absolutely, so $f(x) := \sum_{n=0}^\infty c_n x^n$ defines a {term}`function` $f: \mathbb R \to \mathbb R$.
+    2. The coefficients $c'_n := (n+1)\,c_{n+1}$ of the term-by-term {term}`derivative` satisfy the same hypothesis.
+    3. $f$ is {term}`differentiable` on $\mathbb R$, with $f'(x) = \sum_{n=1}^\infty n\,c_n\,x^{n-1} = \sum_{n=0}^\infty c'_n\,x^n$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1464,7 +1464,7 @@ def _(mo):
     2. By induction, $n \le 2^n$ and $n(n-1) \le 2^n$ for every $n \in \mathbb N$. (For the second, check $n \le 3$ directly; for $n \ge 3$, $(n+1)n = n(n-1)\cdot\frac{n+1}{n-1} \le 2^n \cdot 2$.) For $r > 0$, $n\,r^{n-1} = \frac{n\,r^n}{r} \le \frac{(2r)^n}{r}$, so $\sum_n |c'_n|\,r^n = \sum_{n \ge 1} n\,|c_n|\,r^{n-1} \le \frac1r\sum_n |c_n|\,(2r)^n < \infty$ by comparison. The case $r = 0$ is trivial.
     3. Fix $x$, let $0 < |h| \le 1$, and let $\rho := |x| + 1$. For $n \ge 2$, Taylor's Theorem with degree $1$, applied to the polynomial $t \mapsto t^n$ at $x$, gives $(x + h)^n = x^n + n x^{n-1} h + \frac12 n(n-1)\,\xi^{n-2} h^2$ for some $\xi$ between $x$ and $x + h$, so $|\xi| \le \rho$ and
     $$\left|\frac{(x+h)^n - x^n}{h} - n x^{n-1}\right| \le \tfrac12 n(n-1)\,\rho^{n-2}\,|h|.$$
-    This also holds for $n = 0, 1$, where the left side is $0$. By linearity of series and $\left|\sum a_n\right| \le \sum|a_n|$,
+    This also holds for $n = 0, 1$, where the left side is $0$. By linearity of {term}`series` and $\left|\sum a_n\right| \le \sum|a_n|$,
     $$\begin{aligned}
     &\left|\frac{f(x+h) - f(x)}{h} - \sum_{n\ge1} n\,c_n\,x^{n-1}\right|\\
     &\quad= \left|\sum_n c_n\Big[\frac{(x+h)^n - x^n}{h} - n x^{n-1}\Big]\right|\\
@@ -1476,7 +1476,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Exponential function**</u>
 
-    The exponential function $\exp: \mathbb R \to \mathbb R$ is defined by the power series
+    The exponential function $\exp: \mathbb R \to \mathbb R$ is defined by the power {term}`series`
     $$\exp(x) := \sum_{n=0}^\infty \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots,$$
     which converges absolutely for every real $x$ (Series: the exponential series example).
     ///
@@ -1489,24 +1489,24 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Properties of the Exponential Function)**
         attrs: {class: theorem, id: appc-thm-properties-of-the-exponential-function}
-    1. $\exp$ is differentiable, with $\exp' = \exp$ and $\exp(0) = 1$.
+    1. $\exp$ is {term}`differentiable`, with $\exp' = \exp$ and $\exp(0) = 1$.
     2. $\exp(x)\exp(-x) = 1$ for every $x$; in particular $\exp(x) \ne 0$.
     3. $\exp(a + b) = \exp(a)\exp(b)$ for all $a, b \in \mathbb R$.
     4. $\exp(x) > 0$ for every $x$.
     5. $\exp$ is strictly increasing, $\exp(x) \ge 1 + x$ for $x \ge 0$, $\lim_{x\to\infty}\exp(x) = \infty$, and $\lim_{x \to -\infty}\exp(x) = 0$.
     6. $\exp$ is a bijection from $\mathbb R$ onto $(0, \infty)$.
-    7. *(Uniqueness)* Let $J$ be an interval with more than one point, $t_0 \in J$, and $a, c \in \mathbb R$. The only differentiable $y: J \to \mathbb R$ with $y'(t) = a\,y(t)$ for every $t \in J$ and $y(t_0) = c$ is $y(t) = c\exp\big(a(t - t_0)\big)$.
+    7. *(Uniqueness)* Let $J$ be an {term}`interval` with more than one point, $t_0 \in J$, and $a, c \in \mathbb R$. The only differentiable $y: J \to \mathbb R$ with $y'(t) = a\,y(t)$ for every $t \in J$ and $y(t_0) = c$ is $y(t) = c\exp\big(a(t - t_0)\big)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. The coefficients $\frac{1}{n!}$ satisfy the lemma's hypothesis (the exponential series converges absolutely at $x = r$). By the [Differentiating a Power Series lemma](#appc-lem-differentiating-a-power-series), $\exp'(x) = \sum_{n \ge 1} \frac{n\,x^{n-1}}{n!} = \sum_{n\ge1}\frac{x^{n-1}}{(n-1)!} = \exp(x)$. Every term with $n \ge 1$ vanishes at $0$, so $\exp(0) = 1$.
+    1. The coefficients $\frac{1}{n!}$ satisfy the lemma's hypothesis (the exponential {term}`series` converges absolutely at $x = r$). By the [Differentiating a Power Series lemma](#appc-lem-differentiating-a-power-series), $\exp'(x) = \sum_{n \ge 1} \frac{n\,x^{n-1}}{n!} = \sum_{n\ge1}\frac{x^{n-1}}{(n-1)!} = \exp(x)$. Every term with $n \ge 1$ vanishes at $0$, so $\exp(0) = 1$.
     2. Let $g(x) := \exp(x)\exp(-x)$. By the product and chain rules, $g'(x) = \exp(x)\exp(-x) - \exp(x)\exp(-x) = 0$, so $g$ is constant on $\mathbb R$ and equals $g(0) = 1$.
     3. Fix $b$ and let $h(x) := \exp(x + b)\exp(-x)$. As in part 2, $h' = 0$, so $h(x) = h(0) = \exp(b)$. Multiplying by $\exp(x)$ and using part 2 gives $\exp(x + b) = \exp(x)\exp(b)$.
     4. By part 3, $\exp(x) = \exp(x/2)^2 \ge 0$, and $\exp(x) \ne 0$ by part 2.
     5. $\exp' = \exp > 0$, so $\exp$ is strictly increasing. For $x \ge 0$ every term of the series is nonnegative, so $\exp(x)$ is at least the partial sum $1 + x$; hence $\exp(x) > M$ whenever $x > M \ge 0$. For $x > 0$, part 2 gives $0 < \exp(-x) = \frac{1}{\exp(x)} \le \frac{1}{1+x} < \frac1x$, so $\exp(-x) \to 0$ as $x \to \infty$.
-    6. $\exp$ is injective by part 5 and takes values in $(0, \infty)$ by part 4. Given $y > 0$, part 5 provides $p < q$ with $\exp(p) < y < \exp(q)$. Since $\exp$ is continuous (it is differentiable), the intermediate value theorem on $[p, q]$ gives an $x$ with $\exp(x) = y$.
-    7. That this $y$ works follows from the chain rule. Conversely, let $y$ be any such function and $u(t) := y(t)\exp\big(-a(t - t_0)\big)$. Then $u'(t) = y'(t)\exp(\cdots) - a\,y(t)\exp(\cdots) = 0$, so $u$ is constant on the interval $J$ and equals $u(t_0) = c$. Multiplying by $\exp\big(a(t - t_0)\big)$ and using part 2 gives $y(t) = c\exp\big(a(t - t_0)\big)$. $\blacksquare$
+    6. $\exp$ is {term}`injective` by part 5 and takes values in $(0, \infty)$ by part 4. Given $y > 0$, part 5 provides $p < q$ with $\exp(p) < y < \exp(q)$. Since $\exp$ is {term}`continuous` (it is {term}`differentiable`), the intermediate value theorem on $[p, q]$ gives an $x$ with $\exp(x) = y$.
+    7. That this $y$ works follows from the chain rule. Conversely, let $y$ be any such {term}`function` and $u(t) := y(t)\exp\big(-a(t - t_0)\big)$. Then $u'(t) = y'(t)\exp(\cdots) - a\,y(t)\exp(\cdots) = 0$, so $u$ is constant on the {term}`interval` $J$ and equals $u(t_0) = c$. Multiplying by $\exp\big(a(t - t_0)\big)$ and using part 2 gives $y(t) = c\exp\big(a(t - t_0)\big)$. $\blacksquare$
     ///
 
     **The number $e$ and the notation $e^x$.** Let $e := \exp(1) = \sum_n \frac{1}{n!} \approx 2.718281828$. By part 3 and induction, $\exp(nx) = \exp(x)^n$ for $n \in \mathbb N$, so $\exp(n) = e^n$ and $\exp(-n) = e^{-n}$. For a rational number $p/q$ with $q \in \mathbb N^+$, $\exp(p/q)^q = \exp(p) = e^p$, so $\exp(p/q)$ is the unique positive $q$-th root of $e^p$, which is what $e^{p/q}$ means. Thus $\exp$ extends the powers of $e$ from rational to real exponents, and we write $e^x := \exp(x)$ for every real $x$.
@@ -1520,7 +1520,7 @@ def _(mo):
     /// admonition | 📐 **Theorem (Properties of the Natural Logarithm)**
         attrs: {class: theorem, id: appc-thm-properties-of-the-natural-logarithm}
     1. $\ln 1 = 0$, $\ln e = 1$, $\ln(yz) = \ln y + \ln z$, and $\ln(1/y) = -\ln y$ for all $y, z > 0$.
-    2. $\ln$ is strictly increasing, continuous, and differentiable, with $\frac{d}{dy}\ln y = \frac1y$.
+    2. $\ln$ is strictly increasing, {term}`continuous`, and {term}`differentiable`, with $\frac{d}{dy}\ln y = \frac1y$.
     3. $\lim_{y\to\infty} \ln y = \infty$ and $\lim_{y \to 0^+}\ln y = -\infty$.
     4. $\ln x = \int_1^x \frac{dt}{t}$ for every $x > 0$.
     ///
@@ -1528,9 +1528,9 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $e^0 = 1$ and $e^1 = e$. Also $e^{\ln y + \ln z} = e^{\ln y}\,e^{\ln z} = yz$, so $\ln(yz) = \ln y + \ln z$; with $z = 1/y$ this gives $\ln y + \ln(1/y) = \ln 1 = 0$.
-    2. $\exp$ is a strictly increasing bijection between the intervals $\mathbb R$ and $(0, \infty)$, so $\ln$ is strictly increasing and continuous by the Continuous Inverse lemma. Since $\exp'(x) = e^x \ne 0$, the Derivative of an Inverse Function theorem gives $\ln'(y) = \frac{1}{\exp'(\ln y)} = \frac{1}{e^{\ln y}} = \frac1y$.
+    2. $\exp$ is a strictly increasing bijection between the {term}`intervals <interval>` $\mathbb R$ and $(0, \infty)$, so $\ln$ is strictly increasing and {term}`continuous` by the Continuous Inverse lemma. Since $\exp'(x) = e^x \ne 0$, the Derivative of an Inverse Function theorem gives $\ln'(y) = \frac{1}{\exp'(\ln y)} = \frac{1}{e^{\ln y}} = \frac1y$.
     3. Given $M$, every $y > e^M$ has $\ln y > M$, and every $y \in (0, e^{-M})$ has $\ln y < -M$, because $\ln$ is increasing.
-    4. By part 2, $\ln$ is an antiderivative of $t \mapsto 1/t$ on $(0, \infty)$; apply Part 2 of the Fundamental Theorem on the interval between $1$ and $x$ (with the convention for reversed limits if $x < 1$). $\blacksquare$
+    4. By part 2, $\ln$ is an {term}`antiderivative` of $t \mapsto 1/t$ on $(0, \infty)$; apply Part 2 of the Fundamental Theorem on the interval between $1$ and $x$ (with the convention for reversed limits if $x < 1$). $\blacksquare$
     ///
 
     **Real powers.** For $a > 0$ and $x \in \mathbb R$, define $a^x := e^{x\ln a}$. For integer $x$ this agrees with repeated multiplication, since $e^{n\ln a} = (e^{\ln a})^n = a^n$, and the rules $a^{x+y} = a^x a^y$, $(a^x)^y = a^{xy}$, and $(ab)^x = a^x b^x$ follow from the properties of $\exp$ and $\ln$. By the chain rule, $\frac{d}{dx}a^x = (\ln a)\,a^x$, and for $x > 0$ and every real $r$, $\frac{d}{dx}x^r = \frac{d}{dx}e^{r\ln x} = e^{r\ln x}\cdot\frac rx = r\,x^{r-1}$. For example, $\sqrt x = x^{1/2}$ has derivative $\frac12 x^{-1/2}$, as found earlier.
@@ -1555,7 +1555,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Properties of Sine and Cosine)**
         attrs: {class: theorem, id: appc-thm-properties-of-sine-and-cosine}
-    1. $\sin$ and $\cos$ are differentiable, with $\sin' = \cos$ and $\cos' = -\sin$; also $\sin 0 = 0$ and $\cos 0 = 1$.
+    1. $\sin$ and $\cos$ are {term}`differentiable`, with $\sin' = \cos$ and $\cos' = -\sin$; also $\sin 0 = 0$ and $\cos 0 = 1$.
     2. $\sin(-x) = -\sin x$ and $\cos(-x) = \cos x$.
     3. $\sin^2 x + \cos^2 x = 1$ for every $x$; consequently $|\sin x| \le 1$ and $|\cos x| \le 1$.
     ///
@@ -1655,14 +1655,14 @@ def _(factorial, graphic, mo, np, plt, taylor_deg, taylor_fn):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Taylor series need not converge.** For $x > 1$, the terms $\frac{x^n}{n}$ of the series for $\ln(1 + x)$ satisfy $\frac{x^n}{n} \ge x - 1 > 0$ (by Bernoulli's inequality $x^n \ge 1 + n(x-1)$), so they do not tend to $0$ and the polynomials diverge, although $\ln(1+x)$ is perfectly well behaved there.
-    - **Infinitely many derivatives are not enough.** The function equal to $e^{-1/x^2}$ for $x \ne 0$ and $0$ at $x = 0$ has derivatives of every order, all equal to $0$ at $x = 0$ ([Wikipedia: Non-analytic smooth function](https://en.wikipedia.org/wiki/Non-analytic_smooth_function)). Every Taylor polynomial at $0$ is therefore the zero polynomial, although the function is positive everywhere except $0$.
+    - **Taylor {term}`series` need not converge.** For $x > 1$, the terms $\frac{x^n}{n}$ of the series for $\ln(1 + x)$ satisfy $\frac{x^n}{n} \ge x - 1 > 0$ (by Bernoulli's inequality $x^n \ge 1 + n(x-1)$), so they do not tend to $0$ and the polynomials diverge, although $\ln(1+x)$ is perfectly well behaved there.
+    - **Infinitely many {term}`derivatives <derivative>` are not enough.** The {term}`function` equal to $e^{-1/x^2}$ for $x \ne 0$ and $0$ at $x = 0$ has derivatives of every order, all equal to $0$ at $x = 0$ ([Wikipedia: Non-analytic smooth function](https://en.wikipedia.org/wiki/Non-analytic_smooth_function)). Every {term}`Taylor polynomial <taylor polynomial>` at $0$ is therefore the zero polynomial, although the function is positive everywhere except $0$.
     - **Real powers need a positive base.** $a^x$ is defined only for $a > 0$; for example, $(-1)^{1/2}$ is not a real number.
-    - **Floating-point limits.** In double precision, $e^x$ overflows for $x$ above about $709.8$, and $e^{-x^2/2}$ underflows to exactly $0$ for $|x|$ above about $38.6$. Products of many small likelihoods should be computed as sums of their logarithms.
+    - **Floating-point limits.** In double precision, $e^x$ overflows for $x$ above about $709.8$, and $e^{-x^2/2}$ underflows to exactly $0$ for $|x|$ above about $38.6$. Products of many small {term}`likelihoods <likelihood>` should be computed as sums of their logarithms.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    The exponential function $e^x = \sum_n \frac{x^n}{n!}$ is the unique solution of $y' = y$ with $y(0) = 1$. It turns sums into products ($e^{a+b} = e^a e^b$), it is a bijection from $\mathbb R$ onto $(0, \infty)$, and its inverse is the natural logarithm, with $\frac{d}{dy}\ln y = \frac1y$. Every solution of $\dot y = ay$ is $y(t) = y(t_0)\,e^{a(t - t_0)}$, and the EMA's weights $\alpha(1-\alpha)^n = \alpha e^{-\lambda n}$ decay exponentially.
+    The {term}`exponential function` $e^x = \sum_n \frac{x^n}{n!}$ is the unique solution of $y' = y$ with $y(0) = 1$. It turns sums into products ($e^{a+b} = e^a e^b$), it is a bijection from $\mathbb R$ onto $(0, \infty)$, and its inverse is the {term}`natural logarithm`, with $\frac{d}{dy}\ln y = \frac1y$. Every solution of $\dot y = ay$ is $y(t) = y(t_0)\,e^{a(t - t_0)}$, and the EMA's weights $\alpha(1-\alpha)^n = \alpha e^{-\lambda n}$ decay exponentially.
     ///
     """)
     return
@@ -1681,7 +1681,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Improper integral**</u>
 
-    Let $-\infty \le a < b \le \infty$, and let $f$ be a real-valued function that is defined at least on $(a, b)$ and is Riemann integrable on every closed bounded interval $[s, t] \subseteq (a, b)$. Fix $c \in (a, b)$. The improper integral $\int_a^b f(x)\,dx$ converges if and only if both limits
+    Let $-\infty \le a < b \le \infty$, and let $f$ be a real-valued {term}`function` that is defined at least on $(a, b)$ and is Riemann integrable on every closed bounded {term}`interval` $[s, t] \subseteq (a, b)$. Fix $c \in (a, b)$. The improper integral $\int_a^b f(x)\,dx$ converges if and only if both limits
     $$\lim_{s \to a^+} \int_s^c f(x)\,dx \qquad\text{and}\qquad \lim_{t \to b^-}\int_c^t f(x)\,dx$$
     exist as real numbers, where $s \to a^+$ means $s \to -\infty$ if $a = -\infty$, and $t \to b^-$ means $t \to \infty$ if $b = \infty$. Its value is then the sum of the two limits. Otherwise the improper integral diverges.
     ///
@@ -1697,7 +1697,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    This is the proof of Monotone Convergence with $t$ in place of $n$. If $S$ is the supremum and $\varepsilon > 0$, some $t_0$ has $F(t_0) > S - \varepsilon$, and every $t \in (t_0, b)$ has $S - \varepsilon < F(t_0) \le F(t) \le S$. If $F$ is unbounded and $M \in \mathbb R$, some $t_0$ has $F(t_0) > M$, and then $F(t) > M$ for all $t \in (t_0, b)$. $\blacksquare$
+    This is the proof of Monotone Convergence with $t$ in place of $n$. If $S$ is the {term}`supremum` and $\varepsilon > 0$, some $t_0$ has $F(t_0) > S - \varepsilon$, and every $t \in (t_0, b)$ has $S - \varepsilon < F(t_0) \le F(t) \le S$. If $F$ is unbounded and $M \in \mathbb R$, some $t_0$ has $F(t_0) > M$, and then $F(t) > M$ for all $t \in (t_0, b)$. $\blacksquare$
     ///
 
     **Examples.**
@@ -1718,7 +1718,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Absolute Convergence of Integrals)**
         attrs: {class: theorem, id: appc-thm-absolute-convergence-of-integrals}
-    Let $f$ and $|f|$ be locally integrable on $(a, b)$ (for example, $f$ piecewise continuous on every closed bounded subinterval). If $\int_a^b |f(x)|\,dx$ converges, then $\int_a^b f(x)\,dx$ converges and $\left|\int_a^b f\right| \le \int_a^b |f|$.
+    Let $f$ and $|f|$ be locally integrable on $(a, b)$ (for example, $f$ piecewise {term}`continuous` on every closed bounded subinterval). If $\int_a^b |f(x)|\,dx$ converges, then $\int_a^b f(x)\,dx$ converges and $\left|\int_a^b f\right| \le \int_a^b |f|$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -1728,12 +1728,12 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Gaussian Moments Converge)**
         attrs: {class: corollary, id: appc-cor-gaussian-moments-converge}
-    For every $n \in \mathbb N$, the improper integral $\int_{-\infty}^{\infty} |x|^n e^{-x^2/2}\,dx$ converges. In particular (with $n = 0$), $\int_{-\infty}^\infty e^{-x^2/2}\,dx$ converges.
+    For every $n \in \mathbb N$, the {term}`improper integral` $\int_{-\infty}^{\infty} |x|^n e^{-x^2/2}\,dx$ converges. In particular (with $n = 0$), $\int_{-\infty}^\infty e^{-x^2/2}\,dx$ converges.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Choose $m \in \mathbb N$ with $2m \ge n$. For $x \ge 0$, $e^{x^2/4} \ge \frac{(x^2/4)^m}{m!}$, because the right side is one term of a series with nonnegative terms whose sum is the left side; so $x^{2m} \le 4^m m!\,e^{x^2/4}$. Also $x^n \le 1 + x^{2m}$ (check $x \le 1$ and $x \ge 1$ separately) and $1 \le e^{x^2/4}$, so $x^n \le C e^{x^2/4}$ with $C := 1 + 4^m m!$. Finally $(x - 2)^2 \ge 0$ gives $\frac{x^2}{4} \ge x - 1$. Altogether, for $x \ge 0$,
+    Choose $m \in \mathbb N$ with $2m \ge n$. For $x \ge 0$, $e^{x^2/4} \ge \frac{(x^2/4)^m}{m!}$, because the right side is one term of a {term}`series` with nonnegative terms whose sum is the left side; so $x^{2m} \le 4^m m!\,e^{x^2/4}$. Also $x^n \le 1 + x^{2m}$ (check $x \le 1$ and $x \ge 1$ separately) and $1 \le e^{x^2/4}$, so $x^n \le C e^{x^2/4}$ with $C := 1 + 4^m m!$. Finally $(x - 2)^2 \ge 0$ gives $\frac{x^2}{4} \ge x - 1$. Altogether, for $x \ge 0$,
     $$0 \le x^n e^{-x^2/2} \le C e^{-x^2/4} \le C e^{1 - x},$$
     and $\int_0^\infty C e^{1 - x}\,dx = Ce$ converges by Example 1. By comparison, $\int_0^\infty x^n e^{-x^2/2}\,dx$ converges. The substitution $x = -u$ shows that $\int_{-t}^0 |x|^n e^{-x^2/2}\,dx = \int_0^t u^n e^{-u^2/2}\,du$ for every $t > 0$, so the left tail converges too. $\blacksquare$
     ///
@@ -1741,13 +1741,13 @@ def _(mo):
     The value of $\int_{-\infty}^\infty e^{-x^2/2}\,dx$ is computed in Multiple Integrals.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Both tails must converge separately.** $\int_{-t}^t x\,dx = 0$ for every $t$, yet $\int_{-\infty}^\infty x\,dx$ diverges because $\int_0^t x\,dx = t^2/2 \to \infty$. The same happens for the Cauchy density $\frac{1}{\pi(1 + x^2)}$: by the substitution $u = 1 + x^2$, $\int_0^t \frac{x}{1 + x^2}\,dx = \frac12\ln(1 + t^2) \to \infty$, so $\int |x|/(\pi(1 + x^2))\,dx$ diverges, which is why the Cauchy distribution has no mean ([Chapter 6](#ch6-sec-expected-value)).
-    - **A convergent integral does not force $f(x) \to 0$**, unlike the term test for series. A continuous function made of triangular spikes, one of height $1$ and base width $2/n^2$ centered at each integer $n \ge 2$ and $0$ elsewhere, has $\int_0^\infty f = \sum_{n\ge2}\frac{1}{n^2} < \infty$, but $f(n) = 1$ for every such $n$.
+    - **Both tails must converge separately.** $\int_{-t}^t x\,dx = 0$ for every $t$, yet $\int_{-\infty}^\infty x\,dx$ diverges because $\int_0^t x\,dx = t^2/2 \to \infty$. The same happens for the Cauchy density $\frac{1}{\pi(1 + x^2)}$: by the substitution $u = 1 + x^2$, $\int_0^t \frac{x}{1 + x^2}\,dx = \frac12\ln(1 + t^2) \to \infty$, so $\int |x|/(\pi(1 + x^2))\,dx$ diverges, which is why the Cauchy {term}`distribution` has no mean ([Chapter 6](#ch6-sec-expected-value)).
+    - **A {term}`convergent` integral does not force $f(x) \to 0$**, unlike the term test for {term}`series`. A {term}`continuous` {term}`function` made of triangular spikes, one of height $1$ and base width $2/n^2$ centered at each {term}`integer <integers>` $n \ge 2$ and $0$ elsewhere, has $\int_0^\infty f = \sum_{n\ge2}\frac{1}{n^2} < \infty$, but $f(n) = 1$ for every such $n$.
     - **Comparison needs nonnegative integrands**, as for series.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    An improper integral is a limit of ordinary integrals over growing bounded intervals, taken separately at each problematic endpoint. For nonnegative integrands it always exists in $[0, \infty]$, and comparison with a known convergent integral, such as $\int_0^\infty e^{-x}\,dx$, proves convergence. In particular, all the integrals $\int |x|^n e^{-x^2/2}\,dx$ needed for the normal distribution converge.
+    An {term}`improper integral` is a limit of ordinary integrals over growing bounded {term}`intervals <interval>`, taken separately at each problematic endpoint. For nonnegative integrands it always exists in $[0, \infty]$, and comparison with a known {term}`convergent` integral, such as $\int_0^\infty e^{-x}\,dx$, proves convergence. In particular, all the integrals $\int |x|^n e^{-x^2/2}\,dx$ needed for the {term}`normal distribution` converge.
     ///
     """)
     return
@@ -1847,7 +1847,7 @@ def _(mo):
 
     Let $U \subseteq \mathbb R^n$ be open, $f: U \to \mathbb R$, $\mathbf a \in U$, and $i \in \{1, \ldots, n\}$. The partial derivative of $f$ with respect to $x_i$ at $\mathbf a$ is
     $$\frac{\partial f}{\partial x_i}(\mathbf a) := \lim_{h \to 0} \frac{f(\mathbf a + h\,\mathbf e_i) - f(\mathbf a)}{h},$$
-    provided this limit exists as a real number. Equivalently, it is the {term}`derivative` at $0$ of the one-variable function $h \mapsto f(\mathbf a + h\,\mathbf e_i)$: change $x_i$ and hold every other coordinate fixed.
+    provided this limit exists as a real number. Equivalently, it is the {term}`derivative` at $0$ of the one-variable {term}`function` $h \mapsto f(\mathbf a + h\,\mathbf e_i)$: change $x_i$ and hold every other coordinate fixed.
     ///
 
     Because $U$ is open, $\mathbf a + h\mathbf e_i \in U$ for all sufficiently small $|h|$, so the limit makes sense. In practice, a partial derivative is computed with the one-variable rules, treating the other variables as constants. For the pendulum's process model $f = (f_1, f_2)$:
@@ -1857,7 +1857,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Gradient**</u>
 
-    Let $U \subseteq \mathbb R^n$ be open and $f: U \to \mathbb R$. If all $n$ partial derivatives of $f$ exist at $\mathbf a \in U$, the gradient of $f$ at $\mathbf a$ is the $n$-tuple of those partial derivatives:
+    Let $U \subseteq \mathbb R^n$ be open and $f: U \to \mathbb R$. If all $n$ {term}`partial derivatives <partial derivative>` of $f$ exist at $\mathbf a \in U$, the gradient of $f$ at $\mathbf a$ is the $n$-tuple of those partial derivatives:
     $$\nabla f(\mathbf a) := \Big(\frac{\partial f}{\partial x_1}(\mathbf a), \ldots, \frac{\partial f}{\partial x_n}(\mathbf a)\Big).$$
     ///
 
@@ -1868,7 +1868,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The one-variable function $h \mapsto f(\mathbf a + h\mathbf e_i)$ is defined on an interval around $0$ and has a local extremum at the interior point $0$. Apply the Interior Extremum lemma. $\blacksquare$
+    The one-variable {term}`function` $h \mapsto f(\mathbf a + h\mathbf e_i)$ is defined on an {term}`interval` around $0$ and has a local extremum at the interior point $0$. Apply the Interior Extremum lemma. $\blacksquare$
     ///
 
     **Example (least squares).** [Chapter 11](#ch11-sec-calibration-by-least-squares) fits a calibration line $z \approx m x + c$ to data $(x_1, z_1), \ldots, (x_N, z_N)$ by minimizing $S(m, c) := \sum_{i=1}^N (z_i - m x_i - c)^2$. Holding $c$ fixed and differentiating in $m$, and vice versa,
@@ -1878,9 +1878,9 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Jacobian**</u>
 
-    Let $U \subseteq \mathbb R^n$ be open and $f = (f_1, \ldots, f_m): U \to \mathbb R^m$. If all partial derivatives $\frac{\partial f_i}{\partial x_j}$ exist at $\mathbf a \in U$, the Jacobian of $f$ at $\mathbf a$ is the rectangular array with $m$ rows and $n$ columns whose entry in row $i$ and column $j$ is $\frac{\partial f_i}{\partial x_j}(\mathbf a)$:
+    Let $U \subseteq \mathbb R^n$ be open and $f = (f_1, \ldots, f_m): U \to \mathbb R^m$. If all {term}`partial derivatives <partial derivative>` $\frac{\partial f_i}{\partial x_j}$ exist at $\mathbf a \in U$, the Jacobian of $f$ at $\mathbf a$ is the rectangular array with $m$ rows and $n$ columns whose entry in row $i$ and column $j$ is $\frac{\partial f_i}{\partial x_j}(\mathbf a)$:
     $$\mathbf J_f(\mathbf a) := \begin{bmatrix} \frac{\partial f_1}{\partial x_1}(\mathbf a) & \cdots & \frac{\partial f_1}{\partial x_n}(\mathbf a) \\ \vdots & \ddots & \vdots \\ \frac{\partial f_m}{\partial x_1}(\mathbf a) & \cdots & \frac{\partial f_m}{\partial x_n}(\mathbf a)\end{bmatrix}.$$
-    Row $i$ is the gradient of the coordinate function $f_i$.
+    Row $i$ is the {term}`gradient` of the coordinate {term}`function` $f_i$.
     ///
 
     Such an array is a {term}`matrix`, studied in [Appendix D: Matrices and Linear Maps](#appd-sec-matrices-and-linear-maps). Some books use "Jacobian" for the {term}`determinant` of this array when $m = n$; we call that the *Jacobian determinant*, $\det\mathbf J_f(\mathbf a)$. For the pendulum, with state $(\theta, \omega)$,
@@ -1967,18 +1967,18 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (First-Order Taylor Approximation)**
         attrs: {class: theorem, id: appc-thm-first-order-taylor-approximation}
-    Let $U \subseteq \mathbb R^n$ be open and $f: U \to \mathbb R^m$. If all partial derivatives $\frac{\partial f_i}{\partial x_j}$ exist on $U$ and are continuous at $\mathbf a \in U$, then $f$ is differentiable at $\mathbf a$:
+    Let $U \subseteq \mathbb R^n$ be open and $f: U \to \mathbb R^m$. If all {term}`partial derivatives <partial derivative>` $\frac{\partial f_i}{\partial x_j}$ exist on $U$ and are {term}`continuous` at $\mathbf a \in U$, then $f$ is {term}`differentiable` at $\mathbf a$:
     $$f(\mathbf a + \mathbf h) = f(\mathbf a) + \mathbf J_f(\mathbf a)\,\mathbf h + \mathbf r(\mathbf h), \qquad \lim_{\mathbf h \to \mathbf 0}\frac{\|\mathbf r(\mathbf h)\|}{\|\mathbf h\|} = 0.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since $\|\mathbf r\| \le \sum_i |r_i|$, it suffices to treat one coordinate, so let $m = 1$. Choose $\rho > 0$ with $B(\mathbf a, \rho) \subseteq U$ and let $0 < \|\mathbf h\| < \rho$. Set $\mathbf p_0 := \mathbf a$ and $\mathbf p_j := \mathbf a + (h_1, \ldots, h_j, 0, \ldots, 0)$ for $j = 1, \ldots, n$, so that $\mathbf p_n = \mathbf a + \mathbf h$ and $\mathbf p_j - \mathbf p_{j-1} = h_j\mathbf e_j$. Each point $\mathbf p_{j-1} + s\mathbf e_j$ with $s$ between $0$ and $h_j$ differs from $\mathbf a$ by $(h_1, \ldots, h_{j-1}, s, 0, \ldots, 0)$, whose length is at most $\|\mathbf h\|$, so it lies in the ball. On that segment, the one-variable function $s \mapsto f(\mathbf p_{j-1} + s\mathbf e_j)$ has derivative $\frac{\partial f}{\partial x_j}(\mathbf p_{j-1} + s\mathbf e_j)$, so the Mean Value Theorem gives a point $\mathbf q_j$ on the segment with $f(\mathbf p_j) - f(\mathbf p_{j-1}) = \frac{\partial f}{\partial x_j}(\mathbf q_j)\,h_j$ (if $h_j = 0$, take $\mathbf q_j := \mathbf p_{j-1}$). Summing the telescoping differences,
+    Since $\|\mathbf r\| \le \sum_i |r_i|$, it suffices to treat one coordinate, so let $m = 1$. Choose $\rho > 0$ with $B(\mathbf a, \rho) \subseteq U$ and let $0 < \|\mathbf h\| < \rho$. Set $\mathbf p_0 := \mathbf a$ and $\mathbf p_j := \mathbf a + (h_1, \ldots, h_j, 0, \ldots, 0)$ for $j = 1, \ldots, n$, so that $\mathbf p_n = \mathbf a + \mathbf h$ and $\mathbf p_j - \mathbf p_{j-1} = h_j\mathbf e_j$. Each point $\mathbf p_{j-1} + s\mathbf e_j$ with $s$ between $0$ and $h_j$ differs from $\mathbf a$ by $(h_1, \ldots, h_{j-1}, s, 0, \ldots, 0)$, whose length is at most $\|\mathbf h\|$, so it lies in the ball. On that segment, the one-variable {term}`function` $s \mapsto f(\mathbf p_{j-1} + s\mathbf e_j)$ has {term}`derivative` $\frac{\partial f}{\partial x_j}(\mathbf p_{j-1} + s\mathbf e_j)$, so the Mean Value Theorem gives a point $\mathbf q_j$ on the segment with $f(\mathbf p_j) - f(\mathbf p_{j-1}) = \frac{\partial f}{\partial x_j}(\mathbf q_j)\,h_j$ (if $h_j = 0$, take $\mathbf q_j := \mathbf p_{j-1}$). Summing the telescoping differences,
     $$\begin{aligned}
     r(\mathbf h) &:= f(\mathbf a + \mathbf h) - f(\mathbf a) - \sum_{j=1}^n \frac{\partial f}{\partial x_j}(\mathbf a)\,h_j\\
     &= \sum_{j=1}^n \Big(\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\Big)h_j.
     \end{aligned}$$
-    Since $|h_j| \le \|\mathbf h\|$, we get $|r(\mathbf h)| \le \|\mathbf h\|\sum_j \big|\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\big|$. Given $\varepsilon > 0$, continuity of the $n$ partial derivatives at $\mathbf a$ gives $\delta \le \rho$ such that each term of the last sum is below $\varepsilon/n$ whenever $\|\mathbf q_j - \mathbf a\| < \delta$, which holds when $\|\mathbf h\| < \delta$. Hence $|r(\mathbf h)|/\|\mathbf h\| < \varepsilon$ for $0 < \|\mathbf h\| < \delta$. $\blacksquare$
+    Since $|h_j| \le \|\mathbf h\|$, we get $|r(\mathbf h)| \le \|\mathbf h\|\sum_j \big|\frac{\partial f}{\partial x_j}(\mathbf q_j) - \frac{\partial f}{\partial x_j}(\mathbf a)\big|$. Given $\varepsilon > 0$, continuity of the $n$ {term}`partial derivatives <partial derivative>` at $\mathbf a$ gives $\delta \le \rho$ such that each term of the last sum is below $\varepsilon/n$ whenever $\|\mathbf q_j - \mathbf a\| < \delta$, which holds when $\|\mathbf h\| < \delta$. Hence $|r(\mathbf h)|/\|\mathbf h\| < \varepsilon$ for $0 < \|\mathbf h\| < \delta$. $\blacksquare$
     ///
 
     A function whose partial derivatives exist and are continuous on all of $U$ is called **continuously differentiable** on $U$. The pendulum's $f$ and $h$ are continuously differentiable, because their partial derivatives are built from $\sin$, $\cos$, and constants.
@@ -1996,26 +1996,26 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Chain Rule in Several Variables)**
         attrs: {class: theorem, id: appc-thm-chain-rule-in-several-variables}
-    Let $U \subseteq \mathbb R^n$ and $V \subseteq \mathbb R^m$ be open, let $g: U \to \mathbb R^m$ with $g(\mathbf x) \in V$ for every $\mathbf x \in U$, let $f: V \to \mathbb R^p$, and let $\mathbf a \in U$. If all partial derivatives of $g$ exist at $\mathbf a$ and $f$ is differentiable at $g(\mathbf a)$, then all partial derivatives of $f \circ g$ exist at $\mathbf a$, and
+    Let $U \subseteq \mathbb R^n$ and $V \subseteq \mathbb R^m$ be open, let $g: U \to \mathbb R^m$ with $g(\mathbf x) \in V$ for every $\mathbf x \in U$, let $f: V \to \mathbb R^p$, and let $\mathbf a \in U$. If all {term}`partial derivatives <partial derivative>` of $g$ exist at $\mathbf a$ and $f$ is {term}`differentiable` at $g(\mathbf a)$, then all partial derivatives of $f \circ g$ exist at $\mathbf a$, and
     $$\frac{\partial (f\circ g)_i}{\partial x_j}(\mathbf a) = \sum_{k=1}^m \frac{\partial f_i}{\partial y_k}\big(g(\mathbf a)\big)\,\frac{\partial g_k}{\partial x_j}(\mathbf a).$$
-    In matrix form, $\mathbf J_{f\circ g}(\mathbf a) = \mathbf J_f\big(g(\mathbf a)\big)\,\mathbf J_g(\mathbf a)$.
+    In {term}`matrix` form, $\mathbf J_{f\circ g}(\mathbf a) = \mathbf J_f\big(g(\mathbf a)\big)\,\mathbf J_g(\mathbf a)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Fix $j$, let $\mathbf b := g(\mathbf a)$, and let $\boldsymbol\gamma(s) := g(\mathbf a + s\mathbf e_j)$ for $s$ near $0$. Each coordinate $\gamma_k$ is differentiable at $0$ with $\gamma_k'(0) = \frac{\partial g_k}{\partial x_j}(\mathbf a)$, hence continuous at $0$. Write $f(\mathbf b + \mathbf k) = f(\mathbf b) + \mathbf J_f(\mathbf b)\mathbf k + \mathbf r(\mathbf k)$, and let $\rho(\mathbf k) := \|\mathbf r(\mathbf k)\|/\|\mathbf k\|$ for $\mathbf k \ne \mathbf 0$ and $\rho(\mathbf 0) := 0$. Differentiability of $f$ at $\mathbf b$ says that $\rho$ is continuous at $\mathbf 0$, and $\|\mathbf r(\mathbf k)\| = \rho(\mathbf k)\,\|\mathbf k\|$ for every $\mathbf k$ (including $\mathbf k = \mathbf 0$, where $\mathbf r(\mathbf 0) = \mathbf 0$). With $\mathbf k(s) := \boldsymbol\gamma(s) - \mathbf b$, for $s \ne 0$,
+    Fix $j$, let $\mathbf b := g(\mathbf a)$, and let $\boldsymbol\gamma(s) := g(\mathbf a + s\mathbf e_j)$ for $s$ near $0$. Each coordinate $\gamma_k$ is {term}`differentiable` at $0$ with $\gamma_k'(0) = \frac{\partial g_k}{\partial x_j}(\mathbf a)$, hence {term}`continuous` at $0$. Write $f(\mathbf b + \mathbf k) = f(\mathbf b) + \mathbf J_f(\mathbf b)\mathbf k + \mathbf r(\mathbf k)$, and let $\rho(\mathbf k) := \|\mathbf r(\mathbf k)\|/\|\mathbf k\|$ for $\mathbf k \ne \mathbf 0$ and $\rho(\mathbf 0) := 0$. Differentiability of $f$ at $\mathbf b$ says that $\rho$ is continuous at $\mathbf 0$, and $\|\mathbf r(\mathbf k)\| = \rho(\mathbf k)\,\|\mathbf k\|$ for every $\mathbf k$ (including $\mathbf k = \mathbf 0$, where $\mathbf r(\mathbf 0) = \mathbf 0$). With $\mathbf k(s) := \boldsymbol\gamma(s) - \mathbf b$, for $s \ne 0$,
     $$\frac{f(\boldsymbol\gamma(s)) - f(\mathbf b)}{s} = \mathbf J_f(\mathbf b)\,\frac{\mathbf k(s)}{s} + \frac{\mathbf r(\mathbf k(s))}{s}.$$
     As $s \to 0$, the $i$-th coordinate of the first term, $\sum_k \frac{\partial f_i}{\partial y_k}(\mathbf b)\,\frac{k_k(s)}{s}$, tends to $\sum_k \frac{\partial f_i}{\partial y_k}(\mathbf b)\,\gamma_k'(0)$ by the limit laws. The second term has length $\rho(\mathbf k(s))\,\frac{\|\mathbf k(s)\|}{|s|} \le \rho(\mathbf k(s))\sum_k \frac{|k_k(s)|}{|s|}$. Here $\mathbf k(s) \to \mathbf 0$, so $\rho(\mathbf k(s)) \to 0$ by continuity of $\rho$ at $\mathbf 0$, while $\sum_k |k_k(s)/s| \to \sum_k|\gamma_k'(0)|$ stays bounded; so the second term tends to $\mathbf 0$. $\blacksquare$
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Linearization is local.** The first-order error is bounded by the second derivatives times the squared distance from the operating point. For the pendulum it is at most $\frac{(\theta - \theta_0)^2}{2}$ m, which is negligible near $\theta_0$ but can exceed the sensor noise once $|\theta - \theta_0|$ is more than about $0.3$ rad (try $\theta_0$ near $\pi/2$ in the figure above). An extended Kalman filter whose uncertainty is that large is linearizing in a region where the approximation fails ([Chapter 15](#ch15-sec-strong-nonlinearity)).
-    - **Partial derivatives alone are not enough.** $\frac{xy}{x^2+y^2}$ has both partial derivatives at the origin but is not continuous there. The theorems above assume continuous partial derivatives, or differentiability.
-    - **Jacobians are easy to get wrong** by a sign or a missing factor; a central-difference check like the one above catches most mistakes.
+    - **{term}`Linearization <linearization>` is local.** The first-order error is bounded by the second {term}`derivatives <derivative>` times the squared distance from the operating point. For the pendulum it is at most $\frac{(\theta - \theta_0)^2}{2}$ m, which is negligible near $\theta_0$ but can exceed the sensor {term}`noise` once $|\theta - \theta_0|$ is more than about $0.3$ rad (try $\theta_0$ near $\pi/2$ in the figure above). An {term}`extended Kalman filter <extended kalman filter>` whose uncertainty is that large is linearizing in a region where the approximation fails ([Chapter 15](#ch15-sec-strong-nonlinearity)).
+    - **{term}`Partial derivatives <partial derivative>` alone are not enough.** $\frac{xy}{x^2+y^2}$ has both partial derivatives at the origin but is not {term}`continuous` there. The theorems above assume continuous partial derivatives, or differentiability.
+    - **{term}`Jacobians <jacobian>` are easy to get wrong** by a sign or a missing factor; a central-difference check like the one above catches most mistakes.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    A partial derivative is an ordinary derivative in one coordinate with the others frozen. Arranging all of them in the Jacobian $\mathbf J_f(\mathbf a)$ gives the first-order Taylor approximation $f(\mathbf a + \mathbf h) \approx f(\mathbf a) + \mathbf J_f(\mathbf a)\mathbf h$, valid when the partial derivatives are continuous, and the Jacobian of a composition is the product of Jacobians.
+    A {term}`partial derivative` is an ordinary {term}`derivative` in one coordinate with the others frozen. Arranging all of them in the {term}`Jacobian <jacobian>` $\mathbf J_f(\mathbf a)$ gives the first-order Taylor approximation $f(\mathbf a + \mathbf h) \approx f(\mathbf a) + \mathbf J_f(\mathbf a)\mathbf h$, valid when the partial derivatives are {term}`continuous`, and the Jacobian of a {term}`composition` is the product of Jacobians.
     ///
     """)
     return
@@ -2036,7 +2036,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Continuous Functions on Boxes Are Integrable)**
         attrs: {class: theorem, id: appc-thm-continuous-functions-on-boxes-are-integrable}
-    Every continuous $f: B \to \mathbb R$ on a box $B \subseteq \mathbb R^n$ is Riemann integrable on $B$. The integral over boxes is linear and monotone, and if a box is cut into two boxes by a hyperplane $x_i = c$, the integral is the sum of the integrals over the two pieces.
+    Every {term}`continuous` $f: B \to \mathbb R$ on a box $B \subseteq \mathbb R^n$ is Riemann integrable on $B$. The integral over boxes is linear and monotone, and if a box is cut into two boxes by a hyperplane $x_i = c$, the integral is the sum of the integrals over the two pieces.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -2046,7 +2046,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Fubini's Theorem for Continuous Functions on Rectangles)**
         attrs: {class: theorem, id: appc-thm-fubinis-theorem-for-continuous-functions-on-rectangles}
-    Let $f: [a, b] \times [c, d] \to \mathbb R$ be continuous. Then $G(x) := \int_c^d f(x, y)\,dy$ is continuous on $[a, b]$, and
+    Let $f: [a, b] \times [c, d] \to \mathbb R$ be {term}`continuous`. Then $G(x) := \int_c^d f(x, y)\,dy$ is continuous on $[a, b]$, and
     $$\begin{aligned}
     \iint_{[a,b]\times[c,d]} f(x, y)\,d(x, y) &= \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx\\
     &= \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy.
@@ -2055,11 +2055,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $G$ is defined because $y \mapsto f(x, y)$ is continuous. By uniform continuity on the rectangle, for every $\varepsilon > 0$ there is $\delta > 0$ with $|f(x, y) - f(x', y)| < \frac{\varepsilon}{d - c}$ whenever $|x - x'| < \delta$, so $|G(x) - G(x')| \le \int_c^d |f(x, y) - f(x', y)|\,dy \le \varepsilon$; thus $G$ is continuous, hence integrable.
+    $G$ is defined because $y \mapsto f(x, y)$ is {term}`continuous`. By uniform continuity on the rectangle, for every $\varepsilon > 0$ there is $\delta > 0$ with $|f(x, y) - f(x', y)| < \frac{\varepsilon}{d - c}$ whenever $|x - x'| < \delta$, so $|G(x) - G(x')| \le \int_c^d |f(x, y) - f(x', y)|\,dy \le \varepsilon$; thus $G$ is continuous, hence integrable.
 
-    For the equality, let $\varepsilon > 0$ and let $\delta$ be small enough for $\varepsilon/2$ both in the definition of the double integral and in the definition of $\int_a^b G$. Take a subdivision $a = x_0 < \cdots < x_N = b$ with tags $s_i$, and a subdivision $c = y_0 < \cdots < y_M = d$, both with mesh below $\delta$. For each $i$ and $j$, the Mean Value Theorem for Integrals, applied to the continuous function $y \mapsto f(s_i, y)$, gives $u_{ij} \in [y_{j-1}, y_j]$ with $\int_{y_{j-1}}^{y_j} f(s_i, y)\,dy = f(s_i, u_{ij})\,\Delta y_j$. By additivity,
+    For the equality, let $\varepsilon > 0$ and let $\delta$ be small enough for $\varepsilon/2$ both in the definition of the double integral and in the definition of $\int_a^b G$. Take a subdivision $a = x_0 < \cdots < x_N = b$ with tags $s_i$, and a subdivision $c = y_0 < \cdots < y_M = d$, both with mesh below $\delta$. For each $i$ and $j$, the Mean Value Theorem for Integrals, applied to the continuous {term}`function` $y \mapsto f(s_i, y)$, gives $u_{ij} \in [y_{j-1}, y_j]$ with $\int_{y_{j-1}}^{y_j} f(s_i, y)\,dy = f(s_i, u_{ij})\,\Delta y_j$. By additivity,
     $$\sum_{i} G(s_i)\,\Delta x_i = \sum_{i}\sum_{j} f(s_i, u_{ij})\,\Delta x_i\,\Delta y_j.$$
-    The left side is a Riemann sum for $\int_a^b G$, and the right side is a Riemann sum for the double integral with tags $(s_i, u_{ij})$ in the cells $[x_{i-1}, x_i] \times [y_{j-1}, y_j]$, both with mesh below $\delta$. Hence the two integrals differ by less than $\varepsilon$, for every $\varepsilon > 0$. The other order follows by exchanging the roles of $x$ and $y$. $\blacksquare$
+    The left side is a {term}`Riemann sum <riemann sum>` for $\int_a^b G$, and the right side is a Riemann sum for the double integral with tags $(s_i, u_{ij})$ in the cells $[x_{i-1}, x_i] \times [y_{j-1}, y_j]$, both with mesh below $\delta$. Hence the two integrals differ by less than $\varepsilon$, for every $\varepsilon > 0$. The other order follows by exchanging the roles of $x$ and $y$. $\blacksquare$
     ///
 
     By induction on the dimension, the integral of a continuous function over a box in $\mathbb R^n$ equals the iterated integral in any order of the coordinates.
@@ -2073,7 +2073,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Tonelli and Fubini)**
         attrs: {class: theorem, id: appc-thm-tonelli-and-fubini}
-    Let $D \subseteq \mathbb R^2$ be a closed set (for example $\mathbb R^2$ itself, a quadrant, a disk, or a triangle), and let $f: \mathbb R^2 \to \mathbb R$ be continuous on $D$ and $0$ outside $D$.
+    Let $D \subseteq \mathbb R^2$ be a closed set (for example $\mathbb R^2$ itself, a quadrant, a disk, or a triangle), and let $f: \mathbb R^2 \to \mathbb R$ be {term}`continuous` on $D$ and $0$ outside $D$.
     1. *(Tonelli)* If $f \ge 0$, then in $[0, \infty]$,
     $$\int_{\mathbb R^2} f = \int_{-\infty}^\infty\left(\int_{-\infty}^\infty f(x, y)\,dy\right)dx = \int_{-\infty}^\infty\left(\int_{-\infty}^\infty f(x, y)\,dx\right)dy.$$
     2. *(Fubini)* If $\int_{\mathbb R^2}|f| < \infty$, the inner integrals converge absolutely for all $x$ (respectively $y$) outside a set of measure zero, and the same equalities hold with all values finite.
@@ -2083,7 +2083,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proved here. For continuous functions on rectangles, this is the previous theorem; the general statements are Tonelli's and Fubini's theorems for the Lebesgue integral, which apply to every function of this form. See [Wikipedia: Fubini's theorem](https://en.wikipedia.org/wiki/Fubini%27s_theorem).
+    Not proved here. For {term}`continuous` {term}`functions <function>` on rectangles, this is the previous theorem; the general statements are Tonelli's and Fubini's theorems for the Lebesgue integral, which apply to every function of this form. See [Wikipedia: Fubini's theorem](https://en.wikipedia.org/wiki/Fubini%27s_theorem).
     ///
 
     **Example (exchanging the order over a triangle).** Let $t_0 < t_1$, let $f$ be continuous on the closed triangle $T := \{(s, t) : t_0 \le s \le t \le t_1\}$, and extend it by $0$. It is bounded on $T$ (by the extreme value theorem in two variables, proved like the one-variable version), so $\int_{\mathbb R^2}|f| < \infty$, and integrating in either order gives
@@ -2092,7 +2092,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Change of Variables)**
         attrs: {class: theorem, id: appc-thm-change-of-variables}
-    Let $U, V \subseteq \mathbb R^n$ be open, and let $T: U \to V$ be a bijection such that $T$ and $T^{-1}$ are continuously differentiable. Then for every continuous $f: V \to [0, \infty)$,
+    Let $U, V \subseteq \mathbb R^n$ be open, and let $T: U \to V$ be a bijection such that $T$ and $T^{-1}$ are continuously {term}`differentiable`. Then for every {term}`continuous` $f: V \to [0, \infty)$,
     $$\int_V f(\mathbf x)\,d\mathbf x = \int_U f\big(T(\mathbf u)\big)\,\big|\det \mathbf J_T(\mathbf u)\big|\,d\mathbf u,$$
     where both sides are Lebesgue integrals with values in $[0, \infty]$, and $\det$ is the {term}`determinant` ([Appendix D: Determinants](#appd-sec-determinants)).
     ///
@@ -2106,14 +2106,14 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Polar Coordinates)**
         attrs: {class: corollary, id: appc-cor-polar-coordinates}
-    Let $f: \mathbb R^2 \to [0, \infty)$ be continuous and $0 < \rho \le \infty$, and let $D_\rho := \{(x, y) : x^2 + y^2 < \rho^2\}$ be the open disk of radius $\rho$ (with $D_\infty := \mathbb R^2$). Then
+    Let $f: \mathbb R^2 \to [0, \infty)$ be {term}`continuous` and $0 < \rho \le \infty$, and let $D_\rho := \{(x, y) : x^2 + y^2 < \rho^2\}$ be the open disk of radius $\rho$ (with $D_\infty := \mathbb R^2$). Then
     $$\int_{D_\rho} f = \int_0^{2\pi}\left(\int_0^\rho f(r\cos\theta, r\sin\theta)\,r\,dr\right)d\theta.$$
     For $\rho = \infty$ the left side is $\int_{\mathbb R^2} f$ as defined above.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $T(r, \theta) := (r\cos\theta, r\sin\theta)$ on $U := (0, \rho) \times (0, 2\pi)$. By the cited facts about sine and cosine, $T$ is a bijection from $U$ onto $V := D_\rho$ minus the ray $\{(x, 0) : x \ge 0\}$, and its inverse is continuously differentiable (also cited). Its Jacobian determinant is
+    Let $T(r, \theta) := (r\cos\theta, r\sin\theta)$ on $U := (0, \rho) \times (0, 2\pi)$. By the cited facts about sine and cosine, $T$ is a bijection from $U$ onto $V := D_\rho$ minus the ray $\{(x, 0) : x \ge 0\}$, and its inverse is continuously {term}`differentiable` (also cited). Its {term}`Jacobian <jacobian>` {term}`determinant` is
     $$\det\begin{bmatrix}\cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta\end{bmatrix} = r\cos^2\theta + r\sin^2\theta = r > 0.$$
     The removed ray has zero area (it can be covered by rectangles of arbitrarily small total area), so $\int_V f = \int_{D_\rho} f$. Apply Change of Variables, then Tonelli on $U$. $\blacksquare$
     ///
@@ -2134,7 +2134,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $I := \int_{-\infty}^\infty e^{-x^2/2}\,dx$, which converges by Gaussian Moments Converge, and $I_R := \int_{-R}^R e^{-x^2/2}\,dx$, so that $I_R \to I$ as $R \to \infty$. Let $f(x, y) := e^{-(x^2 + y^2)/2} = e^{-x^2/2}\,e^{-y^2/2}$, a positive continuous function.
+    Let $I := \int_{-\infty}^\infty e^{-x^2/2}\,dx$, which converges by Gaussian Moments Converge, and $I_R := \int_{-R}^R e^{-x^2/2}\,dx$, so that $I_R \to I$ as $R \to \infty$. Let $f(x, y) := e^{-(x^2 + y^2)/2} = e^{-x^2/2}\,e^{-y^2/2}$, a positive {term}`continuous` {term}`function`.
 
     *Cartesian coordinates.* By Fubini on the square and linearity (the inner integral $I_R$ is a constant),
     $$\begin{aligned}
@@ -2143,7 +2143,7 @@ def _(mo):
     \end{aligned}$$
     so $\int_{\mathbb R^2} f = \lim_{R\to\infty} I_R^2 = I^2$.
 
-    *Polar coordinates.* Since $\cos^2\theta + \sin^2\theta = 1$, we have $f(r\cos\theta, r\sin\theta) = e^{-r^2/2}$. By the chain rule, $-e^{-r^2/2}$ is an antiderivative of $r\,e^{-r^2/2}$, so
+    *Polar coordinates.* Since $\cos^2\theta + \sin^2\theta = 1$, we have $f(r\cos\theta, r\sin\theta) = e^{-r^2/2}$. By the chain rule, $-e^{-r^2/2}$ is an {term}`antiderivative` of $r\,e^{-r^2/2}$, so
     $$\int_0^t e^{-r^2/2}\,r\,dr = 1 - e^{-t^2/2} \to 1 \qquad (t \to \infty).$$
     The inner integral is $1$ for every $\theta$, and the Polar Coordinates corollary gives $\int_{\mathbb R^2} f = \int_0^{2\pi} 1\,d\theta = 2\pi$.
 
@@ -2160,7 +2160,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    All three integrands are continuous, and the integrals converge absolutely by Gaussian Moments Converge (after the substitution below for part 1). By the substitution $x = -u$, the integral of an even integrand over $[-t, 0]$ equals its integral over $[0, t]$, and for an odd integrand it equals the negative.
+    All three integrands are {term}`continuous`, and the integrals converge absolutely by Gaussian Moments Converge (after the substitution below for part 1). By the substitution $x = -u$, the integral of an even integrand over $[-t, 0]$ equals its integral over $[0, t]$, and for an odd integrand it equals the negative.
     1. The substitution $x = \mu + \sigma u$ gives $\int_{\mu + \sigma s}^{\mu + \sigma t} e^{-(x-\mu)^2/(2\sigma^2)}\,dx = \sigma\int_s^t e^{-u^2/2}\,du$. Letting $s \to -\infty$ and $t \to \infty$, the left side tends to the integral in part 1 times $\sigma\sqrt{2\pi}$, and the right side to $\sigma\sqrt{2\pi}$ by the theorem.
     2. $\int_0^t x\,e^{-x^2/2}\,dx = 1 - e^{-t^2/2} \to 1$, and by oddness the left tail tends to $-1$. The sum is $0$.
     3. Integration by parts with $f(x) = x$ and $g(x) = -e^{-x^2/2}$ (so $g'(x) = x\,e^{-x^2/2}$) gives $\int_0^t x^2 e^{-x^2/2}\,dx = -t\,e^{-t^2/2} + \int_0^t e^{-x^2/2}\,dx$. Since $e^{t^2/2} \ge 1 + \frac{t^2}{2}$, we have $0 \le t\,e^{-t^2/2} \le \frac{t}{1 + t^2/2} \to 0$, and by evenness $\int_0^\infty e^{-x^2/2}\,dx = \frac{\sqrt{2\pi}}{2}$. So $\int_0^\infty x^2 e^{-x^2/2}\,dx = \frac{\sqrt{2\pi}}{2}$, and by evenness the full integral is $\sqrt{2\pi}$. $\blacksquare$
@@ -2170,12 +2170,12 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **Fubini needs absolute integrability.** For $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ on $(0, 1]^2$, the inner integral is $\int_0^1 f(x, y)\,dy = \big[\frac{y}{x^2 + y^2}\big]_0^1 = \frac{1}{1 + x^2}$, so integrating $y$ first gives $\frac\pi4$, while integrating $x$ first gives $-\frac\pi4$ by the symmetry $f(y, x) = -f(x, y)$. Here $\iint |f| = \infty$.
-    - **Change of variables needs a bijection with nonzero Jacobian determinant.** Letting $\theta$ run over $(0, 4\pi)$ would count every point twice, and the factor $r$ vanishes at $r = 0$, which is why $r = 0$ is excluded from $U$ (a set of zero area, so nothing is lost).
-    - **No closed form for normal probabilities.** Because $e^{-x^2/2}$ has no elementary antiderivative, probabilities such as $\int_a^b e^{-x^2/2}\,dx/\sqrt{2\pi}$ are computed numerically (via the [error function](https://en.wikipedia.org/wiki/Error_function)), not by the Fundamental Theorem.
+    - **Change of variables needs a bijection with nonzero {term}`Jacobian <jacobian>` {term}`determinant`.** Letting $\theta$ run over $(0, 4\pi)$ would count every point twice, and the factor $r$ vanishes at $r = 0$, which is why $r = 0$ is excluded from $U$ (a set of zero area, so nothing is lost).
+    - **No closed form for normal probabilities.** Because $e^{-x^2/2}$ has no elementary {term}`antiderivative`, probabilities such as $\int_a^b e^{-x^2/2}\,dx/\sqrt{2\pi}$ are computed numerically (via the [error function](https://en.wikipedia.org/wiki/Error_function)), not by the Fundamental Theorem.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    Integrals over boxes are limits of Riemann sums over grids, and for continuous functions they can be computed one coordinate at a time (Fubini). Changing variables multiplies the integrand by $|\det\mathbf J_T|$; in polar coordinates that factor is $r$, which turns the squared Gaussian integral into an elementary one and proves $\int_{-\infty}^\infty e^{-x^2/2}\,dx = \sqrt{2\pi}$.
+    Integrals over boxes are limits of {term}`Riemann sums <riemann sum>` over grids, and for {term}`continuous` {term}`functions <function>` they can be computed one coordinate at a time (Fubini). Changing variables multiplies the integrand by $|\det\mathbf J_T|$; in polar coordinates that factor is $r$, which turns the squared Gaussian integral into an elementary one and proves $\int_{-\infty}^\infty e^{-x^2/2}\,dx = \sqrt{2\pi}$.
     ///
     """)
     return
@@ -2198,7 +2198,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Differential equation**</u>
 
-    Let $J$ be an interval with more than one point, $n \in \mathbb N^+$, and $F$ a given real-valued function of $n + 2$ real variables. The (ordinary) differential equation of order $n$
+    Let $J$ be an {term}`interval` with more than one point, $n \in \mathbb N^+$, and $F$ a given real-valued {term}`function` of $n + 2$ real variables. The (ordinary) differential equation of order $n$
     $$F\big(t, x(t), \dot x(t), \ldots, x^{(n)}(t)\big) = 0$$
     is the condition, on an unknown function $x: J \to \mathbb R$, that $x$ is $n$ times {term}`differentiable` on $J$ and satisfies the equation for every $t \in J$. A function that satisfies the condition is a *solution*. A *system* of differential equations is the same with an unknown $\mathbf x: J \to \mathbb R^d$ and an $\mathbb R^d$-valued $F$.
     ///
@@ -2209,7 +2209,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Solution of the Linear Differential Equation)**
         attrs: {class: theorem, id: appc-thm-solution-of-the-linear-differential-equation}
-    Let $J$ be an interval with more than one point, $t_0 \in J$, $a, b, x_0 \in \mathbb R$, and let $u: J \to \mathbb R$ be continuous. The differential equation $\dot x(t) = a\,x(t) + b\,u(t)$ has exactly one solution on $J$ with $x(t_0) = x_0$, namely
+    Let $J$ be an {term}`interval` with more than one point, $t_0 \in J$, $a, b, x_0 \in \mathbb R$, and let $u: J \to \mathbb R$ be {term}`continuous`. The {term}`differential equation` $\dot x(t) = a\,x(t) + b\,u(t)$ has exactly one solution on $J$ with $x(t_0) = x_0$, namely
     $$x(t) = e^{a(t - t_0)}\,x_0 + \int_{t_0}^t e^{a(t - s)}\,b\,u(s)\,ds.$$
     ///
 
@@ -2217,9 +2217,9 @@ def _(mo):
         attrs: {class: proof}
     *Any solution has this form.* Let $x$ be a solution and multiply the equation by the *integrating factor* $e^{-at}$. By the product rule,
     $$\frac{d}{dt}\Big(e^{-at}x(t)\Big) = e^{-at}\big(\dot x(t) - a\,x(t)\big) = e^{-at}\,b\,u(t).$$
-    The right side is continuous, hence integrable on the interval between $t_0$ and $t$, so Part 2 of the Fundamental Theorem gives $e^{-at}x(t) - e^{-at_0}x_0 = \int_{t_0}^t e^{-as}\,b\,u(s)\,ds$. Multiplying by $e^{at}$ (a constant with respect to $s$) gives the formula.
+    The right side is {term}`continuous`, hence integrable on the {term}`interval` between $t_0$ and $t$, so Part 2 of the Fundamental Theorem gives $e^{-at}x(t) - e^{-at_0}x_0 = \int_{t_0}^t e^{-as}\,b\,u(s)\,ds$. Multiplying by $e^{at}$ (a constant with respect to $s$) gives the formula.
 
-    *The formula is a solution.* Write it as $x(t) = e^{at}\Big(e^{-at_0}x_0 + \int_{t_0}^t e^{-as}\,b\,u(s)\,ds\Big)$. By Part 1 of the Fundamental Theorem the bracket is differentiable with derivative $e^{-at}\,b\,u(t)$, so by the product rule $\dot x(t) = a\,x(t) + e^{at}e^{-at}\,b\,u(t) = a\,x(t) + b\,u(t)$. Also $x(t_0) = x_0$. $\blacksquare$
+    *The formula is a solution.* Write it as $x(t) = e^{at}\Big(e^{-at_0}x_0 + \int_{t_0}^t e^{-as}\,b\,u(s)\,ds\Big)$. By Part 1 of the Fundamental Theorem the bracket is {term}`differentiable` with {term}`derivative` $e^{-at}\,b\,u(t)$, so by the product rule $\dot x(t) = a\,x(t) + e^{at}e^{-at}\,b\,u(t) = a\,x(t) + b\,u(t)$. Also $x(t_0) = x_0$. $\blacksquare$
     ///
 
     The two terms have clear meanings. The first is the memory of the initial condition: for $a < 0$ it decays by a factor $e$ every $\tau := -1/a$ seconds (the *time constant*), and for $a > 0$ it grows. The second is a weighted sum of past inputs, where an input from $t - s$ seconds ago has weight $e^{a(t-s)}b$. For the low-pass filter that weight is $\frac1\tau e^{-(t-s)/\tau}$: the exponential weights of Improper Integrals, a continuous-time version of the EMA's weights.
@@ -2246,7 +2246,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Apply the previous theorem on $[t_{k-1}, t_k]$ with the constant input $u_k$: $x_k = e^{a\Delta t}x_{k-1} + \int_{t_{k-1}}^{t_k} e^{a(t_k - s)}\,b\,u_k\,ds$. The substitution $\sigma = t_k - s$ turns the integral into $b\,u_k\int_0^{\Delta t} e^{a\sigma}\,d\sigma$, which equals $b\,u_k\frac{e^{a\Delta t} - 1}{a}$ for $a \ne 0$ (antiderivative $e^{a\sigma}/a$) and $b\,u_k\,\Delta t$ for $a = 0$. $\blacksquare$
+    Apply the previous theorem on $[t_{k-1}, t_k]$ with the constant input $u_k$: $x_k = e^{a\Delta t}x_{k-1} + \int_{t_{k-1}}^{t_k} e^{a(t_k - s)}\,b\,u_k\,ds$. The substitution $\sigma = t_k - s$ turns the integral into $b\,u_k\int_0^{\Delta t} e^{a\sigma}\,d\sigma$, which equals $b\,u_k\frac{e^{a\Delta t} - 1}{a}$ for $a \ne 0$ ({term}`antiderivative` $e^{a\sigma}/a$) and $b\,u_k\,\Delta t$ for $a = 0$. $\blacksquare$
     ///
 
     No approximation is involved: for any $\Delta t$, the recursion reproduces the continuous solution exactly at the sample times. This is the scalar case of the {term}`discretization` of [Chapter 10](#ch10-sec-continuous-time-models-and-discretization).
@@ -2314,9 +2314,9 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The zero-order hold is an assumption.** If the input varies within a sample period (a measured acceleration, say), the recursion $x_k = a_d x_{k-1} + b_d u_k$ is only an approximation, whose error depends on how fast $u$ changes.
-    - **Euler's method can be unstable.** For $a < 0$ the exact factor $e^{a\Delta t}$ always lies in $(0, 1)$, but Euler's factor $1 + a\Delta t$ is negative for $\Delta t > \tau$ and below $-1$ for $\Delta t > 2\tau$, where the recursion diverges like a geometric sequence with $|q| > 1$.
+    - **Euler's method can be unstable.** For $a < 0$ the exact factor $e^{a\Delta t}$ always lies in $(0, 1)$, but Euler's factor $1 + a\Delta t$ is negative for $\Delta t > \tau$ and below $-1$ for $\Delta t > 2\tau$, where the recursion diverges like a geometric {term}`sequence` with $|q| > 1$.
     - **Time-varying coefficients.** If $a$ depends on $t$, the same proof works with the integrating factor $e^{-\int_{t_0}^t a(s)\,ds}$.
-    - **Nonlinear equations** such as the pendulum's $\ddot\theta = -\frac gL\sin\theta - c\,\dot\theta$ generally have no closed-form solution. The [Picard–Lindelöf theorem](https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem) guarantees a unique solution, at least for a short time, when the right side is continuously differentiable, and numerical methods such as the [Runge–Kutta methods](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods) approximate it; Chapter 15 uses the classical fourth-order method (RK4) to simulate the true pendulum.
+    - **Nonlinear equations** such as the pendulum's $\ddot\theta = -\frac gL\sin\theta - c\,\dot\theta$ generally have no closed-form solution. The [Picard–Lindelöf theorem](https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem) guarantees a unique solution, at least for a short time, when the right side is continuously {term}`differentiable`, and numerical methods such as the [Runge–Kutta methods](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods) approximate it; Chapter 15 uses the classical fourth-order method (RK4) to simulate the true pendulum.
     ///
 
     /// attention | 🗝️ **Key Idea**

@@ -74,7 +74,7 @@ def _(mo):
     We write $\mathbb P$ (blackboard-bold P) for probabilities because $P_k$ will denote the Kalman filter's error variance.
 
     /// attention | 🗝️ **Key Idea**
-    Probabilities are assigned to *sets* of outcomes, called events, not to individual outcomes. For a continuous quantity such as scale noise, every single outcome has probability $0$, and only sets such as intervals carry probability.
+    Probabilities are assigned to *sets* of {term}`outcomes <outcome>`, called {term}`events <event>`, not to individual outcomes. For a continuous quantity such as scale {term}`noise`, every single outcome has probability $0$, and only sets such as {term}`intervals <interval>` carry probability.
     ///
     """)
     return
@@ -161,8 +161,8 @@ def _(mo):
     A $\sigma$-algebra on a set $\Omega$ is a set $\mathcal F \subseteq \mathcal P(\Omega)$ such that:
 
     1. $\Omega \in \mathcal F$;
-    2. if $A \in \mathcal F$, then $A^c \in \mathcal F$ (complement relative to $\Omega$);
-    3. if $(A_n)_{n=1}^\infty$ is a sequence of elements of $\mathcal F$, then $\bigcup_{n=1}^\infty A_n \in \mathcal F$.
+    2. if $A \in \mathcal F$, then $A^c \in \mathcal F$ ({term}`complement` relative to $\Omega$);
+    3. if $(A_n)_{n=1}^\infty$ is a {term}`sequence` of elements of $\mathcal F$, then $\bigcup_{n=1}^\infty A_n \in \mathcal F$.
     ///
 
     The $\sigma$ ("sigma", for *sum*) refers to the countable unions in condition 3. The pair $(\Omega, \mathcal F)$ is called a *measurable space*.
@@ -177,19 +177,19 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Closure Properties)**
         attrs: {class: lemma, id: ch4-lem-closure-properties}
-    Let $\mathcal F$ be a $\sigma$-algebra on $\Omega$. Then:
+    Let $\mathcal F$ be a {term}`sigma-algebra` on $\Omega$. Then:
 
     1. $\emptyset \in \mathcal F$;
     2. if $A_1, \ldots, A_n \in \mathcal F$ with $n \ge 1$, then $\bigcup_{k=1}^n A_k \in \mathcal F$ and $\bigcap_{k=1}^n A_k \in \mathcal F$;
-    3. if $(A_n)_{n=1}^\infty$ is a sequence in $\mathcal F$, then $\bigcap_{n=1}^\infty A_n \in \mathcal F$;
+    3. if $(A_n)_{n=1}^\infty$ is a {term}`sequence` in $\mathcal F$, then $\bigcap_{n=1}^\infty A_n \in \mathcal F$;
     4. if $A, B \in \mathcal F$, then $A \setminus B \in \mathcal F$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $\emptyset = \Omega^c$.
-    3. By De Morgan's laws for families ([Chapter 3](#ch3-thm-de-morgans-laws-for-families)), $\bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c$. Each $A_n^c \in \mathcal F$, so the union is in $\mathcal F$, and so is its complement.
-    2. Extend $A_1, \ldots, A_n$ to a sequence by $A_k := \emptyset$ for $k > n$; its union is $\bigcup_{k=1}^n A_k$, which is therefore in $\mathcal F$. Extending by $A_k := \Omega$ instead, the intersection of the sequence is $\bigcap_{k=1}^n A_k$, which is in $\mathcal F$ by part 3.
+    3. By De Morgan's laws for families ([Chapter 3](#ch3-thm-de-morgans-laws-for-families)), $\bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c$. Each $A_n^c \in \mathcal F$, so the {term}`union` is in $\mathcal F$, and so is its {term}`complement`.
+    2. Extend $A_1, \ldots, A_n$ to a {term}`sequence` by $A_k := \emptyset$ for $k > n$; its union is $\bigcup_{k=1}^n A_k$, which is therefore in $\mathcal F$. Extending by $A_k := \Omega$ instead, the {term}`intersection` of the sequence is $\bigcap_{k=1}^n A_k$, which is in $\mathcal F$ by part 3.
     4. $A \setminus B = A \cap B^c$ ([Chapter 3: Rules for Complements](#ch3-lem-rules-for-complements)), which is in $\mathcal F$ by part 2. $\blacksquare$
     ///
 
@@ -214,12 +214,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Intersections of $\sigma$-Algebras)**
         attrs: {class: lemma, id: ch4-lem-intersections-of-sigma-algebras}
-    If $\mathfrak S$ is a nonempty set of $\sigma$-algebras on $\Omega$, then $\bigcap \mathfrak S$ is a $\sigma$-algebra on $\Omega$.
+    If $\mathfrak S$ is a nonempty set of {term}`sigma-algebras <sigma-algebra>` on $\Omega$, then $\bigcap \mathfrak S$ is a $\sigma$-algebra on $\Omega$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Every member of $\bigcap \mathfrak S$ belongs to some $\mathcal F \in \mathfrak S$ and is therefore a subset of $\Omega$, so $\bigcap \mathfrak S \subseteq \mathcal P(\Omega)$. Each condition holds in every $\mathcal F \in \mathfrak S$, hence in the intersection: $\Omega \in \mathcal F$ for every $\mathcal F$; if $A$ lies in every $\mathcal F$, so does $A^c$; and if every $A_n$ lies in every $\mathcal F$, so does $\bigcup_n A_n$. $\blacksquare$
+    Every member of $\bigcap \mathfrak S$ belongs to some $\mathcal F \in \mathfrak S$ and is therefore a {term}`subset` of $\Omega$, so $\bigcap \mathfrak S \subseteq \mathcal P(\Omega)$. Each condition holds in every $\mathcal F \in \mathfrak S$, hence in the {term}`intersection`: $\Omega \in \mathcal F$ for every $\mathcal F$; if $A$ lies in every $\mathcal F$, so does $A^c$; and if every $A_n$ lies in every $\mathcal F$, so does $\bigcup_n A_n$. $\blacksquare$
     ///
 
     Unions do not work: on $\Omega = \{1, 2, 3\}$, both $\{\emptyset, \{1\}, \{2, 3\}, \Omega\}$ and $\{\emptyset, \{2\}, \{1, 3\}, \Omega\}$ are $\sigma$-algebras, but their union contains $\{1\}$ and $\{2\}$ and not $\{1, 2\}$.
@@ -227,7 +227,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Generated sigma-algebra**</u>
 
-    For a set $\Omega$ and a set $\mathcal G \subseteq \mathcal P(\Omega)$, the $\sigma$-algebra generated by $\mathcal G$ is
+    For a set $\Omega$ and a set $\mathcal G \subseteq \mathcal P(\Omega)$, the {term}`sigma-algebra` generated by $\mathcal G$ is
     $$\begin{aligned}
     \sigma(\mathcal G) := \bigcap \{\mathcal F \in \mathcal P(\mathcal P(\Omega)) :{} &\mathcal F \text{ is a }\sigma\text{-algebra on } \Omega\\
     &\text{and } \mathcal G \subseteq \mathcal F\}.
@@ -236,12 +236,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Generated $\sigma$-Algebra Is the Smallest)**
         attrs: {class: theorem, id: ch4-thm-the-generated-sigma-algebra-is-the-smallest}
-    $\sigma(\mathcal G)$ is a $\sigma$-algebra on $\Omega$, it contains $\mathcal G$, and $\sigma(\mathcal G) \subseteq \mathcal F$ for every $\sigma$-algebra $\mathcal F$ on $\Omega$ with $\mathcal G \subseteq \mathcal F$.
+    $\sigma(\mathcal G)$ is a {term}`sigma-algebra` on $\Omega$, it contains $\mathcal G$, and $\sigma(\mathcal G) \subseteq \mathcal F$ for every $\sigma$-algebra $\mathcal F$ on $\Omega$ with $\mathcal G \subseteq \mathcal F$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathfrak S$ be the set of $\sigma$-algebras on $\Omega$ that contain $\mathcal G$; it is a set by Separation. It is nonempty because $\mathcal P(\Omega) \in \mathfrak S$, so $\sigma(\mathcal G) = \bigcap \mathfrak S$ is defined (this is Chapter 2's proviso for $\bigcap$) and is a $\sigma$-algebra by the [Intersections of $\sigma$-Algebras lemma](#ch4-lem-intersections-of-sigma-algebras). Each $G \in \mathcal G$ lies in every member of $\mathfrak S$, hence in $\bigcap \mathfrak S$. If $\mathcal F$ is a $\sigma$-algebra containing $\mathcal G$, then $\mathcal F \in \mathfrak S$, so $\bigcap \mathfrak S \subseteq \mathcal F$. $\blacksquare$
+    Let $\mathfrak S$ be the set of {term}`sigma-algebras <sigma-algebra>` on $\Omega$ that contain $\mathcal G$; it is a set by Separation. It is nonempty because $\mathcal P(\Omega) \in \mathfrak S$, so $\sigma(\mathcal G) = \bigcap \mathfrak S$ is defined (this is Chapter 2's proviso for $\bigcap$) and is a $\sigma$-algebra by the [Intersections of $\sigma$-Algebras lemma](#ch4-lem-intersections-of-sigma-algebras). Each $G \in \mathcal G$ lies in every member of $\mathfrak S$, hence in $\bigcap \mathfrak S$. If $\mathcal F$ is a $\sigma$-algebra containing $\mathcal G$, then $\mathcal F \in \mathfrak S$, so $\bigcap \mathfrak S \subseteq \mathcal F$. $\blacksquare$
     ///
 
     The theorem gives a standard proof technique, sometimes called the **good-sets principle**: to show that every set in $\sigma(\mathcal G)$ has some property, show that the sets with the property form a $\sigma$-algebra containing $\mathcal G$. By the theorem, that $\sigma$-algebra contains $\sigma(\mathcal G)$.
@@ -252,18 +252,18 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Atoms)**
         attrs: {class: theorem, id: ch4-thm-atoms}
-    Let $\Omega$ be countable and $G_1, \ldots, G_m \subseteq \Omega$. The atoms form a {term}`partition` $\mathcal A$ of $\Omega$, and $\sigma(\{G_1, \ldots, G_m\})$ consists exactly of the unions $\bigcup \mathcal S$ of sets of atoms $\mathcal S \subseteq \mathcal A$.
+    Let $\Omega$ be {term}`countable` and $G_1, \ldots, G_m \subseteq \Omega$. The atoms form a {term}`partition` $\mathcal A$ of $\Omega$, and $\sigma(\{G_1, \ldots, G_m\})$ consists exactly of the {term}`unions <union>` $\bigcup \mathcal S$ of sets of atoms $\mathcal S \subseteq \mathcal A$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Write $\mathcal G := \{G_1, \ldots, G_m\}$ and let $a(\omega)$ be the atom of $\omega$.
 
-    *The atoms partition $\Omega$.* Indistinguishability is reflexive, symmetric, and transitive, because it says that $\omega$ and $\omega'$ have the same membership in every $G_i$. So $\omega \in a(\omega)$, and if $\omega'' \in a(\omega) \cap a(\omega')$, then $\omega$ and $\omega'$ are indistinguishable and $a(\omega) = a(\omega')$. Hence atoms are nonempty, cover $\Omega$, and distinct atoms are disjoint.
+    *The atoms {term}`partition` $\Omega$.* Indistinguishability is reflexive, symmetric, and transitive, because it says that $\omega$ and $\omega'$ have the same membership in every $G_i$. So $\omega \in a(\omega)$, and if $\omega'' \in a(\omega) \cap a(\omega')$, then $\omega$ and $\omega'$ are indistinguishable and $a(\omega) = a(\omega')$. Hence atoms are nonempty, cover $\Omega$, and distinct atoms are {term}`disjoint`.
 
-    *Unions of atoms form a $\sigma$-algebra containing $\mathcal G$.* Let $\mathcal U := \{\bigcup \mathcal S : \mathcal S \subseteq \mathcal A\}$. It contains $\Omega = \bigcup \mathcal A$. Since every outcome lies in exactly one atom, $(\bigcup \mathcal S)^c = \bigcup (\mathcal A \setminus \mathcal S)$. A union of unions of atoms is the union of all the atoms involved. Each $G_i$ is the union of the atoms of its elements, because if $\omega \in G_i$ and $\omega'$ is indistinguishable from $\omega$, then $\omega' \in G_i$. So $\sigma(\mathcal G) \subseteq \mathcal U$.
+    *Unions of atoms form a {term}`sigma-algebra` containing $\mathcal G$.* Let $\mathcal U := \{\bigcup \mathcal S : \mathcal S \subseteq \mathcal A\}$. It contains $\Omega = \bigcup \mathcal A$. Since every {term}`outcome` lies in exactly one atom, $(\bigcup \mathcal S)^c = \bigcup (\mathcal A \setminus \mathcal S)$. A union of unions of atoms is the union of all the atoms involved. Each $G_i$ is the union of the atoms of its elements, because if $\omega \in G_i$ and $\omega'$ is indistinguishable from $\omega$, then $\omega' \in G_i$. So $\sigma(\mathcal G) \subseteq \mathcal U$.
 
-    *Unions of atoms lie in $\sigma(\mathcal G)$.* For each $i$ let $G_i^\omega := G_i$ if $\omega \in G_i$ and $G_i^\omega := G_i^c$ otherwise. Then $a(\omega) = \bigcap_{i=1}^m G_i^\omega$ (or $a(\omega) = \Omega$ if $m = 0$), a finite intersection of members of $\sigma(\mathcal G)$, so $a(\omega) \in \sigma(\mathcal G)$. The set $\mathcal A$ is the image of the countable set $\Omega$ under $\omega \mapsto a(\omega)$, so it is countable, and so is every $\mathcal S \subseteq \mathcal A$ ([Chapter 3](#ch3-cor-subsets-and-images)). If $\mathcal S \neq \emptyset$, the Listing theorem writes $\mathcal S$ as the set of terms of a sequence, so $\bigcup \mathcal S$ is a countable union of members of $\sigma(\mathcal G)$; and $\bigcup \emptyset = \emptyset \in \sigma(\mathcal G)$. $\blacksquare$
+    *Unions of atoms lie in $\sigma(\mathcal G)$.* For each $i$ let $G_i^\omega := G_i$ if $\omega \in G_i$ and $G_i^\omega := G_i^c$ otherwise. Then $a(\omega) = \bigcap_{i=1}^m G_i^\omega$ (or $a(\omega) = \Omega$ if $m = 0$), a {term}`finite` {term}`intersection` of members of $\sigma(\mathcal G)$, so $a(\omega) \in \sigma(\mathcal G)$. The set $\mathcal A$ is the {term}`image` of the {term}`countable` set $\Omega$ under $\omega \mapsto a(\omega)$, so it is countable, and so is every $\mathcal S \subseteq \mathcal A$ ([Chapter 3](#ch3-cor-subsets-and-images)). If $\mathcal S \neq \emptyset$, the Listing theorem writes $\mathcal S$ as the set of terms of a {term}`sequence`, so $\bigcup \mathcal S$ is a countable union of members of $\sigma(\mathcal G)$; and $\bigcup \emptyset = \emptyset \in \sigma(\mathcal G)$. $\blacksquare$
     ///
 
     Distinct sets of atoms have distinct unions, because atoms are nonempty and disjoint. So if there are $k$ atoms, $\sigma(\mathcal G)$ has as many events as a $k$-element set has subsets, namely $2^k$ (see [Power set](https://en.wikipedia.org/wiki/Power_set)). The explorer below computes the atoms for a die and the events you choose to generate from. The atoms are exactly the pieces of information the generating events can reveal.
@@ -352,15 +352,15 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Borel Sets)**
         attrs: {class: lemma, id: ch4-lem-borel-sets}
-    1. Every interval, every singleton $\{x\}$, and every countable subset of $\mathbb R$ is a Borel set. In particular $\mathbb N$, $\mathbb Z$, $\mathbb Q$, and $\mathbb R \setminus \mathbb Q$ are Borel sets.
-    2. If $\Omega_0$ is a Borel set, then $\mathcal B(\Omega_0)$ is a $\sigma$-algebra on $\Omega_0$ containing every interval $I \subseteq \Omega_0$.
+    1. Every {term}`interval`, every {term}`singleton` $\{x\}$, and every {term}`countable` {term}`subset` of $\mathbb R$ is a Borel set. In particular $\mathbb N$, $\mathbb Z$, $\mathbb Q$, and $\mathbb R \setminus \mathbb Q$ are Borel sets.
+    2. If $\Omega_0$ is a Borel set, then $\mathcal B(\Omega_0)$ is a {term}`sigma-algebra` on $\Omega_0$ containing every interval $I \subseteq \Omega_0$.
     3. If $B$ is a Borel set and $t \in \mathbb R$, then $B + t := \{b + t : b \in B\}$ is a Borel set.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Intervals lie in $\mathcal I \subseteq \mathcal B(\mathbb R)$, and $\{x\} = [x, x]$. A nonempty countable set $C$ is $\{c_n : n \in \mathbb N^+\}$ for some sequence (Listing theorem, [Chapter 3](#ch3-thm-listing-countable-sets)), so $C = \bigcup_{n=1}^\infty \{c_n\}$ is a countable union of Borel sets; and $\emptyset$ is in every $\sigma$-algebra. $\mathbb N$, $\mathbb Z$, and $\mathbb Q$ are countable, and $\mathbb R \setminus \mathbb Q$ is a complement.
-    2. $\Omega_0 \in \mathcal B(\Omega_0)$. If $B \in \mathcal B(\Omega_0)$, then $\Omega_0 \setminus B = \Omega_0 \cap (\mathbb R \setminus B)$ is a Borel set by the Closure Properties lemma, and it is a subset of $\Omega_0$. A countable union of members of $\mathcal B(\Omega_0)$ is a Borel subset of $\Omega_0$. Intervals contained in $\Omega_0$ are Borel sets by part 1.
+    1. {term}`Intervals <interval>` lie in $\mathcal I \subseteq \mathcal B(\mathbb R)$, and $\{x\} = [x, x]$. A nonempty {term}`countable` set $C$ is $\{c_n : n \in \mathbb N^+\}$ for some {term}`sequence` (Listing theorem, [Chapter 3](#ch3-thm-listing-countable-sets)), so $C = \bigcup_{n=1}^\infty \{c_n\}$ is a countable {term}`union` of Borel sets; and $\emptyset$ is in every {term}`sigma-algebra`. $\mathbb N$, $\mathbb Z$, and $\mathbb Q$ are countable, and $\mathbb R \setminus \mathbb Q$ is a {term}`complement`.
+    2. $\Omega_0 \in \mathcal B(\Omega_0)$. If $B \in \mathcal B(\Omega_0)$, then $\Omega_0 \setminus B = \Omega_0 \cap (\mathbb R \setminus B)$ is a Borel set by the Closure Properties lemma, and it is a {term}`subset` of $\Omega_0$. A countable union of members of $\mathcal B(\Omega_0)$ is a Borel subset of $\Omega_0$. Intervals contained in $\Omega_0$ are Borel sets by part 1.
     3. We use the good-sets principle. Let $\mathcal A := \{B \subseteq \mathbb R : B + t \in \mathcal B(\mathbb R)\}$. Because $x \mapsto x + t$ is a bijection of $\mathbb R$ with inverse $x \mapsto x - t$, we have $\mathbb R + t = \mathbb R$, $(\mathbb R \setminus B) + t = \mathbb R \setminus (B + t)$, and $\big(\bigcup_n B_n\big) + t = \bigcup_n (B_n + t)$. So $\mathcal A$ is a $\sigma$-algebra. Translating an interval gives an interval of the same form, for example $[a, b] + t = [a + t, b + t]$, so $\mathcal I \subseteq \mathcal A$. Hence $\mathcal B(\mathbb R) = \sigma(\mathcal I) \subseteq \mathcal A$. $\blacksquare$
     ///
 
@@ -380,11 +380,11 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Probability measure**</u>
 
-    Let $\mathcal F$ be a {term}`sigma-algebra` on a set $\Omega$. A probability measure on $(\Omega, \mathcal F)$ is a function $\mathbb P : \mathcal F \to \mathbb R$ satisfying *Kolmogorov's axioms*:
+    Let $\mathcal F$ be a {term}`sigma-algebra` on a set $\Omega$. A probability measure on $(\Omega, \mathcal F)$ is a {term}`function` $\mathbb P : \mathcal F \to \mathbb R$ satisfying *Kolmogorov's axioms*:
 
     1. *(nonnegativity)* $\mathbb P(A) \ge 0$ for every $A \in \mathcal F$;
     2. *(normalization)* $\mathbb P(\Omega) = 1$;
-    3. *(countable additivity)* for every sequence $(A_n)_{n=1}^\infty$ of pairwise {term}`disjoint` events, $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) = \sum_{n=1}^\infty \mathbb P(A_n)$.
+    3. *({term}`countable` additivity)* for every {term}`sequence` $(A_n)_{n=1}^\infty$ of pairwise {term}`disjoint` {term}`events <event>`, $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) = \sum_{n=1}^\infty \mathbb P(A_n)$.
     ///
 
     /// note | 📖 **Definition**
@@ -412,14 +412,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Discrete Probability Measures)**
         attrs: {class: theorem, id: ch4-thm-discrete-probability-measures}
-    Let $\Omega$ be a nonempty set, $(\omega_n)_{n=1}^\infty$ a sequence in $\Omega$, and $(p_n)_{n=1}^\infty$ a sequence of nonnegative real numbers with $\sum_{n=1}^\infty p_n = 1$. Then
+    Let $\Omega$ be a nonempty set, $(\omega_n)_{n=1}^\infty$ a {term}`sequence` in $\Omega$, and $(p_n)_{n=1}^\infty$ a sequence of nonnegative real numbers with $\sum_{n=1}^\infty p_n = 1$. Then
     $$\mathbb P(A) := \sum_{n=1}^\infty p_n \mathbf 1_A(\omega_n) \qquad (A \subseteq \Omega)$$
-    defines a probability measure on $(\Omega, \mathcal P(\Omega))$.
+    defines a {term}`probability measure` on $(\Omega, \mathcal P(\Omega))$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since $0 \le p_n \mathbf 1_A(\omega_n) \le p_n$, comparison of nonnegative series gives $0 \le \mathbb P(A) \le \sum_n p_n = 1$, so $\mathbb P(A)$ is a real number, and $\mathbb P(\Omega) = \sum_n p_n = 1$. For countable additivity, let $(A_k)_{k=1}^\infty$ be pairwise disjoint with union $A$, and fix $n$. If $\omega_n \notin A$, every term of $\sum_k p_n \mathbf 1_{A_k}(\omega_n)$ is $0$. If $\omega_n \in A$, then $\omega_n$ lies in exactly one $A_k$, so exactly one term equals $p_n$ and the others are $0$. Either way $\sum_{k=1}^\infty p_n \mathbf 1_{A_k}(\omega_n) = p_n \mathbf 1_A(\omega_n)$. Therefore
+    Since $0 \le p_n \mathbf 1_A(\omega_n) \le p_n$, comparison of nonnegative {term}`series` gives $0 \le \mathbb P(A) \le \sum_n p_n = 1$, so $\mathbb P(A)$ is a real number, and $\mathbb P(\Omega) = \sum_n p_n = 1$. For {term}`countable` additivity, let $(A_k)_{k=1}^\infty$ be pairwise {term}`disjoint` with {term}`union` $A$, and fix $n$. If $\omega_n \notin A$, every term of $\sum_k p_n \mathbf 1_{A_k}(\omega_n)$ is $0$. If $\omega_n \in A$, then $\omega_n$ lies in exactly one $A_k$, so exactly one term equals $p_n$ and the others are $0$. Either way $\sum_{k=1}^\infty p_n \mathbf 1_{A_k}(\omega_n) = p_n \mathbf 1_A(\omega_n)$. Therefore
     $$\mathbb P(A) = \sum_{n=1}^\infty \sum_{k=1}^\infty p_n \mathbf 1_{A_k}(\omega_n) = \sum_{k=1}^\infty \sum_{n=1}^\infty p_n \mathbf 1_{A_k}(\omega_n) = \sum_{k=1}^\infty \mathbb P(A_k).$$
     The order of summation may be exchanged because the terms are nonnegative: by Nonnegative Sums in Any Order ([Appendix C: Series](#appc-sec-series)), both iterated sums equal the sum of the family $\big(p_n \mathbf 1_{A_k}(\omega_n)\big)_{(n, k) \in \mathbb N^+ \times \mathbb N^+}$, grouped by $n$ in one case and by $k$ in the other. $\blacksquare$
     ///
@@ -444,12 +444,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (No Uniform Probability on a Countably Infinite Set)**
         attrs: {class: theorem, id: ch4-thm-no-uniform-probability-on-a-countably-infinite-set}
-    Let $\Omega$ be countably infinite and $\mathcal F$ a $\sigma$-algebra on $\Omega$ that contains every singleton. No probability measure on $(\Omega, \mathcal F)$ gives all singletons the same probability.
+    Let $\Omega$ be countably infinite and $\mathcal F$ a {term}`sigma-algebra` on $\Omega$ that contains every {term}`singleton`. No {term}`probability measure` on $(\Omega, \mathcal F)$ gives all singletons the same probability.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose $\mathbb P(\{\omega\}) = c$ for every $\omega \in \Omega$. Let $e : \mathbb N^+ \to \Omega$ be a bijection. The singletons $\{e(n)\}$ are pairwise disjoint because $e$ is injective, and their union is $\Omega$ because $e$ is surjective. By countable additivity,
+    Suppose $\mathbb P(\{\omega\}) = c$ for every $\omega \in \Omega$. Let $e : \mathbb N^+ \to \Omega$ be a bijection. The {term}`singletons <singleton>` $\{e(n)\}$ are pairwise {term}`disjoint` because $e$ is {term}`injective`, and their {term}`union` is $\Omega$ because $e$ is {term}`surjective`. By {term}`countable` additivity,
     $$1 = \mathbb P(\Omega) = \sum_{n=1}^\infty c.$$
     If $c = 0$ the sum is $0$, and if $c > 0$ it is $\infty$ ([Chapter 3: Extended Real Numbers](#ch3-sec-extended-real-numbers)). Neither equals $1$. $\blacksquare$
     ///
@@ -478,17 +478,17 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $c := \mathbb P(\emptyset)$, a real number $\ge 0$. The constant sequence $A_n := \emptyset$ is pairwise disjoint (as $\emptyset \cap \emptyset = \emptyset$) with union $\emptyset$, so countable additivity gives $c = \sum_{n=1}^\infty c$. If $c > 0$, the right side is $\infty$, which is not a real number. So $c = 0$. $\blacksquare$
+    Let $c := \mathbb P(\emptyset)$, a real number $\ge 0$. The constant {term}`sequence` $A_n := \emptyset$ is pairwise {term}`disjoint` (as $\emptyset \cap \emptyset = \emptyset$) with {term}`union` $\emptyset$, so {term}`countable` additivity gives $c = \sum_{n=1}^\infty c$. If $c > 0$, the right side is $\infty$, which is not a real number. So $c = 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Finite Additivity)**
         attrs: {class: theorem, id: ch4-thm-finite-additivity}
-    If $A_1, \ldots, A_n$ are pairwise disjoint events, then $\mathbb P\big(\bigcup_{k=1}^n A_k\big) = \sum_{k=1}^n \mathbb P(A_k)$.
+    If $A_1, \ldots, A_n$ are pairwise {term}`disjoint` {term}`events <event>`, then $\mathbb P\big(\bigcup_{k=1}^n A_k\big) = \sum_{k=1}^n \mathbb P(A_k)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Extend the list by $A_k := \emptyset$ for $k > n$. The sequence is still pairwise disjoint and has the same union, so $\mathbb P\big(\bigcup_{k=1}^n A_k\big) = \sum_{k=1}^\infty \mathbb P(A_k)$. The terms with $k > n$ are $0$, so the partial sums are constant from the $n$-th on, and the series equals $\sum_{k=1}^n \mathbb P(A_k)$. $\blacksquare$
+    Extend the list by $A_k := \emptyset$ for $k > n$. The {term}`sequence` is still pairwise {term}`disjoint` and has the same {term}`union`, so $\mathbb P\big(\bigcup_{k=1}^n A_k\big) = \sum_{k=1}^\infty \mathbb P(A_k)$. The terms with $k > n$ are $0$, so the partial sums are constant from the $n$-th on, and the {term}`series` equals $\sum_{k=1}^n \mathbb P(A_k)$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Complement Rule)**
@@ -498,17 +498,17 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $A$ and $A^c$ are disjoint with union $\Omega$, so $\mathbb P(A) + \mathbb P(A^c) = \mathbb P(\Omega) = 1$. $\blacksquare$
+    $A$ and $A^c$ are {term}`disjoint` with {term}`union` $\Omega$, so $\mathbb P(A) + \mathbb P(A^c) = \mathbb P(\Omega) = 1$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Monotonicity)**
         attrs: {class: theorem, id: ch4-thm-monotonicity}
-    If $A \subseteq B$, then $\mathbb P(B \setminus A) = \mathbb P(B) - \mathbb P(A)$ and $\mathbb P(A) \le \mathbb P(B)$. In particular, $0 \le \mathbb P(A) \le 1$ for every event $A$, and $\mathbb P(A \setminus B) = \mathbb P(A) - \mathbb P(A \cap B)$ for all events $A, B$.
+    If $A \subseteq B$, then $\mathbb P(B \setminus A) = \mathbb P(B) - \mathbb P(A)$ and $\mathbb P(A) \le \mathbb P(B)$. In particular, $0 \le \mathbb P(A) \le 1$ for every {term}`event` $A$, and $\mathbb P(A \setminus B) = \mathbb P(A) - \mathbb P(A \cap B)$ for all events $A, B$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    If $A \subseteq B$, then $B$ is the disjoint union of $A$ and $B \setminus A$, so $\mathbb P(B) = \mathbb P(A) + \mathbb P(B \setminus A)$. Subtracting the real number $\mathbb P(A)$ gives the first formula, and $\mathbb P(B \setminus A) \ge 0$ gives $\mathbb P(A) \le \mathbb P(B)$. Taking $B = \Omega$ gives $\mathbb P(A) \le 1$. Finally, $A \setminus B = A \setminus (A \cap B)$ and $A \cap B \subseteq A$. $\blacksquare$
+    If $A \subseteq B$, then $B$ is the {term}`disjoint` {term}`union` of $A$ and $B \setminus A$, so $\mathbb P(B) = \mathbb P(A) + \mathbb P(B \setminus A)$. Subtracting the real number $\mathbb P(A)$ gives the first formula, and $\mathbb P(B \setminus A) \ge 0$ gives $\mathbb P(A) \le \mathbb P(B)$. Taking $B = \Omega$ gives $\mathbb P(A) \le 1$. Finally, $A \setminus B = A \setminus (A \cap B)$ and $A \cap B \subseteq A$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Inclusion–Exclusion for Two Events)**
@@ -518,7 +518,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $A \cup B$ is the disjoint union of $A$ and $B \setminus A$, and $B \setminus A = B \setminus (A \cap B)$. So $\mathbb P(A \cup B) = \mathbb P(A) + \mathbb P(B \setminus A) = \mathbb P(A) + \mathbb P(B) - \mathbb P(A \cap B)$ by Monotonicity. $\blacksquare$
+    $A \cup B$ is the {term}`disjoint` {term}`union` of $A$ and $B \setminus A$, and $B \setminus A = B \setminus (A \cap B)$. So $\mathbb P(A \cup B) = \mathbb P(A) + \mathbb P(B \setminus A) = \mathbb P(A) + \mathbb P(B) - \mathbb P(A \cap B)$ by Monotonicity. $\blacksquare$
     ///
 
     In words, adding $\mathbb P(A)$ and $\mathbb P(B)$ counts the overlap twice, so we subtract it once.
@@ -531,14 +531,14 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Union Bound)**
         attrs: {class: theorem, id: ch4-thm-union-bound}
-    For every sequence $(A_n)_{n=1}^\infty$ of events, $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) \le \sum_{n=1}^\infty \mathbb P(A_n)$. For finitely many events, $\mathbb P\big(\bigcup_{k=1}^n A_k\big) \le \sum_{k=1}^n \mathbb P(A_k)$.
+    For every {term}`sequence` $(A_n)_{n=1}^\infty$ of {term}`events <event>`, $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) \le \sum_{n=1}^\infty \mathbb P(A_n)$. For finitely many events, $\mathbb P\big(\bigcup_{k=1}^n A_k\big) \le \sum_{k=1}^n \mathbb P(A_k)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $D_n := A_n \setminus \bigcup_{k=1}^{n-1} A_k$. These are events (Closure Properties), and by the Disjointification lemma ([Chapter 3](#ch3-lem-disjointification)) they are pairwise disjoint, with $D_n \subseteq A_n$ and $\bigcup_n D_n = \bigcup_n A_n$. By countable additivity and Monotonicity,
+    Let $D_n := A_n \setminus \bigcup_{k=1}^{n-1} A_k$. These are {term}`events <event>` (Closure Properties), and by the Disjointification lemma ([Chapter 3](#ch3-lem-disjointification)) they are pairwise {term}`disjoint`, with $D_n \subseteq A_n$ and $\bigcup_n D_n = \bigcup_n A_n$. By {term}`countable` additivity and Monotonicity,
     $$\mathbb P\Big(\bigcup_{n=1}^\infty A_n\Big) = \sum_{n=1}^\infty \mathbb P(D_n) \le \sum_{n=1}^\infty \mathbb P(A_n),$$
-    where the inequality compares two series of nonnegative terms term by term. For finitely many events, extend the list by $\emptyset$. $\blacksquare$
+    where the inequality compares two {term}`series` of nonnegative terms term by term. For finitely many events, extend the list by $\emptyset$. $\blacksquare$
     ///
 
     The union bound needs no assumptions about how the events are related. For example, if each of $30$ scale readings has probability $0.01$ of being an outlier, then the probability that at least one of them is an outlier is at most $0.3$, however the outliers depend on each other.
@@ -547,24 +547,24 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Continuity from Below)**
         attrs: {class: theorem, id: ch4-thm-continuity-from-below}
-    If $A_1 \subseteq A_2 \subseteq \cdots$ are events, then $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) = \lim_{n \to \infty} \mathbb P(A_n)$.
+    If $A_1 \subseteq A_2 \subseteq \cdots$ are {term}`events <event>`, then $\mathbb P\big(\bigcup_{n=1}^\infty A_n\big) = \lim_{n \to \infty} \mathbb P(A_n)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $A := \bigcup_n A_n$. By the Disjointification lemma, $D_1 := A_1$ and $D_n := A_n \setminus A_{n-1}$ for $n \ge 2$ are pairwise disjoint events with $\bigcup_{k=1}^N D_k = A_N$ and $\bigcup_n D_n = A$. By countable and finite additivity,
+    Let $A := \bigcup_n A_n$. By the Disjointification lemma, $D_1 := A_1$ and $D_n := A_n \setminus A_{n-1}$ for $n \ge 2$ are pairwise {term}`disjoint` {term}`events <event>` with $\bigcup_{k=1}^N D_k = A_N$ and $\bigcup_n D_n = A$. By {term}`countable` and finite additivity,
     $$\mathbb P(A) = \sum_{k=1}^\infty \mathbb P(D_k), \qquad \sum_{k=1}^N \mathbb P(D_k) = \mathbb P(A_N).$$
-    So the numbers $\mathbb P(A_N)$ are the partial sums of a series of nonnegative terms whose value is $\mathbb P(A) \le 1$. They are nondecreasing and bounded, so by Monotone Convergence they converge to their supremum, which is the value of the series, $\mathbb P(A)$. $\blacksquare$
+    So the numbers $\mathbb P(A_N)$ are the partial sums of a {term}`series` of nonnegative terms whose value is $\mathbb P(A) \le 1$. They are nondecreasing and bounded, so by Monotone Convergence they converge to their {term}`supremum`, which is the value of the series, $\mathbb P(A)$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Continuity from Above)**
         attrs: {class: theorem, id: ch4-thm-continuity-from-above}
-    If $A_1 \supseteq A_2 \supseteq \cdots$ are events, then $\mathbb P\big(\bigcap_{n=1}^\infty A_n\big) = \lim_{n \to \infty} \mathbb P(A_n)$.
+    If $A_1 \supseteq A_2 \supseteq \cdots$ are {term}`events <event>`, then $\mathbb P\big(\bigcap_{n=1}^\infty A_n\big) = \lim_{n \to \infty} \mathbb P(A_n)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The complements increase, $A_1^c \subseteq A_2^c \subseteq \cdots$ (Rules for Complements), and $\bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c$ (De Morgan's laws). By the Complement Rule, Continuity from Below, and the limit laws,
+    The {term}`complements <complement>` increase, $A_1^c \subseteq A_2^c \subseteq \cdots$ (Rules for Complements), and $\bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c$ (De Morgan's laws). By the Complement Rule, Continuity from Below, and the limit laws,
     $$\begin{aligned}
     \mathbb P\Big(\bigcap_{n=1}^\infty A_n\Big) &= 1 - \mathbb P\Big(\bigcup_{n=1}^\infty A_n^c\Big) = 1 - \lim_{n \to \infty} \big(1 - \mathbb P(A_n)\big)\\
     &= \lim_{n \to \infty} \mathbb P(A_n). \qquad \blacksquare
@@ -574,12 +574,12 @@ def _(mo):
     Conversely, a function on $\mathcal F$ that is finitely additive and continuous from below is countably additive: for pairwise disjoint $A_n$, the events $B_N := \bigcup_{n=1}^N A_n$ increase to $\bigcup_n A_n$, so $\mathbb P\big(\bigcup_n A_n\big) = \lim_N \mathbb P(B_N) = \lim_N \sum_{n=1}^N \mathbb P(A_n) = \sum_{n=1}^\infty \mathbb P(A_n)$.
 
     /// attention | 🗝️ **Key Idea**
-    Countable additivity is exactly what makes probability compatible with limits: given finite additivity, it is equivalent to continuity from below. The limit arguments about probabilities in later chapters, starting with the properties of distribution functions in [Chapter 5](#ch5-thm-properties-of-cdfs), rest on it.
+    {term}`Countable <countable>` additivity is exactly what makes probability compatible with limits: given finite additivity, it is equivalent to continuity from below. The limit arguments about probabilities in later chapters, starting with the properties of {term}`distribution` {term}`functions <function>` in [Chapter 5](#ch5-thm-properties-of-cdfs), rest on it.
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Finite values.** Monotonicity, inclusion–exclusion, and continuity from above subtract probabilities, which works because $\mathbb P$ takes real values. For the *length* of subsets of $\mathbb R$ (below), which can be $\infty$, continuity from above fails: the intervals $[n, \infty)$ decrease to $\emptyset$, yet each has infinite length.
-    - **Finite additivity is not enough.** The *natural density* of $A \subseteq \mathbb N^+$, $d(A) := \lim_{n \to \infty} |A \cap \{1, \ldots, n\}| / n$ when the limit exists ([Natural density](https://en.wikipedia.org/wiki/Natural_density)), treats all natural numbers alike: $d(\mathbb N^+) = 1$, the even numbers have density $\tfrac12$, and every finite set has density $0$. It is additive for two disjoint sets whose densities exist. But the finite sets $\{1, \ldots, n\}$ increase to $\mathbb N^+$ while their densities stay $0$, so it is not continuous from below and is not a probability measure. This is the closest one can get to a "uniformly random natural number".
+    - **Finite values.** Monotonicity, inclusion–exclusion, and continuity from above subtract probabilities, which works because $\mathbb P$ takes real values. For the *length* of {term}`subsets <subset>` of $\mathbb R$ (below), which can be $\infty$, continuity from above fails: the {term}`intervals <interval>` $[n, \infty)$ decrease to $\emptyset$, yet each has infinite length.
+    - **Finite additivity is not enough.** The *natural density* of $A \subseteq \mathbb N^+$, $d(A) := \lim_{n \to \infty} |A \cap \{1, \ldots, n\}| / n$ when the limit exists ([Natural density](https://en.wikipedia.org/wiki/Natural_density)), treats all {term}`natural numbers` alike: $d(\mathbb N^+) = 1$, the even numbers have density $\tfrac12$, and every finite set has density $0$. It is additive for two {term}`disjoint` sets whose densities exist. But the finite sets $\{1, \ldots, n\}$ increase to $\mathbb N^+$ while their densities stay $0$, so it is not continuous from below and is not a {term}`probability measure`. This is the closest one can get to a "uniformly random natural number".
     ///
     """)
     return
@@ -606,27 +606,27 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The set exists by Replacement. Since $x - x = 0 \in \mathbb Q$, we have $x \in E_x$, so the sets $E_x$ are nonempty and cover $[0, 1)$. Suppose $z \in E_x \cap E_y$. Then $z - x$ and $z - y$ are rational, hence so is $y - x = (z - x) - (z - y)$. For any $w \in E_y$, $w - x = (w - y) + (y - x)$ is rational, so $E_y \subseteq E_x$; by symmetry $E_x = E_y$. So two of the sets are either equal or disjoint. $\blacksquare$
+    The set exists by Replacement. Since $x - x = 0 \in \mathbb Q$, we have $x \in E_x$, so the sets $E_x$ are nonempty and cover $[0, 1)$. Suppose $z \in E_x \cap E_y$. Then $z - x$ and $z - y$ are rational, hence so is $y - x = (z - x) - (z - y)$. For any $w \in E_y$, $w - x = (w - y) + (y - x)$ is rational, so $E_y \subseteq E_x$; by symmetry $E_x = E_y$. So two of the sets are either equal or {term}`disjoint`. $\blacksquare$
     ///
 
     The sets $E_x$ are nonempty and pairwise disjoint, so the Axiom of Choice ([Chapter 2](#ch2-sec-10-choice)) gives a set $C$ containing exactly one element of each $E_x$. Then $V := C \cap [0, 1)$ contains exactly one element of each $E_x$ and nothing else. Any such set is called a *Vitali set*, after Giuseppe Vitali, who introduced it in 1905 ([Vitali set](https://en.wikipedia.org/wiki/Vitali_set)). Choice asserts that $V$ exists but gives no rule for which element of each $E_x$ to take.
 
     /// admonition | 📐 **Theorem (Vitali)**
         attrs: {class: theorem, id: ch4-thm-vitali}
-    Let $\mathcal F$ be a $\sigma$-algebra on $[0, 1)$ and $\mu$ a rotation-invariant probability measure on $([0, 1), \mathcal F)$. Then no Vitali set belongs to $\mathcal F$. In particular, there is no rotation-invariant probability measure on $([0, 1), \mathcal P([0, 1)))$.
+    Let $\mathcal F$ be a {term}`sigma-algebra` on $[0, 1)$ and $\mu$ a rotation-invariant {term}`probability measure` on $([0, 1), \mathcal F)$. Then no Vitali set belongs to $\mathcal F$. In particular, there is no rotation-invariant probability measure on $([0, 1), \mathcal P([0, 1)))$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     Suppose a Vitali set $V$ belongs to $\mathcal F$. Let $R := \mathbb Q \cap [0, 1)$ and, for $r \in R$, let $V_r := V \oplus r$. By rotation invariance, $V_r \in \mathcal F$ and $\mu(V_r) = \mu(V) =: c$.
 
-    *Step 1: the sets $V_r$ ($r \in R$) are pairwise disjoint.* Let $z \in V_r \cap V_s$, so $z = v \oplus r = w \oplus s$ with $v, w \in V$. By the definition of $\oplus$, $z = v + r - i = w + s - j$ with $i, j \in \{0, 1\}$. Then $v - w = (s - r) + (i - j)$ is rational, so $v$ and $w$ lie in the same set $E_w$. Since $V$ contains only one element of $E_w$, $v = w$. Then $r - s = i - j$ is an integer, and $-1 < r - s < 1$ because $r, s \in [0, 1)$, so $r = s$.
+    *Step 1: the sets $V_r$ ($r \in R$) are pairwise {term}`disjoint`.* Let $z \in V_r \cap V_s$, so $z = v \oplus r = w \oplus s$ with $v, w \in V$. By the definition of $\oplus$, $z = v + r - i = w + s - j$ with $i, j \in \{0, 1\}$. Then $v - w = (s - r) + (i - j)$ is rational, so $v$ and $w$ lie in the same set $E_w$. Since $V$ contains only one element of $E_w$, $v = w$. Then $r - s = i - j$ is an {term}`integer <integers>`, and $-1 < r - s < 1$ because $r, s \in [0, 1)$, so $r = s$.
 
     *Step 2: $\bigcup_{r \in R} V_r = [0, 1)$.* Each $V_r \subseteq [0, 1)$. Conversely, let $x \in [0, 1)$. $V$ contains an element $v$ of $E_x$, so $q := x - v$ is rational, with $-1 < q < 1$. If $q \ge 0$, let $r := q$; then $v + r = x < 1$, so $v \oplus r = x$. If $q < 0$, let $r := q + 1 \in (0, 1)$; then $v + r = x + 1 \ge 1$, so $v \oplus r = x$. Either way $r \in R$ and $x \in V_r$.
 
-    *Step 3: contradiction.* If $c = 0$: $R$ is countable (a subset of $\mathbb Q$) and nonempty, so $R = \{r_n : n \in \mathbb N^+\}$ for some sequence (Listing theorem). By Step 2 and the Union Bound,
+    *Step 3: contradiction.* If $c = 0$: $R$ is {term}`countable` (a {term}`subset` of $\mathbb Q$) and nonempty, so $R = \{r_n : n \in \mathbb N^+\}$ for some {term}`sequence` (Listing theorem). By Step 2 and the Union Bound,
     $$1 = \mu([0, 1)) \le \sum_{n=1}^\infty \mu(V_{r_n}) = \sum_{n=1}^\infty 0 = 0.$$
-    If $c > 0$: the numbers $s_n := \tfrac{1}{n+1}$ ($n \in \mathbb N^+$) are distinct elements of $R$, so by Step 1 the events $V_{s_n}$ are pairwise disjoint. By countable additivity and Monotonicity,
+    If $c > 0$: the numbers $s_n := \tfrac{1}{n+1}$ ($n \in \mathbb N^+$) are distinct elements of $R$, so by Step 1 the {term}`events <event>` $V_{s_n}$ are pairwise disjoint. By countable additivity and Monotonicity,
     $$1 \ge \mu\Big(\bigcup_{n=1}^\infty V_{s_n}\Big) = \sum_{n=1}^\infty c = \infty.$$
     Both cases are impossible, so $V \notin \mathcal F$. If $\mathcal F = \mathcal P([0, 1))$, then $V \in \mathcal F$, so no such $\mu$ exists. $\blacksquare$
     ///
@@ -634,14 +634,14 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     Each hypothesis is needed; dropping any one removes the contradiction.
 
-    - **The Axiom of Choice** is used only to produce $V$. Without it the theorem cannot be proven: Solovay showed in 1970 that, if the existence of an inaccessible cardinal (a large-cardinal axiom) is consistent with the axioms of set theory, then so is the following: the other axioms, plus a weak form of Choice, plus "every subset of $\mathbb R$ is Lebesgue measurable", so that length extends to all subsets ([Solovay model](https://en.wikipedia.org/wiki/Solovay_model)). This book keeps Choice, as nearly all of mathematics does, and accepts the consequence.
-    - **Countable additivity** is used in both cases of Step 3, which add up infinitely many rotated copies of $V$. With finite additivity alone the argument fails, and rotation-invariant, finitely additive "probabilities" defined on *all* subsets of the circle do exist; this goes back to Banach's 1923 work on the measure problem (see [Banach–Tarski paradox](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox) for the context).
-    - **Rotation invariance** is what gives every $V_r$ the same probability. Without it, probabilities on all subsets are easy: the point mass $\mu(A) := \mathbf 1_A(0)$ is a probability measure on $\mathcal P([0, 1))$. It is just not "uniform".
+    - **The Axiom of Choice** is used only to produce $V$. Without it the theorem cannot be proven: Solovay showed in 1970 that, if the existence of an inaccessible cardinal (a large-cardinal axiom) is consistent with the axioms of set theory, then so is the following: the other axioms, plus a weak form of Choice, plus "every {term}`subset` of $\mathbb R$ is Lebesgue measurable", so that length extends to all subsets ([Solovay model](https://en.wikipedia.org/wiki/Solovay_model)). This book keeps Choice, as nearly all of mathematics does, and accepts the consequence.
+    - **{term}`Countable <countable>` additivity** is used in both cases of Step 3, which add up infinitely many rotated copies of $V$. With finite additivity alone the argument fails, and rotation-invariant, finitely additive "probabilities" defined on *all* subsets of the circle do exist; this goes back to Banach's 1923 work on the measure problem (see [Banach–Tarski paradox](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox) for the context).
+    - **Rotation invariance** is what gives every $V_r$ the same probability. Without it, probabilities on all subsets are easy: the point mass $\mu(A) := \mathbf 1_A(0)$ is a {term}`probability measure` on $\mathcal P([0, 1))$. It is just not "uniform".
     - **All subsets.** The proof only needs $V \in \mathcal F$. Below, Lebesgue measure provides a rotation-invariant probability on the Borel sets, so by the theorem Vitali sets are not Borel sets.
     ///
 
     /// attention | 🗝️ **Key Idea**
-    We cannot have all three of: every subset of $[0, 1)$ is an event, countable additivity, and rotation invariance. Probability theory keeps countable additivity and rotation invariance and gives up the first: the events form a $\sigma$-algebra smaller than $\mathcal P(\Omega)$.
+    We cannot have all three of: every {term}`subset` of $[0, 1)$ is an {term}`event`, {term}`countable` additivity, and rotation invariance. Probability theory keeps countable additivity and rotation invariance and gives up the first: the events form a {term}`sigma-algebra` smaller than $\mathcal P(\Omega)$.
     ///
     """)
     return
@@ -662,20 +662,20 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Existence and uniqueness are not proven here. Carathéodory's extension theorem extends the length of intervals to a measure on a $\sigma$-algebra that contains $\mathcal B(\mathbb R)$. Its uniqueness statement, which applies because $\mathbb R$ is a countable union of intervals $[-n, n]$ of finite length, shows that no other measure on $\mathcal B(\mathbb R)$ gives every interval $[a, b]$ the length $b - a$ ([Lebesgue measure](https://en.wikipedia.org/wiki/Lebesgue_measure); [Carathéodory's extension theorem](https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_extension_theorem)).
+    Existence and uniqueness are not proven here. Carathéodory's extension theorem extends the length of {term}`intervals <interval>` to a measure on a {term}`sigma-algebra` that contains $\mathcal B(\mathbb R)$. Its uniqueness statement, which applies because $\mathbb R$ is a {term}`countable` {term}`union` of intervals $[-n, n]$ of finite length, shows that no other measure on $\mathcal B(\mathbb R)$ gives every interval $[a, b]$ the length $b - a$ ([Lebesgue measure](https://en.wikipedia.org/wiki/Lebesgue_measure); [Carathéodory's extension theorem](https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_extension_theorem)).
 
-    Translation invariance follows from uniqueness. Fix $t$ and let $\mu(B) := \lambda(B + t)$ for $B \in \mathcal B(\mathbb R)$, which is defined by the Borel Sets lemma. Then $\mu(\emptyset) = 0$, and $\mu$ is countably additive because translating pairwise disjoint sets gives pairwise disjoint sets and $\big(\bigcup_n B_n\big) + t = \bigcup_n (B_n + t)$. Also $\mu([a, b]) = \lambda([a + t, b + t]) = b - a$. By uniqueness, $\mu = \lambda$. $\blacksquare$
+    Translation invariance follows from uniqueness. Fix $t$ and let $\mu(B) := \lambda(B + t)$ for $B \in \mathcal B(\mathbb R)$, which is defined by the Borel Sets lemma. Then $\mu(\emptyset) = 0$, and $\mu$ is countably additive because translating pairwise {term}`disjoint` sets gives pairwise disjoint sets and $\big(\bigcup_n B_n\big) + t = \bigcup_n (B_n + t)$. Also $\mu([a, b]) = \lambda([a + t, b + t]) = b - a$. By uniqueness, $\mu = \lambda$. $\blacksquare$
     ///
 
     Restricting $\lambda$ to the Borel subsets of $[0, 1]$ gives a probability measure on $([0, 1], \mathcal B([0, 1]))$: it is countably additive because $\lambda$ is, and $\lambda([0, 1]) = 1$. It is also called **Lebesgue measure on $[0, 1]$** and also written $\lambda$. The probability space $([0, 1], \mathcal B([0, 1]), \lambda)$ models a number chosen uniformly at random from $[0, 1]$: probabilities of intervals are their lengths. This is the uniform distribution of [Chapter 5](#ch5-sec-the-uniform-and-normal-distributions).
 
     /// admonition | 📐 **Theorem (A Uniformly Random Number)**
         attrs: {class: theorem, id: ch4-thm-a-uniformly-random-number}
-    In the probability space $([0, 1], \mathcal B([0, 1]), \lambda)$:
+    In the {term}`probability space` $([0, 1], \mathcal B([0, 1]), \lambda)$:
 
     1. $\lambda(\{x\}) = 0$ for every $x \in [0, 1]$;
     2. for $0 \le a \le b \le 1$, each of $[a, b]$, $[a, b)$, $(a, b]$, $(a, b)$ has probability $b - a$;
-    3. every countable $C \subseteq [0, 1]$ has $\lambda(C) = 0$. In particular $\lambda(\mathbb Q \cap [0, 1]) = 0$ and $\lambda([0, 1] \setminus \mathbb Q) = 1$.
+    3. every {term}`countable` $C \subseteq [0, 1]$ has $\lambda(C) = 0$. In particular $\lambda(\mathbb Q \cap [0, 1]) = 0$ and $\lambda([0, 1] \setminus \mathbb Q) = 1$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -691,14 +691,14 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Vitali Sets Are Not Borel Sets)**
         attrs: {class: corollary, id: ch4-cor-vitali-sets-are-not-borel-sets}
-    No Vitali set is a Borel set. Consequently, Lebesgue measure on $[0, 1)$ cannot be extended to a rotation-invariant probability measure on all subsets of $[0, 1)$.
+    No Vitali set is a Borel set. Consequently, Lebesgue measure on $[0, 1)$ cannot be extended to a rotation-invariant {term}`probability measure` on all {term}`subsets <subset>` of $[0, 1)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathcal F := \mathcal B([0, 1))$ and let $\mu$ be the restriction of $\lambda$ to $\mathcal F$, a probability measure because $\lambda([0, 1)) = \lambda([0, 1]) - \lambda(\{1\}) = 1$. We show that $\mu$ is rotation invariant. Let $A \in \mathcal F$ and $r \in [0, 1)$, and split $A$ into $A_1 := A \cap [0, 1 - r)$ and $A_2 := A \cap [1 - r, 1)$. Elements of $A_1$ satisfy $x \oplus r = x + r$, and elements of $A_2$ satisfy $x \oplus r = x + r - 1$, so
+    Let $\mathcal F := \mathcal B([0, 1))$ and let $\mu$ be the restriction of $\lambda$ to $\mathcal F$, a {term}`probability measure` because $\lambda([0, 1)) = \lambda([0, 1]) - \lambda(\{1\}) = 1$. We show that $\mu$ is rotation invariant. Let $A \in \mathcal F$ and $r \in [0, 1)$, and split $A$ into $A_1 := A \cap [0, 1 - r)$ and $A_2 := A \cap [1 - r, 1)$. Elements of $A_1$ satisfy $x \oplus r = x + r$, and elements of $A_2$ satisfy $x \oplus r = x + r - 1$, so
     $$A \oplus r = (A_1 + r) \cup (A_2 + r - 1).$$
-    Both pieces are Borel sets (Borel Sets lemma), and they lie in $[r, 1)$ and $[0, r)$ respectively, so they are disjoint subsets of $[0, 1)$. Hence $A \oplus r \in \mathcal F$ and, by Finite Additivity and translation invariance,
+    Both pieces are Borel sets (Borel Sets lemma), and they lie in $[r, 1)$ and $[0, r)$ respectively, so they are {term}`disjoint` {term}`subsets <subset>` of $[0, 1)$. Hence $A \oplus r \in \mathcal F$ and, by Finite Additivity and translation invariance,
     $$\mu(A \oplus r) = \lambda(A_1 + r) + \lambda(A_2 + r - 1) = \lambda(A_1) + \lambda(A_2) = \mu(A).$$
     By Vitali's theorem, no Vitali set $V$ is in $\mathcal B([0, 1))$, and since $V \subseteq [0, 1)$, $V$ is not a Borel set at all. The second statement is Vitali's theorem applied to such an extension. $\blacksquare$
     ///
@@ -724,7 +724,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Almost surely**</u>
 
-    A statement about the outcomes of a {term}`probability space` $(\Omega, \mathcal F, \mathbb P)$ holds almost surely (abbreviated *a.s.*) if there is an {term}`event` $A$ with $\mathbb P(A) = 1$ such that the statement holds for every outcome $\omega \in A$.
+    A statement about the {term}`outcomes <outcome>` of a {term}`probability space` $(\Omega, \mathcal F, \mathbb P)$ holds almost surely (abbreviated *a.s.*) if there is an {term}`event` $A$ with $\mathbb P(A) = 1$ such that the statement holds for every outcome $\omega \in A$.
     ///
 
     An event of probability $0$ is called a *null event*. So a statement holds almost surely if and only if the outcomes where it fails are contained in a null event (take complements). If the set $S$ of outcomes where the statement holds is itself an event, "almost surely" simply means $\mathbb P(S) = 1$: if $A \subseteq S$ and $\mathbb P(A) = 1$, then $1 = \mathbb P(A) \le \mathbb P(S) \le 1$ by Monotonicity.
@@ -733,12 +733,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Countably Many Almost Sure Statements)**
         attrs: {class: lemma, id: ch4-lem-countably-many-almost-sure-statements}
-    If each statement in a sequence of statements holds almost surely, then almost surely all of them hold simultaneously.
+    If each statement in a {term}`sequence` of statements holds {term}`almost surely`, then almost surely all of them hold simultaneously.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $A_n$ be an event with $\mathbb P(A_n) = 1$ on which the $n$-th statement holds. All statements hold on $\bigcap_n A_n$, and by De Morgan's laws, the Complement Rule, and the Union Bound,
+    Let $A_n$ be an {term}`event` with $\mathbb P(A_n) = 1$ on which the $n$-th statement holds. All statements hold on $\bigcap_n A_n$, and by De Morgan's laws, the Complement Rule, and the Union Bound,
     $$\mathbb P\Big(\bigcap_{n=1}^\infty A_n\Big) = 1 - \mathbb P\Big(\bigcup_{n=1}^\infty A_n^c\Big) \ge 1 - \sum_{n=1}^\infty \mathbb P(A_n^c) = 1 - 0 = 1. \qquad \blacksquare$$
     ///
 
@@ -764,12 +764,12 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Conditioning Gives a Probability Measure)**
         attrs: {class: theorem, id: ch4-thm-conditioning-gives-a-probability-measure}
-    If $\mathbb P(B) > 0$, then $A \mapsto \mathbb P(A \mid B)$ is a probability measure on $(\Omega, \mathcal F)$, and $\mathbb P(B \mid B) = 1$.
+    If $\mathbb P(B) > 0$, then $A \mapsto \mathbb P(A \mid B)$ is a {term}`probability measure` on $(\Omega, \mathcal F)$, and $\mathbb P(B \mid B) = 1$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Nonnegativity is clear, and $\mathbb P(\Omega \mid B) = \mathbb P(B)/\mathbb P(B) = 1 = \mathbb P(B \mid B)$. If $(A_n)$ are pairwise disjoint, so are the events $A_n \cap B$, and their union is $\big(\bigcup_n A_n\big) \cap B$ by the Distributive Laws ([Chapter 3](#ch3-lem-distributive-laws)). By countable additivity, $\mathbb P\big(\big(\bigcup_n A_n\big) \cap B\big) = \sum_n \mathbb P(A_n \cap B)$. Dividing by $\mathbb P(B)$ is allowed termwise: the partial sums converge, and the limit laws let us divide each partial sum by $\mathbb P(B)$. $\blacksquare$
+    Nonnegativity is clear, and $\mathbb P(\Omega \mid B) = \mathbb P(B)/\mathbb P(B) = 1 = \mathbb P(B \mid B)$. If $(A_n)$ are pairwise {term}`disjoint`, so are the {term}`events <event>` $A_n \cap B$, and their {term}`union` is $\big(\bigcup_n A_n\big) \cap B$ by the Distributive Laws ([Chapter 3](#ch3-lem-distributive-laws)). By {term}`countable` additivity, $\mathbb P\big(\big(\bigcup_n A_n\big) \cap B\big) = \sum_n \mathbb P(A_n \cap B)$. Dividing by $\mathbb P(B)$ is allowed termwise: the partial sums converge, and the limit laws let us divide each partial sum by $\mathbb P(B)$. $\blacksquare$
     ///
 
     So every rule proven above, such as the Complement Rule, also holds for conditional probabilities given a fixed $B$. Rearranging the definition gives the **multiplication rule**
@@ -777,7 +777,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Law of Total Probability)**
         attrs: {class: theorem, id: ch4-thm-law-of-total-probability}
-    Let $(A_n)_{n=1}^\infty$ be pairwise disjoint events with $\bigcup_n A_n = \Omega$. Then for every event $B$,
+    Let $(A_n)_{n=1}^\infty$ be pairwise {term}`disjoint` {term}`events <event>` with $\bigcup_n A_n = \Omega$. Then for every event $B$,
     $$\begin{aligned}
     \mathbb P(B) &= \sum_{n=1}^\infty \mathbb P(B \cap A_n), \quad\text{and if every } \mathbb P(A_n) > 0,\\
     \mathbb P(B) &= \sum_{n=1}^\infty \mathbb P(B \mid A_n)\, \mathbb P(A_n).
@@ -787,14 +787,14 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the Distributive Laws, $B = B \cap \Omega = \bigcup_n (B \cap A_n)$, a union of pairwise disjoint events, so countable additivity gives the first formula. The second follows from the multiplication rule. For finitely many events, extend the list by $A_n := \emptyset$, whose terms are $0$. $\blacksquare$
+    By the Distributive Laws, $B = B \cap \Omega = \bigcup_n (B \cap A_n)$, a {term}`union` of pairwise {term}`disjoint` {term}`events <event>`, so {term}`countable` additivity gives the first formula. The second follows from the multiplication rule. For finitely many events, extend the list by $A_n := \emptyset$, whose terms are $0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Bayes' Theorem for Events)**
         attrs: {class: theorem, id: ch4-thm-bayes-theorem-for-events}
     If $\mathbb P(A) > 0$ and $\mathbb P(B) > 0$, then
     $$\mathbb P(A \mid B) = \frac{\mathbb P(B \mid A)\, \mathbb P(A)}{\mathbb P(B)}.$$
-    If moreover $(A_n)$ is a sequence, or a finite list, of pairwise disjoint events with union $\Omega$ and every $\mathbb P(A_n) > 0$, then
+    If moreover $(A_n)$ is a {term}`sequence`, or a {term}`finite` list, of pairwise {term}`disjoint` {term}`events <event>` with {term}`union` $\Omega$ and every $\mathbb P(A_n) > 0$, then
     $$\mathbb P(A_k \mid B) = \frac{\mathbb P(B \mid A_k)\, \mathbb P(A_k)}{\sum_n \mathbb P(B \mid A_n)\, \mathbb P(A_n)}.$$
     ///
 
@@ -832,7 +832,7 @@ def _(mo):
     Even after a reading that a healthy cell rarely produces, the cell is most likely healthy, because faults are rare to begin with. Confusing $\mathbb P(O \mid W) = 0.9$ with $\mathbb P(W \mid O) \approx 0.15$ is a common mistake. Deciding whether to discard such a reading as an outlier involves exactly this trade-off ([Chapter 14](#ch14-sec-outlier-gating)).
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **$\mathbb P(B) > 0$ is required.** Conditioning on a null event, such as "the noise is exactly $0.03$", is undefined by this formula. [Chapter 8](#ch8-sec-conditional-densities) conditions on exact values of continuous quantities using densities. Doing so naively leads to paradoxes ([Borel–Kolmogorov paradox](https://en.wikipedia.org/wiki/Borel%E2%80%93Kolmogorov_paradox)).
+    - **$\mathbb P(B) > 0$ is required.** Conditioning on a null {term}`event`, such as "the {term}`noise` is exactly $0.03$", is undefined by this formula. [Chapter 8](#ch8-sec-conditional-densities) conditions on exact values of continuous quantities using densities. Doing so naively leads to paradoxes ([Borel–Kolmogorov paradox](https://en.wikipedia.org/wiki/Borel%E2%80%93Kolmogorov_paradox)).
     - **$\mathbb P(A \mid B) \neq \mathbb P(B \mid A)$ in general**, as the load-cell example shows.
     - **The answer depends on the model of the observation**, not only on the fact observed, as the two card scenarios show.
     ///
@@ -851,7 +851,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Independent events**</u>
 
-    Events $A$ and $B$ of a {term}`probability space` are independent if $\mathbb P(A \cap B) = \mathbb P(A)\,\mathbb P(B)$. A family $(A_i)_{i \in I}$ of events is (*mutually*) independent if
+    {term}`Events <event>` $A$ and $B$ of a {term}`probability space` are independent if $\mathbb P(A \cap B) = \mathbb P(A)\,\mathbb P(B)$. A family $(A_i)_{i \in I}$ of events is (*mutually*) independent if
     $$\mathbb P(A_{i_1} \cap \cdots \cap A_{i_k}) = \mathbb P(A_{i_1}) \cdots \mathbb P(A_{i_k})$$
     for every $k \ge 2$ and all distinct indices $i_1, \ldots, i_k \in I$. It is *pairwise independent* if $A_i$ and $A_j$ are independent whenever $i \neq j$.
     ///

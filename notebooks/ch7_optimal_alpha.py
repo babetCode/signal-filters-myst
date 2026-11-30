@@ -91,10 +91,10 @@ def scale_data(np):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Introduction](#intro): {term}`estimate`, {term}`prediction` $\hat x_k^-$, {term}`innovation`, [the cumulative average](#intro-sec-a-recursive-average), and the {term}`exponential moving average` (EMA) with [first-measurement initialization](#intro-sec-initialization).
+    - [Introduction](#intro): {term}`estimate`, {term}`prediction` $\hat x_k^-$, {term}`innovation`, {term}`gain`, [the cumulative average](#intro-sec-a-recursive-average), and the {term}`exponential moving average` (EMA) with [first-measurement initialization](#intro-sec-initialization).
     - [Chapter 2](#ch2): [proof by induction](#ch2-thm-induction).
     - [Chapter 5](#ch5): {term}`random variables <random variable>`, the {term}`normal distribution`, and [the measurement-noise model](#ch5-sec-the-measurement-noise-model) $z_k = x_k + v_k$.
-    - [Chapter 6](#ch6): [linearity of expectation](#ch6-thm-linearity-and-positivity-of-expectation), {term}`variance`, {term}`covariance` and [its properties](#ch6-thm-properties-of-covariance) (including linearity in each argument and [the Cauchy–Schwarz inequality](#ch6-thm-cauchyschwarz-inequality)), {term}`uncorrelated` random variables, [the variance of a linear combination](#ch6-thm-variance-of-a-linear-combination), in particular $\operatorname{Var}(aX + bY) = a^2\operatorname{Var}X + b^2\operatorname{Var}Y + 2ab\operatorname{Cov}(X, Y)$, [Bienaymé's corollary](#ch6-cor-bienayme), {term}`unbiased` estimators, {term}`mean squared error` and [the bias–variance decomposition](#ch6-thm-biasvariance-decomposition), the variance $\sigma^2/k$ of the {term}`sample mean`, and [the EMA's error variance](#ch6-thm-ema-of-a-constant-value), including [the corollary that for a constant value averaging beats the EMA](#ch6-cor-for-a-constant-value-averaging-beats-the-ema).
+    - [Chapter 6](#ch6): [linearity of expectation](#ch6-thm-linearity-and-positivity-of-expectation), {term}`variance`, {term}`covariance` and [its properties](#ch6-thm-properties-of-covariance) (including linearity in each argument and [the Cauchy–Schwarz inequality](#ch6-thm-cauchyschwarz-inequality)), {term}`uncorrelated` random variables, [the variance of a linear combination](#ch6-thm-variance-of-a-linear-combination), in particular $\operatorname{Var}(aX + bY) = a^2\operatorname{Var}X + b^2\operatorname{Var}Y + 2ab\operatorname{Cov}(X, Y)$, [Bienaymé's corollary](#ch6-cor-bienayme), {term}`unbiased` {term}`estimators <estimator>`, {term}`mean squared error` and [the bias–variance decomposition](#ch6-thm-biasvariance-decomposition), the variance $\sigma^2/k$ of the {term}`sample mean`, and [the EMA's error variance](#ch6-thm-ema-of-a-constant-value), including [the corollary that for a constant value averaging beats the EMA](#ch6-cor-for-a-constant-value-averaging-beats-the-ema).
     - [Appendix C: Derivatives](#appc-sec-derivatives) (optional; only for the alternative derivation in one tip).
     ///
     """)
@@ -106,13 +106,13 @@ def _(mo):
     mo.md(r"""
     The [Introduction](#intro-sec-whats-next) ended with a question:
 
-    > Given some amount of noise in our prediction $\hat x_k^-$ and in our measurement $z_k$, what value of $\alpha$ should we pick?
+    > Given some amounts of noise in our prediction ($\hat x_k^-$) and measurement ($z_k$), what value of $\alpha$ makes the error of our estimate ($\hat x_k$) as small as possible?
 
     This chapter answers it. Suppose the prediction's error has variance $P^-$, the measurement's noise has variance $R$, both errors have mean zero, and they are uncorrelated. Then the gain that makes the new estimate's error variance as small as possible is
 
     $$\alpha^* = \frac{P^-}{P^- + R},$$
 
-    and the resulting estimate is more certain than either source on its own. The derivation needs nothing beyond [Chapter 6](#ch6-thm-variance-of-a-linear-combination)'s rule for the variance of a weighted sum and the high-school trick of completing the square. With it we prove that the Introduction's cumulative average was the best possible filter for a constant weight, and we arrive at the update equation at the heart of every Kalman filter[^kf-forward].
+    and the resulting estimate is more certain than either source on its own. The derivation needs nothing beyond [Chapter 6](#ch6-thm-variance-of-a-linear-combination)'s rule for the variance of a weighted sum and the high-school trick of completing the square. With it we prove that the Introduction's cumulative average was the best possible filter for a constant weight about which nothing is known before the first reading, and we arrive at the update equation at the heart of every Kalman filter[^kf-forward].
 
     [^kf-forward]: Used informally here; defined precisely in [Chapter 9](#ch9-sec-the-scalar-kalman-filter).
     """)
@@ -123,7 +123,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    To combine two unbiased, uncorrelated sources of information about the same quantity, weight each source in proportion to the *other* source's variance. The optimal gain $\alpha^* = P^-/(P^- + R)$ does exactly this, and the combined error variance $P^-R/(P^- + R)$ is smaller than both $P^-$ and $R$.
+    To combine two {term}`unbiased`, {term}`uncorrelated` sources of information about the same quantity, weight each source in proportion to the *other* source's {term}`variance`. The {term}`optimal gain` $\alpha^* = P^-/(P^- + R)$ does exactly this, and the combined {term}`error variance` $P^-R/(P^- + R)$ is smaller than both $P^-$ and $R$.
     ///
     """)
     return
@@ -198,7 +198,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Estimation error**</u>
 
-    The estimation error of an {term}`estimate` $\hat x$ of a quantity $x$ (both random variables on the same probability space) is the random variable
+    The estimation error of an {term}`estimate` $\hat x$ of a quantity $x$ (both {term}`random variables <random variable>` on the same {term}`probability space`) is the random variable
     $$e := \hat x - x.$$
     ///
     """)
@@ -244,19 +244,7 @@ def _(mo):
 
     $$\hat x = (1 - \alpha)\,\hat x^- + \alpha\, z = \hat x^- + \alpha\,(z - \hat x^-)$$
 
-    for some number $\alpha$. The difference $z - \hat x^-$ is the {term}`innovation`, and $\alpha$ has a name.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    /// note | 📖 **Definition**
-    <u>**Gain**</u>
-
-    The gain of an update of the form $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ is the number $\alpha$ by which it multiplies the {term}`innovation` $z - \hat x^-$.
-    ///
+    for some number $\alpha$. The difference $z - \hat x^-$ is the {term}`innovation`, and $\alpha$, the number that multiplies it, is the update's {term}`gain`.
     """)
     return
 
@@ -268,7 +256,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Unbiased Combinations)**
         attrs: {class: lemma, id: ch7-lem-unbiased-combinations}
-    Assume (A1) and let $x$ be a constant. For numbers $a, b$, the estimate $a\hat x^- + bz$ satisfies $\mathbb E[a\hat x^- + bz] = x$ for every possible value $x \in \mathbb R$ if and only if $a + b = 1$. In that case $a\hat x^- + bz = \hat x^- + b\,(z - \hat x^-)$.
+    Assume (A1) and let $x$ be a constant. For numbers $a, b$, the {term}`estimate` $a\hat x^- + bz$ satisfies $\mathbb E[a\hat x^- + bz] = x$ for every possible value $x \in \mathbb R$ if and only if $a + b = 1$. In that case $a\hat x^- + bz = \hat x^- + b\,(z - \hat x^-)$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -286,7 +274,7 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Error of the Update)**
         attrs: {class: lemma, id: ch7-lem-error-of-the-update}
-    For every number $\alpha$, the estimation error of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ is
+    For every number $\alpha$, the {term}`estimation error` of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ is
     $$e = (1 - \alpha)\,e^- + \alpha\, v.$$
     ///
 
@@ -301,7 +289,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Zero-Mean Error for Every Gain)**
         attrs: {class: theorem, id: ch7-thm-zero-mean-error-for-every-gain}
-    Assume (A1). For every $\alpha \in \mathbb R$, the error of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ has mean zero: $\mathbb E e = 0$. In particular, when $x$ is a constant, $\hat x$ is an {term}`unbiased` estimator of $x$.
+    Assume (A1). For every $\alpha \in \mathbb R$, the error of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ has mean zero: $\mathbb E e = 0$. In particular, when $x$ is a constant, $\hat x$ is an {term}`unbiased` {term}`estimator` of $x$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -313,13 +301,13 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Error Variance of the Update)**
         attrs: {class: lemma, id: ch7-lem-error-variance-of-the-update}
-    Assume (A1)–(A3). For every $\alpha \in \mathbb R$, the error variance of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ is
+    Assume (A1)–(A3). For every $\alpha \in \mathbb R$, the {term}`error variance` of $\hat x = \hat x^- + \alpha\,(z - \hat x^-)$ is
     $$P(\alpha) := \operatorname{Var} e = (1 - \alpha)^2 P^- + \alpha^2 R.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Chapter 6's rule for the variance of a weighted sum,
+    By Chapter 6's rule for the {term}`variance` of a weighted sum,
     $$\begin{aligned}
     \operatorname{Var}\big((1 - \alpha)\,e^- + \alpha\, v\big) &= (1 - \alpha)^2 P^- + \alpha^2 R\\
     &\quad + 2\alpha(1 - \alpha)\operatorname{Cov}(e^-, v),
@@ -343,7 +331,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Optimal gain**</u>
 
-    Given the variances of the prediction error and of the measurement noise and their covariance, an optimal gain is a {term}`gain` $\alpha^*$ whose resulting {term}`error variance` is no larger than that of any other gain: $P(\alpha^*) \le P(\alpha)$ for every $\alpha \in \mathbb R$.
+    Given the {term}`variances <variance>` of the {term}`prediction` error and of the {term}`measurement noise` and their {term}`covariance`, an optimal gain is a {term}`gain` $\alpha^*$ whose resulting {term}`error variance` is no larger than that of any other gain: $P(\alpha^*) \le P(\alpha)$ for every $\alpha \in \mathbb R$.
     ///
 
     /// admonition | 📐 **Theorem (Optimal Gain)**
@@ -353,7 +341,7 @@ def _(mo):
     Then:
 
     1. For every $\alpha \in \mathbb R$, $\;P(\alpha) = (P^- + R)\,(\alpha - \alpha^*)^2 + P^*$.
-    2. $\alpha^*$ is the unique optimal gain, and its error variance is $P(\alpha^*) = P^*$.
+    2. $\alpha^*$ is the unique {term}`optimal gain`, and its {term}`error variance` is $P(\alpha^*) = P^*$.
     3. $P^* = (1 - \alpha^*)\,P^- = \alpha^* R$.
     4. If $P^- > 0$ and $R > 0$, then $\dfrac{1}{P^*} = \dfrac{1}{P^-} + \dfrac{1}{R}$.
     ///
@@ -366,7 +354,7 @@ def _(mo):
        &= (P^- + R)(\alpha - \alpha^*)^2 + P^- - \frac{(P^-)^2}{P^- + R}.
        \end{aligned}$$
        The constant is $\dfrac{P^-(P^- + R) - (P^-)^2}{P^- + R} = \dfrac{P^- R}{P^- + R} = P^*$.
-    2. Because $P^- + R > 0$ and $(\alpha - \alpha^*)^2 \ge 0$, item 1 gives $P(\alpha) \ge P^* = P(\alpha^*)$ for every $\alpha$, so $\alpha^*$ is optimal. If $\alpha \ne \alpha^*$, then $(\alpha - \alpha^*)^2 > 0$, so $P(\alpha) > P(\alpha^*)$ and $\alpha$ is not optimal. Hence $\alpha^*$ is the only optimal gain.
+    2. Because $P^- + R > 0$ and $(\alpha - \alpha^*)^2 \ge 0$, item 1 gives $P(\alpha) \ge P^* = P(\alpha^*)$ for every $\alpha$, so $\alpha^*$ is optimal. If $\alpha \ne \alpha^*$, then $(\alpha - \alpha^*)^2 > 0$, so $P(\alpha) > P(\alpha^*)$ and $\alpha$ is not optimal. Hence $\alpha^*$ is the only {term}`optimal gain`.
     3. $1 - \alpha^* = R/(P^- + R)$, so $(1 - \alpha^*)P^- = P^- R/(P^- + R) = P^*$, and $\alpha^* R = P^- R/(P^- + R) = P^*$.
     4. $\dfrac{1}{P^-} + \dfrac{1}{R} = \dfrac{R + P^-}{P^- R} = \dfrac{1}{P^*}$. $\blacksquare$
     ///
@@ -413,7 +401,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// tip | **The calculus route**
-    With derivatives ([Appendix C: Derivatives](#appc-sec-derivatives)), we can also set $P'(\alpha) = -2(1 - \alpha)P^- + 2\alpha R$ to zero, which gives $\alpha = \alpha^*$, and note $P''(\alpha) = 2(P^- + R) > 0$. Completing the square gives more: item 1 is an exact formula for the penalty of every other gain, not just the location of the minimum.
+    With {term}`derivatives <derivative>` ([Appendix C: Derivatives](#appc-sec-derivatives)), we can also set $P'(\alpha) = -2(1 - \alpha)P^- + 2\alpha R$ to zero, which gives $\alpha = \alpha^*$, and note $P''(\alpha) = 2(P^- + R) > 0$. Completing the square gives more: item 1 is an exact formula for the penalty of every other {term}`gain`, not just the location of the minimum.
     ///
     """)
     return
@@ -423,11 +411,11 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **(A1) Zero-mean errors.** If either source has a bias, the estimate inherits a weighted bias, and no gain removes it. See *Bias* below.
-    - **(A2) Known variances.** If $P^-$ or $R$ is wrong, the estimate is still zero-mean, but the gain is not optimal and the reported $P^*$ is wrong. See *Mis-specified Variances* below. [Chapter 9](#ch9-sec-estimating-r) shows how to obtain $R$ and $P^-$.
-    - **(A3) Uncorrelated errors.** If $\operatorname{Cov}(e^-, v) \ne 0$, the optimal gain changes, and $P^*$ may understate the true error variance. See *Correlated Errors* below.
+    - **(A1) Zero-mean errors.** If either source has a bias, the {term}`estimate` inherits a weighted bias, and no {term}`gain` removes it. See *Bias* below.
+    - **(A2) Known {term}`variances <variance>`.** If $P^-$ or $R$ is wrong, the estimate is still zero-mean, but the gain is not optimal and the reported $P^*$ is wrong. See *Mis-specified Variances* below. [Chapter 9](#ch9-sec-estimating-r) shows how to obtain $R$ and $P^-$.
+    - **(A3) Uncorrelated errors.** If $\operatorname{Cov}(e^-, v) \ne 0$, the {term}`optimal gain` changes, and $P^*$ may understate the true {term}`error variance`. See *Correlated Errors* below.
     - **"Optimal" means optimal among gains.** The theorem compares only estimates of the form $\hat x^- + \alpha(z - \hat x^-)$. A nonlinear rule can do better when the errors are not normal; see [Chapter 8](#ch8-sec-when-the-noise-is-not-normal).
-    - **No distributional assumption.** The theorem holds for any error distributions with the stated means, variances, and covariance.
+    - **No distributional assumption.** The theorem holds for any error {term}`distributions <distribution>` with the stated means, variances, and {term}`covariance`.
     ///
     """)
     return
@@ -652,12 +640,12 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Optimal Gains for a Constant)**
         attrs: {class: theorem, id: ch7-thm-optimal-gains-for-a-constant}
-    Under the assumptions above, if each gain $\alpha_k$ ($k \ge 2$) is chosen as the optimal gain for step $k$, then for every $k \ge 1$
+    Under the assumptions above, if each {term}`gain` $\alpha_k$ ($k \ge 2$) is chosen as the {term}`optimal gain` for step $k$, then for every $k \ge 1$
     $$\begin{aligned}
     \alpha_k &= \frac1k \ (k \ge 2), & P_k &= \frac Rk,\\
     e_k &= \frac1k\sum_{i=1}^k v_i, & \hat x_k &= \frac1k\sum_{i=1}^k z_i.
     \end{aligned}$$
-    So the optimal filter is exactly the Introduction's cumulative average.
+    So the optimal {term}`filter` is exactly the Introduction's cumulative average.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -670,7 +658,7 @@ def _(mo):
 
     - (A1): $\mathbb E e_k^- = \frac{1}{k-1}\sum_{i<k}\mathbb E v_i = 0$ and $\mathbb E v_k = 0$.
     - (A2): $P_k^- = P_{k-1} = R/(k-1)$ and $\operatorname{Var} v_k = R$.
-    - (A3): by the linearity of covariance, $\operatorname{Cov}(e_k^-, v_k) = \frac{1}{k-1}\sum_{i<k}\operatorname{Cov}(v_i, v_k) = 0$.
+    - (A3): by the linearity of {term}`covariance`, $\operatorname{Cov}(e_k^-, v_k) = \frac{1}{k-1}\sum_{i<k}\operatorname{Cov}(v_i, v_k) = 0$.
 
     The Optimal Gain theorem therefore gives
     $$\begin{aligned}
@@ -698,14 +686,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (The Average Is the Best Unbiased Linear Combination)**
         attrs: {class: theorem, id: ch7-thm-the-average-is-the-best-unbiased-linear-combination}
-    Under the assumptions above, let $w_1, \ldots, w_k$ be numbers with $\sum_{i=1}^k w_i = 1$, and let $\tilde x := \sum_{i=1}^k w_i z_i$. Then $\tilde x$ has error $\sum_i w_i v_i$ with mean zero and variance
+    Under the assumptions above, let $w_1, \ldots, w_k$ be numbers with $\sum_{i=1}^k w_i = 1$, and let $\tilde x := \sum_{i=1}^k w_i z_i$. Then $\tilde x$ has error $\sum_i w_i v_i$ with mean zero and {term}`variance`
     $$\operatorname{Var}(\tilde x - x) = R\sum_{i=1}^k w_i^2 \;\ge\; \frac Rk,$$
     with equality if and only if $w_i = 1/k$ for every $i$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since the weights add up to $1$, $\tilde x - x = \sum_i w_i(x + v_i) - x = \sum_i w_i v_i$, which has mean zero by linearity. The $v_i$ are pairwise uncorrelated, so Bienaymé's corollary (Chapter 6) gives $\operatorname{Var}(\tilde x - x) = R\sum_i w_i^2$. The computation in the proof of Chapter 6's corollary *For a Constant Value, Averaging Beats the EMA* shows that weights adding up to $1$ satisfy $\sum_i w_i^2 = \sum_i (w_i - 1/k)^2 + 1/k \ge 1/k$, with equality if and only if every $w_i = 1/k$. $\blacksquare$
+    Since the weights add up to $1$, $\tilde x - x = \sum_i w_i(x + v_i) - x = \sum_i w_i v_i$, which has mean zero by linearity. The $v_i$ are pairwise {term}`uncorrelated`, so Bienaymé's corollary (Chapter 6) gives $\operatorname{Var}(\tilde x - x) = R\sum_i w_i^2$. The computation in the proof of Chapter 6's corollary *For a Constant Value, Averaging Beats the EMA* shows that weights adding up to $1$ satisfy $\sum_i w_i^2 = \sum_i (w_i - 1/k)^2 + 1/k \ge 1/k$, with equality if and only if every $w_i = 1/k$. $\blacksquare$
     ///
 
     Chapter 6 used the same computation to show that, for a constant value, the EMA's weights do worse than equal weights. In the long run the gap is large: $R/k$ tends to $0$, while the EMA's error variance tends to $\frac{\alpha}{2-\alpha}R > 0$. For a truly constant weight, the EMA throws information away.
@@ -719,9 +707,9 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     The two theorems above rest on four assumptions:
 
-    - **The true value is constant.** If $x$ drifts, the gain $1/k$ shrinks toward $0$ and the estimate stops following it. This is why the Introduction switched to the EMA. [Chapter 9](#ch9-sec-process-noise) models the drift as process noise and shows that the optimal gain then levels off at a positive value, which turns the optimal filter into an EMA.
-    - **The noise is uncorrelated over time.** If you sway slowly, neighboring readings err in the same direction. The average is still unbiased, but its error variance is larger than the reported $R/k$, so the filter is overconfident (see *Correlated Errors* below).
-    - **Every reading has the same variance.** If $\operatorname{Var} v_k = R_k$ varies, the same induction with $\alpha_k = P_{k-1}/(P_{k-1} + R_k)$ and item 4 of the Optimal Gain theorem gives $1/P_k = \sum_{i \le k} 1/R_i$: the optimal filter is no longer the plain average but weights each reading in proportion to $1/R_i$.
+    - **The true value is constant.** If $x$ drifts, the {term}`gain` $1/k$ shrinks toward $0$ and the {term}`estimate` stops following it. This is why the Introduction switched to the EMA. [Chapter 9](#ch9-sec-process-noise) models the drift as {term}`process noise` and shows that the {term}`optimal gain` then levels off at a positive value, which turns the optimal {term}`filter` into an EMA.
+    - **The {term}`noise` is {term}`uncorrelated` over time.** If you sway slowly, neighboring readings err in the same direction. The average is still {term}`unbiased`, but its {term}`error variance` is larger than the reported $R/k$, so the filter is overconfident (see *Correlated Errors* below).
+    - **Every reading has the same {term}`variance`.** If $\operatorname{Var} v_k = R_k$ varies, the same induction with $\alpha_k = P_{k-1}/(P_{k-1} + R_k)$ and item 4 of the Optimal Gain theorem gives $1/P_k = \sum_{i \le k} 1/R_i$: the optimal filter is no longer the plain average but weights each reading in proportion to $1/R_i$.
     - **First-measurement initialization.** If the filter starts from a guess $\hat x_0$ with known error variance instead, the gains change slightly; [Chapter 9](#ch9-thm-no-process-noise) shows that the guess then acts like a number of extra "virtual" readings.
     ///
     """)
@@ -839,13 +827,13 @@ def _(mo):
 
     1. If $D > 0$, then $P(\alpha) = D\,(\alpha - \alpha_c)^2 + P_c$ with
     $$\alpha_c := \frac{P^- - c}{P^- + R - 2c}, \qquad P_c := \frac{P^- R - c^2}{P^- + R - 2c},$$
-    so $\alpha_c$ is the unique optimal gain, and its error variance is $P_c$.
-    2. If $D = 0$, then $P(\alpha) = P^-$ for every $\alpha$: every gain is optimal, and the measurement adds no information.
+    so $\alpha_c$ is the unique {term}`optimal gain`, and its {term}`error variance` is $P_c$.
+    2. If $D = 0$, then $P(\alpha) = P^-$ for every $\alpha$: every {term}`gain` is optimal, and the measurement adds no information.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Chapter 6, $\operatorname{Var}(v - e^-) = R + P^- - 2c = D$, and variances are nonnegative. The formula for $P(\alpha)$ is the weighted-sum rule with the covariance term kept. Expanding it,
+    By Chapter 6, $\operatorname{Var}(v - e^-) = R + P^- - 2c = D$, and {term}`variances <variance>` are nonnegative. The formula for $P(\alpha)$ is the weighted-sum rule with the {term}`covariance` term kept. Expanding it,
     $$\begin{aligned}
     P(\alpha) &= (P^- + R - 2c)\,\alpha^2 - 2(P^- - c)\,\alpha + P^-\\
     &= D\alpha^2 - 2(P^- - c)\,\alpha + P^-.
@@ -867,9 +855,9 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Ignoring Correlation)**
         attrs: {class: theorem, id: ch7-thm-ignoring-correlation}
-    Assume (A1) and (A2) with $\operatorname{Cov}(e^-, v) = c$. If a filter nevertheless uses the gain $\alpha^* = P^-/(P^- + R)$ and reports the error variance $P^* = P^-R/(P^- + R)$, the actual error variance of its estimate is
+    Assume (A1) and (A2) with $\operatorname{Cov}(e^-, v) = c$. If a {term}`filter` nevertheless uses the {term}`gain` $\alpha^* = P^-/(P^- + R)$ and reports the {term}`error variance` $P^* = P^-R/(P^- + R)$, the actual error variance of its {term}`estimate` is
     $$P(\alpha^*) = P^* + 2\alpha^*(1 - \alpha^*)\,c.$$
-    If $c > 0$ and $P^-, R > 0$, the reported variance is too small.
+    If $c > 0$ and $P^-, R > 0$, the reported {term}`variance` is too small.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -905,14 +893,14 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Cost of a Wrong Gain)**
         attrs: {class: theorem, id: ch7-thm-cost-of-a-wrong-gain}
-    Let $\tilde\alpha := \tilde P^-/(\tilde P^- + \tilde R)$. The estimate $\hat x = \hat x^- + \tilde\alpha\,(z - \hat x^-)$ still has zero-mean error, and its actual error variance is
+    Let $\tilde\alpha := \tilde P^-/(\tilde P^- + \tilde R)$. The {term}`estimate` $\hat x = \hat x^- + \tilde\alpha\,(z - \hat x^-)$ still has zero-mean error, and its actual {term}`error variance` is
     $$P(\tilde\alpha) = P^* + (P^- + R)\,(\tilde\alpha - \alpha^*)^2 \;\ge\; P^*,$$
-    while the filter reports $\tilde P := \tilde P^- \tilde R/(\tilde P^- + \tilde R)$.
+    while the {term}`filter` reports $\tilde P := \tilde P^- \tilde R/(\tilde P^- + \tilde R)$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The Zero-Mean Error theorem holds for every gain, including $\tilde\alpha$. The variance formula is item 1 of the Optimal Gain theorem evaluated at $\alpha = \tilde\alpha$. $\blacksquare$
+    The Zero-Mean Error theorem holds for every {term}`gain`, including $\tilde\alpha$. The {term}`variance` formula is item 1 of the Optimal Gain theorem evaluated at $\alpha = \tilde\alpha$. $\blacksquare$
     ///
 
     Three consequences:
@@ -946,7 +934,7 @@ def _(mo):
     Notice that $K_k$ and $P_k$ depend only on variances, not on the measured values, so they could be computed before any data arrive. The Introduction's EMA is the special case $K_k = \alpha$ for every $k$, and for a constant weight we proved that the optimal choice is instead $K_k = 1/k$. What is still missing is how to obtain $P_k^-$ from $P_{k-1}$ when the true value *changes* between steps. That is the subject of [Chapter 9](#ch9).
 
     /// attention | 🗝️ **Key Idea**
-    The optimal gain is the fraction of the total variance that belongs to the prediction: $K_k = P_k^-/(P_k^- + R)$. It is close to $1$ when the prediction is much less certain than the measurement, close to $0$ when it is much more certain, and after the update the error variance shrinks by the factor $1 - K_k$.
+    The {term}`optimal gain` is the fraction of the total {term}`variance` that belongs to the {term}`prediction`: $K_k = P_k^-/(P_k^- + R)$. It is close to $1$ when the prediction is much less certain than the measurement, close to $0$ when it is much more certain, and after the update the {term}`error variance` shrinks by the factor $1 - K_k$.
     ///
     """)
     return
@@ -961,7 +949,7 @@ def _(mo):
     - From this chapter on, lowercase symbols such as $x_k$, $z_k$, $v_k$, $\hat x_k$, and $e_k$ denote random variables, and uppercase $P_k$, $P_k^-$, $R$ denote their (non-random) variances.
     - If the prediction error $e^-$ and the measurement noise $v$ have mean zero, then the update $\hat x = \hat x^- + \alpha(z - \hat x^-)$ has zero-mean error for every gain, and if the errors are also uncorrelated its error variance is $P(\alpha) = (1-\alpha)^2P^- + \alpha^2R$.
     - Completing the square shows that the unique optimal gain is $\alpha^* = P^-/(P^- + R)$, with error variance $P^* = P^-R/(P^- + R) = (1-\alpha^*)P^-$, smaller than both $P^-$ and $R$. Precisions add: $1/P^* = 1/P^- + 1/R$.
-    - For a constant weight with uncorrelated, equal-variance noise, the optimal gains are exactly $1/k$, with $P_k = R/k$: the Introduction's cumulative average was optimal, and no unbiased weighted sum of the readings does better.
+    - For a constant weight with uncorrelated, equal-variance noise and nothing known before the first reading (first-measurement initialization), the optimal gains are exactly $1/k$, with $P_k = R/k$: the Introduction's cumulative average was optimal, and no unbiased weighted sum of the readings does better.
     - Correlated errors change the optimal gain to $(P^- - c)/(P^- + R - 2c)$, and ignoring them makes the filter overconfident. Biases are not removed by any gain or by averaging. Wrong variances leave the estimate unbiased but cost $(P^- + R)(\tilde\alpha - \alpha^*)^2$ and corrupt the reported variance.
     - We renamed the gain $K_k$: $K_k = P_k^-/(P_k^- + R)$, $\hat x_k = \hat x_k^- + K_k(z_k - \hat x_k^-)$, $P_k = (1 - K_k)P_k^-$.
 

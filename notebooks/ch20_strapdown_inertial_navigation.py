@@ -77,7 +77,7 @@ def _(mo):
     Its central difficulty is also the reason this chapter belongs in a book about filters. Integration accumulates errors. We will derive exactly how fast: a constant accelerometer error grows into a position error proportional to $t^2$, and a constant gyroscope error into one proportional to $t^3$. With a consumer-grade IMU, the position is off by meters within a few seconds. Walking offers a way out: once per stride, the foot stands still on the ground, so its true velocity is known to be zero. This chapter builds the navigation equations, a synthetic walking simulator with exact ground truth, and detectors that find the stationary moments. [Chapter 21](#ch21) turns those moments into Kalman filter measurements.
 
     /// attention | 🗝️ **Key Idea**
-    Inertial navigation integrates, and integration turns small constant sensor errors into position errors that grow like $t^2$ and $t^3$. A walking foot is stationary once per stride, which provides a perfect velocity measurement roughly every second, provided we can detect when it happens.
+    Inertial navigation integrates, and integration turns small constant sensor errors into position errors that grow like $t^2$ and $t^3$. A walking foot is stationary once per {term}`stride`, which provides a perfect velocity measurement roughly every second, provided we can detect when it happens.
     ///
     """)
     return
@@ -132,7 +132,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Strapdown inertial navigation**</u>
 
-    Dead reckoning in which the attitude, velocity, and position of a body are computed by numerically integrating the angular rate and specific force measured by an inertial measurement unit that is rigidly attached to the body.
+    {term}`Dead reckoning <dead reckoning>` in which the {term}`attitude`, velocity, and position of a body are computed by numerically integrating the angular rate and {term}`specific force` measured by an {term}`inertial measurement unit` that is rigidly attached to the body.
     ///
     """)
     return
@@ -399,9 +399,9 @@ def _(mo):
     The navigation equations above assume:
 
     1. **A non-rotating, flat Earth with constant gravity.** Neglecting the Earth's rotation and curvature is harmless for a walk of a few minutes with MEMS sensors, whose biases are far larger. For hours-long navigation with precise sensors, the Coriolis and transport-rate terms must be added.
-    2. **A rigid mount at a single point.** The equations describe the motion of the point where the accelerometer sits. A strap that slips or a sensor that wobbles on the shoe adds motion the foot did not make.
-    3. **Measurements that represent the signals between samples.** The discrete scheme assumes the rates and forces vary linearly between samples. Impacts (heel strike) contain frequencies far above 50 Hz, which a 100 Hz IMU cannot represent; the result is integration error in exactly the moments that matter most.
-    4. **Sensors within range.** A gyroscope or accelerometer that saturates reports a clipped value, and the integral of a clipped signal is wrong from then on.
+    2. **A rigid mount at a single point.** The equations describe the motion of the point where the {term}`accelerometer` sits. A strap that slips or a sensor that wobbles on the shoe adds motion the foot did not make.
+    3. **Measurements that represent the {term}`signals <signal>` between samples.** The discrete scheme assumes the rates and forces vary linearly between samples. Impacts (heel strike) contain frequencies far above 50 Hz, which a 100 Hz IMU cannot represent; the result is integration error in exactly the moments that matter most.
+    4. **Sensors within range.** A {term}`gyroscope` or accelerometer that saturates reports a clipped value, and the integral of a clipped signal is wrong from then on.
     ///
     """)
     return
@@ -420,7 +420,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Drift**</u>
 
-    The part of the error of an estimate that is produced by integrating (or summing) errors in the measured rates of change of the estimated quantity, as opposed to an error present in the initial value.
+    The part of the error of an {term}`estimate` that is produced by integrating (or summing) errors in the measured rates of change of the estimated quantity, as opposed to an error present in the initial value.
     ///
 
     The cleanest setting isolates one error source at a time: an IMU lying motionless and level, so that the true attitude is $\mathbf R = \mathbf I$, the true rates are $\boldsymbol\omega = \mathbf 0$ and $\mathbf f = [0, 0, g]^\top$, and the true position and velocity stay zero.
@@ -433,10 +433,10 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (Drift Laws)**
         attrs: {class: theorem, id: ch20-thm-drift-laws}
-    Let an IMU be at rest and level, and let the navigation equations be integrated exactly from the true initial velocity and position $\hat{\mathbf v}(0) = \hat{\mathbf p}(0) = \mathbf 0$. Suppose exactly one of the following errors is present and there is no noise.
+    Let an IMU be at rest and level, and let the navigation equations be integrated exactly from the true initial velocity and position $\hat{\mathbf v}(0) = \hat{\mathbf p}(0) = \mathbf 0$. Suppose exactly one of the following errors is present and there is no {term}`noise`.
 
-    1. **Accelerometer bias** $\mathbf b_a$ (constant), with the correct initial attitude: $\ \delta\mathbf p(t) = -\tfrac12\,\mathbf b_a\,t^2$.
-    2. **Tilt error** $\delta\boldsymbol\theta = [0, \varepsilon, 0]^\top$ in the initial attitude (constant, since the gyroscope is perfect): $\ \delta p_x(t) = \tfrac12\,g\sin\varepsilon\;t^2 \approx \tfrac12\,g\,\varepsilon\,t^2$ and $\delta p_y = 0$.
+    1. **{term}`Accelerometer <accelerometer>` bias** $\mathbf b_a$ (constant), with the correct initial {term}`attitude`: $\ \delta\mathbf p(t) = -\tfrac12\,\mathbf b_a\,t^2$.
+    2. **Tilt error** $\delta\boldsymbol\theta = [0, \varepsilon, 0]^\top$ in the initial attitude (constant, since the {term}`gyroscope` is perfect): $\ \delta p_x(t) = \tfrac12\,g\sin\varepsilon\;t^2 \approx \tfrac12\,g\,\varepsilon\,t^2$ and $\delta p_y = 0$.
     3. **Gyroscope bias** $\mathbf b_g = [0, b, 0]^\top$ with $b \ne 0$, with the correct initial attitude: $\ \delta p_x(t) = -\,g\,\dfrac{bt - \sin bt}{b^2} = -\tfrac16\,g\,b\,t^3\,\big(1 + O\big((bt)^2\big)\big)$ and $\delta p_y = 0$.
 
     Each statement also holds for the other horizontal axis, with signs given by the same computation.
@@ -446,8 +446,8 @@ def _(mo):
         attrs: {class: proof}
     In every case the true acceleration is zero, so $\delta\mathbf p = -\hat{\mathbf p}$, and $\hat{\mathbf p}$ is the double integral of the computed acceleration $\hat{\mathbf a} = \hat{\mathbf R}\,\mathbf f_m + \mathbf g^n$ (two applications of the [fundamental theorem of calculus](#appc-sec-the-fundamental-theorem-of-calculus)).
 
-    1. The attitude is correct, $\hat{\mathbf R} = \mathbf I$, and $\mathbf f_m = [0, 0, g]^\top + \mathbf b_a$, so $\hat{\mathbf a} = \mathbf b_a$. Integrating twice gives $\hat{\mathbf p} = \tfrac12\mathbf b_a t^2$.
-    2. From $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$ and $\mathbf R = \mathbf I$ we get $\hat{\mathbf R} = \operatorname{Exp}(\delta\boldsymbol\theta)^\top = \operatorname{Exp}(-\delta\boldsymbol\theta) = \mathbf R_y(-\varepsilon)$, because the exponential of a rotation vector along a coordinate axis is the elementary rotation about that axis ([Chapter 17](#ch17-thm-rotation-vectors-and-the-matrix-exponential)). Then $\hat{\mathbf a} = \mathbf R_y(-\varepsilon)[0, 0, g]^\top + \mathbf g^n = [-g\sin\varepsilon,\ 0,\ g(\cos\varepsilon - 1)]^\top$, a constant, so $\hat p_x = -\tfrac12 g\sin\varepsilon\, t^2$ and $\hat p_y = 0$. Finally $\sin\varepsilon = \varepsilon + O(\varepsilon^3)$ ([Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder)).
+    1. The {term}`attitude` is correct, $\hat{\mathbf R} = \mathbf I$, and $\mathbf f_m = [0, 0, g]^\top + \mathbf b_a$, so $\hat{\mathbf a} = \mathbf b_a$. Integrating twice gives $\hat{\mathbf p} = \tfrac12\mathbf b_a t^2$.
+    2. From $\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta)$ and $\mathbf R = \mathbf I$ we get $\hat{\mathbf R} = \operatorname{Exp}(\delta\boldsymbol\theta)^\top = \operatorname{Exp}(-\delta\boldsymbol\theta) = \mathbf R_y(-\varepsilon)$, because the exponential of a {term}`rotation vector` along a coordinate axis is the elementary rotation about that axis ([Chapter 17](#ch17-thm-rotation-vectors-and-the-matrix-exponential)). Then $\hat{\mathbf a} = \mathbf R_y(-\varepsilon)[0, 0, g]^\top + \mathbf g^n = [-g\sin\varepsilon,\ 0,\ g(\cos\varepsilon - 1)]^\top$, a constant, so $\hat p_x = -\tfrac12 g\sin\varepsilon\, t^2$ and $\hat p_y = 0$. Finally $\sin\varepsilon = \varepsilon + O(\varepsilon^3)$ ([Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder)).
     3. The computed attitude solves $\dot{\hat{\mathbf R}} = \hat{\mathbf R}[\boldsymbol\omega_m]_\times = \hat{\mathbf R}[b\,\mathbf e_y]_\times$ with $\hat{\mathbf R}(0) = \mathbf I$, whose unique solution is $\hat{\mathbf R}(t) = \exp(t[b\,\mathbf e_y]_\times) = \mathbf R_y(bt)$ ([Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential)). Then $\hat{\mathbf a}(t) = [g\sin bt,\ 0,\ g(\cos bt - 1)]^\top$. Integrating, $\hat v_x(t) = g(1 - \cos bt)/b$ and $\hat p_x(t) = g(bt - \sin bt)/b^2$. Since $\sin x = x - x^3/6 + O(x^5)$, we get $bt - \sin bt = \tfrac16 (bt)^3\big(1 + O((bt)^2)\big)$. $\blacksquare$
     ///
 
@@ -498,7 +498,7 @@ def _(mo):
     Two facts stand out. After one second, roughly one stride, every source contributes only centimeters. After ten seconds, the gyroscope bias alone has moved the computed position by more than 16 m, and after thirty seconds by more than 400 m. Because the error grows like a power of $t$, shortening the integration interval is enormously effective: halving it divides the gyroscope-bias term by eight.
 
     /// attention | 🗝️ **Key Idea**
-    Free-running inertial navigation with a consumer IMU is accurate to centimeters for about a second and useless after ten. Its errors are small over short intervals, so anything that periodically resets them (such as a known zero velocity once per stride) can keep the whole trajectory accurate.
+    Free-running inertial navigation with a consumer IMU is accurate to centimeters for about a second and useless after ten. Its errors are small over short {term}`intervals <interval>`, so anything that periodically resets them (such as a known zero velocity once per {term}`stride`) can keep the whole trajectory accurate.
     ///
 
     <!-- label: ch20-sec-interactive-drift-demo -->
@@ -596,12 +596,12 @@ def _(G, drift_ba, drift_bg, drift_tilt, mo, np):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The drift laws assume:
+    The {term}`drift` laws assume:
 
-    1. **A motionless, level IMU.** During real motion the specific force is not $[0, 0, g]$ and the attitude changes, so the same errors project differently onto the axes. The mechanisms (and the powers of $t$) survive, but the coefficients change; [Chapter 21](#ch21-thm-linearized-ins-error-model) gives the general equations.
-    2. **Constant biases.** Real biases wander slowly (a random walk) and change with temperature. Over the short intervals that matter here (one stride), constant is a good approximation.
-    3. **Small angles.** The $t^3$ law for a gyroscope bias needs $bt \ll 1$. With $b = 0.01$ rad/s, the tilt reaches $0.3$ rad after 30 s, and the simulated curve bends below the law, as the demo shows at long durations.
-    4. **One source at a time.** Errors add as vectors and can partially cancel, as the leveling example showed. The laws give the size of each contribution, not the total.
+    1. **A motionless, level IMU.** During real motion the {term}`specific force` is not $[0, 0, g]$ and the {term}`attitude` changes, so the same errors project differently onto the axes. The mechanisms (and the powers of $t$) survive, but the coefficients change; [Chapter 21](#ch21-thm-linearized-ins-error-model) gives the general equations.
+    2. **Constant biases.** Real biases wander slowly (a {term}`random walk`) and change with temperature. Over the short {term}`intervals <interval>` that matter here (one {term}`stride`), constant is a good approximation.
+    3. **Small angles.** The $t^3$ law for a {term}`gyroscope` bias needs $bt \ll 1$. With $b = 0.01$ rad/s, the tilt reaches $0.3$ rad after 30 s, and the simulated curve bends below the law, as the demo shows at long durations.
+    4. **One source at a time.** Errors add as {term}`vectors <vector>` and can partially cancel, as the leveling example showed. The laws give the size of each contribution, not the total.
     ///
     """)
     return
@@ -624,25 +624,25 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Stride**</u>
 
-    For a given foot, the time interval from one heel strike of that foot to its next heel strike, together with the motion of the foot during that interval.
+    For a given foot, the time {term}`interval` from one heel strike of that foot to its next heel strike, together with the motion of the foot during that interval.
     ///
 
     /// note | 📖 **Definition**
     <u>**Gait cycle**</u>
 
-    The ordered sequence of events that one foot passes through during a stride (heel strike, foot flat, heel off, toe off, and the next heel strike), with the time of each event expressed as a percentage of the stride's duration, heel strike being $0\%$ and the next heel strike $100\%$.
+    The ordered {term}`sequence` of events that one foot passes through during a {term}`stride` (heel strike, foot flat, heel off, toe off, and the next heel strike), with the time of each event expressed as a percentage of the stride's duration, heel strike being $0\%$ and the next heel strike $100\%$.
     ///
 
     /// note | 📖 **Definition**
     <u>**Stance phase**</u>
 
-    The part of a stride during which the foot is in contact with the ground: from heel strike to toe off.
+    The part of a {term}`stride` during which the foot is in contact with the ground: from heel strike to toe off.
     ///
 
     /// note | 📖 **Definition**
     <u>**Swing phase**</u>
 
-    The part of a stride during which the foot is not in contact with the ground: from toe off to the next heel strike.
+    The part of a {term}`stride` during which the foot is not in contact with the ground: from toe off to the next heel strike.
     ///
 
     The interval from a heel strike of one foot to the next heel strike of the *other* foot is called a *step*, so every stride contains two steps. At a comfortable walking speed, stance takes about $60\%$ of the gait cycle and swing about $40\%$. Within stance, foot flat lasts from roughly $10$–$15\%$ to $40$–$50\%$ of the cycle, and during that time the foot, and an IMU strapped to it, is **stationary**: its velocity and angular velocity are both zero. That happens once per stride, about once a second.
@@ -727,13 +727,13 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Lemma (Body Rate of a Yawing, Pitching Foot)**
         attrs: {class: lemma, id: ch20-lem-body-rate-of-a-yawing-pitching-foot}
-    If $\mathbf R(t) = \mathbf R_z(\psi(t))\,\mathbf R_y(\theta(t))$ with differentiable $\psi$ and $\theta$, then $\mathbf R^\top\dot{\mathbf R} = [\boldsymbol\omega]_\times$ with
+    If $\mathbf R(t) = \mathbf R_z(\psi(t))\,\mathbf R_y(\theta(t))$ with {term}`differentiable` $\psi$ and $\theta$, then $\mathbf R^\top\dot{\mathbf R} = [\boldsymbol\omega]_\times$ with
     $$\boldsymbol\omega = \big[-\dot\psi\sin\theta,\ \ \dot\theta,\ \ \dot\psi\cos\theta\big]^\top.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    This is [Chapter 17](#ch17-thm-euler-angle-kinematics)'s Euler-rate theorem with $\phi \equiv 0$; directly: by the product rule, $\mathbf R^\top\dot{\mathbf R} = \mathbf R_y^\top(\mathbf R_z^\top\dot{\mathbf R}_z)\mathbf R_y + \mathbf R_y^\top\dot{\mathbf R}_y = \dot\psi\,\mathbf R_y^\top[\mathbf e_z]_\times\mathbf R_y + \dot\theta\,[\mathbf e_y]_\times$, using Chapter 17's elementary rates $\mathbf R_z^\top\dot{\mathbf R}_z = \dot\psi[\mathbf e_z]_\times$ and $\mathbf R_y^\top\dot{\mathbf R}_y = \dot\theta[\mathbf e_y]_\times$. Chapter 17's identity $\mathbf Q^\top[\mathbf a]_\times\mathbf Q = [\mathbf Q^\top\mathbf a]_\times$ for a rotation matrix $\mathbf Q$ gives $\mathbf R_y^\top[\mathbf e_z]_\times\mathbf R_y = [\mathbf R_y^\top\mathbf e_z]_\times$, and $\mathbf R_y(\theta)^\top\mathbf e_z = [-\sin\theta, 0, \cos\theta]^\top$ (the third row of $\mathbf R_y$). Adding the two cross-product matrices gives the claim. $\blacksquare$
+    This is [Chapter 17](#ch17-thm-euler-angle-kinematics)'s Euler-rate theorem with $\phi \equiv 0$; directly: by the product rule, $\mathbf R^\top\dot{\mathbf R} = \mathbf R_y^\top(\mathbf R_z^\top\dot{\mathbf R}_z)\mathbf R_y + \mathbf R_y^\top\dot{\mathbf R}_y = \dot\psi\,\mathbf R_y^\top[\mathbf e_z]_\times\mathbf R_y + \dot\theta\,[\mathbf e_y]_\times$, using Chapter 17's elementary rates $\mathbf R_z^\top\dot{\mathbf R}_z = \dot\psi[\mathbf e_z]_\times$ and $\mathbf R_y^\top\dot{\mathbf R}_y = \dot\theta[\mathbf e_y]_\times$. Chapter 17's identity $\mathbf Q^\top[\mathbf a]_\times\mathbf Q = [\mathbf Q^\top\mathbf a]_\times$ for a {term}`rotation matrix` $\mathbf Q$ gives $\mathbf R_y^\top[\mathbf e_z]_\times\mathbf R_y = [\mathbf R_y^\top\mathbf e_z]_\times$, and $\mathbf R_y(\theta)^\top\mathbf e_z = [-\sin\theta, 0, \cos\theta]^\top$ (the third row of $\mathbf R_y$). Adding the two cross-product {term}`matrices <matrix>` gives the claim. $\blacksquare$
     ///
 
     The simulator returns a dictionary with the time stamps, the true trajectory and attitude, the true and measured IMU signals, the biases, the true stationary samples, the event times, and per-stride ground truth for [Chapter 21](#ch21-sec-gait-parameters)'s gait parameters.
@@ -1135,7 +1135,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Zero-velocity detector**</u>
 
-    A function that maps the IMU samples in a time window around sample $k$ to one of two decisions for sample $k$: *stationary* (the IMU's velocity and angular velocity are zero) or *moving*.
+    A {term}`function` that maps the IMU samples in a time window around sample $k$ to one of two decisions for sample $k$: *stationary* (the IMU's velocity and {term}`angular velocity` are zero) or *moving*.
     ///
 
     A detector can err in two ways. A **missed detection** calls a stationary sample moving; it only wastes an opportunity. A **false detection** calls a moving sample stationary; [Chapter 21](#ch21-sec-zero-velocity-as-a-measurement) will then tell the filter that a foot moving at several meters per second has zero velocity, which is far more harmful. All our detectors look at the $W = 5$ samples (50 ms) centered on $k$, which we call the window $\Omega_k$, and declare *stationary* when a test statistic $T(k)$ falls below a threshold $\gamma$.
@@ -1155,23 +1155,23 @@ def _(mo):
     mo.md(r"""
     /// admonition | 📐 **Theorem (GLRT for a Stationary IMU)**
         attrs: {class: theorem, id: ch20-thm-glrt-for-a-stationary-imu}
-    Within the window $\Omega_k$, model the measurements as $\mathbf f_{m,j} = \boldsymbol\mu_j + \mathbf n_{a,j}$ and $\boldsymbol\omega_{m,j} = \boldsymbol\nu_j + \mathbf n_{g,j}$, with all noise vectors independent, $\mathbf n_{a,j} \sim \mathcal N(\mathbf 0, \sigma_a^2\mathbf I)$, $\mathbf n_{g,j} \sim \mathcal N(\mathbf 0, \sigma_g^2\mathbf I)$, and no biases. Consider the hypotheses
+    Within the window $\Omega_k$, model the measurements as $\mathbf f_{m,j} = \boldsymbol\mu_j + \mathbf n_{a,j}$ and $\boldsymbol\omega_{m,j} = \boldsymbol\nu_j + \mathbf n_{g,j}$, with all {term}`noise` {term}`vectors <vector>` independent, $\mathbf n_{a,j} \sim \mathcal N(\mathbf 0, \sigma_a^2\mathbf I)$, $\mathbf n_{g,j} \sim \mathcal N(\mathbf 0, \sigma_g^2\mathbf I)$, and no biases. Consider the hypotheses
 
     - $H_0$ (stationary): $\boldsymbol\mu_j = g\,\mathbf u$ and $\boldsymbol\nu_j = \mathbf 0$ for all $j \in \Omega_k$, for some unknown unit vector $\mathbf u$;
     - $H_1$ (moving): $\boldsymbol\mu_j, \boldsymbol\nu_j \in \mathbb R^3$ arbitrary and unknown.
 
-    Let $\bar{\mathbf f}_k$ be the mean of the $\mathbf f_{m,j}$ over the window, and assume $\bar{\mathbf f}_k \ne \mathbf 0$. Then the generalized likelihood ratio $L_k := \sup_{H_1}\ell \,/ \sup_{H_0}\ell$, where $\ell$ is the {term}`likelihood` of the $2W$ measured vectors and each supremum is over that hypothesis's unknowns, satisfies $\tfrac{2}{W}\ln L_k = T_{\text{SHOE}}(k)$ with
+    Let $\bar{\mathbf f}_k$ be the mean of the $\mathbf f_{m,j}$ over the window, and assume $\bar{\mathbf f}_k \ne \mathbf 0$. Then the generalized {term}`likelihood` ratio $L_k := \sup_{H_1}\ell \,/ \sup_{H_0}\ell$, where $\ell$ is the {term}`likelihood` of the $2W$ measured vectors and each {term}`supremum` is over that hypothesis's unknowns, satisfies $\tfrac{2}{W}\ln L_k = T_{\text{SHOE}}(k)$ with
     $$T_{\text{SHOE}}(k) := \frac1W\sum_{j\in\Omega_k}\left(\frac{1}{\sigma_a^2}\Big\lVert\mathbf f_{m,j} - g\,\frac{\bar{\mathbf f}_k}{\lVert\bar{\mathbf f}_k\rVert}\Big\rVert^2 + \frac{1}{\sigma_g^2}\big\lVert\boldsymbol\omega_{m,j}\big\rVert^2\right).$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    A measurement $\mathbf y \sim \mathcal N(\boldsymbol\mu, \sigma^2\mathbf I)$ in $\mathbb R^3$ has density $(2\pi\sigma^2)^{-3/2}\exp\big(-\lVert\mathbf y - \boldsymbol\mu\rVert^2/(2\sigma^2)\big)$: the multivariate normal density of [Chapter 12](#ch12-sec-the-multivariate-normal-distribution) with determinant $\sigma^6$ and inverse covariance $\sigma^{-2}\mathbf I$. By independence, $\ell$ is the product of $2W$ such densities, so
+    A measurement $\mathbf y \sim \mathcal N(\boldsymbol\mu, \sigma^2\mathbf I)$ in $\mathbb R^3$ has density $(2\pi\sigma^2)^{-3/2}\exp\big(-\lVert\mathbf y - \boldsymbol\mu\rVert^2/(2\sigma^2)\big)$: the multivariate normal density of [Chapter 12](#ch12-sec-the-multivariate-normal-distribution) with {term}`determinant` $\sigma^6$ and inverse {term}`covariance` $\sigma^{-2}\mathbf I$. By independence, $\ell$ is the product of $2W$ such densities, so
     $$\begin{aligned}
     \ell &= C\exp\Big(-\frac12\sum_{j\in\Omega_k}\Big(\frac{\lVert\mathbf f_{m,j} - \boldsymbol\mu_j\rVert^2}{\sigma_a^2} + \frac{\lVert\boldsymbol\omega_{m,j} - \boldsymbol\nu_j\rVert^2}{\sigma_g^2}\Big)\Big),\\
     C &:= (2\pi\sigma_a^2)^{-3W/2}(2\pi\sigma_g^2)^{-3W/2}.
     \end{aligned}$$
-    Under $H_1$, choosing $\boldsymbol\mu_j = \mathbf f_{m,j}$ and $\boldsymbol\nu_j = \boldsymbol\omega_{m,j}$ makes the exponent zero, its largest possible value, so $\sup_{H_1}\ell = C$. Under $H_0$, we must minimize $\sum_j\lVert\mathbf f_{m,j} - g\mathbf u\rVert^2$ over unit vectors $\mathbf u$. Expanding with $\lVert\mathbf u\rVert = 1$,
+    Under $H_1$, choosing $\boldsymbol\mu_j = \mathbf f_{m,j}$ and $\boldsymbol\nu_j = \boldsymbol\omega_{m,j}$ makes the exponent zero, its largest possible value, so $\sup_{H_1}\ell = C$. Under $H_0$, we must minimize $\sum_j\lVert\mathbf f_{m,j} - g\mathbf u\rVert^2$ over unit {term}`vectors <vector>` $\mathbf u$. Expanding with $\lVert\mathbf u\rVert = 1$,
     $$\sum_{j}\lVert\mathbf f_{m,j} - g\mathbf u\rVert^2 = \sum_j\lVert\mathbf f_{m,j}\rVert^2 - 2gW\,\mathbf u\cdot\bar{\mathbf f}_k + Wg^2,$$
     which is smallest when $\mathbf u\cdot\bar{\mathbf f}_k$ is largest. By the Cauchy–Schwarz inequality ([Appendix D: Vectors](#appd-sec-vectors)), $\mathbf u\cdot\bar{\mathbf f}_k \le \lVert\bar{\mathbf f}_k\rVert$, with equality exactly for $\mathbf u = \bar{\mathbf f}_k/\lVert\bar{\mathbf f}_k\rVert$. Substituting this $\mathbf u$ gives $\sup_{H_0}\ell = C\exp\big(-\tfrac{W}{2}T_{\text{SHOE}}(k)\big)$, and dividing, $\ln L_k = \tfrac W2 T_{\text{SHOE}}(k)$. $\blacksquare$
     ///
@@ -1387,7 +1387,7 @@ def _(mo):
 
     1. **A foot that is truly still for at least a window.** In running, foot flat can last only a few samples, and every window that covers it also covers motion; the statistic never drops below the walking threshold, and stances are missed. Raising $\gamma$ to catch them invites false detections. [Chapter 21](#ch21-sec-results-with-and-without-zero-velocity-updates) shows the consequences.
     2. **A threshold matched to the motion.** A threshold tuned for walking is wrong for running, shuffling, or standing while swaying. Adaptive thresholds and motion classification are active research topics.
-    3. **White, Gaussian, bias-free noise.** Biases inflate the statistic at rest (here by about 4). Vibration from footwear or the ground looks like motion.
+    3. **White, Gaussian, bias-free {term}`noise`.** Biases inflate the statistic at rest (here by about 4). Vibration from footwear or the ground looks like motion.
     4. **A stationary ground.** In an elevator or a moving train, a foot can be still relative to the floor while moving relative to the Earth. All three detectors will declare it stationary, and a zero-velocity measurement will then be false.
     ///
     """)
@@ -1544,7 +1544,7 @@ def _(mo):
     A Kalman filter fixes the first two. It treats "velocity is zero" as a measurement, and because its covariance matrix records how velocity errors were caused by attitude and bias errors (and how they leaked into position), a single measurement of the velocity error corrects all of them. The third is a question of observability, and its answer is less comforting.
 
     /// attention | 🗝️ **Key Idea**
-    The stationary moments carry information about every error that produced the velocity error, not just the velocity error itself. Extracting that information requires a model of how errors propagate, which is exactly what a Kalman filter provides.
+    The stationary moments carry information about every error that produced the velocity error, not just the velocity error itself. Extracting that information requires a model of how errors propagate, which is exactly what a {term}`Kalman filter <kalman filter>` provides.
     ///
     """)
     return

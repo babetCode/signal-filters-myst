@@ -92,7 +92,7 @@ def _(mo):
     Every time we want to know a real-world value, we must measure it. Since our measurements always have limited precision, we can often combine multiple measurements to get a better estimate of the real-world value. This chapter turns that idea into a sequence of simple filters, each a small improvement on the last. By the end, we will have the basic structure of the Kalman filter, which the rest of the book builds on.
 
     /// attention | 🗝️ **Key Idea**
-    More measurements can allow for better estimates, even if *none* of the measurements are 100% precise.
+    More measurements can allow for better {term}`estimates <estimate>`, even if *none* of the measurements are 100% precise.
     ///
     """)
     return
@@ -130,7 +130,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Signal**</u>
 
-    A {term}`function` whose domain is a set of times (or positions) and whose value at each time (or position) is the value of some quantity, such as a voltage, a force, or a weight, at that time (or position).
+    A {term}`function` whose {term}`domain` is a set of times (or positions) and whose value at each time (or position) is the value of some quantity, such as a voltage, a force, or a weight, at that time (or position).
     ///
     """)
     return
@@ -201,7 +201,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Filter**</u>
 
-    An algorithm that maps a sequence of measurements $z_1, z_2, z_3, \ldots$ to a sequence of {term}`estimates <estimate>` $\hat x_1, \hat x_2, \hat x_3, \ldots$ in such a way that each estimate $\hat x_k$ is computed from $z_1, \ldots, z_k$ only (together with choices fixed in advance, such as a starting value).
+    An algorithm that maps a {term}`sequence` of measurements $z_1, z_2, z_3, \ldots$ to a sequence of {term}`estimates <estimate>` $\hat x_1, \hat x_2, \hat x_3, \ldots$ in such a way that each estimate $\hat x_k$ is computed from $z_1, \ldots, z_k$ only (together with choices fixed in advance, such as a starting value).
     ///
     """)
     return
@@ -371,15 +371,15 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    If the noise has mean zero and the noise in different measurements is unrelated, then the error of the average of $k$ measurements also has mean zero, and its variance is $1/k$ times the variance of a single measurement's noise.
+    If the {term}`noise` has mean zero and the noise in different measurements is unrelated, then the error of the average of $k$ measurements also has mean zero, and its {term}`variance` is $1/k$ times the variance of a single measurement's noise.
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     Averaging relies on three assumptions, and each one can fail:
 
     - **The true value is constant.** If it changes while we average (you are still stepping onto the platform, or you pick up a cat), the average mixes old and new values and lags behind the truth. Most of the rest of this chapter deals with this failure.
-    - **The noise has mean zero.** If every reading is 1 kg too high because the scale is miscalibrated, then so is the average of any number of readings: averaging cannot remove an error that every measurement shares. [Chapter 11](#ch11-sec-sensor-bias-and-a-drifting-tare) treats such sensor bias.
-    - **The noise in different measurements is unrelated.** If you sway slowly back and forth, neighboring readings err in the same direction, and averaging $k$ of them reduces the variance by much less than a factor of $k$.
+    - **The {term}`noise` has mean zero.** If every reading is 1 kg too high because the scale is miscalibrated, then so is the average of any number of readings: averaging cannot remove an error that every measurement shares. [Chapter 11](#ch11-sec-sensor-bias-and-a-drifting-tare) treats such {term}`sensor bias`.
+    - **The noise in different measurements is unrelated.** If you sway slowly back and forth, neighboring readings err in the same direction, and averaging $k$ of them reduces the {term}`variance` by much less than a factor of $k$.
     ///
     """)
     return
@@ -447,9 +447,7 @@ def _(mo):
 
     $$\bar{x}_k = \frac{(k-1)\bar{x}_{k-1} + z_k}{k} = \frac{k\bar x_{k-1} - \bar x_{k-1} + z_k}{k} = \bar{x}_{k-1} + \frac{1}{k}(z_k - \bar{x}_{k-1}).$$
 
-    For $k = 1$ the same formula gives $\bar x_1 = \bar x_0 + (z_1 - \bar x_0) = z_1$ whatever starting value $\bar x_0$ we choose, so it holds for every $k \ge 1$. By writing each estimate in terms of the previous estimate, a weighting term[^weighting-term], and the new measurement, we can run this algorithm while storing only two numbers, $k$ and $\bar x_{k-1}$.
-
-    [^weighting-term]: We are using $\frac{1}{k}$ as our weighting here, but we will soon see other options.
+    For $k = 1$ the same formula gives $\bar x_1 = \bar x_0 + (z_1 - \bar x_0) = z_1$ whatever starting value $\bar x_0$ we choose, so it holds for every $k \ge 1$. By writing each estimate in terms of the previous estimate, the factor $\frac1k$, and the new measurement, we can run this algorithm while storing only two numbers, $k$ and $\bar x_{k-1}$.
     """)
     return
 
@@ -501,11 +499,33 @@ def _(mo):
 
     $$\hat x_k = \hat x_k^- + \frac{1}{k}\,\tilde y_k:$$
 
-    the new estimate is the prediction plus a weight times the innovation. Compared with storing a running sum, this form has three advantages:
+    the new estimate is the prediction plus a multiple of the innovation. The factor that multiplies the innovation, here $\frac1k$, decides how far the estimate moves from the prediction toward the measurement. It is called the **gain**[^gain-name].
+
+    [^gain-name]: The name comes from electronics, where the gain of an amplifier is the factor by which it multiplies its input signal.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// note | 📖 **Definition**
+    <u>**Gain**</u>
+
+    The factor by which a {term}`filter` multiplies the {term}`innovation` $\tilde y_k$ to obtain the correction it adds to one of its {term}`estimates <estimate>`. In the update $\hat x_k = \hat x_k^- + \alpha\,\tilde y_k$, the gain is $\alpha$: with $\alpha = 0$ the estimate $\hat x_k$ equals the {term}`prediction` $\hat x_k^-$, and with $\alpha = 1$ it equals the measurement $z_k$.
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The cumulative average's gain is $\frac1k$; we will soon meet other gains. Compared with storing a running sum, the form *prediction + gain $\times$ innovation* has three advantages:
 
     1. **Bounded magnitude.** Rearranged, $\bar x_k = \left(1 - \frac1k\right)\bar x_{k-1} + \frac1k z_k$. This is a weighted combination of $\bar x_{k-1}$ and $z_k$ whose weights lie between 0 and 1 and add up to 1, so $\bar x_k$ lies between $\bar x_{k-1}$ and $z_k$. Starting from $\bar x_1 = z_1$ and repeating this argument one step at a time (a proof by induction, [Chapter 2](#ch2-thm-induction)) shows that every $\bar x_k$ lies between the smallest and the largest measurement so far. The stored estimate therefore fits in any number format that can hold one measurement, and the innovation $z_k - \bar x_{k-1}$, a difference of two such numbers, needs just one extra bit[^fixed-point].
     2. **An estimate at every step.** The stored number *is* the current estimate, ready to display after every measurement with no extra work.
-    3. **A structure that generalizes.** *Prediction + weight $\times$ innovation* is the shape of every filter we build in this book, up to and including the Kalman filter. Only the prediction and the weight will change.
+    3. **A structure that generalizes.** *Prediction + gain $\times$ innovation* is the shape of every filter we build in this book, up to and including the Kalman filter. Only the prediction and the gain will change.
 
     [^fixed-point]: In integer arithmetic, dividing by $k$ rounds the result. Storing the estimate with a few extra fractional bits (fixed-point arithmetic) keeps this rounding error small.
     """)
@@ -516,7 +536,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    We avoid storing every measurement, and keep every stored number bounded, by writing each estimate in terms of the previous one: the new estimate is the prediction plus a weight times the innovation.
+    We avoid storing every measurement, and keep every stored number bounded, by writing each {term}`estimate` in terms of the previous one: the new estimate is the {term}`prediction` plus the {term}`gain` times the {term}`innovation`.
     ///
     """)
     return
@@ -541,7 +561,7 @@ def _(mo):
         estimates = []
         for k, z in enumerate(measurements, start=1):
             x_pred = x_hat  # prediction: the weight is assumed constant
-            # prediction + weight * innovation
+            # prediction + gain * innovation
             x_hat = x_pred + (1 / k) * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
@@ -560,7 +580,7 @@ def _(np):
         estimates = []
         for k, z in enumerate(measurements, start=1):
             x_pred = x_hat  # prediction: the weight is assumed constant
-            # prediction + weight * innovation
+            # prediction + gain * innovation
             x_hat = x_pred + (1 / k) * (z - x_pred)
             estimates.append(x_hat)
         return np.array(estimates)
@@ -640,9 +660,9 @@ def _(mo):
 
     $$\hat{x}_k = \hat{x}_{k-1} + \frac{1}{k}(z_k - \hat{x}_{k-1}),$$
 
-    where the $\frac 1k$ term ensures that as each new measurement is added, all the measurements stay weighted equally. If your weight really is constant, that is exactly right: [Chapter 7](#ch7-thm-optimal-gains-for-a-constant) proves that, under the assumptions above, no other choice of weights in this recursive form gives an error with smaller variance. On a real scale, however, "constant" only holds approximately: the reading ramps up while you step on, you shift your weight, or you pick up your cat. After $k$ measurements, a new measurement gets a weight of only $\frac1k$, so the longer the cumulative average runs, the more slowly it responds to any real change.
+    where the gain $\frac 1k$ ensures that as each new measurement is added, all the measurements stay weighted equally. If your weight really is constant and we know nothing about it before the first measurement, that is exactly right: [Chapter 7](#ch7-thm-optimal-gains-for-a-constant) proves that, under the assumptions above, no other choice of gains in this recursive form gives an error with smaller variance. (A starting guess whose error variance is known, such as yesterday's weight, changes the best gains slightly: [Chapter 9](#ch9-thm-no-process-noise) shows that it counts as a number of extra measurements.) On a real scale, however, "constant" only holds approximately: the reading ramps up while you step on, you shift your weight, or you pick up your cat. After $k$ measurements, a new measurement gets a weight of only $\frac1k$, so the longer the cumulative average runs, the more slowly it responds to any real change.
 
-    In practice, we therefore care more about recent measurements than old ones, and rather than using a weight that decreases as $k$ grows, it's common to use a constant weight $\alpha$:
+    In practice, we therefore care more about recent measurements than old ones, and rather than using a gain that decreases as $k$ grows, it's common to use a constant gain $\alpha$:
 
     $$\hat{x}_k = \hat{x}_{k-1} + \alpha (z_k - \hat{x}_{k-1}).$$
 
@@ -657,7 +677,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Exponential moving average**</u>
 
-    A {term}`filter` that, for a constant $\alpha$ with $0 < \alpha < 1$ (the *smoothing factor*), starts from an initial value $\hat x_0$ and computes each estimate as $\hat x_k = \hat x_{k-1} + \alpha(z_k - \hat x_{k-1})$ for $k = 1, 2, 3, \ldots$
+    A {term}`filter` that, for a constant {term}`gain` $\alpha$ with $0 < \alpha < 1$ (in this context also called the *smoothing factor*), starts from an initial value $\hat x_0$ and computes each {term}`estimate` as $\hat x_k = \hat x_{k-1} + \alpha(z_k - \hat x_{k-1})$ for $k = 1, 2, 3, \ldots$
     ///
     """)
     return
@@ -666,7 +686,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The prediction is still $\hat x_k^- = \hat x_{k-1}$, because we still assume the true value does not change, so the EMA again has the form *prediction + weight $\times$ innovation*, with the constant weight $\alpha$ in place of $\frac1k$. Rearranged into its more common form, it reads
+    The prediction is still $\hat x_k^- = \hat x_{k-1}$, because we still assume the true value does not change, so the EMA again has the form *prediction + gain $\times$ innovation*, with the constant gain $\alpha$ in place of $\frac1k$. Rearranged into its more common form, it reads
 
     $$\hat{x}_k = \alpha z_k + (1-\alpha) \hat x_{k-1},$$
 
@@ -690,7 +710,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    Each estimate is chosen to be some value between the previous estimate $\hat{x}_{k-1}$ and the new measurement $z_k$. With a smaller $\alpha$ (closer to $0$), we choose closer to $\hat x_{k-1}$, which averages away more noise but responds more slowly to real changes. With a larger $\alpha$ (closer to $1$), we choose closer to $z_k$, which responds faster but lets more noise through.
+    Each {term}`estimate` is chosen to be some value between the previous estimate $\hat{x}_{k-1}$ and the new measurement $z_k$. With a smaller $\alpha$ (closer to $0$), we choose closer to $\hat x_{k-1}$, which averages away more {term}`noise` but responds more slowly to real changes. With a larger $\alpha$ (closer to $1$), we choose closer to $z_k$, which responds faster but lets more noise through.
     ///
     """)
     return
@@ -898,7 +918,7 @@ def _(mo):
 
     $$\hat x_k^- = x_{k-1} + (x_k - x_{k-1}) = x_k = z_k.$$
 
-    You might say, "Well, of course if there were no imperfections then our estimates and measurements would be perfect, but how is that useful?" It tells us that $\hat x_k^-$ and $z_k$ are two attempts at the same number, $x_k$, each spoiled only by noise. So we can use the same strategy as the EMA, and choose a value between them with a weight $\alpha$:
+    You might say, "Well, of course if there were no imperfections then our estimates and measurements would be perfect, but how is that useful?" It tells us that $\hat x_k^-$ and $z_k$ are two attempts at the same number, $x_k$, each spoiled only by noise. So we can use the same strategy as the EMA, and choose a value between them with a gain $\alpha$:
 
     $$\hat{x}_k = \hat x_k^- + \alpha (z_k - \hat x_k^-) = \hat x_k^- + \alpha\,\tilde y_k.$$
 
@@ -915,7 +935,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    If we can predict $x_k$ from $\hat x_{k-1}$ with a prediction that would be exactly right without noise, then we can combine the prediction with the measurement, using some weight $\alpha$, so that part of the noise in each averages out.
+    If we can predict $x_k$ from $\hat x_{k-1}$ with a {term}`prediction` that would be exactly right without {term}`noise`, then we can combine the prediction with the measurement, using some {term}`gain` $\alpha$, so that part of the noise in each averages out.
     ///
     """)
     return
@@ -927,7 +947,7 @@ def _(mo):
     <!-- label: intro-sec-step-by-step-example -->
     ### Step-by-Step Example
 
-    As an example, imagine that after weighing yourself on your bathroom scale, you decide to start eating more in order to bulk up. You start weighing yourself every morning for four weeks to track your weight gain. For our EMA, we had 10 measurements per second. Here, we are only taking one measurement per day, and each daily reading is off by about 0.5 kg in either direction because of the water and food in your body[^daily-noise]:
+    As an example, imagine that after weighing yourself on your bathroom scale, you decide to start eating more in order to bulk up. You start weighing yourself every morning for four weeks to track your progress. For our EMA, we had 10 measurements per second. Here, we are only taking one measurement per day, and each daily reading is off by about 0.5 kg in either direction because of the water and food in your body[^daily-noise]:
 
     [^daily-noise]: Each daily reading is itself the output of the scale's own filter, so the scale's electrical noise is small. What remains is mostly real day-to-day variation in the water and food in your body. Since we want to track the slow trend in your weight, we treat that variation as noise: the "true value" $x_k$ is the trend.
     """)
@@ -977,9 +997,9 @@ def make_alpha_beta_weight_measurements_fig(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    How fast should we expect your weight to change? An energy-balance estimate[^delta-prediction] predicts that if you eat about 3,300 kcal per day, you will gain about 0.1 kg per day (0.7 kg per week). So we choose the same expected change every day, $\Delta x_k = 0.1$ kg, together with the weight $\alpha = 0.2$.
+    How fast should we expect your weight to change? An energy-balance estimate[^delta-prediction] predicts that if you eat about 3,300 kcal per day, your weight will increase by about 0.1 kg per day (0.7 kg per week). So we choose the same expected change every day, $\Delta x_k = 0.1$ kg, together with the gain $\alpha = 0.2$.
 
-    [^delta-prediction]: For our example person, a moderately active 23-year-old man who is 175 cm tall and weighs 70 kg, a realistic weight gain rate can be obtained with the following strategy:
+    [^delta-prediction]: For our example person, a moderately active 23-year-old man who is 175 cm tall and weighs 70 kg, a realistic rate of weight increase can be obtained with the following strategy:
         - Use the Mifflin–St Jeor estimate for BMR:
           $$\begin{aligned}
           \text{BMR} &\approx 10(\text{weight in kg}) + 6.25(\text{height in cm}) - 5(\text{age in years}) + 5\\
@@ -991,11 +1011,11 @@ def _(mo):
         - Estimate the energy balance from DEI and TDEE:
           $$\text{Energy Balance} = \text{DEI} - \text{TDEE}.$$
         - Max Wishnofsky's 1958 paper, *Caloric Equivalents of Gained or Lost Weight*, estimates that $7{,}700\text{ kcal} \approx 1\text{ kg}$ of body weight [@wishnofsky1958].
-        - Estimate the weight gain:
-          $$\text{Weight Gain (kg/day)} = \frac{\text{Energy Balance}}{7{,}700}.$$
-          Gaining 0.1 kg per day therefore takes a surplus of $0.1 \times 7{,}700 = 770$ kcal per day, that is, a DEI of about $2{,}526 + 770 = 3{,}296$ kcal per day.
+        - Estimate the daily weight change:
+          $$\text{Weight Change (kg/day)} = \frac{\text{Energy Balance}}{7{,}700}.$$
+          An increase of 0.1 kg per day therefore takes a surplus of $0.1 \times 7{,}700 = 770$ kcal per day, that is, a DEI of about $2{,}526 + 770 = 3{,}296$ kcal per day.
 
-        All of these are rough population averages, so your true rate may well differ from the prediction; the rest of this section shows what happens when $\Delta x_k$ is wrong. Also, TDEE grows with body weight, so the same intake produces slightly less gain as you grow; [Chapter 10](#ch10-sec-the-energy-balance-model) builds this into the prediction.
+        All of these are rough population averages, so your true rate may well differ from the prediction; the rest of this section shows what happens when $\Delta x_k$ is wrong. Also, TDEE grows with body weight, so the same intake produces a slightly smaller increase as you grow; [Chapter 10](#ch10-sec-the-energy-balance-model) builds this into the prediction.
     """)
     return
 
@@ -1229,7 +1249,7 @@ def _(mo):
     <!-- label: intro-sec-beta-weighting-term -->
     ### Beta Weighting Term
 
-    To fix this, we want some way to correct $\Delta x$ in addition to correcting our estimate. The innovations tell us how. If $\Delta x$ is too small, the measurements keep coming in above our predictions, so the innovations $\tilde y_k = z_k - \hat x_k^-$ are positive more often than not; if $\Delta x$ is too large, they are mostly negative. So, just as we correct the prediction of $x_k$ by $\alpha$ times the innovation, we can correct the expected change by a second weight $\beta$ times the innovation. Since the expected change is now estimated from the data, we give it a hat, $\widehat{\Delta x}_k$, and each step becomes:
+    To fix this, we want some way to correct $\Delta x$ in addition to correcting our estimate. The innovations tell us how. If $\Delta x$ is too small, the measurements keep coming in above our predictions, so the innovations $\tilde y_k = z_k - \hat x_k^-$ are positive more often than not; if $\Delta x$ is too large, they are mostly negative. So, just as we correct the prediction of $x_k$ by $\alpha$ times the innovation, we can correct the expected change by a second gain $\beta$ times the innovation. Since the expected change is now estimated from the data, we give it a hat, $\widehat{\Delta x}_k$, and each step becomes:
 
     - **Prediction step:** $\hat x_k^- = \hat x_{k-1} + \widehat{\Delta x}_k$.
     - **Measurement update step:** with the innovation $\tilde y_k = z_k - \hat x_k^-$,
@@ -1240,7 +1260,7 @@ def _(mo):
 
     [^beta-conventions]: Other texts write the update of the change differently. Some track a rate per unit time, $\hat v_k = \widehat{\Delta x}_k/\Delta t$, and so scale $\beta$ by $1/\Delta t$: $\hat v_{k+1} = \hat v_k + \frac{\beta}{\Delta t}\,\tilde y_k$. Others update from the change in the estimate, $\widehat{\Delta x}_{k+1} = \widehat{\Delta x}_k + \beta'\big[(\hat x_k - \hat x_{k-1}) - \widehat{\Delta x}_k\big]$. Since $\hat x_k - \hat x_{k-1} = \widehat{\Delta x}_k + \alpha\tilde y_k$, the bracket equals $\alpha\tilde y_k$, so this is our form with $\beta = \alpha\beta'$.
 
-    [^informal-alpha-beta]: [Chapter 13](#ch13-sec-alpha-beta-revisited) defines the {term}`alpha-beta filter` formally and shows how to choose its weights $\alpha$ and $\beta$ as those of a steady-state Kalman filter.
+    [^informal-alpha-beta]: [Chapter 13](#ch13-sec-alpha-beta-revisited) defines the {term}`alpha-beta filter` formally and shows how to choose its gains $\alpha$ and $\beta$ as those of a steady-state Kalman filter.
     """)
     return
 
@@ -1252,7 +1272,7 @@ def _(mo):
 
     $$e_k = (1-\alpha)(e_{k-1} + d_{k-1}), \qquad d_k = d_{k-1} - \beta\,(e_{k-1} + d_{k-1}).$$
 
-    If the errors settle at constant values $e$ and $d$, the second equation gives $\beta(e + d) = 0$. So, if $\beta > 0$, then $e + d = 0$, and the first equation gives $e = (1-\alpha) \cdot 0 = 0$, and hence $d = 0$. Unlike the alpha filter, the only place the alpha-beta filter can settle is at *zero* error, whatever the initial guess $\widehat{\Delta x}_2$. Whether the errors actually get there depends on the weights: if they are too large, each correction overshoots by more than the last, and the errors grow without bound. For all weights with $0 < \alpha \le 1$ and $0 < \beta < 2$, which includes every setting of the sliders below except $\beta = 0$, the errors do shrink to zero[^ab-stability].
+    If the errors settle at constant values $e$ and $d$, the second equation gives $\beta(e + d) = 0$. So, if $\beta > 0$, then $e + d = 0$, and the first equation gives $e = (1-\alpha) \cdot 0 = 0$, and hence $d = 0$. Unlike the alpha filter, the only place the alpha-beta filter can settle is at *zero* error, whatever the initial guess $\widehat{\Delta x}_2$. Whether the errors actually get there depends on the gains: if they are too large, each correction overshoots by more than the last, and the errors grow without bound. For all gains with $0 < \alpha \le 1$ and $0 < \beta < 2$, which includes every setting of the sliders below except $\beta = 0$, the errors do shrink to zero[^ab-stability].
 
     [^ab-stability]: Together, the two error equations say that each step multiplies the pair $(e_{k-1}, d_{k-1})$ by a fixed matrix ([Appendix D: Matrices and Linear Maps](#appd-sec-matrices-and-linear-maps)), and the errors shrink to zero from every starting point exactly when both roots of $\lambda^2 - (2 - \alpha - \beta)\lambda + (1 - \alpha) = 0$, the eigenvalues of that matrix ([Appendix D: Eigenvalues and Eigenvectors](#appd-sec-eigenvalues-and-eigenvectors)), have magnitude less than 1. The [Jury stability criterion](https://en.wikipedia.org/wiki/Jury_stability_criterion) shows that this happens exactly when $0 < \alpha < 2$ and $0 < \beta < 4 - 2\alpha$. See also [Wikipedia: Alpha beta filter](https://en.wikipedia.org/wiki/Alpha_beta_filter).
     """)
@@ -1333,7 +1353,7 @@ def _(np):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Try it on the same 28 days of data. The initial guess starts at $\widehat{\Delta x}_2 = 0$ ("I have no idea how fast I'm gaining"). Watch the lower panel, where $\beta$ pulls the expected change toward the true 0.1 kg/day. Then set $\beta = 0$ to get the alpha filter back, with its offset, or start from the careless guess of 0.5 kg/day.
+    Try it on the same 28 days of data. The initial guess starts at $\widehat{\Delta x}_2 = 0$ ("I have no idea how fast my weight is going up"). Watch the lower panel, where $\beta$ pulls the expected change toward the true 0.1 kg/day. Then set $\beta = 0$ to get the alpha filter back, with its offset, or start from the careless guess of 0.5 kg/day.
     """)
     return
 
@@ -1427,10 +1447,10 @@ def _(ab_changes, ab_estimates, bulk_rate, bulk_x, mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Alpha filter: the expected change is right.** If $\Delta x$ is wrong by $d$ at every step, the estimates settle at an offset of $\frac{1-\alpha}{\alpha}\,d$, as computed above.
-    - **Alpha-beta filter: the change per step is (nearly) constant.** The filter learns a single rate. If the rate itself changes, say because you switch diets halfway through, the estimates lag behind until $\widehat{\Delta x}$ catches up, and the smaller $\beta$ is, the longer that takes.
-    - **Weights in the stable range.** If $\alpha$ or $\beta$ is too large, each correction overshoots, and the errors grow instead of shrinking.
-    - **Measurement noise, as before:** zero mean and unrelated from one measurement to the next. Water weight that persists for several days violates the second assumption, and the filters will partly mistake it for a real change.
+    - **Alpha filter: the expected change is right.** If $\Delta x$ is wrong by $d$ at every step, the {term}`estimates <estimate>` settle at an offset of $\frac{1-\alpha}{\alpha}\,d$, as computed above.
+    - **{term}`Alpha-beta filter <alpha-beta filter>`: the change per step is (nearly) constant.** The filter learns a single rate. If the rate itself changes, say because you switch diets halfway through, the estimates lag behind until $\widehat{\Delta x}$ catches up, and the smaller $\beta$ is, the longer that takes.
+    - **{term}`Gains <gain>` in the stable range.** If $\alpha$ or $\beta$ is too large, each correction overshoots, and the errors grow instead of shrinking.
+    - **{term}`Measurement noise <measurement noise>`, as before:** zero mean and unrelated from one measurement to the next. Water weight that persists for several days violates the second assumption, and the filters will partly mistake it for a real change.
     ///
     """)
     return
@@ -1442,20 +1462,20 @@ def _(mo):
     <!-- label: intro-sec-summary -->
     ## Summary
 
-    Our goal when designing a signal filter is to estimate the true values $x_k$ from noisy measurements $z_k$. If the noise has mean zero and is unrelated from one measurement to the next, then combining measurements reduces the variance of the noise in our estimate. Every filter in this chapter does this recursively: it forms a {term}`prediction` $\hat x_k^-$ of $x_k$, compares it with the measurement to get the {term}`innovation` $\tilde y_k = z_k - \hat x_k^-$, and adds a weighted share of the innovation to the prediction:
+    Our goal when designing a signal filter is to estimate the true values $x_k$ from noisy measurements $z_k$. If the noise has mean zero and is unrelated from one measurement to the next, then combining measurements reduces the variance of the noise in our estimate. Every filter in this chapter does this recursively: it forms a {term}`prediction` $\hat x_k^-$ of $x_k$, compares it with the measurement to get the {term}`innovation` $\tilde y_k = z_k - \hat x_k^-$, and adds the innovation, multiplied by a {term}`gain`, to the prediction:
 
     $$\hat{x}_k = \hat x_k^- + \alpha (z_k - \hat x_k^-).$$
 
-    The four filters differ only in how they form the prediction and which weights they use:
+    The four filters differ only in how they form the prediction and which gains they use:
 
-    | Filter | Prediction $\hat x_k^-$ | Weights |
+    | Filter | Prediction $\hat x_k^-$ | Gains |
     |:---|:---:|:---|
     | Cumulative average | $\hat x_{k-1}$ | $\frac1k$ |
     | Exponential moving average | $\hat x_{k-1}$ | $\alpha$ |
     | Alpha filter | $\hat x_{k-1} + \Delta x_k$ | $\alpha$ |
     | Alpha-beta filter | $\hat x_{k-1} + \widehat{\Delta x}_k$ | $\alpha$ for the estimate, $\beta$ for the expected change:<br>$\widehat{\Delta x}_{k+1} = \widehat{\Delta x}_k + \beta\,\tilde y_k$ |
 
-    Smaller weights average away more noise but respond more slowly to real changes. The second weight $\beta$ corrects the expected change using the same innovations, which removes the steady offset that a wrong expected change causes in the alpha filter.
+    Smaller gains average away more noise but respond more slowly to real changes. The second gain $\beta$ corrects the expected change using the same innovations, which removes the steady offset that a wrong expected change causes in the alpha filter.
     """)
     return
 
@@ -1466,11 +1486,15 @@ def _(mo):
     <!-- label: intro-sec-whats-next -->
     ## What's Next
 
-    So far we have chosen $\alpha$ (and $\beta$) by feel. Because both the prediction $\hat x_k^-$ and the measurement $z_k$ are noisy values, a natural question becomes:
+    So far we have chosen the gains $\alpha$ (and $\beta$) by feel. Both the prediction $\hat x_k^-$ and the measurement $z_k$ are noisy, so the estimate $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ is noisy too, and how noisy depends on $\alpha$. A natural question is therefore:
 
-    > Given some amounts of noise in our prediction ($\hat x_k^-$) and measurement ($z_k$), what value of $\alpha$ should we pick?
+    > Given some amounts of noise in our prediction ($\hat x_k^-$) and measurement ($z_k$), what value of $\alpha$ makes the error of our estimate ($\hat x_k$) as small as possible?
 
-    **Part I: Choosing Alpha** is dedicated to answering this question. Since modeling noise relies on probability, probability is built on set theory, and set theory is built on logic, we introduce these topics along the way: logic in [Chapter 1](#ch1), sets in [Chapters 2](#ch2) and [3](#ch3), and probability in [Chapters 4](#ch4) through [6](#ch6). [Chapter 7](#ch7) then answers the question, and proves along the way that the cumulative average's $\frac1k$ was optimal all along. [Chapter 8](#ch8) reinterprets the answer using Bayes' theorem.
+    **Part I: Choosing Alpha** is dedicated to answering this question. Since modeling noise relies on probability, probability is built on set theory, and set theory is built on logic, we introduce these topics along the way: logic in [Chapter 1](#ch1), sets in [Chapters 2](#ch2) and [3](#ch3), and probability in [Chapters 4](#ch4) through [6](#ch6). [Chapter 7](#ch7) then answers the question. Write $P_k^-$ for the variance of the prediction's error and $R$ for the variance of the measurement's noise. If both errors have mean zero and are unrelated, the $\alpha$ that gives the error of $\hat x_k$ the smallest variance is the prediction's share of the total variance ([Chapter 7: Optimal Gain](#ch7-thm-optimal-gain)),
+
+    $$\alpha = \frac{P_k^-}{P_k^- + R},$$
+
+    so the noisier the prediction is compared with the measurement, the larger $\alpha$ should be. A special case settles our first filter: when the true value is constant and nothing is known about it before the first measurement, choosing this $\alpha$ at every step gives exactly the cumulative average's gains $\frac1k$ ([Chapter 7: Optimal Gains for a Constant](#ch7-thm-optimal-gains-for-a-constant)). [Chapter 8](#ch8) reinterprets the answer using Bayes' theorem.
 
     Once we know the optimal $\alpha$ for given levels of noise in $\hat x_k^-$ and $z_k$, the remaining parts answer the following questions.
 

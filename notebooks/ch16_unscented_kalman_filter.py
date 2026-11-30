@@ -71,7 +71,7 @@ def display_settings(Path, dedent, mo, np, plt):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Chapter 8](#ch8): the {term}`Bayes filter`, {term}`likelihoods <likelihood>`, and {term}`posteriors <posterior>` (for particle filters).
+    - [Chapter 8](#ch8): the {term}`Bayes filter`, {term}`likelihoods <likelihood>`, and {term}`posteriors <posterior>` (for {term}`particle filters <particle filter>`).
     - [Chapter 12](#ch12): [covariance matrices](#ch12-sec-covariance-matrices), {term}`multivariate normal distributions <multivariate normal distribution>`, and {term}`confidence ellipses <confidence ellipse>`.
     - [Chapter 13](#ch13): [the Kalman filter](#ch13-sec-the-algorithm), [the Covariance Rules](#ch13-lem-covariance-rules), and [the Gaussian-conditioning form of the update](#ch13-thm-the-update-is-gaussian-conditioning).
     - [Chapter 14](#ch14): [NEES consistency tests](#ch14-sec-consistency-tests).
@@ -91,7 +91,7 @@ def _(mo):
     This chapter's key concept turns the approximation around: approximate the *distribution* instead of the function. Choose a few points, called **sigma points**, whose weighted mean and covariance equal the distribution's. Push each one through the exact nonlinear function, and compute the weighted mean and covariance of the results. This is the **unscented transform**, and a Kalman filter that uses it in place of linearization is the **unscented Kalman filter** (UKF). It needs no derivatives, and its mean is correct to higher order than the EKF's at about the same cost. At the end of the chapter, **particle filters** drop the Gaussian summary altogether, which is what an ambiguous measurement like the pendulum's fold requires.
 
     /// attention | 🗝️ **Key Idea**
-    It is easier to approximate a probability distribution than an arbitrary nonlinear function. A handful of deterministically chosen points that share the distribution's mean and covariance, pushed through the exact function, capture the mean and covariance of the result more accurately than a linearization does.
+    It is easier to approximate a probability {term}`distribution` than an arbitrary nonlinear {term}`function`. A handful of deterministically chosen points that share the distribution's mean and {term}`covariance`, pushed through the exact function, capture the mean and covariance of the result more accurately than a {term}`linearization` does.
     ///
     """)
     return
@@ -137,7 +137,7 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Outer-Product Expansion)**
         attrs: {class: lemma, id: ch16-lem-outer-product-expansion}
-    For every $n \times n$ matrix $\mathbf A$ with columns $\mathbf a_1, \ldots, \mathbf a_n$,
+    For every $n \times n$ {term}`matrix` $\mathbf A$ with columns $\mathbf a_1, \ldots, \mathbf a_n$,
     $$\mathbf A\mathbf A^\top = \sum_{j=1}^n \mathbf a_j\mathbf a_j^\top.$$
     ///
 
@@ -160,7 +160,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sigma points**</u>
 
-    For a vector $\boldsymbol\mu \in \mathbb R^n$ and a {term}`covariance matrix` $\boldsymbol\Sigma \in \mathbb R^{n \times n}$, a finite list of points $\boldsymbol\chi_0, \ldots, \boldsymbol\chi_{N-1} \in \mathbb R^n$ together with *mean weights* $W_0^{(m)}, \ldots, W_{N-1}^{(m)}$ and *covariance weights* $W_0^{(c)}, \ldots, W_{N-1}^{(c)}$ such that
+    For a {term}`vector` $\boldsymbol\mu \in \mathbb R^n$ and a {term}`covariance matrix` $\boldsymbol\Sigma \in \mathbb R^{n \times n}$, a {term}`finite` list of points $\boldsymbol\chi_0, \ldots, \boldsymbol\chi_{N-1} \in \mathbb R^n$ together with *mean weights* $W_0^{(m)}, \ldots, W_{N-1}^{(m)}$ and *covariance weights* $W_0^{(c)}, \ldots, W_{N-1}^{(c)}$ such that
     $$\begin{aligned}
     \sum_{i} W_i^{(m)} &= 1,\\
     \sum_{i} W_i^{(m)}\boldsymbol\chi_i &= \boldsymbol\mu,\\
@@ -190,12 +190,12 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Scaled Sigma Points)**
         attrs: {class: lemma, id: ch16-lem-scaled-sigma-points}
-    For every $\boldsymbol\mu$, every symmetric positive definite $\boldsymbol\Sigma$, and all parameters with $n + \kappa > 0$, the scaled points and weights above are sigma points for $\boldsymbol\mu$ and $\boldsymbol\Sigma$.
+    For every $\boldsymbol\mu$, every symmetric {term}`positive definite` $\boldsymbol\Sigma$, and all parameters with $n + \kappa > 0$, the scaled points and weights above are {term}`sigma points` for $\boldsymbol\mu$ and $\boldsymbol\Sigma$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $c := \sqrt{n + \lambda}$. The mean weights sum to $\frac{\lambda}{n + \lambda} + \frac{2n}{2(n + \lambda)} = \frac{\lambda + n}{n + \lambda} = 1$. In $\sum_i W_i^{(m)}\boldsymbol\chi_i$, the terms $\pm c\,\mathbf a_j$ of each pair $\boldsymbol\chi_j, \boldsymbol\chi_{n+j}$ have equal weights and cancel, leaving $\boldsymbol\mu\sum_i W_i^{(m)} = \boldsymbol\mu$. In the covariance sum the $i = 0$ term vanishes because $\boldsymbol\chi_0 - \boldsymbol\mu = \mathbf 0$, whatever $W_0^{(c)}$ is; each pair contributes $2 \cdot \frac{1}{2c^2}\,c^2\,\mathbf a_j\mathbf a_j^\top = \mathbf a_j\mathbf a_j^\top$. By the Outer-Product Expansion, the total is $\sum_j\mathbf a_j\mathbf a_j^\top = \mathbf L\mathbf L^\top = \boldsymbol\Sigma$. $\blacksquare$
+    Write $c := \sqrt{n + \lambda}$. The mean weights sum to $\frac{\lambda}{n + \lambda} + \frac{2n}{2(n + \lambda)} = \frac{\lambda + n}{n + \lambda} = 1$. In $\sum_i W_i^{(m)}\boldsymbol\chi_i$, the terms $\pm c\,\mathbf a_j$ of each pair $\boldsymbol\chi_j, \boldsymbol\chi_{n+j}$ have equal weights and cancel, leaving $\boldsymbol\mu\sum_i W_i^{(m)} = \boldsymbol\mu$. In the {term}`covariance` sum the $i = 0$ term vanishes because $\boldsymbol\chi_0 - \boldsymbol\mu = \mathbf 0$, whatever $W_0^{(c)}$ is; each pair contributes $2 \cdot \frac{1}{2c^2}\,c^2\,\mathbf a_j\mathbf a_j^\top = \mathbf a_j\mathbf a_j^\top$. By the Outer-Product Expansion, the total is $\sum_j\mathbf a_j\mathbf a_j^\top = \mathbf L\mathbf L^\top = \boldsymbol\Sigma$. $\blacksquare$
     ///
 
     The proof used only $\mathbf L\mathbf L^\top = \boldsymbol\Sigma$, so any matrix square root would do; Cholesky is simply the cheapest.
@@ -274,7 +274,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Unscented transform**</u>
 
-    Given a random vector $\mathbf x$ with mean $\boldsymbol\mu$ and covariance $\boldsymbol\Sigma$, a function $\phi: \mathbb R^n \to \mathbb R^m$, and {term}`sigma points` $(\boldsymbol\chi_i, W_i^{(m)}, W_i^{(c)})$ for $\boldsymbol\mu$ and $\boldsymbol\Sigma$, the unscented transform approximates the mean of $\phi(\mathbf x)$, the covariance of $\phi(\mathbf x)$, and the cross-covariance $\operatorname{Cov}(\mathbf x, \phi(\mathbf x))$ by
+    Given a {term}`random vector` $\mathbf x$ with mean $\boldsymbol\mu$ and {term}`covariance` $\boldsymbol\Sigma$, a {term}`function` $\phi: \mathbb R^n \to \mathbb R^m$, and {term}`sigma points` $(\boldsymbol\chi_i, W_i^{(m)}, W_i^{(c)})$ for $\boldsymbol\mu$ and $\boldsymbol\Sigma$, the unscented transform approximates the mean of $\phi(\mathbf x)$, the covariance of $\phi(\mathbf x)$, and the cross-covariance $\operatorname{Cov}(\mathbf x, \phi(\mathbf x))$ by
     $$\begin{aligned}
     \bar{\mathbf y} &:= \sum_i W_i^{(m)}\mathbf y_i,\\
     \mathbf P_{yy} &:= \sum_i W_i^{(c)}(\mathbf y_i - \bar{\mathbf y})(\mathbf y_i - \bar{\mathbf y})^\top,\\
@@ -340,10 +340,10 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Exactness of the Unscented Transform)**
         attrs: {class: theorem, id: ch16-thm-exactness-of-the-unscented-transform}
-    Let $\mathbf x$ have mean $\boldsymbol\mu$ and symmetric positive definite covariance $\boldsymbol\Sigma$, and use the scaled sigma points for $\boldsymbol\mu$ and $\boldsymbol\Sigma$.
+    Let $\mathbf x$ have mean $\boldsymbol\mu$ and symmetric {term}`positive definite` {term}`covariance` $\boldsymbol\Sigma$, and use the scaled {term}`sigma points` for $\boldsymbol\mu$ and $\boldsymbol\Sigma$.
 
-    1. If $\phi(\mathbf x) = \mathbf F\mathbf x + \mathbf b$ is affine, the unscented transform returns exactly $\mathbb E[\phi(\mathbf x)] = \mathbf F\boldsymbol\mu + \mathbf b$, $\operatorname{Cov}(\phi(\mathbf x)) = \mathbf F\boldsymbol\Sigma\mathbf F^\top$, and $\operatorname{Cov}(\mathbf x, \phi(\mathbf x)) = \boldsymbol\Sigma\mathbf F^\top$.
-    2. If the distribution of $\mathbf x$ is symmetric about $\boldsymbol\mu$ with finite third moments, and every component of $\phi$ is a polynomial of degree at most 3, then $\bar{\mathbf y} = \mathbb E[\phi(\mathbf x)]$.
+    1. If $\phi(\mathbf x) = \mathbf F\mathbf x + \mathbf b$ is affine, the {term}`unscented transform` returns exactly $\mathbb E[\phi(\mathbf x)] = \mathbf F\boldsymbol\mu + \mathbf b$, $\operatorname{Cov}(\phi(\mathbf x)) = \mathbf F\boldsymbol\Sigma\mathbf F^\top$, and $\operatorname{Cov}(\mathbf x, \phi(\mathbf x)) = \boldsymbol\Sigma\mathbf F^\top$.
+    2. If the {term}`distribution` of $\mathbf x$ is symmetric about $\boldsymbol\mu$ with finite third moments, and every component of $\phi$ is a polynomial of degree at most 3, then $\bar{\mathbf y} = \mathbb E[\phi(\mathbf x)]$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -354,12 +354,12 @@ def _(mo):
 
     *Part 2.* Fix a component $\phi_l$. Expanding every monomial of $\phi_l(\boldsymbol\mu + \boldsymbol\delta)$ and grouping terms by their degree in $\boldsymbol\delta$ gives
     $$\phi_l(\boldsymbol\mu + \boldsymbol\delta) = c + \mathbf g^\top\boldsymbol\delta + \boldsymbol\delta^\top\mathbf M\boldsymbol\delta + t(\boldsymbol\delta),$$
-    with a constant $c$, a constant vector $\mathbf g$, a constant symmetric matrix $\mathbf M$ (a quadratic form's coefficient matrix can always be symmetrized), and a polynomial $t$ whose terms all have degree 3, so $t(-\boldsymbol\delta) = -t(\boldsymbol\delta)$. Both $\mathbb E$ and the weighted sum $\sum_i W_i^{(m)}(\cdot)$ are linear, so compare them term by term.
+    with a constant $c$, a constant {term}`vector` $\mathbf g$, a constant {term}`symmetric matrix` $\mathbf M$ (a quadratic form's coefficient {term}`matrix` can always be symmetrized), and a polynomial $t$ whose terms all have degree 3, so $t(-\boldsymbol\delta) = -t(\boldsymbol\delta)$. Both $\mathbb E$ and the weighted sum $\sum_i W_i^{(m)}(\cdot)$ are linear, so compare them term by term.
 
     - *Constant:* $\sum_i W_i^{(m)}c = c = \mathbb E[c]$.
     - *Linear:* $\sum_i W_i^{(m)}\mathbf g^\top\boldsymbol\delta_i = \mathbf g^\top\big(\sum_i W_i^{(m)}\boldsymbol\chi_i - \boldsymbol\mu\big) = 0 = \mathbf g^\top\,\mathbb E[\boldsymbol\delta]$.
-    - *Quadratic:* $\boldsymbol\delta^\top\mathbf M\boldsymbol\delta = \operatorname{tr}(\mathbf M\boldsymbol\delta\boldsymbol\delta^\top)$ by the cyclic property of the {term}`trace` ([Appendix D: Trace](#appd-sec-trace)), and the trace is linear, so $\mathbb E[\boldsymbol\delta^\top\mathbf M\boldsymbol\delta] = \operatorname{tr}(\mathbf M\boldsymbol\Sigma)$. For the sigma points, $\sum_i W_i^{(m)}\boldsymbol\delta_i^\top\mathbf M\boldsymbol\delta_i = \operatorname{tr}\big(\mathbf M\sum_i W_i^{(m)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)$. Since $W_i^{(m)} = W_i^{(c)}$ for $i \ge 1$ and $\boldsymbol\delta_0 = \mathbf 0$, the inner sum equals $\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top = \boldsymbol\Sigma$, so this term is $\operatorname{tr}(\mathbf M\boldsymbol\Sigma)$ as well.
-    - *Cubic:* $t(\boldsymbol\delta_0) = t(\mathbf 0) = 0$, and the terms of each pair cancel: $t(\boldsymbol\delta_j) + t(-\boldsymbol\delta_j) = 0$. On the other side, $\boldsymbol\delta$ and $-\boldsymbol\delta$ have the same distribution, so $\mathbb E[t(\boldsymbol\delta)] = \mathbb E[t(-\boldsymbol\delta)] = -\mathbb E[t(\boldsymbol\delta)]$, which forces $\mathbb E[t(\boldsymbol\delta)] = 0$; the expectation exists because the third moments are finite.
+    - *Quadratic:* $\boldsymbol\delta^\top\mathbf M\boldsymbol\delta = \operatorname{tr}(\mathbf M\boldsymbol\delta\boldsymbol\delta^\top)$ by the cyclic property of the {term}`trace` ([Appendix D: Trace](#appd-sec-trace)), and the trace is linear, so $\mathbb E[\boldsymbol\delta^\top\mathbf M\boldsymbol\delta] = \operatorname{tr}(\mathbf M\boldsymbol\Sigma)$. For the {term}`sigma points`, $\sum_i W_i^{(m)}\boldsymbol\delta_i^\top\mathbf M\boldsymbol\delta_i = \operatorname{tr}\big(\mathbf M\sum_i W_i^{(m)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)$. Since $W_i^{(m)} = W_i^{(c)}$ for $i \ge 1$ and $\boldsymbol\delta_0 = \mathbf 0$, the inner sum equals $\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top = \boldsymbol\Sigma$, so this term is $\operatorname{tr}(\mathbf M\boldsymbol\Sigma)$ as well.
+    - *Cubic:* $t(\boldsymbol\delta_0) = t(\mathbf 0) = 0$, and the terms of each pair cancel: $t(\boldsymbol\delta_j) + t(-\boldsymbol\delta_j) = 0$. On the other side, $\boldsymbol\delta$ and $-\boldsymbol\delta$ have the same {term}`distribution`, so $\mathbb E[t(\boldsymbol\delta)] = \mathbb E[t(-\boldsymbol\delta)] = -\mathbb E[t(\boldsymbol\delta)]$, which forces $\mathbb E[t(\boldsymbol\delta)] = 0$; the expectation exists because the third moments are finite.
 
     Adding the four terms gives $\bar y_l = \mathbb E[\phi_l(\mathbf x)]$. $\blacksquare$
     ///
@@ -368,13 +368,13 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Mean Error of the Unscented Transform)**
         attrs: {class: corollary, id: ch16-cor-mean-error-of-the-unscented-transform}
-    Let $x \sim \mathcal N(\mu, \sigma^2)$ be scalar, and let $\phi: \mathbb R \to \mathbb R$ be four times continuously differentiable with $|\phi^{(4)}(t)| \le M$ for all $t$. With the scaled sigma points ($n = 1$),
+    Let $x \sim \mathcal N(\mu, \sigma^2)$ be scalar, and let $\phi: \mathbb R \to \mathbb R$ be four times continuously {term}`differentiable` with $|\phi^{(4)}(t)| \le M$ for all $t$. With the scaled {term}`sigma points` ($n = 1$),
     $$\big|\bar y - \mathbb E[\phi(x)]\big| \le \frac{M\big(1 + \lambda + 3\big)}{24}\,\sigma^4.$$
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $T$ be the Taylor polynomial of degree 3 of $\phi$ at $\mu$ and $r := \phi - T$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, $|r(t)| \le \frac{M}{24}(t - \mu)^4$ for every $t$, so $\mathbb E[\phi(x)]$ exists. The weighted sum $\bar y = \sum_i W_i^{(m)}\phi(\chi_i)$ is linear in $\phi$, and by Part 2 of the theorem it is exact for $T$, so
+    Let $T$ be the {term}`Taylor polynomial <taylor polynomial>` of degree 3 of $\phi$ at $\mu$ and $r := \phi - T$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, $|r(t)| \le \frac{M}{24}(t - \mu)^4$ for every $t$, so $\mathbb E[\phi(x)]$ exists. The weighted sum $\bar y = \sum_i W_i^{(m)}\phi(\chi_i)$ is linear in $\phi$, and by Part 2 of the theorem it is exact for $T$, so
     $$\bar y - \mathbb E[\phi(x)] = \sum_i W_i^{(m)}r(\chi_i) - \mathbb E[r(x)].$$
     Here $r(\chi_0) = r(\mu) = 0$, and the other two points have the positive weight $\frac{1}{2(1+\lambda)}$ and lie at distance $\sqrt{1 + \lambda}\,\sigma$ from $\mu$, so $\big|\sum_i W_i^{(m)}r(\chi_i)\big| \le 2\cdot\frac{1}{2(1+\lambda)}\cdot\frac{M}{24}(1+\lambda)^2\sigma^4 = \frac{M(1+\lambda)}{24}\sigma^4$. A normal variable has $\mathbb E[(x - \mu)^4] = 3\sigma^4$ ([Wikipedia: Normal distribution, Moments](https://en.wikipedia.org/wiki/Normal_distribution#Moments)), so $\big|\mathbb E[r(x)]\big| \le \frac{3M}{24}\sigma^4$. Add the two bounds. $\blacksquare$
     ///
@@ -383,9 +383,9 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (Squared Gaussian)**
         attrs: {class: lemma, id: ch16-lem-squared-gaussian}
-    Let $x \sim \mathcal N(\mu, \sigma^2)$ be scalar and $\phi(x) = x^2$. The unscented transform with the scaled sigma points gives $\bar y = \mu^2 + \sigma^2$ and
+    Let $x \sim \mathcal N(\mu, \sigma^2)$ be scalar and $\phi(x) = x^2$. The {term}`unscented transform` with the scaled {term}`sigma points` gives $\bar y = \mu^2 + \sigma^2$ and
     $$P_{yy} = 4\mu^2\sigma^2 + \big(\alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}}\big)\sigma^4,$$
-    while $\operatorname{Var}(x^2) = 4\mu^2\sigma^2 + 2\sigma^4$. So the unscented variance is exact if and only if $\alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}} = 2$.
+    while $\operatorname{Var}(x^2) = 4\mu^2\sigma^2 + 2\sigma^4$. So the unscented {term}`variance` is exact if and only if $\alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}} = 2$.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -396,7 +396,7 @@ def _(mo):
     &\qquad + \big({-2\mu c\sigma} + (c^2-1)\sigma^2\big)^2\Big]\\
     &= W_0^{(c)}\sigma^4 + 4\mu^2\sigma^2 + \frac{(c^2-1)^2}{c^2}\sigma^4.
     \end{aligned}$$
-    With $W_0^{(c)} = \frac{c^2 - 1}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}}$, the coefficient of $\sigma^4$ is $\frac{(c^2-1)(1 + c^2 - 1)}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = c^2 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = \alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}}$. For the true variance, the normal moments $\mathbb E[x^2] = \mu^2 + \sigma^2$ and $\mathbb E[x^4] = \mu^4 + 6\mu^2\sigma^2 + 3\sigma^4$ (same reference) give $\operatorname{Var}(x^2) = \mathbb E[x^4] - (\mathbb E[x^2])^2 = 4\mu^2\sigma^2 + 2\sigma^4$. $\blacksquare$
+    With $W_0^{(c)} = \frac{c^2 - 1}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}}$, the coefficient of $\sigma^4$ is $\frac{(c^2-1)(1 + c^2 - 1)}{c^2} + 1 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = c^2 - \alpha_{\text{UT}}^2 + \beta_{\text{UT}} = \alpha_{\text{UT}}^2\kappa + \beta_{\text{UT}}$. For the true {term}`variance`, the normal moments $\mathbb E[x^2] = \mu^2 + \sigma^2$ and $\mathbb E[x^4] = \mu^4 + 6\mu^2\sigma^2 + 3\sigma^4$ (same reference) give $\operatorname{Var}(x^2) = \mathbb E[x^4] - (\mathbb E[x^2])^2 = 4\mu^2\sigma^2 + 2\sigma^4$. $\blacksquare$
     ///
 
     Both common parameter choices satisfy the condition: $\kappa = 0$ with $\beta_{\text{UT}} = 2$ (for any $\alpha_{\text{UT}}$), which is the source of the often-quoted rule that "$\beta_{\text{UT}} = 2$ is optimal for Gaussians", and $\alpha_{\text{UT}} = 1$, $\kappa = 3 - 1 = 2$, $\beta_{\text{UT}} = 0$. Linearization gives variance $4\mu^2\sigma^2$, missing the $2\sigma^4$ term for every $\mu$.
@@ -786,15 +786,15 @@ def _(mo):
     - **Parameters.** On the parabola, set $\alpha_{\text{UT}} = 0.05$ and $\kappa = 0$, then vary $\beta_{\text{UT}}$. The mean does not change, because only $W_0^{(c)}$ depends on $\beta_{\text{UT}}$. The covariance does: with $\beta_{\text{UT}} = 0$ it is as poor as linearization's, with $\beta_{\text{UT}} = 2$ it is nearly exact (the Squared Gaussian lemma at work), and with $\beta_{\text{UT}} = 4$ it is too large along the direction of the mean shift. Note that $W_0^{(m)}$ is then a large negative number; negative weights are allowed.
 
     /// attention | 🗝️ **Key Idea**
-    The unscented transform pushes $2n + 1$ sigma points through the exact function. Its mean captures the curvature term that linearization misses, and it is exact for affine functions and, for symmetric inputs, for polynomials of degree at most 3. Its covariance depends on the parameters through the fourth-order terms.
+    The {term}`unscented transform` pushes $2n + 1$ {term}`sigma points` through the exact {term}`function`. Its mean captures the curvature term that {term}`linearization` misses, and it is exact for affine functions and, for symmetric inputs, for polynomials of degree at most 3. Its {term}`covariance` depends on the parameters through the fourth-order terms.
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **$\boldsymbol\Sigma$ must be symmetric positive definite** for the Cholesky factorization. Rounding can make a computed covariance slightly asymmetric or indefinite, and then `np.linalg.cholesky` fails. Symmetrize, $\tfrac12(\mathbf P + \mathbf P^\top)$, after each update and, if necessary, add a tiny multiple of $\mathbf I$. Square-root versions of the UKF propagate the Cholesky factor itself and avoid the problem.
-    - **Negative weights.** When $\lambda < 0$, $W_0^{(m)}$ is negative (and $W_0^{(c)}$ may be), and $\mathbf P_{yy}$ can fail to be positive semidefinite even though $\boldsymbol\Sigma$ is. For large $n$ the choice $\kappa = 3 - n$ is negative and causes exactly this, which is why the scaled form was introduced.
-    - **Only two moments.** The transform reports a mean and a covariance. A transformed distribution that is strongly skewed or has several peaks is still summarized by an ellipse.
-    - **Quantities that wrap around.** Averaging is wrong for angles near the wrap point: sigma points at bearings $179^\circ$ and $-179^\circ$ average to $0^\circ$, not $180^\circ$. Angles need a circular mean and wrapped differences, which matters in Parts V and VI.
-    - **The guarantees are local.** Exactness holds for polynomials of degree at most 3 (mean) and for affine functions (covariance). Far from those, as with a spread of 2 in the explorer, the unscented transform can also be badly wrong; it is usually just less wrong than linearization.
+    - **$\boldsymbol\Sigma$ must be symmetric {term}`positive definite`** for the Cholesky factorization. Rounding can make a computed {term}`covariance` slightly asymmetric or indefinite, and then `np.linalg.cholesky` fails. Symmetrize, $\tfrac12(\mathbf P + \mathbf P^\top)$, after each update and, if necessary, add a tiny multiple of $\mathbf I$. Square-root versions of the UKF propagate the Cholesky factor itself and avoid the problem.
+    - **Negative weights.** When $\lambda < 0$, $W_0^{(m)}$ is negative (and $W_0^{(c)}$ may be), and $\mathbf P_{yy}$ can fail to be {term}`positive semidefinite` even though $\boldsymbol\Sigma$ is. For large $n$ the choice $\kappa = 3 - n$ is negative and causes exactly this, which is why the scaled form was introduced.
+    - **Only two moments.** The transform reports a mean and a covariance. A transformed {term}`distribution` that is strongly skewed or has several peaks is still summarized by an ellipse.
+    - **Quantities that wrap around.** Averaging is wrong for angles near the wrap point: {term}`sigma points` at bearings $179^\circ$ and $-179^\circ$ average to $0^\circ$, not $180^\circ$. Angles need a circular mean and wrapped differences, which matters in Parts V and VI.
+    - **The guarantees are local.** Exactness holds for polynomials of degree at most 3 (mean) and for affine {term}`functions <function>` (covariance). Far from those, as with a spread of 2 in the explorer, the {term}`unscented transform` can also be badly wrong; it is usually just less wrong than {term}`linearization`.
     ///
     """)
     return
@@ -835,18 +835,18 @@ def _(mo):
 
     /// admonition | 📐 **Lemma (The UKF Generalizes the Kalman Filter)**
         attrs: {class: lemma, id: ch16-lem-the-ukf-generalizes-the-kalman-filter}
-    If $f(\mathbf x, \mathbf u) = \mathbf F\mathbf x + \mathbf B\mathbf u$ and $h(\mathbf x) = \mathbf H\mathbf x$, then for every choice of $\alpha_{\text{UT}}$, $\beta_{\text{UT}}$, $\kappa$ the UKF's equations give exactly the Kalman filter's $\hat{\mathbf x}_k^-$, $\mathbf P_k^-$, $\mathbf K_k$, $\hat{\mathbf x}_k$, and $\mathbf P_k$.
+    If $f(\mathbf x, \mathbf u) = \mathbf F\mathbf x + \mathbf B\mathbf u$ and $h(\mathbf x) = \mathbf H\mathbf x$, then for every choice of $\alpha_{\text{UT}}$, $\beta_{\text{UT}}$, $\kappa$ the UKF's equations give exactly the {term}`Kalman filter <kalman filter>`'s $\hat{\mathbf x}_k^-$, $\mathbf P_k^-$, $\mathbf K_k$, $\hat{\mathbf x}_k$, and $\mathbf P_k$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Part 1 of the Exactness theorem, the prediction gives $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, and the update gives $\hat{\mathbf z}_k = \mathbf H\hat{\mathbf x}_k^-$, $\mathbf S_k = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$, and $\mathbf P_{xz,k} = \mathbf P_k^-\mathbf H^\top$. Hence $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the Kalman gain, and the state update is Chapter 13's. Finally $\mathbf K_k\mathbf S_k\mathbf K_k^\top = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}\mathbf H\mathbf P_k^- = \mathbf K_k\mathbf H\mathbf P_k^-$, so $\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-$. $\blacksquare$
+    By Part 1 of the Exactness theorem, the {term}`prediction` gives $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, and the update gives $\hat{\mathbf z}_k = \mathbf H\hat{\mathbf x}_k^-$, $\mathbf S_k = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$, and $\mathbf P_{xz,k} = \mathbf P_k^-\mathbf H^\top$. Hence $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the {term}`Kalman gain <kalman gain>`, and the state update is Chapter 13's. Finally $\mathbf K_k\mathbf S_k\mathbf K_k^\top = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}\mathbf H\mathbf P_k^- = \mathbf K_k\mathbf H\mathbf P_k^-$, so $\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
     <u>**Unscented Kalman filter**</u>
 
-    For a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$, $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ with noise covariances $\mathbf Q$ and $\mathbf R$, the {term}`filter` that starts from $\hat{\mathbf x}_0$ and $\mathbf P_0$ and, for each $k \ge 1$, (1) applies the {term}`unscented transform` with $\phi = f(\cdot, \mathbf u_k)$ to {term}`sigma points` for $\hat{\mathbf x}_{k-1}$ and $\mathbf P_{k-1}$, giving $\hat{\mathbf x}_k^-$ and $\mathbf P_k^-$ (the transformed covariance plus $\mathbf Q$); (2) applies the unscented transform with $\phi = h$ to sigma points for $\hat{\mathbf x}_k^-$ and $\mathbf P_k^-$, giving $\hat{\mathbf z}_k$, $\mathbf S_k$ (the transformed covariance plus $\mathbf R$), and $\mathbf P_{xz,k}$; and (3) sets $\mathbf K_k = \mathbf P_{xz,k}\mathbf S_k^{-1}$, $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \hat{\mathbf z}_k)$, and $\mathbf P_k = \mathbf P_k^- - \mathbf K_k\mathbf S_k\mathbf K_k^\top$.
+    For a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$, $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$ with {term}`noise` {term}`covariances <covariance>` $\mathbf Q$ and $\mathbf R$, the {term}`filter` that starts from $\hat{\mathbf x}_0$ and $\mathbf P_0$ and, for each $k \ge 1$, (1) applies the {term}`unscented transform` with $\phi = f(\cdot, \mathbf u_k)$ to {term}`sigma points` for $\hat{\mathbf x}_{k-1}$ and $\mathbf P_{k-1}$, giving $\hat{\mathbf x}_k^-$ and $\mathbf P_k^-$ (the transformed covariance plus $\mathbf Q$); (2) applies the unscented transform with $\phi = h$ to sigma points for $\hat{\mathbf x}_k^-$ and $\mathbf P_k^-$, giving $\hat{\mathbf z}_k$, $\mathbf S_k$ (the transformed covariance plus $\mathbf R$), and $\mathbf P_{xz,k}$; and (3) sets $\mathbf K_k = \mathbf P_{xz,k}\mathbf S_k^{-1}$, $\hat{\mathbf x}_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf z_k - \hat{\mathbf z}_k)$, and $\mathbf P_k = \mathbf P_k^- - \mathbf K_k\mathbf S_k\mathbf K_k^\top$.
     ///
 
     The implementation mirrors the definition. Following Chapter 13, the gain comes from a linear solve: $\mathbf S_k$ is symmetric, so $\mathbf K_k^\top = \mathbf S_k^{-1}\mathbf P_{xz,k}^\top$. The last line symmetrizes $\mathbf P_k$, which rounding would otherwise make slightly asymmetric, and the next Cholesky factorization would notice.
@@ -940,10 +940,10 @@ def ukf_impl(f_pendulum, h_pendulum, merwe_sigma_points, np, unscented_transform
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Same model assumptions as the EKF**, except differentiability. Correlated noise, a wrong model, or a wrong $\mathbf Q$ or $\mathbf R$ affect the UKF exactly as they affect the Kalman filter (Chapter 13).
-    - **The Gaussian summary remains.** After each step the UKF keeps only a mean and a covariance. A posterior with two peaks, such as the pendulum's two mirror-image angles, cannot be represented, and the UKF can still lock onto the wrong one (see Particle Filters below).
-    - **Positive definiteness.** Every step needs Cholesky factorizations of $\mathbf P_{k-1}$ and $\mathbf P_k^-$. A covariance that loses positive definiteness, through rounding or negative weights, stops the filter; symmetrize, and consider square-root implementations.
-    - **Cost.** Each step evaluates $f$ and $h$ at $2n + 1$ points and factors two $n \times n$ matrices. For the pendulum this costs about the same as the EKF; for large $n$ with cheap analytic Jacobians, the EKF is cheaper.
+    - **Same model assumptions as the EKF**, except differentiability. Correlated {term}`noise`, a wrong model, or a wrong $\mathbf Q$ or $\mathbf R$ affect the UKF exactly as they affect the {term}`Kalman filter <kalman filter>` (Chapter 13).
+    - **The Gaussian summary remains.** After each step the UKF keeps only a mean and a {term}`covariance`. A {term}`posterior` with two peaks, such as the pendulum's two mirror-image angles, cannot be represented, and the UKF can still lock onto the wrong one (see Particle Filters below).
+    - **Positive definiteness.** Every step needs Cholesky factorizations of $\mathbf P_{k-1}$ and $\mathbf P_k^-$. A covariance that loses positive definiteness, through rounding or negative weights, stops the {term}`filter`; symmetrize, and consider square-root implementations.
+    - **Cost.** Each step evaluates $f$ and $h$ at $2n + 1$ points and factors two $n \times n$ {term}`matrices <matrix>`. For the pendulum this costs about the same as the EKF; for large $n$ with cheap analytic {term}`Jacobians <jacobian>`, the EKF is cheaper.
     ///
 
     <!-- label: ch16-sec-the-pendulum-again -->
@@ -1194,7 +1194,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Particle filter**</u>
 
-    A {term}`filter` that approximates the {term}`Bayes filter`'s posterior distribution of the state by a finite set of random samples (particles) with nonnegative weights that sum to 1, and updates the set at each step by drawing new particles using the process model (predict) and reweighting them in proportion to the {term}`likelihood` of the new measurement (update).
+    A {term}`filter` that approximates the {term}`Bayes filter`'s {term}`posterior` {term}`distribution` of the state by a {term}`finite` set of random samples (particles) with nonnegative weights that sum to 1, and updates the set at each step by drawing new particles using the {term}`process model` (predict) and reweighting them in proportion to the {term}`likelihood` of the new measurement (update).
     ///
 
     The implementation below follows the four steps. It works with the logarithms of the weights, because likelihoods of particles far from the measurement underflow to zero in floating point, and it uses *systematic* resampling, which draws one uniform number and places $N$ evenly spaced pointers into the cumulative weights.
@@ -1393,9 +1393,9 @@ def _(mo):
     For a gentle, readable development of particle filters, including other resampling schemes and the effective sample size, see the particle filter chapter (`12-Particle-Filters.ipynb`) of *Kalman and Bayesian Filters in Python* [@labbe_kalman_filters], the book that inspired this one.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Dimension.** The particles must cover the region where the posterior has mass. The number needed grows rapidly with the dimension of the state, so bootstrap particle filters are practical mainly for low-dimensional states; larger problems need better proposal distributions or structure that can be exploited.
-    - **Weight degeneracy.** Without resampling, after a few updates nearly all the weight sits on one particle. Resampling fixes this but adds noise.
-    - **Sample impoverishment.** Resampling duplicates particles. If the process noise is very small, duplicates stay nearly identical and the cloud collapses onto a few points; adding a little artificial noise ("roughening") is a common remedy.
+    - **Dimension.** The particles must cover the region where the {term}`posterior` has mass. The number needed grows rapidly with the dimension of the state, so bootstrap {term}`particle filters <particle filter>` are practical mainly for low-dimensional states; larger problems need better proposal {term}`distributions <distribution>` or structure that can be exploited.
+    - **Weight degeneracy.** Without resampling, after a few updates nearly all the weight sits on one particle. Resampling fixes this but adds {term}`noise`.
+    - **Sample impoverishment.** Resampling duplicates particles. If the {term}`process noise` is very small, duplicates stay nearly identical and the cloud collapses onto a few points; adding a little artificial noise ("roughening") is a common remedy.
     - **Randomness and cost.** Results vary from run to run, and each step costs $N$ evaluations of $f$ and $h$, where the EKF and UKF need about $1$ and $2n + 1$.
     - **Summaries.** For a multimodal posterior, the weighted mean can lie between the peaks, where the state is unlikely to be. Report the peaks, or the whole cloud, when that matters.
     ///
@@ -1426,7 +1426,7 @@ def _(mo):
     Often the best fix is not a different filter but a better *problem*: a state in which the errors stay small. That is the idea behind the error-state filters of Parts V and VI, which apply an EKF to the small error of an attitude or navigation solution rather than to the attitude itself, so that linearization is accurate and the EKF's low cost is kept.
 
     /// attention | 🗝️ **Key Idea**
-    Linear model: Kalman filter. Mild nonlinearity with small uncertainty: EKF. Strong nonlinearity or large uncertainty with a single-peaked posterior: UKF. Multiple peaks: particle filter. Whichever filter we choose, we verify its consistency with Monte Carlo tests.
+    Linear model: {term}`Kalman filter <kalman filter>`. Mild nonlinearity with small uncertainty: EKF. Strong nonlinearity or large uncertainty with a single-peaked {term}`posterior`: UKF. Multiple peaks: {term}`particle filter`. Whichever {term}`filter` we choose, we verify its consistency with Monte Carlo tests.
     ///
     """)
     return

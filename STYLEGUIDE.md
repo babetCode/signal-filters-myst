@@ -128,12 +128,12 @@ Each rule below came up in proofreading. The examples are from earlier drafts.
 - **Reasoning uses "we".** Derivations, proofs, claims, and choices are made by the author and reader together: "we choose", "we can confirm by substitution", "what we know before the data arrive".
   - Unclear: "You can confirm by substitution that these satisfy relations 1 and 2."
   - Clear: "Substituting them confirms that these satisfy relations 1 and 2."
-- **"You" is for the reader's own situation.** A thought experiment or running example may use "you" when the second person motivates it better, because the reader is the person in it: "Imagine you step on the scale", "While bulking you might plan to gain 0.1 kg per day". Reasoning about the example still uses "we": "a constant intake cannot make the weight grow forever", not "cannot make you gain forever".
+- **"You" is for the reader's own situation.** A thought experiment or running example may use "you" when the second person motivates it better, because the reader is the person in it: "Imagine you step on the scale", "While bulking you might plan to put on 0.1 kg per day".
 - "You" is also fine in directions about using the book itself: how to read an appendix, or what to do with an interactive element ("Move the slider to ...").
 
 ### Units and Numbers
 
-- **SI units everywhere:** kg, m, s, m/s$^2$, rad/s, $\mu$T, and so on, together with units accepted for use with SI (minutes, hours, days, and degrees for angles). The one exception is food energy, which is in kcal, as on food labels. Never use pounds, feet, miles, or other non-SI units; `make check` reports them.
+- **SI units everywhere:** kg, m, s, m/s^2, rad/s, \muT, and so on, together with units accepted for use with SI (minutes, hours, days, and degrees for angles). The one exception is food energy, which is in kcal, as on food labels. Never use pounds, feet, miles, or other non-SI units; `make check` reports them.
 - Put a space between a number and its unit: "0.5 kg" in prose, `0.5\ \text{kg}` inside math.
 - Separate thousands with commas: "20,000" in prose, `20{,}000` in math.
 - Use the running examples' numbers exactly ([Running Examples](#running-examples)).
@@ -143,6 +143,7 @@ Each rule below came up in proofreading. The examples are from earlier drafts.
 - American spelling. Spell-check every page.
 - "Fraenkel", not "Frankel". AHRS stands for *attitude and heading reference system*.
 - Call $\hat x_k^-$ the **prediction** until Chapter 8, where *prior* is defined.
+- **Gain** means only the factor by which a filter multiplies the innovation, defined in the Introduction ($\frac1k$, $\alpha$, $\beta$, $K_k$). Call that factor the gain, not a "weight": *weight* is the quantity the running examples measure, and otherwise only a coefficient of a weighted sum. For the bulking example, a person *puts on* weight: write "put on 0.1 kg per day", "weight increase", or "rate of weight change", not "gain".
 - Use "statement", not "proposition" ([Theorems, Lemmas, Corollaries, and Proofs](#theorems-lemmas-corollaries-and-proofs)).
 
 ---
@@ -379,9 +380,26 @@ A label is a name for a page, a heading, or a result that links can point to. La
 
   `make check` reports a term defined twice. The generated table of contents (`content/nb/toc.md`, built by `make sync-notebooks`) lists every term under the section that defines it.
 - Reference a term with `` {term}`variance` `` or `` {term}`variances <variance>` ``. The part in angle brackets is the glossary term's name in lowercase, as on the existing pages.
-- Link the first use of a term in each section. Do not link every use.
+- Link the first use of a term in each section, and again in each admonition ([Terms in Admonitions](#terms-in-admonitions)). Do not link every use.
 - Reference only terms that exist or that your page defines. The strict build fails on a reference to a term that does not exist.
 - No math inside the link text. Spell the name in words: `{term}`sigma-algebra``, not `` {term}`$\sigma$-algebra <sigma-algebra>` `` ([Math](#math)).
+
+### Terms in Admonitions
+
+On the site, hovering over a `{term}` link shows that term's Definition box, and hovering over a link to a result or a heading shows that result or section. So every admonition is also read on its own, in a pop-up, away from the prose around it, and the links inside it are what let the reader keep going. From the definition of **Signal** the reader can hover over *function*, from there over *relation*, then *ordered pair*, then *singleton* and the Pairing axiom: down through every layer a concept is built on, to the axioms, and back. However advanced the page a reader starts on, each unfamiliar word can be followed as deep as needed. This is how the book assumes minimal prerequisites without asking every reader to read every chapter ([Guiding Principles](#guiding-principles)).
+
+Inside every admonition (Definition, result, Proof, Key Idea, Tip, Prerequisites, Assumptions and Failure Modes):
+
+- **Link the first use of each glossary term**, even if the prose around the box already linked it. If the first use cannot hold a link (it is in math, in link text, or part of a name), link the next one.
+- **Link only the defined sense.** Link the word where it means what the glossary entry defines, and point the link at the entry that matches the sentence: "$Y$ is continuous with density $f$" is `` {term}`continuous <continuous random variable>` ``, not Appendix C's continuity of a function. Do not link:
+  - the term the Definition box itself defines;
+  - a word used in another sense: *estimate* as a verb, *finite* for a number that is not infinite ("finite variance"), *field* in "magnetic field", *range* in "working range", *domain* in "domain of discourse", *drift* as a verb;
+  - a word that is only part of a name, such as *Union* in "the Union Bound" or *theorem* in "the Optimal Gain theorem". Link the result or axiom instead ([Cross-References](#cross-references));
+  - a secondary term at its italicized definition (*vector part*, *finite mean*), or an italic label that opens a case of a proof (*Injective.*).
+- **Words about the book's own reasoning** (*theorem*, *lemma*, *corollary*, *proof*, *definition*, *statement*, *axiom*) are linked only in Chapter 1 and Appendix A, where they are the subject. Elsewhere they label steps of an argument ("by definition", "the theorem above"), and a link would add nothing.
+- **Appendix A's formal-logic terms** (*term*, *formula*, *model*, *theory*, *structure*, *sentence*, *operation*) are linked only in Appendix A. Elsewhere these words have their everyday mathematical meanings ("the last term", "a process model"). In Chapter 1, *theory* is the secondary term of **Axiom**, so it links as `` {term}`theory <axiom>` ``.
+- **Named axioms and results** are linked as everywhere else ([Precise Language](#precise-language), rule 2), so that hovering leads to them too: "the [Pairing axiom](#ch2-sec-3-pairing)".
+- A computed cell cannot hold `{term}` links ([marimo Rules](#marimo-rules)), so keep admonitions out of computed cells.
 
 ### Words Used Before Their Definition
 
@@ -750,7 +768,7 @@ Apart from the uses above, avoid `# jb:` comments.
 Reuse these examples exactly so that numbers agree from page to page. Their numbers live in `scripts/running_examples.toml`, the single source of truth; read them there. `make check-examples` runs every notebook and compares its data and constants with that file, so a page that drifts from it fails.
 
 - **Bathroom scale** (Intro, Ch 2–9): a person standing still on a scale with an HX711 load-cell amplifier read at 10 samples/s, Gaussian measurement noise, 3 s of data. Pages that use it define the readings as `scale_z`.
-- **Bulking** (Intro, Ch 6, 9, 10, 13): daily weigh-ins over four weeks while gaining weight at a constant rate; the daily reading noise is dominated by water and food. The person's age, height, sex (male), and activity multiplier feed the Mifflin–St Jeor BMR [@mifflin1990], and energy turns into weight at a fixed number of kcal per kg [@wishnofsky1958]. Pages that use the canonical data define them as `bulk_z`. Pages that need a different truth (such as Ch 13's diet change) still use the same seed for the measurement noise. In Ch 10, TDEE is linear in weight, so the model is $x_k = a x_{k-1} + b u_k + c$ with $u_k$ the daily energy intake.
+- **Bulking** (Intro, Ch 6, 9, 10, 13): daily weigh-ins over four weeks while putting on weight at a constant rate; the daily reading noise is dominated by water and food. The person's age, height, sex (male), and activity multiplier feed the Mifflin–St Jeor BMR [@mifflin1990], and energy turns into weight at a fixed number of kcal per kg [@wishnofsky1958]. Pages that use the canonical data define them as `bulk_z`. Pages that need a different truth (such as Ch 13's diet change) still use the same seed for the measurement noise. In Ch 10, TDEE is linear in weight, so the model is $x_k = a x_{k-1} + b u_k + c$ with $u_k$ the daily energy intake.
 - **Load-cell counts** (Ch 11–13): raw counts $z = h x + c + v$, with a sensitivity, an offset, noise in counts, and four calibration plates.
 - **1-D cart** (Ch 14): a position sensor plus an accelerometer used as the control input; foreshadows Part VI.
 - **Pendulum** (Ch 15–16): a damped pendulum with state $[\theta, \omega]$, truth integrated with RK4, and the bob's horizontal position $L\sin\theta$ as the measurement.
@@ -794,7 +812,7 @@ On Windows, set `PYTHONUTF8=1` first (the Makefile sets it for `make` targets), 
 Then read the rendered page (`make preview`) in a browser window about 1200 px wide, and check, by eye:
 
 - every admonition rendered as a box, not as raw `///` text
-- every link and `{term}` reference goes to the right place
+- every link and `{term}` reference goes to the right place, including the links inside each admonition's hover pop-up ([Terms in Admonitions](#terms-in-admonitions))
 - nothing has a horizontal scroll bar: no display equation, code block, editor, table, or row of controls is wider than the text column ([Page Width](#page-width))
 - tables, math, and figures display without wrapping mid-formula
 - every interactive element works and matches its introduction
@@ -824,4 +842,6 @@ A record of settled questions, so they are not reopened by accident.
 - **Headings in this guide are unnumbered** and linked by name, so that adding a section does not change every link after it.
 - **Nothing should scroll sideways at 606 px**, the narrowest desktop text column. Code lines are at most 79 characters (PEP 8's limit, which also fits that column), wide displays are split with `aligned`, and rows of controls wrap ([Page Width](#page-width)).
 - **Figures with a colormap are drawn once per theme**, and CSS shows one copy ([Figures in Dark Mode](#figures-in-dark-mode)). The dark-mode filter reverses any colormap that encodes value by lightness, and no single filter can darken a white background without doing so. The dark copy maps its non-colormap colors through the filter's own formula, so it matches the filtered figures around it. Other figures keep the filter, because one drawing per figure is simpler and the filter suits them.
+- **Every admonition links its own glossary terms** ([Terms in Admonitions](#terms-in-admonitions)). A hover pop-up shows the admonition without the prose around it, so a link made only in that prose is lost there. Linking inside every box lets a reader follow any concept down to the axioms, one pop-up at a time. Words about the book's own reasoning (*theorem*, *proof*, ...) and Appendix A's formal-logic words are left unlinked outside Chapter 1 and Appendix A, where they label steps or have their everyday meanings.
+- **Gain is defined in the Introduction**, at the cumulative average's $\frac1k$, its first instance, so that every page that uses the word (Chapters 2 and 6 already did, before Chapter 7) comes after the definition. Chapter 7 defines only the *optimal gain*. Because "gain" is a defined word, the bulking example says "put on weight", not "gain weight" ([Spelling and Terminology](#spelling-and-terminology)).
 - **Tables printed by computed cells are fixed in `content/styles.css`**, not in the notebooks. marimo's row shading ignores the site's dark mode; one CSS rule gives these tables the plain rows of static tables in both themes, where rewriting about thirty tables as arrays or HTML would have cost readability and duplicated code ([Tables](#tables)).
