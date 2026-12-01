@@ -542,7 +542,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof dropdown}
     1. $|e^{i\theta}|^2 = \cos^2\theta + \sin^2\theta = 1$, and $\overline{e^{i\theta}} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$, both by the [Properties of Sine and Cosine theorem](#appc-thm-properties-of-sine-and-cosine).
-    2. Multiplying out, $(\cos\theta + i\sin\theta)(\cos\theta' + i\sin\theta') = (\cos\theta\cos\theta' - \sin\theta\sin\theta') + i(\sin\theta\cos\theta' + \cos\theta\sin\theta')$. The angle-addition formulas, which follow from the {term}`series` definitions [@rudin1976, Ch. 8], identify the two parts as $\cos(\theta + \theta')$ and $\sin(\theta + \theta')$.
+    2. Multiplying out, $(\cos\theta + i\sin\theta)(\cos\theta' + i\sin\theta') = (\cos\theta\cos\theta' - \sin\theta\sin\theta') + i(\sin\theta\cos\theta' + \cos\theta\sin\theta')$. The angle-addition formulas, which follow from the {term}`series` {term}`definitions <definition>` [@rudin1976, Ch. 8], identify the two parts as $\cos(\theta + \theta')$ and $\sin(\theta + \theta')$.
     3. Let $n$ be the {term}`integer <integers>` with $\theta - 2\pi n \in [0, 2\pi)$. Sine and cosine have period $2\pi$, and $\vartheta \mapsto (\cos\vartheta, \sin\vartheta)$ maps $[0, 2\pi)$ bijectively onto the unit circle (both cited in [Appendix C: Sine and Cosine](#appc-sec-sine-and-cosine)). So $e^{i\theta} = 1$, that is, $(\cos(\theta - 2\pi n), \sin(\theta - 2\pi n)) = (1, 0) = (\cos 0, \sin 0)$, holds exactly when $\theta - 2\pi n = 0$.
     4. Add $e^{i\theta} = \cos\theta + i\sin\theta$ and $e^{-i\theta} = \cos\theta - i\sin\theta$ (part 1) and divide by $2$.
     5. $w := z/|z|$ has $|w| = 1$, so $(\operatorname{Re} w, \operatorname{Im} w)$ lies on the unit circle, and the bijection in part 3 gives $\theta \in [0, 2\pi)$ with $w = \cos\theta + i\sin\theta$. $\blacksquare$
@@ -579,7 +579,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $q := e^{2\pi i(m-m')/N}$, so that the $k$-th term is $q^k$ (part 2 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential), by induction on $k$). If $N$ divides $m - m'$, then $q = 1$ by part 3, so every term is $1$ and the sum is $N$. Otherwise $q \ne 1$ by part 3, while $q^N = e^{2\pi i(m - m')} = 1$. The proof of the [Finite Geometric Sum lemma](#appc-lem-finite-geometric-sum) uses only the {term}`field` axioms, so it holds verbatim over $\mathbb C$ and gives $\sum_{k=0}^{N-1}q^k = \frac{1 - q^N}{1 - q} = 0$. $\blacksquare$
+    Let $q := e^{2\pi i(m-m')/N}$, so that the $k$-th term is $q^k$ (part 2 of the [Properties of the Complex Exponential lemma](#ch22-lem-properties-of-the-complex-exponential), by induction on $k$). If $N$ divides $m - m'$, then $q = 1$ by part 3, so every term is $1$ and the sum is $N$. Otherwise $q \ne 1$ by part 3, while $q^N = e^{2\pi i(m - m')} = 1$. The {term}`proof` of the [Finite Geometric Sum lemma](#appc-lem-finite-geometric-sum) uses only the {term}`field` {term}`axioms <axiom>`, so it holds verbatim over $\mathbb C$ and gives $\sum_{k=0}^{N-1}q^k = \frac{1 - q^N}{1 - q} = 0$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (DFT Inversion)**
@@ -591,7 +591,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Substitute the definition of $Z_m$ and exchange the two finite sums:
+    Substitute the {term}`definition` of $Z_m$ and exchange the two finite sums:
     $$\frac1N\sum_{m=0}^{N-1}\sum_{j=0}^{N-1} z_j e^{-2\pi i mj/N}e^{2\pi i mk/N} = \frac1N\sum_{j=0}^{N-1} z_j \sum_{m=0}^{N-1} e^{2\pi i(k - j)m/N} = z_k,$$
     because by the [Orthogonality lemma](#ch22-lem-orthogonality-of-complex-exponentials) the inner sum is $N$ for $j = k$ and $0$ for every other $j \in \{0, \ldots, N-1\}$. The converse is the same computation with the roles of the two exponentials exchanged: $\sum_k y_k e^{-2\pi i m'k/N} = \frac1N\sum_m Y_m\sum_k e^{2\pi i(m - m')k/N} = Y_{m'}$. $\blacksquare$
     ///
@@ -616,7 +616,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    In [DFT Inversion](#ch22-thm-dft-inversion), the term $m = 0$ is $Z_0/N = \bar z$, and the term $m = N/2$ is $\frac1N Z_{N/2}e^{i\pi k} = \frac1N Z_{N/2}(-1)^k$. Pair each remaining $m$ with $0 < m < N/2$ with $N - m$. By the [Real Records lemma](#ch22-lem-real-records) and the identity $e^{2\pi i(N-m)k/N} = e^{-2\pi i mk/N}$ from its proof, the term for $N - m$ is the conjugate of the term for $m$, so the pair adds up to $\frac2N\operatorname{Re}\big(Z_m e^{2\pi i mk/N}\big) = \frac2N|Z_m|\operatorname{Re} e^{i(2\pi mk/N + \varphi_m)} = A_m\cos(2\pi mk/N + \varphi_m)$, by part 2. $\blacksquare$
+    In [DFT Inversion](#ch22-thm-dft-inversion), the term $m = 0$ is $Z_0/N = \bar z$, and the term $m = N/2$ is $\frac1N Z_{N/2}e^{i\pi k} = \frac1N Z_{N/2}(-1)^k$. Pair each remaining $m$ with $0 < m < N/2$ with $N - m$. By the [Real Records lemma](#ch22-lem-real-records) and the identity $e^{2\pi i(N-m)k/N} = e^{-2\pi i mk/N}$ from its {term}`proof`, the term for $N - m$ is the conjugate of the term for $m$, so the pair adds up to $\frac2N\operatorname{Re}\big(Z_m e^{2\pi i mk/N}\big) = \frac2N|Z_m|\operatorname{Re} e^{i(2\pi mk/N + \varphi_m)} = A_m\cos(2\pi mk/N + \varphi_m)$, by part 2. $\blacksquare$
     ///
 
     We call $A_m$ the *amplitude of component $m$*, and the plot of $A_m$ against the period $N/m$ the *amplitude spectrum* of the record. For a record that is itself a sinusoid with a whole number of cycles, the spectrum has a single peak at the sinusoid's period, of height equal to its amplitude.
@@ -957,7 +957,7 @@ def _(mo):
     &= \frac1N\sum_{0 < m < N/2}\Psi_m Z_{N-m}\,e^{2\pi i(N-m)k/N}\\
     &= \frac1N\sum_{N/2 < m' < N}\Psi_{N-m'}Z_{m'}e^{2\pi i m'k/N},
     \end{aligned}$$
-    with $m' := N - m$. Adding $W_P[k]$ and dividing by $2$ gives $\operatorname{Re} W_P[k] = \frac1N\sum_{m=0}^{N-1}G_m Z_m e^{2\pi i mk/N}$ with $G$ as stated. Let $g$ be the inverse DFT of $G$; by [DFT Inversion](#ch22-thm-dft-inversion) its DFT is $G$. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the DFT of $g \circledast z$ is $G_mZ_m$, so by DFT Inversion $g \circledast z = \operatorname{Re} W_P$. $G$ is real and symmetric, so $g$ is real by the [Real Records lemma](#ch22-lem-real-records). The statements about the gain follow from the [Peak lemma](#ch22-lem-peak-of-the-morse-wavelet): $\Psi \le 2$ with equality only at $\omega_p$, that is, only when $P/P_m = 1$. As $P_m$ grows beyond $P$, the argument $\omega_p P/P_m$ decreases from $\omega_p$, where $\Psi$ is increasing; as $P_m$ shrinks below $P$, the argument grows beyond $\omega_p$, where $\Psi$ is decreasing. $\blacksquare$
+    with $m' := N - m$. Adding $W_P[k]$ and dividing by $2$ gives $\operatorname{Re} W_P[k] = \frac1N\sum_{m=0}^{N-1}G_m Z_m e^{2\pi i mk/N}$ with $G$ as stated. Let $g$ be the inverse DFT of $G$; by [DFT Inversion](#ch22-thm-dft-inversion) its DFT is $G$. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the DFT of $g \circledast z$ is $G_mZ_m$, so by [DFT Inversion](#ch22-thm-dft-inversion) $g \circledast z = \operatorname{Re} W_P$. $G$ is real and symmetric, so $g$ is real by the [Real Records lemma](#ch22-lem-real-records). The {term}`statements <statement>` about the gain follow from the [Peak lemma](#ch22-lem-peak-of-the-morse-wavelet): $\Psi \le 2$ with equality only at $\omega_p$, that is, only when $P/P_m = 1$. As $P_m$ grows beyond $P$, the argument $\omega_p P/P_m$ decreases from $\omega_p$, where $\Psi$ is increasing; as $P_m$ shrinks below $P$, the argument grows beyond $\omega_p$, where $\Psi$ is decreasing. $\blacksquare$
     ///
 
     So $\operatorname{Re} W_P$ is the record passed through a band-pass filter centered on period $P$, and its gain is exactly $1$ at period $P$. The modulus $|W_P[k]|$ measures how large that filtered signal is at time $k$, as the [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery) shows for a single sinusoid.
@@ -980,7 +980,7 @@ def _(mo):
     The bandpass normalization is what makes the wavelet coefficients come out in the units of the signal. For a rhythm of period near $P$, $|W_P[k]|$ estimates the rhythm's amplitude at time $k$ in $^\circ$C or counts/min, and $\operatorname{Re} W_P[k]$ estimates the rhythm itself.
 
     /// tip | **Wavelet Transforms in Other Texts**
-    Most texts define the continuous {term}`wavelet transform` of a {term}`function` of time as the integral of the function against shifted and stretched copies of a wavelet $\psi$, indexed by a *scale* $s$ rather than a period. For a {term}`Morse wavelet <morse wavelet>` the two are related by $s = \omega_pP/(2\pi)$, and the peak of the stretched response $\Psi(s\omega)$ falls at the period $P$ [@lilly2009]. Our definition is the discrete version of that integral: a sum over the samples of a record that repeats every $N$ samples, evaluated at the sample times. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the sum can be computed through the DFT, which is the standard method [@torrence1998].
+    Most texts define the continuous {term}`wavelet transform` of a {term}`function` of time as the integral of the function against shifted and stretched copies of a wavelet $\psi$, indexed by a *scale* $s$ rather than a period. For a {term}`Morse wavelet <morse wavelet>` the two are related by $s = \omega_pP/(2\pi)$, and the peak of the stretched response $\Psi(s\omega)$ falls at the period $P$ [@lilly2009]. Our {term}`definition` is the discrete version of that integral: a sum over the samples of a record that repeats every $N$ samples, evaluated at the sample times. By the [Convolution Theorem](#ch22-thm-convolution-theorem) the sum can be computed through the DFT, which is the standard method [@torrence1998].
     ///
 
     The code computes the transform exactly as defined. It uses the grid of periods introduced in [The Scalogram](#ch22-sec-the-scalogram-and-the-cone-of-influence) below: $P_j = 2^{j/16}$ h for $j = 0, \ldots, 84$.

@@ -414,7 +414,7 @@ def _(mo):
     - **(A1) Zero-mean errors.** If either source has a bias, the {term}`estimate` inherits a weighted bias, and no {term}`gain` removes it. See *Bias* below.
     - **(A2) Known {term}`variances <variance>`.** If $P^-$ or $R$ is wrong, the estimate is still zero-mean, but the gain is not optimal and the reported $P^*$ is wrong. See *Mis-specified Variances* below. [Chapter 9](#ch9-sec-estimating-r) shows how to obtain $R$ and $P^-$.
     - **(A3) Uncorrelated errors.** If $\operatorname{Cov}(e^-, v) \ne 0$, the {term}`optimal gain` changes, and $P^*$ may understate the true {term}`error variance`. See *Correlated Errors* below.
-    - **"Optimal" means optimal among gains.** The theorem compares only estimates of the form $\hat x^- + \alpha(z - \hat x^-)$. A nonlinear rule can do better when the errors are not normal; see [Chapter 8](#ch8-sec-when-the-noise-is-not-normal).
+    - **"Optimal" means optimal among gains.** The {term}`theorem` compares only estimates of the form $\hat x^- + \alpha(z - \hat x^-)$. A nonlinear rule can do better when the errors are not normal; see [Chapter 8](#ch8-sec-when-the-noise-is-not-normal).
     - **No distributional assumption.** The theorem holds for any error {term}`distributions <distribution>` with the stated means, variances, and {term}`covariance`.
     ///
     """)
@@ -650,7 +650,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For $k \ge 1$ let $S(k)$ be the statement "$P_k = R/k$ and $e_k = \frac1k\sum_{i=1}^k v_i$". We prove $S(k)$ for all $k \ge 1$ by induction (Chapter 2, applied to $k - 1 \in \mathbb N$).
+    For $k \ge 1$ let $S(k)$ be the {term}`statement` "$P_k = R/k$ and $e_k = \frac1k\sum_{i=1}^k v_i$". We prove $S(k)$ for all $k \ge 1$ by induction (Chapter 2, applied to $k - 1 \in \mathbb N$).
 
     *Base case.* $\hat x_1 = z_1$, so $e_1 = z_1 - x = v_1$ and $P_1 = \operatorname{Var} v_1 = R$. This is $S(1)$.
 
@@ -660,12 +660,12 @@ def _(mo):
     - (A2): $P_k^- = P_{k-1} = R/(k-1)$ and $\operatorname{Var} v_k = R$.
     - (A3): by the linearity of {term}`covariance`, $\operatorname{Cov}(e_k^-, v_k) = \frac{1}{k-1}\sum_{i<k}\operatorname{Cov}(v_i, v_k) = 0$.
 
-    The Optimal Gain theorem therefore gives
+    The [Optimal Gain theorem](#ch7-thm-optimal-gain) therefore gives
     $$\begin{aligned}
     \alpha_k &= \frac{P_k^-}{P_k^- + R} = \frac{R/(k-1)}{R/(k-1) + R} = \frac{1}{1 + (k-1)} = \frac1k,\\
     P_k &= (1 - \alpha_k)\,P_k^- = \frac{k-1}{k}\cdot\frac{R}{k-1} = \frac Rk,
     \end{aligned}$$
-    and the Error of the Update lemma gives
+    and the [Error of the Update lemma](#ch7-lem-error-of-the-update) gives
     $$e_k = \Big(1 - \frac1k\Big)e_{k-1} + \frac1k v_k = \frac{k-1}{k}\cdot\frac{1}{k-1}\sum_{i<k} v_i + \frac1k v_k = \frac1k\sum_{i=1}^k v_i.$$
     This is $S(k)$. Finally, $\hat x_k = x + e_k = \frac1k\sum_{i=1}^k (x + v_i) = \frac1k\sum_{i=1}^k z_i$. $\blacksquare$
     ///
@@ -693,7 +693,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since the weights add up to $1$, $\tilde x - x = \sum_i w_i(x + v_i) - x = \sum_i w_i v_i$, which has mean zero by linearity. The $v_i$ are pairwise {term}`uncorrelated`, so Bienaymé's corollary (Chapter 6) gives $\operatorname{Var}(\tilde x - x) = R\sum_i w_i^2$. The computation in the proof of Chapter 6's corollary *For a Constant Value, Averaging Beats the EMA* shows that weights adding up to $1$ satisfy $\sum_i w_i^2 = \sum_i (w_i - 1/k)^2 + 1/k \ge 1/k$, with equality if and only if every $w_i = 1/k$. $\blacksquare$
+    Since the weights add up to $1$, $\tilde x - x = \sum_i w_i(x + v_i) - x = \sum_i w_i v_i$, which has mean zero by linearity. The $v_i$ are pairwise {term}`uncorrelated`, so [Bienaymé's corollary](#ch6-cor-bienayme) (Chapter 6) gives $\operatorname{Var}(\tilde x - x) = R\sum_i w_i^2$. The computation in the {term}`proof` of Chapter 6's corollary *[For a Constant Value, Averaging Beats the EMA](#ch6-cor-for-a-constant-value-averaging-beats-the-ema)* shows that weights adding up to $1$ satisfy $\sum_i w_i^2 = \sum_i (w_i - 1/k)^2 + 1/k \ge 1/k$, with equality if and only if every $w_i = 1/k$. $\blacksquare$
     ///
 
     Chapter 6 used the same computation to show that, for a constant value, the EMA's weights do worse than equal weights. In the long run the gap is large: $R/k$ tends to $0$, while the EMA's error variance tends to $\frac{\alpha}{2-\alpha}R > 0$. For a truly constant weight, the EMA throws information away.
@@ -705,11 +705,11 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The two theorems above rest on four assumptions:
+    The two {term}`theorems <theorem>` above rest on four assumptions:
 
     - **The true value is constant.** If $x$ drifts, the {term}`gain` $1/k$ shrinks toward $0$ and the {term}`estimate` stops following it. This is why the Introduction switched to the EMA. [Chapter 9](#ch9-sec-process-noise) models the drift as {term}`process noise` and shows that the {term}`optimal gain` then levels off at a positive value, which turns the optimal {term}`filter` into an EMA.
     - **The {term}`noise` is {term}`uncorrelated` over time.** If you sway slowly, neighboring readings err in the same direction. The average is still {term}`unbiased`, but its {term}`error variance` is larger than the reported $R/k$, so the filter is overconfident (see *Correlated Errors* below).
-    - **Every reading has the same {term}`variance`.** If $\operatorname{Var} v_k = R_k$ varies, the same induction with $\alpha_k = P_{k-1}/(P_{k-1} + R_k)$ and item 4 of the Optimal Gain theorem gives $1/P_k = \sum_{i \le k} 1/R_i$: the optimal filter is no longer the plain average but weights each reading in proportion to $1/R_i$.
+    - **Every reading has the same {term}`variance`.** If $\operatorname{Var} v_k = R_k$ varies, the same induction with $\alpha_k = P_{k-1}/(P_{k-1} + R_k)$ and item 4 of the [Optimal Gain theorem](#ch7-thm-optimal-gain) gives $1/P_k = \sum_{i \le k} 1/R_i$: the optimal filter is no longer the plain average but weights each reading in proportion to $1/R_i$.
     - **First-measurement initialization.** If the filter starts from a guess $\hat x_0$ with known error variance instead, the gains change slightly; [Chapter 9](#ch9-thm-no-process-noise) shows that the guess then acts like a number of extra "virtual" readings.
     ///
     """)
@@ -844,7 +844,7 @@ def _(mo):
        P^- - \frac{(P^- - c)^2}{D} &= \frac{P^-(P^- + R - 2c) - (P^- - c)^2}{D}\\
        &= \frac{P^- R - c^2}{D} = P_c.
        \end{aligned}$$
-       Uniqueness follows as in the Optimal Gain theorem.
+       Uniqueness follows as in the [Optimal Gain theorem](#ch7-thm-optimal-gain).
     2. By the Cauchy–Schwarz inequality (Chapter 6), $c^2 \le P^- R$. Now suppose $D = 0$, so $c = (P^- + R)/2$. Then $(P^- + R)^2/4 \le P^- R$, that is, $(P^- - R)^2 \le 0$, so $P^- = R = c$. Hence $P^- - c = 0$, and the expansion above reduces to $P(\alpha) = P^-$. $\blacksquare$
     ///
 
@@ -862,7 +862,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the formula above, $P(\alpha^*) = \big[(1-\alpha^*)^2 P^- + \alpha^{*2} R\big] + 2\alpha^*(1-\alpha^*)c$, and the bracket equals $P^*$ by item 1 of the Optimal Gain theorem with $\alpha = \alpha^*$. If $P^-, R > 0$, then $0 < \alpha^* < 1$, so the extra term is positive when $c > 0$. $\blacksquare$
+    By the formula above, $P(\alpha^*) = \big[(1-\alpha^*)^2 P^- + \alpha^{*2} R\big] + 2\alpha^*(1-\alpha^*)c$, and the bracket equals $P^*$ by item 1 of the [Optimal Gain theorem](#ch7-thm-optimal-gain) with $\alpha = \alpha^*$. If $P^-, R > 0$, then $0 < \alpha^* < 1$, so the extra term is positive when $c > 0$. $\blacksquare$
     ///
 
     For example, with $P^- = R = 1\ \text{kg}^2$ and $c = 0.5\ \text{kg}^2$, the filter uses $\alpha^* = 0.5$ and reports $P^* = 0.5\ \text{kg}^2$, but the actual error variance is $0.5 + 2(0.5)(0.5)(0.5) = 0.75\ \text{kg}^2$. Here the gain happens to be optimal anyway ($\alpha_c = 0.5/1 = 0.5$), but the reported variance is wrong: the two sources contain less independent information than the filter believes. Try it in the simulation above with $P^- = R = 1$ and correlation $0.5$.
@@ -900,7 +900,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The Zero-Mean Error theorem holds for every {term}`gain`, including $\tilde\alpha$. The {term}`variance` formula is item 1 of the Optimal Gain theorem evaluated at $\alpha = \tilde\alpha$. $\blacksquare$
+    The [Zero-Mean Error theorem](#ch7-thm-zero-mean-error-for-every-gain) holds for every {term}`gain`, including $\tilde\alpha$. The {term}`variance` formula is item 1 of the [Optimal Gain theorem](#ch7-thm-optimal-gain) evaluated at $\alpha = \tilde\alpha$. $\blacksquare$
     ///
 
     Three consequences:

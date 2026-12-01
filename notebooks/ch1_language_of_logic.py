@@ -67,7 +67,7 @@ def _(mo):
     A mathematical {term}`statement` has exactly one meaning, and a {term}`proof` is a chain of steps, each justified by a rule that never leads from true statements to a false one.
     ///
 
-    We discuss mathematics in English, which plays the role of a *metalanguage*: the informal language we use to talk *about* mathematical statements. This chapter treats logic as a working tool: what the logical symbols mean, and how proofs are built. The fully formal version (a precise grammar of formulas, a precise definition of truth, and a mechanical notion of proof) is in [Appendix A](#appa). Nothing on the main path depends on it.
+    We discuss mathematics in English, which plays the role of a *metalanguage*: the informal language we use to talk *about* mathematical statements. This chapter treats logic as a working tool: what the logical symbols mean, and how proofs are built. The fully formal version (a precise grammar of {term}`formulas <formula>`, a precise definition of truth, and a mechanical notion of proof) is in [Appendix A](#appa). Nothing on the main path depends on it.
     """)
     return
 
@@ -580,7 +580,7 @@ def _(mo):
 
     We name predicates by their variables: if $P(z)$ is "$z > 150$" with the real numbers as domain of discourse, then $P(155.3)$ is a true statement and $P(149)$ is a false one. A predicate may have several variables: $L(x, y)$, "$x \le y$", becomes a statement once both $x$ and $y$ are given values. A predicate with one variable is often called a *property*.
 
-    Connectives combine predicates just as they combine statements: $P(z) \land L(z, 160)$ is the predicate "$z > 150$ and $z \le 160$". In [Chapter 2](#ch2-sec-sets-and-membership), set theory starts from a single undefined predicate, $x \in y$ ("$x$ is an element of $y$"). Every other predicate in this book is defined from it.
+    Connectives combine predicates just as they combine statements: $P(z) \land L(z, 160)$ is the predicate "$z > 150$ and $z \le 160$". In [Chapter 2](#ch2-sec-sets-and-membership), {term}`set theory <theory>` starts from a single undefined predicate, $x \in y$ ("$x$ is an element of $y$"). Every other predicate in this book is defined from it.
     """)
     return
 
@@ -735,12 +735,12 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Axiom**</u>
 
-    A {term}`statement` assumed without {term}`proof` as one of the starting points of a mathematical theory, where a *theory* is the subject determined by a chosen list of axioms.
+    A {term}`sentence` assumed without {term}`proof` as one of the starting points of a mathematical {term}`theory`.
     ///
 
-    For example, set theory (ZFC) is determined by the axioms[^axioms-are-sentences] in [Chapter 2](#ch2-sec-the-axioms-of-zfc), and the theory of complete ordered fields by the axioms in [Chapter 3](#ch3-sec-the-real-numbers). An axiom is not claimed to be "self-evident", only assumed. Whether it is actually true depends on what objects we interpret it to be about. For instance, the axioms of a complete ordered field are all true of the real numbers, but not all true of the rational numbers. A theorem of the theory is then guaranteed to be true of any objects of which all the axioms are true. [Appendix A: Theories and Logical Consequence](#appa-sec-theories-and-logical-consequence) makes this precise.
+    For example, {term}`set theory <theory>` (ZFC) is determined by the axioms[^axioms-are-sentences] in [Chapter 2](#ch2-sec-the-axioms-of-zfc), and the theory of complete ordered fields by the axioms in [Chapter 3](#ch3-sec-the-real-numbers). An axiom is not claimed to be "self-evident", only assumed. Whether it is actually true depends on what objects we interpret it to be about. For instance, the axioms of a complete ordered field are all true of the real numbers, but not all true of the rational numbers. A theorem of the theory is then guaranteed to be true of any objects of which all the axioms are true. [Appendix A: Theories and Logical Consequence](#appa-sec-theories-and-logical-consequence) makes this precise.
 
-    [^axioms-are-sentences]: Because an axiom is a statement, it is true or false, so every variable in it is bound by a quantifier; an expression with a free variable, such as "$x \in y$", is a {term}`predicate` and cannot be an axiom. In formal logic, a formula with no free variables is called a *sentence* ([Appendix A: Sentences](#appa-sec-sentences)).
+    [^axioms-are-sentences]: A {term}`sentence` is a {term}`formula` with no {term}`free variables <free variable>` ([Appendix A: Sentences](#appa-sec-sentences)): every variable in it is bound by a quantifier. So an expression with a free variable, such as "$x \in y$", is a {term}`predicate` and cannot be an axiom. Once the objects a sentence is about are fixed, it is a {term}`statement`: true or false, but not both.
     """)
     return
 
@@ -764,10 +764,10 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Proof**</u>
 
-    A proof of a {term}`statement` $S$ in a {term}`theory <axiom>` is a {term}`finite` {term}`sequence` of statements ending with $S$, in which every statement is an {term}`axiom` of the theory, a statement proved earlier, an instance of a {term}`definition`, an assumption in force, or the conclusion of a valid rule of inference applied to earlier statements in the sequence.
+    A proof of a {term}`statement` $S$ in a {term}`theory` is a {term}`finite` {term}`sequence` of statements ending with $S$, in which every statement is an {term}`axiom` of the theory, a statement proved earlier, an instance of a {term}`definition`, an assumption in force, or the conclusion of a valid rule of inference applied to earlier statements in the sequence.
     ///
 
-    Proofs in this book are *rigorous informal arguments*: written in English and standard notation, with each step justified by a rule above, a definition, an axiom, or an earlier result, and with routine steps combined when the justification is clear. Each could be expanded into a fully formal proof, a sequence of formulas that a computer could check, in the deductive system of [Appendix A: Formal Proofs](#appa-sec-formal-proofs). The Soundness and Completeness Theorem stated there shows that formal proofs establish exactly the statements that are true in every situation where the axioms are true.
+    Proofs in this book are *rigorous informal arguments*: written in English and standard notation, with each step justified by a rule above, a definition, an axiom, or an earlier result, and with routine steps combined when the justification is clear. Each could be expanded into a fully {term}`formal proof`, a sequence of {term}`formulas <formula>` that a computer could check, in the deductive system of [Appendix A: Formal Proofs](#appa-sec-formal-proofs). The Soundness and Completeness Theorem stated there shows that formal proofs establish exactly the statements that are true in every situation where the axioms are true.
     """)
     return
 
@@ -781,7 +781,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Theorem**</u>
 
-    A {term}`statement` that has a {term}`proof` from the {term}`axioms <axiom>` of the {term}`theory <axiom>` under consideration.
+    A {term}`statement` that has a {term}`proof` from the {term}`axioms <axiom>` of the {term}`theory` under consideration.
     ///
 
     /// note | 📖 **Definition**
@@ -796,7 +796,7 @@ def _(mo):
     A {term}`theorem` that follows from a preceding theorem by a short additional argument.
     ///
 
-    The laws of logic proved by truth tables earlier are theorems of logic alone, true in every theory. The labels Lemma and Corollary describe a theorem's role, not its importance. This book displays results and their proofs in boxes like these:
+    The laws of logic proved by truth tables earlier are theorems of logic alone, true in every {term}`theory`. The labels Lemma and Corollary describe a theorem's role, not its importance. This book displays results and their proofs in boxes like these:
 
     /// admonition | 📐 **Theorem (Name)**
         attrs: {class: theorem, id: ch1-thm-name}
@@ -996,7 +996,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Apply the theorem with $a = \hat x_k^-$ and $z = z_k$. $\blacksquare$
+    Apply the {term}`theorem` with $a = \hat x_k^-$ and $z = z_k$. $\blacksquare$
     ///
     """)
     return
@@ -1026,7 +1026,7 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **$0 \le \alpha \le 1$.** This is necessary, not just convenient. With $\alpha > 1$ the {term}`estimate` overshoots past the measurement; with $\alpha < 0$ it moves away from the measurement.
-    - **"Between" is not "accurate".** The theorems say nothing about the true value $x_k$. If $z_k$ is an outlier, $\hat x_k$ is pulled a fraction $\alpha$ of the way toward it. How close estimates are to the truth is a question about {term}`noise`, answered with probability in [Chapter 6](#ch6) and [Chapter 7](#ch7).
+    - **"Between" is not "accurate".** The {term}`theorems <theorem>` say nothing about the true value $x_k$. If $z_k$ is an outlier, $\hat x_k$ is pulled a fraction $\alpha$ of the way toward it. How close estimates are to the truth is a question about {term}`noise`, answered with probability in [Chapter 6](#ch6) and [Chapter 7](#ch7).
     ///
     """)
     return
@@ -1049,7 +1049,7 @@ def _(mo):
     <!-- label: ch1-sec-whats-next -->
     ## What's Next
 
-    We can now read and write precise statements, but we have nothing to make statements *about*. [Chapter 2](#ch2) supplies the objects: it states the axioms of ZFC set theory, uses unique existence to define the basic set operations, and builds the natural numbers, where proof by induction and definition by recursion (the logic behind every recursive filter) live.
+    We can now read and write precise statements, but we have nothing to make statements *about*. [Chapter 2](#ch2) supplies the objects: it states the axioms of ZFC {term}`set theory <theory>`, uses unique existence to define the basic set {term}`operations <operation>`, and builds the natural numbers, where proof by induction and definition by recursion (the logic behind every recursive filter) live.
     """)
     return
 

@@ -69,8 +69,8 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 1](#ch1): [connectives](#ch1-sec-connectives-and-truth-tables), [quantifiers and their negations](#ch1-sec-negating-quantified-statements), and [the proof techniques](#ch1-sec-proof-techniques) (contrapositive, contradiction, cases).
-    - [Chapter 2](#ch2): [the axioms of set theory](#ch2-sec-the-axioms-of-zfc) (especially Separation, Replacement, Union, Power Set, Regularity, and Choice), [ordered pairs](#ch2-sec-ordered-pairs), [Cartesian products](#ch2-sec-cartesian-products), [functions](#ch2-sec-functions), [the natural numbers](#ch2-sec-natural-numbers), [induction](#ch2-thm-induction), and [the Recursion Theorem](#ch2-thm-recursion).
-    - [Appendix B: Arithmetic on the Natural Numbers](#appb-sec-arithmetic-on-the-natural-numbers) (optional): proofs of the facts about $+$, $\cdot$, and $<$ on $\mathbb N$ listed below, including well-ordering.
+    - [Chapter 2](#ch2): [the axioms of set theory](#ch2-sec-the-axioms-of-zfc) (especially [Separation](#ch2-ax-separation), [Replacement](#ch2-ax-replacement), [Union](#ch2-ax-union), [Power Set](#ch2-ax-power-set), [Regularity](#ch2-ax-regularity), and [Choice](#ch2-ax-choice)), [ordered pairs](#ch2-sec-ordered-pairs), [Cartesian products](#ch2-sec-cartesian-products), [functions](#ch2-sec-functions), [the natural numbers](#ch2-sec-natural-numbers), [induction](#ch2-thm-induction), and [the Recursion Theorem](#ch2-thm-recursion).
+    - [Appendix B: Arithmetic on the Natural Numbers](#appb-sec-arithmetic-on-the-natural-numbers) (optional): {term}`proofs <proof>` of the facts about $+$, $\cdot$, and $<$ on $\mathbb N$ listed below, including well-ordering.
     - [Appendix B: The Integers](#appb-sec-the-integers), [The Rational Numbers](#appb-sec-the-rational-numbers), [The Real Numbers](#appb-sec-the-real-numbers), and [Uniqueness of the Real Numbers](#appb-sec-uniqueness-of-the-real-numbers) (optional): the constructions of $\mathbb Z$, $\mathbb Q$, and $\mathbb R$, whose results this chapter uses.
     - **Before [Chapter 4](#ch4):** read [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Series](#appc-sec-series). They are built on the real numbers of this chapter, and Chapter 4 uses their limits.
     ///
@@ -97,7 +97,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    Every question about a noisy measurement is a set of {term}`outcomes <outcome>`. Set operations are the logic of those questions, and whether a set can be listed (is {term}`countable`) decides how probabilities can be added up.
+    Every question about a noisy measurement is a set of {term}`outcomes <outcome>`. Set {term}`operations <operation>` are the logic of those questions, and whether a set can be listed (is {term}`countable`) decides how probabilities can be added up.
     ///
     """)
     return
@@ -141,7 +141,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Every set in these statements is a {term}`subset` of $\Omega$. So by Extensionality it suffices to show, for each $x \in \Omega$, that $x$ belongs to the left side if and only if it belongs to the right side.
+    Every set in these {term}`statements <statement>` is a {term}`subset` of $\Omega$. So by [Extensionality](#ch2-ax-extensionality) it suffices to show, for each $x \in \Omega$, that $x$ belongs to the left side if and only if it belongs to the right side.
 
     1. $x \in (A^c)^c \iff \neg(x \in A^c) \iff \neg\neg(x \in A) \iff x \in A$, by double negation.
     2. No $x \in \Omega$ satisfies $x \notin \Omega$, and every $x \in \Omega$ satisfies $x \notin \emptyset$.
@@ -200,7 +200,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sequence**</u>
 
-    An {term}`indexed family` whose index set is $\mathbb N$ or $\mathbb N^+$, written $(x_n)_{n \in \mathbb N}$ or $(x_n)_{n=1}^\infty$. A *finite sequence of length* $n \in \mathbb N$ is an indexed family whose index set is $\{1, \ldots, n\}$, written $(x_k)_{k=1}^n$ or $x_1, \ldots, x_n$.
+    An {term}`indexed family` whose index set is $\mathbb N$ or $\mathbb N^+$, written $(x_n)_{n \in \mathbb N}$ or $(x_n)_{n=1}^\infty$. A *{term}`finite` sequence of length* $n \in \mathbb N$ is an indexed family whose index set is $\{1, \ldots, n\}$, written $(x_k)_{k=1}^n$ or $x_1, \ldots, x_n$.
     ///
 
     The measurements $z_1, \ldots, z_k$ form a finite sequence, and a filter that runs forever produces a sequence of estimates $(\hat x_k)_{k=1}^\infty$. Chapter 2's Recursion Theorem is a machine for defining sequences: the filter recursion $\hat x_k = g(k, \hat x_{k-1})$ defines one. Re-indexing by $y_n := x_{n+1}$ turns a sequence indexed by $\mathbb N^+$ into one indexed by $\mathbb N$ and back, so a result proven for one convention holds for the other.
@@ -230,7 +230,7 @@ def _(mo):
     <!-- label: ch3-sec-unions-and-intersections-of-families -->
     ### Unions and Intersections of Families
 
-    Given a family of sets $(A_i)_{i \in I}$, Replacement gives the set $\{A_i : i \in I\}$ of its members, and Chapter 2's union and intersection of a set of sets apply to it:
+    Given a family of sets $(A_i)_{i \in I}$, [Replacement](#ch2-ax-replacement) gives the set $\{A_i : i \in I\}$ of its members, and Chapter 2's union and intersection of a set of sets apply to it:
     $$\bigcup_{i \in I} A_i := \bigcup \{A_i : i \in I\}, \qquad \bigcap_{i \in I} A_i := \bigcap \{A_i : i \in I\} \quad (I \neq \emptyset).$$
     Unpacking the definitions,
     $$x \in \bigcup_{i \in I} A_i \iff \existsin{i}{I} (x \in A_i), \qquad x \in \bigcap_{i \in I} A_i \iff \forallin{i}{I} (x \in A_i).$$
@@ -254,7 +254,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Here $(A_i^c)_{i \in I}$ is the family $i \mapsto \Omega \setminus A_i$, which exists by Replacement. For $x \in \Omega$,
+    Here $(A_i^c)_{i \in I}$ is the family $i \mapsto \Omega \setminus A_i$, which exists by [Replacement](#ch2-ax-replacement). For $x \in \Omega$,
     $$\begin{aligned}
     x \in \Big(\bigcup_{i \in I} A_i\Big)^c &\iff \neg\existsin{i}{I} (x \in A_i) \iff \forallin{i}{I} (x \notin A_i)\\
     &\iff \forallin{i}{I} (x \in A_i^c) \iff x \in \bigcap_{i \in I} A_i^c,
@@ -331,7 +331,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. By definition of {term}`set difference`.
+    1. By {term}`definition` of {term}`set difference`.
     2. Let $m < n$. Then $D_m \subseteq A_m \subseteq \bigcup_{k=1}^{n-1} A_k$, and $D_n$ contains no element of that {term}`union`, so $D_m \cap D_n = \emptyset$.
     3. and 4. The inclusions $\subseteq$ follow from 1. Conversely, let $x \in A_k$ for some index $k$ (with $k \le n$ in part 3). By well-ordering there is a least index $m$ with $x \in A_m$, and $m \le k$. Then $x \notin A_j$ for all $j < m$, so $x \in D_m$.
 
@@ -410,7 +410,7 @@ def _(mo):
     $$f^{-1}[B] := \{x \in X : f(x) \in B\} \subseteq X.$$
     ///
 
-    The image exists by Replacement and the preimage by Separation. Square brackets distinguish the set $f[A]$ from the single output $f(a)$. The image $f[X]$ of the whole domain is the {term}`range` of $f$. The notation $f^{-1}[B]$ makes sense for *every* function: $f$ does not need an inverse function (defined below).
+    The image exists by [Replacement](#ch2-ax-replacement) and the preimage by [Separation](#ch2-ax-separation). Square brackets distinguish the set $f[A]$ from the single output $f(a)$. The image $f[X]$ of the whole domain is the {term}`range` of $f$. The notation $f^{-1}[B]$ makes sense for *every* function: $f$ does not need an inverse function (defined below).
 
     **Example (two dice).** Let $D := \{1, \ldots, 6\}$ and $\Omega := D \times D$, the possible results $(d_1, d_2)$ of rolling two dice. Let $s : \Omega \to \{2, \ldots, 12\}$ be the sum, $s(d_1, d_2) := d_1 + d_2$. Then
     $$s^{-1}[\{7\}] = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$$
@@ -467,7 +467,7 @@ def _(mo):
     **Why random variables are defined with preimages.** In [Chapter 5](#ch5-sec-definition) a {term}`random variable` will be a function $X$ from the set of outcomes $\Omega$ to $\mathbb R$; for the scale, it is the noise in a reading as a function of the outcome. The question "is $X$ in $B$?" has the answer *yes* exactly for the outcomes in $X^{-1}[B]$. By the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations), "$X \in B$ or $X \in B'$" has the answer *yes* exactly for the outcomes in $X^{-1}[B] \cup X^{-1}[B']$, "not $X \in B$" exactly for those in the complement $X^{-1}[B]^c$, and likewise for infinitely many conditions. So combining questions about the value of $X$ with "or", "and", and "not" corresponds exactly to combining their sets of outcomes with $\cup$, $\cap$, and complement. Images have no such property, which is why Chapter 5 defines random variables through preimages.
 
     /// attention | 🗝️ **Key Idea**
-    {term}`Preimages <preimage>` commute with every set operation; {term}`images <image>` do not. A condition on a measured value becomes a set of {term}`outcomes <outcome>` through a preimage, and combining conditions with "not", "or", and "and" combines those sets in the same way.
+    {term}`Preimages <preimage>` commute with every set {term}`operation`; {term}`images <image>` do not. A condition on a measured value becomes a set of {term}`outcomes <outcome>` through a preimage, and combining conditions with "not", "or", and "and" combines those sets in the same way.
     ///
 
     The explorer below shows preimages under the dice sum $s$. Choose two sets of sums $B_1$ and $B_2$ and an operation. The right panel shows $s^{-1}[B_1 \cup B_2]$ (or $\cap$, or $\setminus$), and by the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations) it always coincides with the same operation applied to the two left panels.
@@ -622,7 +622,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The set $\{(y, x) : (x, y) \in f\}$ exists by Replacement and is a {term}`subset` of $Y \times X$. Each $y \in Y$ is the second coordinate of at least one pair in $f$ (surjectivity) and of at most one (injectivity), so $f^{-1}$ is a {term}`function` from $Y$ to $X$. Since $(x, f(x)) \in f$, we have $(f(x), x) \in f^{-1}$, that is, $f^{-1}(f(x)) = x$. Since $(f^{-1}(y), y) \in f$, we have $f(f^{-1}(y)) = y$. If $f^{-1}(y) = f^{-1}(y')$, applying $f$ gives $y = y'$, so $f^{-1}$ is {term}`injective`; and every $x$ equals $f^{-1}(f(x))$, so $f^{-1}$ is {term}`surjective`. Finally, $x \in f^{-1}[B] \iff f(x) \in B \iff x = f^{-1}(y)$ for some $y \in B$. $\blacksquare$
+    The set $\{(y, x) : (x, y) \in f\}$ exists by [Replacement](#ch2-ax-replacement) and is a {term}`subset` of $Y \times X$. Each $y \in Y$ is the second coordinate of at least one pair in $f$ (surjectivity) and of at most one (injectivity), so $f^{-1}$ is a {term}`function` from $Y$ to $X$. Since $(x, f(x)) \in f$, we have $(f(x), x) \in f^{-1}$, that is, $f^{-1}(f(x)) = x$. Since $(f^{-1}(y), y) \in f$, we have $f(f^{-1}(y)) = y$. If $f^{-1}(y) = f^{-1}(y')$, applying $f$ gives $y = y'$, so $f^{-1}$ is {term}`injective`; and every $x$ equals $f^{-1}(f(x))$, so $f^{-1}$ is {term}`surjective`. Finally, $x \in f^{-1}[B] \iff f(x) \in B \iff x = f^{-1}(y)$ for some $y \in B$. $\blacksquare$
     ///
 
     The last statement means the notation $f^{-1}[B]$ is unambiguous: for a bijection, the preimage and the image under the inverse function are the same set. **Example:** $\operatorname{succ}: \mathbb N \to \mathbb N^+$ is a bijection, because it is injective and every $n \neq 0$ is a successor. Its inverse is $n \mapsto n - 1$. This is the re-indexing between sequences on $\mathbb N$ and on $\mathbb N^+$.
@@ -651,7 +651,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The identity $\operatorname{id}_X$ is a bijection; the inverse of a bijection is a bijection (Inverse Functions lemma); and a {term}`composition` of bijections is a bijection (Compositions lemma). $\blacksquare$
+    The identity $\operatorname{id}_X$ is a bijection; the inverse of a bijection is a bijection ([Inverse Functions lemma](#ch3-lem-inverse-functions)); and a {term}`composition` of bijections is a bijection ([Compositions lemma](#ch3-lem-compositions)). $\blacksquare$
     ///
 
     The bijection $\operatorname{succ} : \mathbb N \to \mathbb N^+$ shows $\mathbb N \approx \mathbb N^+$: an infinite set can be equinumerous to a part of itself. For the sets $\{1, \ldots, n\}$ this is impossible, which is the content of the [Pigeonhole Principle](#ch3-lem-pigeonhole-principle) below.
@@ -663,7 +663,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Induction on $n$. For $n = 0$ there is no {term}`function` at all from the nonempty set $\{1\}$ to $\emptyset$. Suppose the statement holds for $n$, and suppose $f : \{1, \ldots, n + 2\} \to \{1, \ldots, n + 1\}$ were {term}`injective`.
+    Induction on $n$. For $n = 0$ there is no {term}`function` at all from the nonempty set $\{1\}$ to $\emptyset$. Suppose the {term}`statement` holds for $n$, and suppose $f : \{1, \ldots, n + 2\} \to \{1, \ldots, n + 1\}$ were {term}`injective`.
 
     - If no $k \le n + 1$ has $f(k) = n + 1$, then $f$ restricted to $\{1, \ldots, n + 1\}$ is an injection into $\{1, \ldots, n\}$, contradicting the induction hypothesis.
     - Otherwise $f(j) = n + 1$ for some $j \le n + 1$, and $f(n + 2) \neq n + 1$ by injectivity. Define $g$ on $\{1, \ldots, n + 1\}$ by $g(j) := f(n + 2)$ and $g(k) := f(k)$ for $k \neq j$. The values of $g$ are the values $f(k)$ for $k \neq j$, which are distinct and different from $f(j) = n + 1$. So $g$ is an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$, again a contradiction. $\blacksquare$
@@ -688,7 +688,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the Equinumerosity lemma there is a bijection $h : \{1, \ldots, n\} \to \{1, \ldots, m\}$. If $m < n$, then $\{1, \ldots, m + 1\} \subseteq \{1, \ldots, n\}$, and $h$ restricted to $\{1, \ldots, m + 1\}$ is an injection into $\{1, \ldots, m\}$, contradicting the Pigeonhole Principle. By symmetry $n < m$ is impossible too, so $m = n$. Likewise, a bijection $h : \mathbb N \to \{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. $\blacksquare$
+    By the [Equinumerosity lemma](#ch3-lem-equinumerosity) there is a bijection $h : \{1, \ldots, n\} \to \{1, \ldots, m\}$. If $m < n$, then $\{1, \ldots, m + 1\} \subseteq \{1, \ldots, n\}$, and $h$ restricted to $\{1, \ldots, m + 1\}$ is an injection into $\{1, \ldots, m\}$, contradicting the [Pigeonhole Principle](#ch3-lem-pigeonhole-principle). By symmetry $n < m$ is impossible too, so $m = n$. Likewise, a bijection $h : \mathbb N \to \{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. $\blacksquare$
     ///
 
     **Sums over finite sets.** A finite set has no preferred order, so to add up a family $(a_i)_{i \in F}$ indexed by a finite set $F$ we list $F$ in some order and must check that the order does not matter.
@@ -752,7 +752,7 @@ def _(mo):
     For $\mathbb N^+$, compose with the bijection $\operatorname{succ}$ or its inverse. $\blacksquare$
     ///
 
-    A listing may repeat elements. The direction ($\Leftarrow$) needs no Axiom of Choice: well-ordering supplies a definite choice, the least index.
+    A listing may repeat elements. The direction ($\Leftarrow$) needs no [Axiom of Choice](#ch2-ax-choice): well-ordering supplies a definite choice, the least index.
 
     /// admonition | 📐 **Corollary (Subsets and Images)**
         attrs: {class: corollary, id: ch3-cor-subsets-and-images}
@@ -763,7 +763,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. Restrict the injection to the {term}`subset`.
-    2. If $X = \emptyset$, then $f[X] = \emptyset$, which is {term}`countable` because the empty {term}`function` is an injection. Otherwise take a surjection $g : \mathbb N \to X$. Viewed as a function into $f[X]$, $f$ is {term}`surjective`, so $f \circ g : \mathbb N \to f[X]$ is a surjection (Compositions lemma), and $f[X]$ is countable by the theorem. $\blacksquare$
+    2. If $X = \emptyset$, then $f[X] = \emptyset$, which is {term}`countable` because the empty {term}`function` is an injection. Otherwise take a surjection $g : \mathbb N \to X$. Viewed as a function into $f[X]$, $f$ is {term}`surjective`, so $f \circ g : \mathbb N \to f[X]$ is a surjection ([Compositions lemma](#ch3-lem-compositions)), and $f[X]$ is countable by the {term}`theorem`. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Countable Sets Are Finite or Countably Infinite)**
@@ -773,11 +773,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    {term}`Finite <finite>` and countably infinite sets are {term}`countable`, as shown above. Conversely, let $f : X \to \mathbb N$ be {term}`injective`. Then $f$ is a bijection from $X$ onto $f[X]$, so by the Equinumerosity lemma it suffices to show that every $Y \subseteq \mathbb N$ is finite or countably infinite.
+    {term}`Finite <finite>` and countably infinite sets are {term}`countable`, as shown above. Conversely, let $f : X \to \mathbb N$ be {term}`injective`. Then $f$ is a bijection from $X$ onto $f[X]$, so by the [Equinumerosity lemma](#ch3-lem-equinumerosity) it suffices to show that every $Y \subseteq \mathbb N$ is finite or countably infinite.
 
     *Case 1: $Y$ is bounded,* that is, $Y \subseteq \{k \in \mathbb N : k < m\}$ for some $m$. We show by induction on $m$ that every {term}`subset` of $\{k : k < m\}$ is finite. For $m = 0$ the only subset is $\emptyset = \{1, \ldots, 0\}$. If $Y \subseteq \{k : k < m + 1\}$, then $Y' := Y \setminus \{m\} \subseteq \{k : k < m\}$ is finite by the induction hypothesis, say via a bijection $h : Y' \to \{1, \ldots, j\}$. If $m \notin Y$, then $Y = Y'$. If $m \in Y$, then $h \cup \{(m, j + 1)\}$ is a bijection $Y \to \{1, \ldots, j + 1\}$.
 
-    *Case 2: $Y$ is unbounded,* that is, every $m \in \mathbb N$ has some $y \in Y$ with $y > m$. Let $\nu(m) := \min\{y \in Y : y > m\}$, which exists by well-ordering. By the Recursion Theorem there is a {term}`sequence` $e : \mathbb N \to \mathbb N$ with $e(0) = \min Y$ and $e(k + 1) = \nu(e(k))$. Every $e(k)$ is in $Y$ and $e(k) < e(k + 1)$. By induction, $k < l$ implies $e(k) < e(l)$, so $e$ is injective, and $e(k) \ge k$ for every $k$. For surjectivity let $y \in Y$. The set $\{k : e(k) \ge y\}$ contains $y$, so it has a least element $k$. If $k = 0$, then $\min Y \le y \le e(0) = \min Y$. If $k = j + 1$, then $e(j) < y$, so $y$ belongs to $\{y' \in Y : y' > e(j)\}$, whose least element is $e(k)$; hence $e(k) \le y \le e(k)$. Either way $y = e(k)$. So $e : \mathbb N \to Y$ is a bijection. $\blacksquare$
+    *Case 2: $Y$ is unbounded,* that is, every $m \in \mathbb N$ has some $y \in Y$ with $y > m$. Let $\nu(m) := \min\{y \in Y : y > m\}$, which exists by well-ordering. By the [Recursion Theorem](#ch2-thm-recursion) of Chapter 2 there is a {term}`sequence` $e : \mathbb N \to \mathbb N$ with $e(0) = \min Y$ and $e(k + 1) = \nu(e(k))$. Every $e(k)$ is in $Y$ and $e(k) < e(k + 1)$. By induction, $k < l$ implies $e(k) < e(l)$, so $e$ is injective, and $e(k) \ge k$ for every $k$. For surjectivity let $y \in Y$. The set $\{k : e(k) \ge y\}$ contains $y$, so it has a least element $k$. If $k = 0$, then $\min Y \le y \le e(0) = \min Y$. If $k = j + 1$, then $e(j) < y$, so $y$ belongs to $\{y' \in Y : y' > e(j)\}$, whose least element is $e(k)$; hence $e(k) \le y \le e(k)$. Either way $y = e(k)$. So $e : \mathbb N \to Y$ is a bijection. $\blacksquare$
     ///
     """)
     return
@@ -802,9 +802,9 @@ def _(mo):
 
     *Claim: for every $N \in \mathbb N$ there is exactly one $s \in \mathbb N$ with $T(s) \le N < T(s + 1)$.* For existence, $T(N + 1) \ge N + 1 > N$, so the set $\{t \in \mathbb N : N < T(t)\}$ is nonempty and has a least element $t_0$. Since $T(0) = 0 \le N$, $t_0 \neq 0$, so $t_0 = s + 1$ for some $s$, and $T(s) \le N$ by minimality. For uniqueness, if $s < s'$ then $T(s + 1) \le T(s')$, so $N < T(s + 1)$ and $T(s') \le N$ cannot both hold.
 
-    *Injective.* Let $\pi(m, n) = N$ and $s := m + n$. Then $T(s) \le T(s) + n = N \le T(s) + s < T(s + 1)$, so $s$ is the unique index of the claim for $N$. If also $\pi(m', n') = N$, then $m' + n' = s$ as well, so $n' = N - T(s) = n$ and $m' = s - n = m$.
+    *{term}`Injective <injective>`.* Let $\pi(m, n) = N$ and $s := m + n$. Then $T(s) \le T(s) + n = N \le T(s) + s < T(s + 1)$, so $s$ is the unique index of the claim for $N$. If also $\pi(m', n') = N$, then $m' + n' = s$ as well, so $n' = N - T(s) = n$ and $m' = s - n = m$.
 
-    *Surjective.* Given $N$, take $s$ from the claim and let $n := N - T(s)$. From $N < T(s) + s + 1$ we get $n \le s$, so $m := s - n \in \mathbb N$, and $\pi(m, n) = T(s) + n = N$. $\blacksquare$
+    *{term}`Surjective <surjective>`.* Given $N$, take $s$ from the claim and let $n := N - T(s)$. From $N < T(s) + s + 1$ we get $n \le s$, so $m := s - n \in \mathbb N$, and $\pi(m, n) = T(s) + n = N$. $\blacksquare$
     ///
 
     So $\pi(0, 0) = 0$, $\pi(1, 0) = 1$, $\pi(0, 1) = 2$, $\pi(2, 0) = 3$, $\pi(1, 1) = 4$, $\pi(0, 2) = 5$, and so on.
@@ -830,7 +830,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The {term}`function` $(m, n) \mapsto m - n$ maps $\mathbb N \times \mathbb N$ onto $\mathbb Z$, so $\mathbb Z$ is {term}`countable` by the Pairing theorem and the Subsets and Images corollary. The function $(a, n) \mapsto a/(n + 1)$ maps $\mathbb Z \times \mathbb N$ onto $\mathbb Q$, and $\mathbb Z \times \mathbb N$ is countable by the previous corollary, so $\mathbb Q$ is countable. Both are infinite because they contain $\mathbb N$: an injection from either into $\{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. By the previous theorem both are countably infinite. $\blacksquare$
+    The {term}`function` $(m, n) \mapsto m - n$ maps $\mathbb N \times \mathbb N$ onto $\mathbb Z$, so $\mathbb Z$ is {term}`countable` by the [Pairing theorem](#ch3-thm-pairing) and the [Subsets and Images corollary](#ch3-cor-subsets-and-images). The function $(a, n) \mapsto a/(n + 1)$ maps $\mathbb Z \times \mathbb N$ onto $\mathbb Q$, and $\mathbb Z \times \mathbb N$ is countable by the previous {term}`corollary`, so $\mathbb Q$ is countable. Both are infinite because they contain $\mathbb N$: an injection from either into $\{1, \ldots, n\}$ would restrict to an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$. By the previous {term}`theorem` both are countably infinite. $\blacksquare$
     ///
 
     The diagram below lists the positive rationals using the proof. The $k$-th term is $q_k := (m + 1)/(n + 1)$ where $(m, n) = \pi^{-1}(k)$, so the list runs along the diagonals of the grid of numerators and denominators. Every positive rational $a/b$ appears, at position $\pi(a - 1, b - 1)$. Fractions not in lowest terms, such as $2/2$, repeat an earlier value, which a listing is allowed to do.
@@ -900,7 +900,7 @@ def _(mo):
     <!-- label: ch3-sec-countable-unions -->
     ### Countable Unions
 
-    A countable union of countable sets is countable. The proof needs one injection into $\mathbb N$ for each of infinitely many sets, chosen all at once, so it uses Chapter 2's Axiom of Choice through the following consequence.
+    A countable union of countable sets is countable. The proof needs one injection into $\mathbb N$ for each of infinitely many sets, chosen all at once, so it uses Chapter 2's [Axiom of Choice](#ch2-ax-choice) through the following consequence.
 
     /// admonition | 📐 **Lemma (Countable Choice)**
         attrs: {class: lemma, id: ch3-lem-countable-choice}
@@ -909,7 +909,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $F := \{\{n\} \times S_n : n \in \mathbb N\}$, a set by Replacement. Its members are nonempty, and two different members share no element, since elements of $\{n\} \times S_n$ have first coordinate $n$. By the Axiom of Choice there is a set $C$ containing exactly one element of each member of $F$. Then $c := C \cap \bigcup F$ contains, for each $n$, exactly one pair $(n, s)$, and that pair has $s \in S_n$. So $c$ is a {term}`function` on $\mathbb N$ with $c(n) \in S_n$; let $s_n := c(n)$. (With the function form of Choice from Chapter 2, apply it to the set $\{S_n : n \in \mathbb N\}$ directly.) $\blacksquare$
+    Let $F := \{\{n\} \times S_n : n \in \mathbb N\}$, a set by [Replacement](#ch2-ax-replacement). Its members are nonempty, and two different members share no element, since elements of $\{n\} \times S_n$ have first coordinate $n$. By the [Axiom of Choice](#ch2-ax-choice) there is a set $C$ containing exactly one element of each member of $F$. Then $c := C \cap \bigcup F$ contains, for each $n$, exactly one pair $(n, s)$, and that pair has $s \in S_n$. So $c$ is a {term}`function` on $\mathbb N$ with $c(n) \in S_n$; let $s_n := c(n)$. (With the function form of Choice from Chapter 2, apply it to the set $\{S_n : n \in \mathbb N\}$ directly.) $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Countable Unions of Countable Sets)**
@@ -919,13 +919,13 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $S_n$ be the set of injections $A_n \to \mathbb N$, a {term}`subset` of $\mathbb N^{A_n}$ by Separation. Each $S_n$ is nonempty because $A_n$ is {term}`countable`, so by Countable Choice there is a {term}`sequence` $(f_n)$ with each $f_n : A_n \to \mathbb N$ {term}`injective`. For $x \in U := \bigcup_n A_n$, let $n_x := \min\{n : x \in A_n\}$ (well-ordering) and define
+    Let $S_n$ be the set of injections $A_n \to \mathbb N$, a {term}`subset` of $\mathbb N^{A_n}$ by [Separation](#ch2-ax-separation). Each $S_n$ is nonempty because $A_n$ is {term}`countable`, so by [Countable Choice](#ch3-lem-countable-choice) there is a {term}`sequence` $(f_n)$ with each $f_n : A_n \to \mathbb N$ {term}`injective`. For $x \in U := \bigcup_n A_n$, let $n_x := \min\{n : x \in A_n\}$ (well-ordering) and define
     $$F(x) := \pi\big(n_x,\ f_{n_x}(x)\big).$$
     If $F(x) = F(y)$, then since $\pi$ is injective, $n_x = n_y =: n$ and $f_n(x) = f_n(y)$, so $x = y$ because $f_n$ is injective. Thus $F : U \to \mathbb N$ is an injection. $\blacksquare$
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Choice is used.** Each $A_n$ has many injections into $\mathbb N$, and nothing singles one out, so choosing one for every $n$ at once needs the Axiom of Choice. Without it the theorem can fail: if the other axioms of set theory are consistent, they remain consistent when "$\mathbb R$ is a {term}`countable` {term}`union` of countable sets" is added (the Feferman–Lévy model; see [Axiom of countable choice](https://en.wikipedia.org/wiki/Axiom_of_countable_choice)). When the injections are given explicitly, as for $\mathbb Z$ and $\mathbb Q$ above, or when there are only finitely many sets, no choice is needed.
+    - **[Choice](#ch2-ax-choice) is used.** Each $A_n$ has many injections into $\mathbb N$, and nothing singles one out, so choosing one for every $n$ at once needs the Axiom of Choice. Without it the {term}`theorem` can fail: if the other {term}`axioms <axiom>` of {term}`set theory <theory>` are consistent, they remain consistent when "$\mathbb R$ is a {term}`countable` {term}`union` of countable sets" is added (the Feferman–Lévy {term}`model`; see [Axiom of countable choice](https://en.wikipedia.org/wiki/Axiom_of_countable_choice)). When the injections are given explicitly, as for $\mathbb Z$ and $\mathbb Q$ above, or when there are only finitely many sets, no choice is needed.
     - **"Countably many" is essential.** An {term}`uncountable` union of countable sets can be uncountable: $\mathbb R = \bigcup_{x \in \mathbb R} \{x\}$, and $\mathbb R$ is uncountable, as we prove below.
     ///
     """)
@@ -947,7 +947,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $f : X \to \mathcal P(X)$ and let $D := \{x \in X : x \notin f(x)\}$, a {term}`subset` of $X$ by Separation. If $D = f(d)$ for some $d \in X$, then $d \in D \iff d \notin f(d) = D$, a contradiction. So $D$ is not an output of $f$. $\blacksquare$
+    Let $f : X \to \mathcal P(X)$ and let $D := \{x \in X : x \notin f(x)\}$, a {term}`subset` of $X$ by [Separation](#ch2-ax-separation). If $D = f(d)$ for some $d \in X$, then $d \in D \iff d \notin f(d) = D$, a contradiction. So $D$ is not an output of $f$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (The Power Set of $\mathbb N$ Is Uncountable)**
@@ -957,7 +957,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathcal P(\mathbb N)$ is nonempty. If it were {term}`countable`, the Listing theorem would give a surjection $\mathbb N \to \mathcal P(\mathbb N)$, contradicting Cantor's theorem. $\blacksquare$
+    $\mathcal P(\mathbb N)$ is nonempty. If it were {term}`countable`, the [Listing theorem](#ch3-thm-listing-countable-sets) would give a surjection $\mathbb N \to \mathcal P(\mathbb N)$, contradicting [Cantor's theorem](#ch3-thm-cantor). $\blacksquare$
     ///
 
     Since $x \mapsto \{x\}$ is an injection $X \to \mathcal P(X)$ but there is no surjection back, $\mathcal P(X)$ is in this sense strictly larger than $X$, and the sequence $X$, $\mathcal P(X)$, $\mathcal P(\mathcal P(X))$, … never stops growing. The set of real numbers, which we define next, is also uncountable, by a second diagonal argument.
@@ -1022,7 +1022,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $a \cdot 0 = a(0 + 0) = a \cdot 0 + a \cdot 0$; adding $-(a \cdot 0)$ to both sides gives $0 = a \cdot 0$. Then $ab + (-a)b = (a + (-a))b = 0$, so $(-a)b$ is the additive inverse of $ab$. Since $x$ is the additive inverse of $-x$, we have $-(-x) = x$, so $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$.
-    2. If $a < b$, adding $(-a) + (-b)$ to both sides (axiom 3) gives $-b < -a$. The converse is the same argument applied to $-b < -a$, using $-(-x) = x$. Taking $a = 0$ and using $-0 = 0$ gives the second statement.
+    2. If $a < b$, adding $(-a) + (-b)$ to both sides ({term}`axiom` 3) gives $-b < -a$. The converse is the same argument applied to $-b < -a$, using $-(-x) = x$. Taking $a = 0$ and using $-0 = 0$ gives the second {term}`statement`.
     3. If $a > 0$, then $aa > 0$ by axiom 4. If $a < 0$, then $-a > 0$ by 2, and $aa = (-a)(-a) > 0$ by 1 and axiom 4. Since $1 \neq 0$, $1 = 1 \cdot 1 > 0$.
     4. $b - a > 0$ by axiom 3, so $(b - a)c > 0$ by axiom 4, that is, $bc - ac > 0$ by distributivity and 1. Add $ac$.
     5. $a^{-1} \neq 0$, since otherwise $1 = a a^{-1} = 0$. If $a^{-1} < 0$, then 4 (multiplying by $a > 0$) gives $1 < 0$, contradicting 3. So $a^{-1} > 0$. If $0 < a < b$, multiply $a < b$ by $a^{-1} b^{-1} > 0$ to get $b^{-1} < a^{-1}$.
@@ -1073,7 +1073,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proven here. [Appendix B: The Real Numbers](#appb-sec-the-real-numbers) constructs a {term}`complete ordered field` from $\mathbb Q$ using {term}`Dedekind cuts <dedekind cut>`, and [Appendix B: Uniqueness of the Real Numbers](#appb-sec-uniqueness-of-the-real-numbers) states uniqueness precisely, sketches why it holds, and links to a full proof.
+    Not proven here. [Appendix B: The Real Numbers](#appb-sec-the-real-numbers) constructs a {term}`complete ordered field` from $\mathbb Q$ using {term}`Dedekind cuts <dedekind cut>`, and [Appendix B: Uniqueness of the Real Numbers](#appb-sec-uniqueness-of-the-real-numbers) states uniqueness precisely, sketches why it holds, and links to a full {term}`proof`.
     ///
 
     We fix one complete ordered field, call its elements the *real numbers*, and denote it $\mathbb R$. By the theorem, any other choice differs only by renaming its elements, so nothing in this book depends on the choice. Appendix B builds $\mathbb R$ so that $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, with the $+$, $\cdot$, and $<$ of $\mathbb R$ extending those of the smaller systems. In particular, the successor of $n \in \mathbb N$ is $n + 1$, and the facts about $\mathbb N$, $\mathbb Z$, and $\mathbb Q$ listed earlier hold inside $\mathbb R$.
@@ -1087,7 +1087,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Rules of Algebra part 2, $l$ is a lower bound of $S$ if and only if $-l$ is an {term}`upper bound` of $-S$. So $-S$ is nonempty and bounded above, and $u := \sup(-S)$ exists. Then $-u$ is a lower bound of $S$. If $v$ is any lower bound of $S$, then $-v$ is an upper bound of $-S$, so $u \le -v$, that is, $v \le -u$. $\blacksquare$
+    By [Rules of Algebra](#ch3-lem-rules-of-algebra) part 2, $l$ is a lower bound of $S$ if and only if $-l$ is an {term}`upper bound` of $-S$. So $-S$ is nonempty and bounded above, and $u := \sup(-S)$ exists. Then $-u$ is a lower bound of $S$. If $v$ is any lower bound of $S$, then $-v$ is an upper bound of $-S$, so $u \le -v$, that is, $v \le -u$. $\blacksquare$
     ///
     """)
     return
@@ -1106,7 +1106,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose not: then $x$ is an {term}`upper bound` of $\mathbb N$, which is nonempty, so $s := \sup \mathbb N$ exists. Since $s - 1 < s$, the number $s - 1$ is not an upper bound, so some $n \in \mathbb N$ has $n > s - 1$. Then $n + 1 \in \mathbb N$ and $n + 1 > s$, contradicting that $s$ is an upper bound. For the second statement, choose $n \in \mathbb N$ with $n > 1/\varepsilon$. Then $n > 0$, so $n \in \mathbb N^+$, and $1/n < \varepsilon$ by Rules of Algebra part 5. $\blacksquare$
+    Suppose not: then $x$ is an {term}`upper bound` of $\mathbb N$, which is nonempty, so $s := \sup \mathbb N$ exists. Since $s - 1 < s$, the number $s - 1$ is not an upper bound, so some $n \in \mathbb N$ has $n > s - 1$. Then $n + 1 \in \mathbb N$ and $n + 1 > s$, contradicting that $s$ is an upper bound. For the second {term}`statement`, choose $n \in \mathbb N$ with $n > 1/\varepsilon$. Then $n > 0$, so $n \in \mathbb N^+$, and $1/n < \varepsilon$ by [Rules of Algebra](#ch3-lem-rules-of-algebra) part 5. $\blacksquare$
     ///
 
     Completeness is needed: there are ordered fields with elements larger than every natural number (see [Archimedean property](https://en.wikipedia.org/wiki/Archimedean_property)).
@@ -1120,7 +1120,7 @@ def _(mo):
         attrs: {class: proof}
     By the Archimedean property choose $n \in \mathbb N^+$ with $1/n < b - a$, so that $1 < n(b - a)$, and choose $k \in \mathbb N$ with $k > -na$. The set $J := \{j \in \mathbb N : j - k > na\}$ is nonempty (Archimedean property again), so it has a least element $j_0$. Let $m := j_0 - k \in \mathbb Z$. Then $m > na$. Moreover $j_0 \neq 0$, since $-k < na$, so $j_0 - 1 \in \mathbb N \setminus J$, which means $m - 1 \le na$. Hence
     $$na < m \le na + 1 < na + n(b - a) = nb,$$
-    and dividing by $n > 0$ (Rules of Algebra parts 4 and 5) gives $a < m/n < b$. $\blacksquare$
+    and dividing by $n > 0$ ([Rules of Algebra](#ch3-lem-rules-of-algebra) parts 4 and 5) gives $a < m/n < b$. $\blacksquare$
     ///
 
     So between any two real numbers, however close, there is a rational one. Yet the next section shows that the rationals are a negligible part of $\mathbb R$ in the sense of counting.
@@ -1144,7 +1144,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. If $x \ge 0$ then $|x| = x \ge 0$; if $x < 0$ then $|x| = -x > 0$ by Rules of Algebra part 2. In both cases $|x| = 0$ forces $x = 0$.
+    1. If $x \ge 0$ then $|x| = x \ge 0$; if $x < 0$ then $|x| = -x > 0$ by [Rules of Algebra](#ch3-lem-rules-of-algebra) part 2. In both cases $|x| = 0$ forces $x = 0$.
     2. Both $|x|$ and $|-x|$ equal whichever of $x, -x$ is nonnegative. If $x \ge 0$, then $-|x| = -x \le 0 \le x = |x|$; if $x < 0$, then $-|x| = x < 0 < -x = |x|$.
     3. If $|x| \le c$, then $x \le |x| \le c$ and $-x \le |-x| = |x| \le c$, so $-c \le x$. Conversely, if $-c \le x \le c$, then both $x$ and $-x$ are at most $c$, and $|x|$ is one of them.
     4. By Rules of Algebra part 1, both $|xy|$ and $|x||y|$ are equal to $xy$ or to $-xy$, and both are $\ge 0$. If $xy = 0$, both are $0$. Otherwise exactly one of $xy, -xy$ is positive, so the two agree.
@@ -1192,9 +1192,9 @@ def _(mo):
         attrs: {class: proof}
     For $u < v$ let $d := v - u > 0$, and consider the left third $L := [u, u + d/3]$ and the right third $R := [v - d/3, v]$ of $[u, v]$. They are {term}`disjoint`, since $u + d/3 < u + 2d/3 = v - d/3$. Let $P := \{(u, v) \in \mathbb R \times \mathbb R : u < v\}$ and define $g : \mathbb N \times P \to P$ by
     $$g\big(n, (u, v)\big) := \begin{cases} (u,\ u + d/3) & \text{if } x_n \notin L, \\ (v - d/3,\ v) & \text{if } x_n \in L. \end{cases}$$
-    By the Recursion Theorem there is a {term}`sequence` $(a_n, b_n)_{n \in \mathbb N}$ in $P$ with $(a_0, b_0) = (a, b)$ and $(a_{n+1}, b_{n+1}) = g\big(n, (a_n, b_n)\big)$. If $x_n \notin L$ we keep $L$, which avoids $x_n$; if $x_n \in L$ then $x_n \notin R$, and we keep $R$. Either way $x_n \notin [a_{n+1}, b_{n+1}]$. Both thirds lie in $[u, v]$, so $a_n \le a_{n+1} < b_{n+1} \le b_n$. By the Nested Intervals lemma some $c$ lies in every $[a_n, b_n]$. Then $c \in [a_0, b_0] = [a, b]$, and $c \neq x_n$ because $c \in [a_{n+1}, b_{n+1}]$ while $x_n$ is not.
+    By the [Recursion Theorem](#ch2-thm-recursion) of Chapter 2 there is a {term}`sequence` $(a_n, b_n)_{n \in \mathbb N}$ in $P$ with $(a_0, b_0) = (a, b)$ and $(a_{n+1}, b_{n+1}) = g\big(n, (a_n, b_n)\big)$. If $x_n \notin L$ we keep $L$, which avoids $x_n$; if $x_n \in L$ then $x_n \notin R$, and we keep $R$. Either way $x_n \notin [a_{n+1}, b_{n+1}]$. Both thirds lie in $[u, v]$, so $a_n \le a_{n+1} < b_{n+1} \le b_n$. By the [Nested Intervals lemma](#ch3-lem-nested-intervals) some $c$ lies in every $[a_n, b_n]$. Then $c \in [a_0, b_0] = [a, b]$, and $c \neq x_n$ because $c \in [a_{n+1}, b_{n+1}]$ while $x_n$ is not.
 
-    If $[a, b]$ were {term}`countable`, it would be nonempty, so it would be the set of terms of some sequence (Listing theorem), and the point $c$ for that sequence would be missing from it. So $[a, b]$ is {term}`uncountable`, and $\mathbb R \supseteq [a, b]$ is uncountable because {term}`subsets <subset>` of countable sets are countable. $\blacksquare$
+    If $[a, b]$ were {term}`countable`, it would be nonempty, so it would be the set of terms of some sequence ([Listing theorem](#ch3-thm-listing-countable-sets)), and the point $c$ for that sequence would be missing from it. So $[a, b]$ is {term}`uncountable`, and $\mathbb R \supseteq [a, b]$ is uncountable because {term}`subsets <subset>` of countable sets are countable. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Irrational Numbers)**
@@ -1315,7 +1315,7 @@ def _(Fraction, graphic, mo, nested_slider, plt):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Completeness is essential.** The proof uses completeness exactly once, in the [Nested Intervals lemma](#ch3-lem-nested-intervals). It must fail for $\mathbb Q$, which is {term}`countable`. Indeed, running the construction inside $\mathbb Q$ on the listing above gives nested {term}`intervals <interval>` $[a_n, b_n] \cap \mathbb Q$ that are all nonempty but have no {term}`rational number <rational numbers>` in common. In $\mathbb Q$, nested closed intervals can have empty {term}`intersection`.
+    - **Completeness is essential.** The {term}`proof` uses completeness exactly once, in the [Nested Intervals lemma](#ch3-lem-nested-intervals). It must fail for $\mathbb Q$, which is {term}`countable`. Indeed, running the construction inside $\mathbb Q$ on the listing above gives nested {term}`intervals <interval>` $[a_n, b_n] \cap \mathbb Q$ that are all nonempty but have no {term}`rational number <rational numbers>` in common. In $\mathbb Q$, nested closed intervals can have empty {term}`intersection`.
     - **Countable does not mean sparse.** $\mathbb Q$ is countable, yet it meets every interval $(a, b)$ with $a < b$ ([Density of the Rationals](#ch3-thm-density-of-the-rationals)). Countable sets are small only in the sense of listing. [Chapter 4](#ch4-sec-lebesgue-measure) shows that they are also small in the sense of length: a countable set has length $0$.
     ///
     """)
@@ -1343,7 +1343,7 @@ def _(mo):
 
     Subtraction and division involving $\infty$, such as $\infty - \infty$ and $\infty / \infty$, are left undefined; differences $a - b$ are used only for real numbers. The convention $0 \cdot \infty = 0$ expresses that a set of length $0$, repeated infinitely often, still has length $0$; Chapter 4 relies on it.
 
-    [^infinity-objects]: For example, $+\infty := \mathbb R$ and $-\infty := \{\mathbb R\}$ work. Regularity gives $\mathbb R \notin \mathbb R$. If $\{\mathbb R\} \in \mathbb R$, then the set $\{\mathbb R, \{\mathbb R\}\}$ would have no element disjoint from it, since $\{\mathbb R\} \in \mathbb R$ and $\mathbb R \in \{\mathbb R\}$, contradicting Regularity. The two objects are distinct because $\mathbb R \in \{\mathbb R\}$ but $\mathbb R \notin \mathbb R$.
+    [^infinity-objects]: For example, $+\infty := \mathbb R$ and $-\infty := \{\mathbb R\}$ work. [Regularity](#ch2-ax-regularity) gives $\mathbb R \notin \mathbb R$. If $\{\mathbb R\} \in \mathbb R$, then the set $\{\mathbb R, \{\mathbb R\}\}$ would have no element disjoint from it, since $\{\mathbb R\} \in \mathbb R$ and $\mathbb R \in \{\mathbb R\}$, contradicting Regularity. The two objects are distinct because $\mathbb R \in \{\mathbb R\}$ but $\mathbb R \notin \mathbb R$.
 
     /// admonition | 📐 **Lemma (Arithmetic in $[0, \infty]$)**
         attrs: {class: lemma, id: ch3-lem-arithmetic-in-0-infty}
@@ -1352,7 +1352,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    When none of the numbers involved is $\infty$, these are rules for nonnegative real numbers: {term}`field` axioms, ordered-field axiom 3, and Rules of Algebra parts 1 and 4. Otherwise, note that a sum is $\infty$ exactly when some summand is $\infty$, and a product is $0$ exactly when some factor is $0$, and is otherwise $\infty$ exactly when some factor is $\infty$.
+    When none of the numbers involved is $\infty$, these are rules for nonnegative real numbers: {term}`field` {term}`axioms <axiom>`, ordered-field axiom 3, and [Rules of Algebra](#ch3-lem-rules-of-algebra) parts 1 and 4. Otherwise, note that a sum is $\infty$ exactly when some summand is $\infty$, and a product is $0$ exactly when some factor is $0$, and is otherwise $\infty$ exactly when some factor is $\infty$.
 
     - *Sums.* If some summand is $\infty$, both sides of the associative and commutative laws are $\infty$. For $a \le b$: if $c = \infty$ or $b = \infty$, then $b + c = \infty$; and $a = \infty$ forces $b = \infty$.
     - *Products.* If some factor is $0$, both sides of the associative and commutative laws are $0$; otherwise all factors are positive, and if one is $\infty$, both sides are $\infty$. Also $\infty \cdot 1 = \infty$.
@@ -1361,7 +1361,7 @@ def _(mo):
     ///
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **No cancellation.** $1 + \infty = 2 + \infty$ and $1 \cdot \infty = 2 \cdot \infty$, although $1 \neq 2$. From $a + c = b + c$ we may conclude $a = b$ only when $c < \infty$. This is why Chapter 4 requires probabilities to be real numbers: its proofs subtract them.
+    - **No cancellation.** $1 + \infty = 2 + \infty$ and $1 \cdot \infty = 2 \cdot \infty$, although $1 \neq 2$. From $a + c = b + c$ we may conclude $a = b$ only when $c < \infty$. This is why Chapter 4 requires probabilities to be real numbers: its {term}`proofs <proof>` subtract them.
     - **No subtraction.** $\infty - \infty$ has no sensible value: any $x \in [0, \infty]$ satisfies $x + \infty = \infty$.
     - **$0 \cdot \infty = 0$ is a convention.** It is convenient for lengths and probabilities, but it makes multiplication jump: $\tfrac1n \cdot \infty = \infty$ for every $n \in \mathbb N^+$, while $0 \cdot \infty = 0$.
     ///
@@ -1403,18 +1403,18 @@ def _(mo):
     ## Summary
 
     - The **complement** $A^c = \Omega \setminus A$ is taken relative to an ambient set $\Omega$. **De Morgan's laws** say that the complement of a union is the intersection of the complements and vice versa, for two sets and for any nonempty family.
-    - An **indexed family** is a function written with subscripts; a **sequence** is a family indexed by $\mathbb N$ or $\mathbb N^+$. Unions and intersections of families exist by Replacement and Union, and **disjointification** turns any sequence of sets into a pairwise **disjoint** one with the same unions.
+    - An **indexed family** is a function written with subscripts; a **sequence** is a family indexed by $\mathbb N$ or $\mathbb N^+$. Unions and intersections of families exist by [Replacement](#ch2-ax-replacement) and [Union](#ch2-ax-union), and **disjointification** turns any sequence of sets into a pairwise **disjoint** one with the same unions.
     - **Finite sums and products** are defined by recursion; their order does not matter, so sums over finite sets make sense.
     - **Preimages** preserve unions, intersections, and complements; **images** preserve only unions. This is why random variables will be defined with preimages.
     - **Injective**, **surjective**, and **bijective** functions; **composition**; and the **inverse function** of a bijection.
-    - A set is **countable** if it injects into $\mathbb N$, equivalently if it is **finite** or can be listed as a sequence. $\mathbb N \times \mathbb N$, $\mathbb Z$, and $\mathbb Q$ are countable, and so is a countable union of countable sets (using the Axiom of Choice). $\mathcal P(\mathbb N)$ and every interval $[a, b]$ with $a < b$ are **uncountable**.
+    - A set is **countable** if it injects into $\mathbb N$, equivalently if it is **finite** or can be listed as a sequence. $\mathbb N \times \mathbb N$, $\mathbb Z$, and $\mathbb Q$ are countable, and so is a countable union of countable sets (using the [Axiom of Choice](#ch2-ax-choice)). $\mathcal P(\mathbb N)$ and every interval $[a, b]$ with $a < b$ are **uncountable**.
     - $\mathbb R$ is the **complete ordered field**. Completeness gives the Archimedean property and the density of $\mathbb Q$; we also have **absolute value** with the triangle inequality, and **intervals**.
     - The **extended real numbers** add $\pm\infty$. On $[0, \infty]$ every set has a supremum, the conventions $a + \infty = \infty$ and $0 \cdot \infty = 0$ hold, and every series of nonnegative terms has a value.
 
     <!-- label: ch3-sec-whats-next -->
     ## What's Next
 
-    [Chapter 4](#ch4) uses all of this to define probability. Events are subsets of a sample space $\Omega$, and the collection of events is closed under complements and countable unions, where De Morgan's laws and indexed unions do the work. A probability measure adds up over sequences of disjoint events, with values in $[0, 1] \subseteq [0, \infty]$. Countability returns in two impossibility results: no probability treats all natural numbers equally, and, using the Axiom of Choice and the countability of $\mathbb Q$, no probability treats all subsets of $[0, 1)$ "uniformly". Before Chapter 4, read [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Series](#appc-sec-series).
+    [Chapter 4](#ch4) uses all of this to define probability. Events are subsets of a sample space $\Omega$, and the collection of events is closed under complements and countable unions, where De Morgan's laws and indexed unions do the work. A probability measure adds up over sequences of disjoint events, with values in $[0, 1] \subseteq [0, \infty]$. Countability returns in two impossibility results: no probability treats all natural numbers equally, and, using the [Axiom of Choice](#ch2-ax-choice) and the countability of $\mathbb Q$, no probability treats all subsets of $[0, 1)$ "uniformly". Before Chapter 4, read [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Series](#appc-sec-series).
     """)
     return
 

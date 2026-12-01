@@ -312,7 +312,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With $c := g\cos\theta > 0$, the formula above says $(f_z, f_y) = c(\cos\phi, \sin\phi)$, which is the definition of $\phi = \operatorname{atan2}(f_y, f_z)$. Also $\sqrt{f_y^2 + f_z^2} = c = g\cos\theta$ and $-f_x = g\sin\theta$, so $(\sqrt{f_y^2 + f_z^2}, -f_x) = g(\cos\theta, \sin\theta)$ and $\theta = \operatorname{atan2}(-f_x, \sqrt{f_y^2 + f_z^2}) \in (-\tfrac\pi2, \tfrac\pi2)$. $\blacksquare$
+    With $c := g\cos\theta > 0$, the formula above says $(f_z, f_y) = c(\cos\phi, \sin\phi)$, which is the {term}`definition` of $\phi = \operatorname{atan2}(f_y, f_z)$. Also $\sqrt{f_y^2 + f_z^2} = c = g\cos\theta$ and $-f_x = g\sin\theta$, so $(\sqrt{f_y^2 + f_z^2}, -f_x) = g(\cos\theta, \sin\theta)$ and $\theta = \operatorname{atan2}(-f_x, \sqrt{f_y^2 + f_z^2}) \in (-\tfrac\pi2, \tfrac\pi2)$. $\blacksquare$
     ///
 
     Gravity cannot reveal the heading: turning the body about Up by any angle $\gamma$ replaces $\mathbf R^n_b$ by $\mathbf R_z(\gamma)\mathbf R^n_b$, and $(\mathbf R_z(\gamma)\mathbf R^n_b)^\top\mathbf e_z = (\mathbf R^n_b)^\top\mathbf R_z(\gamma)^\top\mathbf e_z = (\mathbf R^n_b)^\top\mathbf e_z$, so the reading is unchanged.
@@ -595,8 +595,8 @@ def _(mo):
         attrs: {class: theorem, id: ch19-thm-complementary-filter-errors}
     Let $0 < \alpha \le 1$ and define the **time constant** $\tau := \Delta t\,(1 - \alpha)/\alpha$.
 
-    1. *Gyroscope bias.* If $d_k = b\Delta t$ (constant bias, no {term}`noise`) and $v_k = 0$, then $e_k \to b\tau$ as $k \to \infty$.
-    2. *Accelerometer noise.* If $d_k = 0$ and the $v_k$ are independent with mean $0$ and {term}`variance` $\sigma_v^2$, then $\operatorname{Var}(e_k) \to \sigma_v^2\,\alpha/(2 - \alpha)$.
+    1. *{term}`Gyroscope <gyroscope>` bias.* If $d_k = b\Delta t$ (constant bias, no {term}`noise`) and $v_k = 0$, then $e_k \to b\tau$ as $k \to \infty$.
+    2. *{term}`Accelerometer <accelerometer>` noise.* If $d_k = 0$ and the $v_k$ are independent with mean $0$ and {term}`variance` $\sigma_v^2$, then $\operatorname{Var}(e_k) \to \sigma_v^2\,\alpha/(2 - \alpha)$.
     3. *Gyroscope noise.* If $v_k = 0$ and $d_k = n_k\Delta t$ with the $n_k$ independent, mean $0$, variance $\sigma_g^2$, then $\operatorname{Var}(e_k) \to \sigma_g^2\Delta t^2(1-\alpha)^2/\big(\alpha(2 - \alpha)\big)$.
     ///
 
@@ -776,11 +776,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $\mathbf E := \operatorname{Exp}(\delta\boldsymbol\theta) = \mathbf I + [\delta\boldsymbol\theta]_\times + (\text{second order})$ (Chapter 17's small-angle theorem), so $\dot{\mathbf E} = [\dot{\delta\boldsymbol\theta}]_\times$ to first order. Differentiating $\mathbf R = \hat{\mathbf R}\mathbf E$ with the product rule and using both kinematic equations,
+    Write $\mathbf E := \operatorname{Exp}(\delta\boldsymbol\theta) = \mathbf I + [\delta\boldsymbol\theta]_\times + (\text{second order})$ (Chapter 17's [small-angle theorem](#ch17-thm-small-angle-approximation)), so $\dot{\mathbf E} = [\dot{\delta\boldsymbol\theta}]_\times$ to first order. Differentiating $\mathbf R = \hat{\mathbf R}\mathbf E$ with the product rule and using both kinematic equations,
     $$\hat{\mathbf R}\mathbf E[\boldsymbol\omega]_\times = \dot{\mathbf R} = \hat{\mathbf R}[\hat{\boldsymbol\omega}]_\times\mathbf E + \hat{\mathbf R}\dot{\mathbf E}\quad\Longrightarrow\quad \dot{\mathbf E} = \mathbf E[\boldsymbol\omega]_\times - [\hat{\boldsymbol\omega}]_\times\mathbf E.$$
     Substituting the first-order forms of $\mathbf E$ and $\dot{\mathbf E}$:
     $$[\dot{\delta\boldsymbol\theta}]_\times = [\boldsymbol\omega - \hat{\boldsymbol\omega}]_\times + [\delta\boldsymbol\theta]_\times[\boldsymbol\omega]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times.$$
-    Since $\boldsymbol\omega - \hat{\boldsymbol\omega} = -\delta\mathbf b_g - \mathbf n_g$ is itself small, replacing $\boldsymbol\omega$ by $\hat{\boldsymbol\omega}$ in the product term changes it only at second order. The lemma then gives $[\delta\boldsymbol\theta]_\times[\hat{\boldsymbol\omega}]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times = [\delta\boldsymbol\theta\times\hat{\boldsymbol\omega}]_\times = [-\hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$. So $[\dot{\delta\boldsymbol\theta}]_\times = [-\delta\mathbf b_g - \mathbf n_g - \hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$; a cross-product {term}`matrix` determines its {term}`vector`. The bias equation follows from $\delta\mathbf b_g = \mathbf b_g - \hat{\mathbf b}_g$ with $\hat{\mathbf b}_g$ constant between updates. $\blacksquare$
+    Since $\boldsymbol\omega - \hat{\boldsymbol\omega} = -\delta\mathbf b_g - \mathbf n_g$ is itself small, replacing $\boldsymbol\omega$ by $\hat{\boldsymbol\omega}$ in the product term changes it only at second order. The {term}`lemma` then gives $[\delta\boldsymbol\theta]_\times[\hat{\boldsymbol\omega}]_\times - [\hat{\boldsymbol\omega}]_\times[\delta\boldsymbol\theta]_\times = [\delta\boldsymbol\theta\times\hat{\boldsymbol\omega}]_\times = [-\hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$. So $[\dot{\delta\boldsymbol\theta}]_\times = [-\delta\mathbf b_g - \mathbf n_g - \hat{\boldsymbol\omega}\times\delta\boldsymbol\theta]_\times$; a cross-product {term}`matrix` determines its {term}`vector`. The bias equation follows from $\delta\mathbf b_g = \mathbf b_g - \hat{\mathbf b}_g$ with $\hat{\mathbf b}_g$ constant between updates. $\blacksquare$
     ///
 
     The term $-[\hat{\boldsymbol\omega}]_\times\delta\boldsymbol\theta$ has a simple meaning: $\delta\boldsymbol\theta$ is expressed in body axes, and those axes turn at $\hat{\boldsymbol\omega}$, so a fixed error looks like it rotates the other way. The term $-\delta\mathbf b_g$ is the gyroscope-bias drift of the single-axis theorem above. In matrix form, $\dot{\delta\mathbf x} = \mathbf F\,\delta\mathbf x + (\text{noise})$ with

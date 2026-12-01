@@ -86,7 +86,7 @@ def _(mo):
     - [Chapter 5](#ch5): {term}`probability density functions <probability density function>`, the {term}`normal distribution` and [the integral](#ch5-thm-the-normal-density-is-a-pdf) $\int_{-\infty}^\infty e^{-u^2/2}\,du = \sqrt{2\pi}$, [the density of](#ch5-thm-density-of-ax-b) $aX + b$, {term}`joint densities <joint density>` (defined through the joint CDF) and {term}`marginal densities <marginal density>`, {term}`independent random variables` and [the factorization of their joint density](#ch5-thm-factorization-criteria), [the continuous convolution formula](#ch5-thm-continuous-convolution), and [sums of independent normal random variables](#ch5-thm-sums-of-independent-normals).
     - [Chapter 6](#ch6): {term}`expected value` and [the law of the unconscious statistician](#ch6-thm-lotus) (LOTUS) for densities, {term}`variance`, and {term}`mean squared error`, including $\text{MSE} = \text{variance} + \text{bias}^2$.
     - [Chapter 7](#ch7): [the lowercase convention for random quantities](#ch7-sec-random-quantities-in-lowercase), {term}`estimation error`, {term}`error variance`, and [the Optimal Gain theorem](#ch7-thm-optimal-gain).
-    - [Appendix C: The Riemann Integral](#appc-sec-the-riemann-integral), [Improper Integrals](#appc-sec-improper-integrals), and [Multiple Integrals](#appc-sec-multiple-integrals) (Fubini's theorem and substitution).
+    - [Appendix C: The Riemann Integral](#appc-sec-the-riemann-integral), [Improper Integrals](#appc-sec-improper-integrals), and [Multiple Integrals](#appc-sec-multiple-integrals) ([Fubini's theorem](#appc-thm-tonelli-and-fubini) and substitution).
     ///
     """)
     return
@@ -169,7 +169,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the two definitions of {term}`conditional density`, both $f_{x\mid z}(\xi\mid\zeta)\,f_z(\zeta)$ and $f_{z\mid x}(\zeta\mid\xi)\,f_x(\xi)$ equal $f_{x,z}(\xi, \zeta)$. Dividing by $f_z(\zeta) > 0$ gives the first formula. The {term}`marginal density` of $z$ is $f_z(\zeta) = \int f_{x,z}(\xi', \zeta)\,d\xi'$, and the integrand equals $f_{z\mid x}(\zeta \mid \xi')\,f_x(\xi')$ for every $\xi'$ because $f_x > 0$ everywhere. $\blacksquare$
+    By the two {term}`definitions <definition>` of {term}`conditional density`, both $f_{x\mid z}(\xi\mid\zeta)\,f_z(\zeta)$ and $f_{z\mid x}(\zeta\mid\xi)\,f_x(\xi)$ equal $f_{x,z}(\xi, \zeta)$. Dividing by $f_z(\zeta) > 0$ gives the first formula. The {term}`marginal density` of $z$ is $f_z(\zeta) = \int f_{x,z}(\xi', \zeta)\,d\xi'$, and the integrand equals $f_{z\mid x}(\zeta \mid \xi')\,f_x(\xi')$ for every $\xi'$ because $f_x > 0$ everywhere. $\blacksquare$
     ///
 
     The assumption $f_x > 0$ only avoids dividing by zero. Without it the theorem still holds once we agree that $f_{z\mid x}(\zeta\mid\xi)\,f_x(\xi) := 0$ where $f_x(\xi) = 0$, except possibly for a set of values $\zeta$ of probability zero; see [Wikipedia: Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem) for the general statement.
@@ -191,7 +191,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By independence, $(x, v)$ has the {term}`joint density` $f_x(\xi)\,f_v(\eta)$ (Chapter 5's factorization criteria). For numbers $a$ and $b$, the {term}`event` $\{x \le a, z \le b\}$ is the event that $(x, v)$ lies in the region $B := \{(\xi, \eta) : \xi \le a,\ \eta \le b - \xi\}$. Its probability is the integral of the joint density over $B$ (Chapter 5 notes that this holds for every Borel set once the Lebesgue integral is available; $B$ is not a box), and by Fubini's theorem ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals))
+    By independence, $(x, v)$ has the {term}`joint density` $f_x(\xi)\,f_v(\eta)$ (Chapter 5's factorization criteria). For numbers $a$ and $b$, the {term}`event` $\{x \le a, z \le b\}$ is the event that $(x, v)$ lies in the region $B := \{(\xi, \eta) : \xi \le a,\ \eta \le b - \xi\}$. Its probability is the integral of the joint density over $B$ (Chapter 5 notes that this holds for every Borel set once the Lebesgue integral is available; $B$ is not a box), and by [Fubini's theorem](#appc-thm-tonelli-and-fubini) ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals))
     $$\begin{aligned}
     \mathbb P(x \le a,\ z \le b) &= \int_{-\infty}^{a} f_x(\xi)\left(\int_{-\infty}^{b - \xi} f_v(\eta)\,d\eta\right) d\xi\\
     &= \int_{-\infty}^{a} \int_{-\infty}^{b} f_x(\xi)\,f_v(\zeta - \xi)\,d\zeta\,d\xi,
@@ -250,7 +250,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The model must be right.** Bayes' theorem is exact, but the {term}`posterior` is only as good as the {term}`prior` and the {term}`likelihood` fed into it. A prior that is far too narrow, or a likelihood with the wrong {term}`noise` level, produces a confidently wrong posterior.
+    - **The model must be right.** [Bayes' theorem](#ch8-thm-bayes-theorem-for-densities) is exact, but the {term}`posterior` is only as good as the {term}`prior` and the {term}`likelihood` fed into it. A prior that is far too narrow, or a likelihood with the wrong {term}`noise` level, produces a confidently wrong posterior.
     - **Densities are required.** The formulas need $x$ and $z$ to have a {term}`joint density`. Discrete unknowns use Chapter 4's version with sums; mixtures of the two are handled by measure theory.
     - **Division by zero.** The posterior is defined only for observations with $f_z(\zeta) > 0$. An observation that the model considers impossible (for instance an outlier far beyond what normal noise can produce) yields an {term}`evidence` of essentially zero and a posterior dominated by numerical round-off; this is a symptom of a wrong model.
     ///
@@ -280,7 +280,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the Additive Noise lemma, the {term}`joint density` is
+    By the [Additive Noise lemma](#ch8-lem-additive-noise), the {term}`joint density` is
     $$\begin{aligned}
     f_x(\xi)\,f_v(\zeta - \xi) &= \frac{1}{2\pi\sqrt{P^- R}}\exp\!\Big(-\tfrac12 q(\xi)\Big),\\
     q(\xi) &:= \frac{(\xi - m)^2}{P^-} + \frac{(\zeta - \xi)^2}{R}.
@@ -422,7 +422,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By LOTUS for {term}`joint densities <joint density>` (Chapter 6), and then by Fubini's theorem with $f_{x,z}(\xi,\zeta) = f_{x\mid z}(\xi\mid\zeta)\,f_z(\zeta)$ (values $\zeta$ with $f_z(\zeta) = 0$ contribute nothing),
+    By LOTUS for {term}`joint densities <joint density>` (Chapter 6), and then by [Fubini's theorem](#appc-thm-tonelli-and-fubini) (Appendix C) with $f_{x,z}(\xi,\zeta) = f_{x\mid z}(\xi\mid\zeta)\,f_z(\zeta)$ (values $\zeta$ with $f_z(\zeta) = 0$ contribute nothing),
     $$\begin{aligned}
     \mathbb E\big[(x - g(z))^2\big] &= \iint (\xi - g(\zeta))^2 f_{x,z}(\xi,\zeta)\,d\xi\,d\zeta\\
     &= \int f_z(\zeta)\left(\int (\xi - g(\zeta))^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi\right)d\zeta.
@@ -434,12 +434,12 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (The Optimal Gain Is Optimal Among All Estimators)**
         attrs: {class: corollary, id: ch8-cor-the-optimal-gain-is-optimal-among-all-estimators}
-    In the setting of the Normal Update theorem, $\mathbb E[x \mid z] = m + K(z - m)$, and no {term}`function` of $z$ has a smaller {term}`mean squared error`. Its mean squared error is $(1 - K)P^-$.
+    In the setting of the [Normal Update theorem](#ch8-thm-normal-update), $\mathbb E[x \mid z] = m + K(z - m)$, and no {term}`function` of $z$ has a smaller {term}`mean squared error`. Its mean squared error is $(1 - K)P^-$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The {term}`posterior` is $\mathcal N(m + K(\zeta - m), (1-K)P^-)$, whose mean is $m + K(\zeta - m)$. By the theorem this is an MMSE {term}`estimator`, and its {term}`mean squared error` is $\int f_z(\zeta)\int (\xi - m(\zeta))^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi\,d\zeta = \int f_z(\zeta)\,(1-K)P^-\,d\zeta = (1-K)P^-$, because the posterior {term}`variance` is the same for every $\zeta$. $\blacksquare$
+    The {term}`posterior` is $\mathcal N(m + K(\zeta - m), (1-K)P^-)$, whose mean is $m + K(\zeta - m)$. By the {term}`theorem` this is an MMSE {term}`estimator`, and its {term}`mean squared error` is $\int f_z(\zeta)\int (\xi - m(\zeta))^2 f_{x\mid z}(\xi\mid\zeta)\,d\xi\,d\zeta = \int f_z(\zeta)\,(1-K)P^-\,d\zeta = (1-K)P^-$, because the posterior {term}`variance` is the same for every $\zeta$. $\blacksquare$
     ///
 
     So when the prior and the noise are normal, nothing beats Chapter 7's update: not a cleverer gain, not a nonlinear rule, nothing. [Chapter 12](#ch12-thm-conditioning-a-joint-normal-distribution) extends this to vectors, where the conditional mean of a jointly normal pair is again linear.
@@ -452,8 +452,8 @@ def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **{term}`Mean squared error <mean squared error>` is a choice.** Other measures of "best" give other {term}`estimators <estimator>`: the {term}`posterior` median minimizes the mean *absolute* error, and the MAP estimate below is the peak of the posterior. For a normal posterior they all coincide.
-    - **Finite second moment.** The theorem needs $\mathbb E[x^2] < \infty$; without it the mean squared error of every estimator can be infinite.
-    - **Linearity is special to the normal case.** In general $\mathbb E[x \mid z]$ is a nonlinear {term}`function` of $z$ and may be hard to compute. The best *gain* from Chapter 7 is then only the best *linear* estimator, and it can be beaten, as the next section shows.
+    - **Finite second moment.** The {term}`theorem` needs $\mathbb E[x^2] < \infty$; without it the mean squared error of every estimator can be infinite.
+    - **Linearity is special to the normal case.** In general $\mathbb E[x \mid z]$ is a nonlinear {term}`function` of $z$ and may be hard to compute. The best *{term}`gain`* from Chapter 7 is then only the best *linear* estimator, and it can be beaten, as the next section shows.
     ///
     """)
     return
@@ -617,8 +617,8 @@ def _(mo):
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The nonlinear {term}`estimator` needs the exact {term}`noise` model.** It used $\varepsilon$ and $\sigma_2$. With a wrong outlier model it can do worse than the best {term}`gain`, which only needs $R$.
-    - **The best gain is still the best *linear* estimator**, and its {term}`mean squared error` formula $P^-R/(P^-+R)$ still holds exactly, as the simulation confirms. Chapter 7's theorem never assumed normality.
-    - **In practice**, outliers are often handled by *gating*, which rejects readings whose {term}`innovation` is implausibly large ([Chapter 14](#ch14-sec-outlier-gating)); it is a crude version of the posterior-mean curve above.
+    - **The best gain is still the best *linear* estimator**, and its {term}`mean squared error` formula $P^-R/(P^-+R)$ still holds exactly, as the simulation confirms. Chapter 7's {term}`theorem` never assumed normality.
+    - **In practice**, outliers are often handled by *{term}`gating`*, which rejects readings whose {term}`innovation` is implausibly large ([Chapter 14](#ch14-sec-outlier-gating)); it is a crude version of the posterior-mean curve above.
     ///
     """)
     return
@@ -642,7 +642,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proven here; the standard proof uses characteristic {term}`functions <function>`, which this book does not develop. See [Wikipedia: Central limit theorem](https://en.wikipedia.org/wiki/Central_limit_theorem) and the references there. What is easy to check is the scaling: by linearity, $\mathbb E s_n = 0$, and since the $y_i$ are independent, hence {term}`uncorrelated`, Chapter 6 gives $\operatorname{Var} s_n = n\sigma^2/(\sigma^2 n) = 1$. The theorem says that the *shape* of the {term}`distribution` of $s_n$ also approaches the standard normal one.
+    Not proven here; the standard {term}`proof` uses characteristic {term}`functions <function>`, which this book does not develop. See [Wikipedia: Central limit theorem](https://en.wikipedia.org/wiki/Central_limit_theorem) and the references there. What is easy to check is the scaling: by linearity, $\mathbb E s_n = 0$, and since the $y_i$ are independent, hence {term}`uncorrelated`, Chapter 6 gives $\operatorname{Var} s_n = n\sigma^2/(\sigma^2 n) = 1$. The {term}`theorem` says that the *shape* of the {term}`distribution` of $s_n$ also approaches the standard normal one.
     ///
 
     The demonstration below adds up $n$ independent copies of a chosen distribution, standardizes the sum to $s_n$, and compares a histogram of $20{,}000$ simulated values of $s_n$ with the standard normal density. Even a fair coin ($\pm 1$) becomes bell-shaped, although its sums can only take a lattice of values. The outlier mixture of the previous section converges too, but more slowly, and its tails stay too heavy for a long time.
@@ -712,7 +712,7 @@ def _(clt_dist, clt_n, clt_samples, graphic, math, mo, normal_pdf, np, plt):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Finite {term}`variance`.** Without it the theorem fails. The average of $n$ independent standard [Cauchy](https://en.wikipedia.org/wiki/Cauchy_distribution) {term}`random variables <random variable>` has the same Cauchy {term}`distribution` for every $n$, so averaging never helps.
+    - **Finite {term}`variance`.** Without it the {term}`theorem` fails. The average of $n$ independent standard [Cauchy](https://en.wikipedia.org/wiki/Cauchy_distribution) {term}`random variables <random variable>` has the same Cauchy {term}`distribution` for every $n$, so averaging never helps.
     - **Many comparable effects.** If one effect dominates, such as an occasional outlier, a sum of a few terms is far from normal, and the tails converge last: rare large errors are underestimated by a normal model.
     - **Independence.** The basic theorem assumes independent terms. Versions for weakly dependent terms exist, but strongly correlated effects (a slow sway) need not average out.
     - **A limit, not an equality.** For any finite $n$, normality is an approximation. Whether it is good enough is an empirical question about the sensor, which [Chapter 9](#ch9-sec-checking-the-noise-levels) tests with the measurements themselves.
@@ -760,16 +760,16 @@ def _(mo):
     &J_k(\xi_0, \ldots, \xi_k, \zeta_1, \ldots, \zeta_k)\\
     &\quad:= p_0(\xi_0)\prod_{j=1}^{k} f_w(\xi_j - \xi_{j-1} - \Delta x_j)\,f_v(\zeta_j - \xi_j)
     \end{aligned}$$
-    is a joint density of $(x_0, \ldots, x_k, z_1, \ldots, z_k)$. Indeed, add the variables in the order $x_1, z_1, x_2, z_2, \ldots$. Each new variable is an earlier one plus a known number plus a fresh {term}`noise` term ($w_j$ or $v_j$) that is independent of all variables added so far, because those are functions of $x_0$ and earlier noise terms (B3). The proof of the Additive Noise lemma (Fubini's theorem and a shift in the innermost integral) then shows that adding the variable multiplies the joint density by $f_w(\xi_j - \xi_{j-1} - \Delta x_j)$ or $f_v(\zeta_j - \xi_j)$.
+    is a joint density of $(x_0, \ldots, x_k, z_1, \ldots, z_k)$. Indeed, add the variables in the order $x_1, z_1, x_2, z_2, \ldots$. Each new variable is an earlier one plus a known number plus a fresh {term}`noise` term ($w_j$ or $v_j$) that is independent of all variables added so far, because those are functions of $x_0$ and earlier noise terms (B3). The {term}`proof` of the [Additive Noise lemma](#ch8-lem-additive-noise) ([Fubini's theorem](#appc-thm-tonelli-and-fubini) of Appendix C and a shift in the innermost integral) then shows that adding the variable multiplies the joint density by $f_w(\xi_j - \xi_{j-1} - \Delta x_j)$ or $f_v(\zeta_j - \xi_j)$.
 
-    *Step 2: two marginals.* Let $a_k(\xi)$ be the joint density of $(x_k, z_1, \ldots, z_k)$ at $(\xi, \zeta_1, \ldots, \zeta_k)$, and $b_k(\xi)$ that of $(x_k, z_1, \ldots, z_{k-1})$ at $(\xi, \zeta_1, \ldots, \zeta_{k-1})$, with $a_0 := p_0$. {term}`Marginal densities <marginal density>` are obtained by integrating out the other variables (Chapter 5). Integrating $J_k$ over $\xi_0, \ldots, \xi_{k-1}$ by Fubini's theorem, and noting that only the factor $f_w(\xi_k - \xi_{k-1} - \Delta x_k)$ links $\xi_k$ to the earlier variables, gives
+    *Step 2: two marginals.* Let $a_k(\xi)$ be the joint density of $(x_k, z_1, \ldots, z_k)$ at $(\xi, \zeta_1, \ldots, \zeta_k)$, and $b_k(\xi)$ that of $(x_k, z_1, \ldots, z_{k-1})$ at $(\xi, \zeta_1, \ldots, \zeta_{k-1})$, with $a_0 := p_0$. {term}`Marginal densities <marginal density>` are obtained by integrating out the other variables (Chapter 5). Integrating $J_k$ over $\xi_0, \ldots, \xi_{k-1}$ by [Fubini's theorem](#appc-thm-tonelli-and-fubini) (Appendix C), and noting that only the factor $f_w(\xi_k - \xi_{k-1} - \Delta x_k)$ links $\xi_k$ to the earlier variables, gives
     $$\begin{aligned}
     a_k(\xi) &= f_v(\zeta_k - \xi)\,b_k(\xi),\\
     b_k(\xi) &= \int f_w(\xi - \xi' - \Delta x_k)\,a_{k-1}(\xi')\,d\xi'.
     \end{aligned}$$
     (For $b_k$, also integrate over $\zeta_k$, using $\int f_v(\zeta_k - \xi_k)\,d\zeta_k = 1$.)
 
-    *Step 3: normalize.* Let $c_k := \int a_k(\xi)\,d\xi$, the joint density of $(z_1, \ldots, z_k)$ at the observed values, with $c_0 := 1$. By the definition of {term}`conditional density`, $p_k = a_k/c_k$ and $p_k^- = b_k/c_{k-1}$. Dividing the formula for $b_k$ by $c_{k-1}$ gives the predict step. Dividing $a_k = f_v(\zeta_k - \cdot)\,b_k$ by $c_k$ gives $p_k(\xi) = f_v(\zeta_k - \xi)\,p_k^-(\xi)\,c_{k-1}/c_k$, and integrating both sides over $\xi$ shows $c_k/c_{k-1} = \int f_v(\zeta_k - \xi')\,p_k^-(\xi')\,d\xi'$, which gives the update step. $\blacksquare$
+    *Step 3: normalize.* Let $c_k := \int a_k(\xi)\,d\xi$, the joint density of $(z_1, \ldots, z_k)$ at the observed values, with $c_0 := 1$. By the {term}`definition` of {term}`conditional density`, $p_k = a_k/c_k$ and $p_k^- = b_k/c_{k-1}$. Dividing the formula for $b_k$ by $c_{k-1}$ gives the predict step. Dividing $a_k = f_v(\zeta_k - \cdot)\,b_k$ by $c_k$ gives $p_k(\xi) = f_v(\zeta_k - \xi)\,p_k^-(\xi)\,c_{k-1}/c_k$, and integrating both sides over $\xi$ shows $c_k/c_{k-1} = \int f_v(\zeta_k - \xi')\,p_k^-(\xi')\,d\xi'$, which gives the update step. $\blacksquare$
     ///
 
     The update step is Bayes' theorem with the prior $p_k^-$ and the likelihood $\xi \mapsto f_v(\zeta_k - \xi)$. The predict step spreads the previous posterior out: it is the density of a sum of two independent random variables, the previous state shifted by $\Delta x_k$ and the change $w_k$, which is Chapter 5's convolution formula. If there is no random change ($w_k = 0$, so $x_k = x_{k-1} + \Delta x_k$ exactly), the predict step is just the shift $p_k^-(\xi) = p_{k-1}(\xi - \Delta x_k)$, and the update is unchanged. (The same proof applies with the factors $f_w$ removed: every $x_k$ is then $x_0$ plus a known number, so only $x_0$ and the measurements need densities.) The constant bathroom-scale weight is this case with $\Delta x_k = 0$: the posterior after $k$ readings is proportional to $p_0(\xi)\prod_{j=1}^k f_v(\zeta_j - \xi)$.
@@ -802,7 +802,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By induction on $k$; suppose $p_{k-1} = \mathcal N(\hat x_{k-1}, P_{k-1})$ (true for $k = 1$ by assumption). *Predict:* since $\mathcal N(\xi - \Delta x_k - \xi';\, 0, Q) = \mathcal N(\xi - \Delta x_k;\, \xi', Q)$, the predict integral is exactly the {term}`evidence` integral of the Normal Update theorem, with {term}`prior` $\mathcal N(\hat x_{k-1}, P_{k-1})$ for $\xi'$, {term}`noise` {term}`variance` $Q$, and "observation" $\xi - \Delta x_k$. By item 1 it equals $\mathcal N(\xi - \Delta x_k;\, \hat x_{k-1}, P_{k-1} + Q) = \mathcal N(\xi;\, \hat x_k^-, P_k^-)$. If $w_k = 0$, the shift gives the same result with $Q = 0$. *Update:* the normalized product $\mathcal N(\xi;\, \hat x_k^-, P_k^-)\,\mathcal N(\zeta_k - \xi;\, 0, R)$ is, by the computation in the proof of the Normal Update theorem, $\mathcal N(\xi;\, \hat x_k^- + K_k(\zeta_k - \hat x_k^-),\, (1 - K_k)P_k^-)$. $\blacksquare$
+    By induction on $k$; suppose $p_{k-1} = \mathcal N(\hat x_{k-1}, P_{k-1})$ (true for $k = 1$ by assumption). *Predict:* since $\mathcal N(\xi - \Delta x_k - \xi';\, 0, Q) = \mathcal N(\xi - \Delta x_k;\, \xi', Q)$, the predict integral is exactly the {term}`evidence` integral of the [Normal Update theorem](#ch8-thm-normal-update), with {term}`prior` $\mathcal N(\hat x_{k-1}, P_{k-1})$ for $\xi'$, {term}`noise` {term}`variance` $Q$, and "observation" $\xi - \Delta x_k$. By item 1 it equals $\mathcal N(\xi - \Delta x_k;\, \hat x_{k-1}, P_{k-1} + Q) = \mathcal N(\xi;\, \hat x_k^-, P_k^-)$. If $w_k = 0$, the shift gives the same result with $Q = 0$. *Update:* the normalized product $\mathcal N(\xi;\, \hat x_k^-, P_k^-)\,\mathcal N(\zeta_k - \xi;\, 0, R)$ is, by the computation in the {term}`proof` of the Normal Update theorem, $\mathcal N(\xi;\, \hat x_k^- + K_k(\zeta_k - \hat x_k^-),\, (1 - K_k)P_k^-)$. $\blacksquare$
     ///
 
     These are Chapter 7's update equations, plus one new equation: in the predict step, the variance grows by $Q$. [Chapter 9](#ch9-sec-the-scalar-kalman-filter) derives the same recursion from means and variances alone, without assuming normality, and gives it its name: the Kalman filter.

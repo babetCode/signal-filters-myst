@@ -179,7 +179,7 @@ def _(mo):
     - **(A1) fails** when the model is wrong (wrong $\mathbf F$ or $\mathbf H$) or when an input is not known. The {term}`filter` then becomes biased, and its reported {term}`covariance` no longer describes its errors. An unknown input can be moved into the {term}`noise` (Chapter 10 did this with logging error) or estimated as an extra state. [Chapter 14](#ch14-sec-consistency-tests) shows how to detect a wrong model with consistency tests.
     - **(A2) fails** when a noise has a nonzero mean, such as a {term}`sensor bias`. The {term}`estimates <estimate>` inherit the bias. The fix is to add the bias to the state, which works only if the enlarged model is observable (see Observability below); Chapter 14 does this for an {term}`accelerometer`.
     - **(A3) fails** when noise is correlated in time, for example slow drift. The filter then treats repeated errors as independent evidence and becomes overconfident. The fixes are to model the correlated part as an extra state, or to inflate $\mathbf Q$ or $\mathbf R$.
-    - **(A4) fails** when the same disturbance affects both the process and the sensor. The cross terms that vanish in the proofs below then survive, and the {term}`optimal gain` changes, just as Chapter 7's correlated-errors {term}`gain` $(P^- - c)/(P^- + R - 2c)$ differs from $P^-/(P^- + R)$.
+    - **(A4) fails** when the same disturbance affects both the process and the sensor. The cross terms that vanish in the {term}`proofs <proof>` below then survive, and the {term}`optimal gain` changes, just as Chapter 7's correlated-errors {term}`gain` $(P^- - c)/(P^- + R - 2c)$ differs from $P^-/(P^- + R)$.
     - **(A5) fails** when $\hat{\mathbf x}_0$ or $\mathbf P_0$ is wrong. The early estimates are then poor, but for observable models the effect fades (Chapter 14, Initialization).
     - **Nonlinear models** are not covered at all; they are the subject of Part IV.
     ///
@@ -214,7 +214,7 @@ def _(mo):
     &\quad= \sum_i\sum_j\mathbf A_i\,\mathbb E\big[(\mathbf a_i - \bar{\mathbf a}_i)(\mathbf b_j - \bar{\mathbf b}_j)^\top\big]\,\mathbf C_j^\top,
     \end{aligned}$$
 
-    which is part 1. For part 2, transposing $(\mathbf b - \bar{\mathbf b})(\mathbf a - \bar{\mathbf a})^\top$ gives $(\mathbf a - \bar{\mathbf a})(\mathbf b - \bar{\mathbf b})^\top$, and transposition commutes with taking expectations entrywise; the formula for $\operatorname{Cov}(\mathbf a + \mathbf b)$ is part 1 with both arguments equal to $\mathbf a + \mathbf b$. The final statement is part 1 with the two cross terms equal to $\mathbf 0$. $\blacksquare$
+    which is part 1. For part 2, transposing $(\mathbf b - \bar{\mathbf b})(\mathbf a - \bar{\mathbf a})^\top$ gives $(\mathbf a - \bar{\mathbf a})(\mathbf b - \bar{\mathbf b})^\top$, and transposition commutes with taking expectations entrywise; the formula for $\operatorname{Cov}(\mathbf a + \mathbf b)$ is part 1 with both arguments equal to $\mathbf a + \mathbf b$. The final {term}`statement` is part 1 with the two cross terms equal to $\mathbf 0$. $\blacksquare$
     ///
     """)
     return
@@ -250,7 +250,7 @@ def _(mo):
     With $\mathbf z_k = \mathbf H\mathbf x_k + \mathbf v_k$,
     $$\mathbf e_k = \hat{\mathbf x}_k^- + \mathbf K_k(\mathbf H\mathbf x_k + \mathbf v_k - \mathbf H\hat{\mathbf x}_k^-) - \mathbf x_k = \mathbf e_k^- - \mathbf K_k\mathbf H\mathbf e_k^- + \mathbf K_k\mathbf v_k.$$
 
-    By induction on $k$, these two formulas show that $\mathbf e_{k-1}$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_{k-1}, \mathbf v_1, \ldots, \mathbf v_{k-1}$, and that $\mathbf e_k^-$ is such a sum of $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_{k-1}$. (The {term}`gains <gain>` are {term}`deterministic`, so the coefficients are constant.) Since $\hat{\mathbf x}_0$ is constant, part 1 of the Covariance Rules gives $\operatorname{Cov}(\mathbf e_0, \mathbf w_k) = -\operatorname{Cov}(\mathbf x_0, \mathbf w_k) = \mathbf 0$ by (A4). Each remaining term in $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k)$ contains $\operatorname{Cov}(\mathbf w_j, \mathbf w_k)$ with $j < k$, which is $\mathbf 0$ by (A3), or $\operatorname{Cov}(\mathbf v_j, \mathbf w_k)$, which is $\mathbf 0$ by (A4). The same argument, with the roles of $\mathbf w$ and $\mathbf v$ exchanged, gives $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$, because $\mathbf e_k^-$ involves only $\mathbf v_j$ with $j < k$. $\blacksquare$
+    By induction on $k$, these two formulas show that $\mathbf e_{k-1}$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_{k-1}, \mathbf v_1, \ldots, \mathbf v_{k-1}$, and that $\mathbf e_k^-$ is such a sum of $\mathbf e_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_{k-1}$. (The {term}`gains <gain>` are {term}`deterministic`, so the coefficients are constant.) Since $\hat{\mathbf x}_0$ is constant, part 1 of the [Covariance Rules](#ch13-lem-covariance-rules) gives $\operatorname{Cov}(\mathbf e_0, \mathbf w_k) = -\operatorname{Cov}(\mathbf x_0, \mathbf w_k) = \mathbf 0$ by (A4). Each remaining term in $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k)$ contains $\operatorname{Cov}(\mathbf w_j, \mathbf w_k)$ with $j < k$, which is $\mathbf 0$ by (A3), or $\operatorname{Cov}(\mathbf v_j, \mathbf w_k)$, which is $\mathbf 0$ by (A4). The same argument, with the roles of $\mathbf w$ and $\mathbf v$ exchanged, gives $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$, because $\mathbf e_k^-$ involves only $\mathbf v_j$ with $j < k$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Predict)**
@@ -261,7 +261,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k^- = \mathbf F\mathbf e_{k-1} - \mathbf w_k$, so $\mathbb E\mathbf e_k^- = \mathbf F\mathbf 0 - \mathbf 0 = \mathbf 0$ by linearity and (A2). The Lemma also gives $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k) = \mathbf 0$, so the last statement of the Covariance Rules (with $\mathbf A = \mathbf F$ and $\mathbf C = -\mathbf I$) gives $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$. $\blacksquare$
+    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k^- = \mathbf F\mathbf e_{k-1} - \mathbf w_k$, so $\mathbb E\mathbf e_k^- = \mathbf F\mathbf 0 - \mathbf 0 = \mathbf 0$ by linearity and (A2). The Lemma also gives $\operatorname{Cov}(\mathbf e_{k-1}, \mathbf w_k) = \mathbf 0$, so the last {term}`statement` of the [Covariance Rules](#ch13-lem-covariance-rules) (with $\mathbf A = \mathbf F$ and $\mathbf C = -\mathbf I$) gives $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$. $\blacksquare$
     ///
 
     For $n = 1$ and $\mathbf F = a$ this is [Chapter 10](#ch10-thm-linear-prediction)'s $P_k^- = a^2P_{k-1} + Q$. The control input shifts the prediction but adds no uncertainty, because it is known exactly. A control input that is itself *measured* with noise, such as an accelerometer reading, contributes that noise to $\mathbf w_k$; Chapter 14 works this out for a cart.
@@ -286,7 +286,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\tilde{\mathbf y}_k = \mathbf H\mathbf x_k + \mathbf v_k - \mathbf H\hat{\mathbf x}_k^- = -\mathbf H\mathbf e_k^- + \mathbf v_k$, so its mean is $\mathbf 0$. Since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ (Lemma), the Covariance Rules give $\operatorname{Cov}(\tilde{\mathbf y}_k) = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$. Both terms are symmetric. For $\mathbf a \ne \mathbf 0$,
+    $\tilde{\mathbf y}_k = \mathbf H\mathbf x_k + \mathbf v_k - \mathbf H\hat{\mathbf x}_k^- = -\mathbf H\mathbf e_k^- + \mathbf v_k$, so its mean is $\mathbf 0$. Since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ (Lemma), the [Covariance Rules](#ch13-lem-covariance-rules) give $\operatorname{Cov}(\tilde{\mathbf y}_k) = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$. Both terms are symmetric. For $\mathbf a \ne \mathbf 0$,
     $$\mathbf a^\top\mathbf S_k\mathbf a = (\mathbf H^\top\mathbf a)^\top\mathbf P_k^-(\mathbf H^\top\mathbf a) + \mathbf a^\top\mathbf R\mathbf a > 0,$$
     because the first term is $\ge 0$ ($\mathbf P_k^-$ is a {term}`covariance matrix`, hence {term}`positive semidefinite` by [Chapter 12](#ch12-thm-covariance-matrices-are-symmetric-and-positive-semidefinite)) and the second is $> 0$ by (A2). Finally, if $\mathbf S_k\mathbf a = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$; a square {term}`matrix` whose only null {term}`vector` is $\mathbf 0$ has full {term}`rank` and is invertible ([Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)). $\blacksquare$
     ///
@@ -308,7 +308,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf e_k^- + \mathbf K_k\mathbf v_k$, so $\mathbb E\mathbf e_k = \mathbf 0$, and since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ the Covariance Rules give the formula. Each term has the form $\mathbf M\mathbf A\mathbf M^\top$ with $\mathbf A$ symmetric {term}`positive semidefinite`, and $\mathbf a^\top\mathbf M\mathbf A\mathbf M^\top\mathbf a = (\mathbf M^\top\mathbf a)^\top\mathbf A(\mathbf M^\top\mathbf a) \ge 0$; a sum of symmetric positive semidefinite {term}`matrices <matrix>` is symmetric positive semidefinite. $\blacksquare$
+    By the [Errors Are Linear in the Noise lemma](#ch13-lem-errors-are-linear-in-the-noise), $\mathbf e_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf e_k^- + \mathbf K_k\mathbf v_k$, so $\mathbb E\mathbf e_k = \mathbf 0$, and since $\operatorname{Cov}(\mathbf e_k^-, \mathbf v_k) = \mathbf 0$ the [Covariance Rules](#ch13-lem-covariance-rules) give the formula. Each term has the form $\mathbf M\mathbf A\mathbf M^\top$ with $\mathbf A$ symmetric {term}`positive semidefinite`, and $\mathbf a^\top\mathbf M\mathbf A\mathbf M^\top\mathbf a = (\mathbf M^\top\mathbf a)^\top\mathbf A(\mathbf M^\top\mathbf a) \ge 0$; a sum of symmetric positive semidefinite {term}`matrices <matrix>` is symmetric positive semidefinite. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
@@ -357,7 +357,7 @@ def _(mo):
 
     *Step 2 (find the candidate).* $\operatorname{tr}\mathbf P(\mathbf K)$ is a polynomial in the $nm$ entries of $\mathbf K$, defined on all of $\mathbb R^{n\times m}$. At a minimizer, each {term}`partial derivative` $\partial/\partial K_{ij}$ must vanish: fixing all other entries leaves a {term}`differentiable` {term}`function` of one variable with a minimum at an interior point, whose {term}`derivative` is zero ([Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema)). [Appendix D: Derivatives with Respect to Matrices](#appd-sec-derivatives-with-respect-to-matrices) proves $\partial\operatorname{tr}(\mathbf A\mathbf X)/\partial\mathbf X = \mathbf A^\top$ and $\partial\operatorname{tr}(\mathbf X\mathbf A\mathbf X^\top)/\partial\mathbf X = \mathbf X(\mathbf A + \mathbf A^\top)$, where $\partial f/\partial\mathbf X$ is the matrix of partial derivatives $\partial f/\partial X_{ij}$. With $\mathbf A = \mathbf H\mathbf P^-$ in the first and $\mathbf A = \mathbf S = \mathbf S^\top$ in the second,
     $$\frac{\partial\operatorname{tr}\mathbf P(\mathbf K)}{\partial\mathbf K} = -2\mathbf P^-\mathbf H^\top + 2\mathbf K\mathbf S.$$
-    This is $\mathbf 0$ exactly when $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1} = \mathbf K^*$ ($\mathbf S$ is invertible by the Innovation Covariance theorem). So $\mathbf K^*$ is the only candidate.
+    This is $\mathbf 0$ exactly when $\mathbf K = \mathbf P^-\mathbf H^\top\mathbf S^{-1} = \mathbf K^*$ ($\mathbf S$ is invertible by the [Innovation Covariance theorem](#ch13-thm-innovation-covariance)). So $\mathbf K^*$ is the only candidate.
 
     *Step 3 (it is the minimum: complete the square).* The inverse of a {term}`symmetric matrix` is symmetric, so $\mathbf K^{*\top} = \mathbf S^{-1}\mathbf H\mathbf P^-$. Hence $\mathbf K\mathbf S\mathbf K^{*\top} = \mathbf K\mathbf H\mathbf P^-$ and $\mathbf K^*\mathbf S\mathbf K^\top = (\mathbf K\mathbf S\mathbf K^{*\top})^\top = \mathbf P^-\mathbf H^\top\mathbf K^\top$, and therefore
     $$\begin{aligned}
@@ -383,7 +383,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The proof of the theorem gave $\mathbf P(\mathbf K^*) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top}$, and $\mathbf K^*\mathbf S\mathbf K^{*\top} = \mathbf K^*\mathbf S\mathbf S^{-1}\mathbf H\mathbf P^- = \mathbf K^*\mathbf H\mathbf P^-$. $\blacksquare$
+    The {term}`proof` of the {term}`theorem` gave $\mathbf P(\mathbf K^*) = \mathbf P^- - \mathbf K^*\mathbf S\mathbf K^{*\top}$, and $\mathbf K^*\mathbf S\mathbf K^{*\top} = \mathbf K^*\mathbf S\mathbf S^{-1}\mathbf H\mathbf P^- = \mathbf K^*\mathbf H\mathbf P^-$. $\blacksquare$
     ///
 
     The simplified form is cheaper, but it is *only* correct at the optimal gain, and a computer never uses exactly the optimal gain: the gain it uses is $\mathbf K = \mathbf K^* + \boldsymbol\delta$, with $\boldsymbol\delta$ caused by rounding (or by a deliberately chosen non-optimal gain, as in the alpha-beta filter below). Then:
@@ -466,7 +466,7 @@ def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **"Optimal" means optimal among {term}`filters <filter>` of this form**: linear updates $\hat{\mathbf x}_k^- + \mathbf K_k\tilde{\mathbf y}_k$ with {term}`deterministic` {term}`gains <gain>`, under (A1)–(A5). Under the Gaussian assumption (A6) it is optimal among *all* {term}`estimators <estimator>` (next section). Without (A6), a nonlinear estimator can do better, for example when the {term}`noise` contains outliers (Chapter 8's {term}`counterexample`).
-    - **Data-dependent gains** break the proofs. If the gain depends on the measurements (for example, by skipping measurements that look like outliers, as in Chapter 14), the errors are no longer linear in the noise, and $\mathbf P_k$ is only an approximation of the error {term}`covariance`.
+    - **Data-dependent gains** break the {term}`proofs <proof>`. If the gain depends on the measurements (for example, by skipping measurements that look like outliers, as in Chapter 14), the errors are no longer linear in the noise, and $\mathbf P_k$ is only an approximation of the error {term}`covariance`.
     - **Wrong $\mathbf Q$ or $\mathbf R$.** If the filter computes its gain from incorrect noise covariances, the gain is not optimal for the true {term}`system`, but every gain gives an {term}`unbiased` {term}`estimate`, so the filter stays unbiased. The covariance it *reports*, however, is wrong. The true covariance follows from the {term}`Joseph form <joseph form>` with the true $\mathbf Q$ and $\mathbf R$ and the gains actually used. Chapter 14 shows how to detect this from data.
     - **$\mathbf R$ only {term}`positive semidefinite`** (a perfect measurement of some combination of states): $\mathbf S$ can be singular when $\mathbf P^-$ is too. Then the inverse must be replaced, or the perfectly measured combination removed from the state.
     ///
@@ -491,11 +491,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Independent normal {term}`vectors <vector>` stack into a normal vector (Chapter 12, Corollary: Stacking Independent Normal Vectors), so $(\mathbf x, \mathbf v)$ is multivariate normal with mean $(\hat{\mathbf x}^-, \mathbf 0)$ and block-diagonal {term}`covariance` $\operatorname{diag}(\mathbf P^-, \mathbf R)$. Now
+    Independent normal {term}`vectors <vector>` stack into a normal vector (Chapter 12, [Corollary: Stacking Independent Normal Vectors](#ch12-cor-stacking-independent-normal-vectors)), so $(\mathbf x, \mathbf v)$ is multivariate normal with mean $(\hat{\mathbf x}^-, \mathbf 0)$ and block-diagonal {term}`covariance` $\operatorname{diag}(\mathbf P^-, \mathbf R)$. Now
     $$\begin{bmatrix}\mathbf x \\ \mathbf z\end{bmatrix} = \mathbf T\begin{bmatrix}\mathbf x \\ \mathbf v\end{bmatrix}, \qquad \mathbf T := \begin{bmatrix}\mathbf I & \mathbf 0 \\ \mathbf H & \mathbf I\end{bmatrix},$$
-    and $\mathbf T$ is invertible (its inverse replaces $\mathbf H$ by $-\mathbf H$). An invertible linear image of a normal vector is normal (Chapter 12, Theorem: Invertible Affine Maps Preserve Normality), here with mean $(\hat{\mathbf x}^-, \mathbf H\hat{\mathbf x}^-)$ and, by $\operatorname{Cov}(\mathbf T\mathbf y) = \mathbf T\operatorname{Cov}(\mathbf y)\mathbf T^\top$, covariance
+    and $\mathbf T$ is invertible (its inverse replaces $\mathbf H$ by $-\mathbf H$). An invertible linear image of a normal vector is normal (Chapter 12, [Theorem: Invertible Affine Maps Preserve Normality](#ch12-thm-invertible-affine-maps-preserve-normality)), here with mean $(\hat{\mathbf x}^-, \mathbf H\hat{\mathbf x}^-)$ and, by $\operatorname{Cov}(\mathbf T\mathbf y) = \mathbf T\operatorname{Cov}(\mathbf y)\mathbf T^\top$, covariance
     $$\begin{bmatrix}\mathbf I & \mathbf 0 \\ \mathbf H & \mathbf I\end{bmatrix}\begin{bmatrix}\mathbf P^- & \mathbf 0 \\ \mathbf 0 & \mathbf R\end{bmatrix}\begin{bmatrix}\mathbf I & \mathbf H^\top \\ \mathbf 0 & \mathbf I\end{bmatrix} = \begin{bmatrix}\mathbf P^- & \mathbf P^-\mathbf H^\top \\ \mathbf H\mathbf P^- & \mathbf S\end{bmatrix}.$$
-    The block $\mathbf S$ is invertible (Innovation Covariance theorem). The conditioning formula gives the mean $\hat{\mathbf x}^- + \mathbf P^-\mathbf H^\top\mathbf S^{-1}(\boldsymbol\zeta - \mathbf H\hat{\mathbf x}^-)$ and the covariance $\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf S^{-1}\mathbf H\mathbf P^- = (\mathbf I - \mathbf K\mathbf H)\mathbf P^-$. $\blacksquare$
+    The block $\mathbf S$ is invertible ([Innovation Covariance theorem](#ch13-thm-innovation-covariance)). The conditioning formula gives the mean $\hat{\mathbf x}^- + \mathbf P^-\mathbf H^\top\mathbf S^{-1}(\boldsymbol\zeta - \mathbf H\hat{\mathbf x}^-)$ and the covariance $\mathbf P^- - \mathbf P^-\mathbf H^\top\mathbf S^{-1}\mathbf H\mathbf P^- = (\mathbf I - \mathbf K\mathbf H)\mathbf P^-$. $\blacksquare$
     ///
 
     Applied at every step, this is [Chapter 8](#ch8-sec-the-bayes-filter)'s {term}`Bayes filter` with Gaussian densities. Under (A1)–(A6), the conditional distribution of $\mathbf x_{k-1}$ given $\mathbf z_1, \ldots, \mathbf z_{k-1}$ is Gaussian. The prediction step maps it through the linear process model with independent Gaussian noise, which keeps it Gaussian with mean $\hat{\mathbf x}_k^-$ and covariance $\mathbf P_k^-$, and the theorem performs the update. By induction on $k$, $\hat{\mathbf x}_k = \mathbb E[\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_k]$ and $\mathbf P_k = \operatorname{Cov}(\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_k)$; a detailed proof is in @barshalom2002 [Ch. 5]. The conditional mean is the {term}`minimum mean squared error estimator` (Chapter 8). So:
@@ -831,7 +831,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Rank Test for Observability)**
         attrs: {class: theorem, id: ch13-thm-rank-test-for-observability}
-    A time-invariant linear {term}`state-space model` is observable if and only if its *observability {term}`matrix`*
+    A time-invariant linear {term}`state-space model` is observable if and only if its *{term}`observability` {term}`matrix`*
     $$\mathcal O := \begin{bmatrix}\mathbf H \\ \mathbf H\mathbf F \\ \vdots \\ \mathbf H\mathbf F^{n-1}\end{bmatrix} \in \mathbb R^{nm\times n}$$
     has {term}`rank` $n$.
     ///

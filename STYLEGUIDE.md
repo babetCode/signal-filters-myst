@@ -27,7 +27,7 @@ If a question comes up that this guide does not settle, ask the author rather th
 
 These come from the Guiding Principles in `notebooks/index.py` and are not negotiable.
 
-1. **Concision, as the author defines it:** first include everything in the dependency hierarchy that the key concept is built on, with complete understanding and precise definitions. Only then use as few words as possible. Achieve concision through choice of concepts, organization, and wording; never through imprecision, approximation, or assumed knowledge.
+1. **Concision:** Achieve concision through organization, and succinct wording; never through imprecision, approximation, or assumed knowledge. First include everything in the dependency hierarchy that the key concept is built on, with complete understanding and precise definitions. Only then use as few words as possible.
 2. **Definitions:** define every word whose meaning here is different from, or more specific than, its everyday meaning. Define it before its first use, and afterwards use it only with that meaning. A definition is a set of requirements that are necessary and sufficient for belonging to the category the word names.
 3. **Dependency order:** nothing is used before it is introduced.
 4. **Example first:** start with a concrete example, then generalize.
@@ -96,7 +96,7 @@ Each rule below came up in proofreading. The examples are from earlier drafts.
 1. **Use quantifier words that cannot be misread.** Write "every" or "each" for "for all", and "some" or "at least one" for "there exists". Do not use "any", which can be read either way.
    - Unclear: "pairwise disjoint if any two distinct members of $\mathcal A$ are disjoint"
    - Clear: "pairwise disjoint if every two distinct members of $\mathcal A$ are disjoint"
-2. **Name every result you refer to.** Unless continuing a thought from the previous sentence, do not write "the lemma", "the next theorem", "the result above", or "this". Write the result's name, and link it ([Cross-References](#cross-references)).
+2. **Name every axiom and result you refer to.** Unless continuing a thought from the previous sentence, do not write "the lemma", "the next theorem", "the result above", or "this". Write the axiom's or result's name, and link it ([Cross-References](#cross-references)): "by [Extensionality](#ch2-ax-extensionality)".
    - Unclear: "the next theorem does this once for all models of this kind"
    - Clear: "the Discrete Probability Measures theorem below does this once for all models of this kind"
 3. **Give every pronoun and abstract noun a clear antecedent.** "It", "this", "the connection", or "the result" must refer to something named in the same sentence or the one before. When a sentence asserts a relationship, it names both sides.
@@ -217,6 +217,7 @@ Admonitions are written in marimo's `///` syntax so they render in the editor, a
 | Assumptions and Failure Modes | `/// caution \| ⚠️ **Assumptions and Failure Modes**` | `caution` |
 | Tip (a skippable aside) | `/// tip \| **Title**` | `tip` |
 | Prerequisites | `/// important \| 🔗 **Prerequisites**` | `important` |
+| Axiom | `/// admonition \| 🧱 **Axiom (Name)**` with class `axiom` | `prf:axiom` |
 | Theorem, Lemma, Corollary | `/// admonition \| 📐 **Theorem (Name)**` with class `theorem`, `lemma`, or `corollary` | `prf:theorem`, `prf:lemma`, `prf:corollary` |
 | Proof | `/// admonition \| ✍️ **Proof**` with class `proof` | `prf:proof` |
 
@@ -224,8 +225,8 @@ The kinds are reserved for these roles: for example, use `caution` only for Assu
 
 **The `attrs` line** is optional and sits on the line after the title, indented 4 spaces: `    attrs: {class: <classes>, id: <label>}`. Either key may be left out.
 
-- `class` is a space-separated list. A *role class* (`theorem`, `lemma`, `corollary`, `proof`) turns a `/// admonition` block into the matching `prf:` directive, and is required on every result and proof. Every other class is passed to MyST's `:class:` option. The only one in use is `dropdown`, which shows the box collapsed until the reader opens it. It is allowed on Proof and Tip boxes; ask before using it elsewhere.
-- `id` is the block's label ([Labels](#labels)), exported as `:label:`. It is used on results.
+- `class` is a space-separated list. A *role class* (`axiom`, `theorem`, `lemma`, `corollary`, `proof`) turns a `/// admonition` block into the matching `prf:` directive, and is required on every axiom, result, and proof. Every other class is passed to MyST's `:class:` option. The only one in use is `dropdown`, which shows the box collapsed until the reader opens it. It is allowed on Proof and Tip boxes; ask before using it elsewhere.
+- `id` is the block's label ([Labels](#labels)), exported as `:label:`. It is used on axioms and results.
 - MyST icons are always off: the sync script adds `icon=false` to every admonition, so no class is needed for that.
 - The script prints a warning for an unknown `attrs` key, a label not in the [Labels](#labels) format, a result title without a name or whose word does not match its role class, and a kind MyST does not support (such as `/// info`, which it leaves unconverted). Fix every warning.
 
@@ -307,7 +308,20 @@ Proof text... $\blacksquare$
 
 Every proof ends with $\blacksquare$. MyST draws no end-of-proof mark of its own, so this is the only one, both on the site and in the marimo editor.
 
-Results and proofs are not numbered (`:enumerated: false`; without it, MyST labels every proof "Proof 1", "Proof 2", ...). Results are always referred to by name ([Cross-References](#cross-references)), and a second, numeric way of referring to them would compete with that. MyST also restarts numbering on every page, so "Theorem 3" alone would not identify a result, and the marimo editor would not show the numbers anyway.
+**Axioms.** Each axiom of ZFC in Chapter 2 is an axiom block under its own heading, named like a result (`🧱 **Axiom (Pairing)**`, `id: ch2-ax-pairing`). The block holds only the axiom itself, in words and in symbols. The heading, the notation the axiom justifies ("What it builds"), and every other discussion stay in the prose around it, so that a hover over a link to the axiom shows just the axiom.
+
+```
+/// admonition | 🧱 **Axiom (Pairing)**
+    attrs: {class: axiom, id: ch2-ax-pairing}
+**In words.** For any sets $a$ and $b$, there is a set whose elements are exactly $a$ and $b$.
+
+**In symbols.**
+
+$$\forall a\,\forall b\,\exists P\,\forall x\,\big(x \in P \leftrightarrow (x = a \lor x = b)\big).$$
+///
+```
+
+Axioms, results, and proofs are not numbered (`:enumerated: false`; without it, MyST labels every proof "Proof 1", "Proof 2", ...). Results are always referred to by name ([Cross-References](#cross-references)), and a second, numeric way of referring to them would compete with that. MyST also restarts numbering on every page, so "Theorem 3" alone would not identify a result, and the marimo editor would not show the numbers anyway.
 
 ### Tables
 
@@ -343,7 +357,7 @@ A label is a name for a page, a heading, or a result that links can point to. La
 
 - **Format:** `<page>-<kind>-<slug>`, lowercase ASCII with hyphens.
   - `<page>`: `index`, `intro`, `ch1` … `ch21`, `appa` … `appd`.
-  - `<kind>`: `sec` (heading), `thm`, `lem`, `cor` (results), `fig`, `tbl`.
+  - `<kind>`: `sec` (heading), `ax` (axiom), `thm`, `lem`, `cor` (results), `fig`, `tbl`.
   - `<slug>`: the heading or result name, e.g. `ch4-sec-kolmogorovs-axioms`, `ch4-thm-discrete-probability-measures`, `appc-sec-series`.
 - **Pages:** the `label` frontmatter key ([Frontmatter](#frontmatter)) is the bare `<page>`, e.g. `ch7`.
 - **Headings, tables, and figures:** put an HTML comment on its own line immediately before the block, in the same `mo.md` cell:
@@ -355,7 +369,7 @@ A label is a name for a page, a heading, or a result that links can point to. La
 
   marimo hides the comment, and the sync script converts it to MyST's `(ch4-sec-kolmogorovs-axioms)=`. No figure or table has a label yet: the first time you label one, confirm that the strict build resolves a link to it. (Headings and results are confirmed to resolve across pages.)
 - **Results:** the `id` in the `attrs` line ([Theorems, Lemmas, Corollaries, and Proofs](#theorems-lemmas-corollaries-and-proofs)).
-- Every `##` and `###` heading in a prose cell has a label, and every result has an `id`. Labels work only in static prose cells (`def _(mo):` with a single `mo.md(r"""...""")`), not in computed markdown ([marimo Rules](#marimo-rules)).
+- Every `##` and `###` heading in a prose cell has a label, and every axiom and result has an `id`. Labels work only in static prose cells (`def _(mo):` with a single `mo.md(r"""...""")`), not in computed markdown ([marimo Rules](#marimo-rules)).
 - A label is derived once from the heading or result name and then never changes, even if the name is later edited, because other pages may link to it. Some labels therefore still name pounds (`ch4-sec-motivation-a-scale-reading-to-0-1-lb`, `ch11-sec-from-pounds-to-counts`); that is expected. Before removing a label, grep `notebooks/*.py` for links to it.
 
 ### Cross-References
@@ -380,7 +394,7 @@ A label is a name for a page, a heading, or a result that links can point to. La
 
   `make check` reports a term defined twice. The generated table of contents (`content/nb/toc.md`, built by `make sync-notebooks`) lists every term under the section that defines it.
 - Reference a term with `` {term}`variance` `` or `` {term}`variances <variance>` ``. The part in angle brackets is the glossary term's name in lowercase, as on the existing pages.
-- Link the first use of a term in each section, and again in each admonition ([Terms in Admonitions](#terms-in-admonitions)). Do not link every use.
+- A term is linked wherever it is used in its glossary-defined meaning: at its first such use in each section, and in each admonition ([Terms in Admonitions](#terms-in-admonitions)). Do not link every use.
 - Reference only terms that exist or that your page defines. The strict build fails on a reference to a term that does not exist.
 - No math inside the link text. Spell the name in words: `{term}`sigma-algebra``, not `` {term}`$\sigma$-algebra <sigma-algebra>` `` ([Math](#math)).
 
@@ -388,18 +402,7 @@ A label is a name for a page, a heading, or a result that links can point to. La
 
 On the site, hovering over a `{term}` link shows that term's Definition box, and hovering over a link to a result or a heading shows that result or section. So every admonition is also read on its own, in a pop-up, away from the prose around it, and the links inside it are what let the reader keep going. From the definition of **Signal** the reader can hover over *function*, from there over *relation*, then *ordered pair*, then *singleton* and the Pairing axiom: down through every layer a concept is built on, to the axioms, and back. However advanced the page a reader starts on, each unfamiliar word can be followed as deep as needed. This is how the book assumes minimal prerequisites without asking every reader to read every chapter ([Guiding Principles](#guiding-principles)).
 
-Inside every admonition (Definition, result, Proof, Key Idea, Tip, Prerequisites, Assumptions and Failure Modes):
-
-- **Link the first use of each glossary term**, even if the prose around the box already linked it. If the first use cannot hold a link (it is in math, in link text, or part of a name), link the next one.
-- **Link only the defined sense.** Link the word where it means what the glossary entry defines, and point the link at the entry that matches the sentence: "$Y$ is continuous with density $f$" is `` {term}`continuous <continuous random variable>` ``, not Appendix C's continuity of a function. Do not link:
-  - the term the Definition box itself defines;
-  - a word used in another sense: *estimate* as a verb, *finite* for a number that is not infinite ("finite variance"), *field* in "magnetic field", *range* in "working range", *domain* in "domain of discourse", *drift* as a verb;
-  - a word that is only part of a name, such as *Union* in "the Union Bound" or *theorem* in "the Optimal Gain theorem". Link the result or axiom instead ([Cross-References](#cross-references));
-  - a secondary term at its italicized definition (*vector part*, *finite mean*), or an italic label that opens a case of a proof (*Injective.*).
-- **Words about the book's own reasoning** (*theorem*, *lemma*, *corollary*, *proof*, *definition*, *statement*, *axiom*) are linked only in Chapter 1 and Appendix A, where they are the subject. Elsewhere they label steps of an argument ("by definition", "the theorem above"), and a link would add nothing.
-- **Appendix A's formal-logic terms** (*term*, *formula*, *model*, *theory*, *structure*, *sentence*, *operation*) are linked only in Appendix A. Elsewhere these words have their everyday mathematical meanings ("the last term", "a process model"). In Chapter 1, *theory* is the secondary term of **Axiom**, so it links as `` {term}`theory <axiom>` ``.
-- **Named axioms and results** are linked as everywhere else ([Precise Language](#precise-language), rule 2), so that hovering leads to them too: "the [Pairing axiom](#ch2-sec-3-pairing)".
-- A computed cell cannot hold `{term}` links ([marimo Rules](#marimo-rules)), so keep admonitions out of computed cells.
+So each admonition (Definition, axiom, result, Proof, Key Idea, Tip, Prerequisites, Assumptions and Failure Modes) links its own terms: the first use of a term in a box is linked even if the prose around the box already linked it. Axioms and results it names are linked to their labels, as everywhere ([Precise Language](#precise-language), rule 2).
 
 ### Words Used Before Their Definition
 
@@ -829,7 +832,8 @@ A record of settled questions, so they are not reopened by accident.
 - **Glossary terms whose names contain a symbol** are linked by their names in words, e.g. `{term}`sigma-algebra`` ([Math](#math)).
 - **No Unicode math anywhere.** Where LaTeX cannot render, symbols are spelled in words ([Math](#math)). This keeps one way of writing each symbol, and avoids the publishing problems Unicode has caused before.
 - **Results are not numbered** ([Theorems, Lemmas, Corollaries, and Proofs](#theorems-lemmas-corollaries-and-proofs)), because they are always referred to by name.
-- **Theorems and proofs use `/// admonition` with role classes**, which leaves `important` free for Prerequisites ([Admonitions](#admonitions)).
+- **Axioms, theorems, and proofs use `/// admonition` with role classes**, which leaves `important` free for Prerequisites ([Admonitions](#admonitions)).
+- **Axioms are `prf:axiom` blocks holding only the axiom** ([Theorems, Lemmas, Corollaries, and Proofs](#theorems-lemmas-corollaries-and-proofs)), and every reference to an axiom links to its block, so that hovering shows the axiom itself rather than its whole section.
 - **Fenced copies of running code** are allowed when kept identical to the running cell, which `make check` enforces ([Code the Reader Sees](#code-the-reader-sees)).
 - **`editor=true` is reserved for code the reader is invited to edit** and that shows its own output. Reference implementations and other definitions are shown as fenced copies of an `include=false` cell ([Code the Reader Sees](#code-the-reader-sees)).
 - **Shared frontmatter lives in `content/myst.yml`.** Equation numbering, the LaTeX macros, and every abbreviation are set once for the book, not per page ([Frontmatter](#frontmatter)). This keeps one expansion per abbreviation and removes the per-page copies that had drifted apart.
@@ -842,6 +846,6 @@ A record of settled questions, so they are not reopened by accident.
 - **Headings in this guide are unnumbered** and linked by name, so that adding a section does not change every link after it.
 - **Nothing should scroll sideways at 606 px**, the narrowest desktop text column. Code lines are at most 79 characters (PEP 8's limit, which also fits that column), wide displays are split with `aligned`, and rows of controls wrap ([Page Width](#page-width)).
 - **Figures with a colormap are drawn once per theme**, and CSS shows one copy ([Figures in Dark Mode](#figures-in-dark-mode)). The dark-mode filter reverses any colormap that encodes value by lightness, and no single filter can darken a white background without doing so. The dark copy maps its non-colormap colors through the filter's own formula, so it matches the filtered figures around it. Other figures keep the filter, because one drawing per figure is simpler and the filter suits them.
-- **Every admonition links its own glossary terms** ([Terms in Admonitions](#terms-in-admonitions)). A hover pop-up shows the admonition without the prose around it, so a link made only in that prose is lost there. Linking inside every box lets a reader follow any concept down to the axioms, one pop-up at a time. Words about the book's own reasoning (*theorem*, *proof*, ...) and Appendix A's formal-logic words are left unlinked outside Chapter 1 and Appendix A, where they label steps or have their everyday meanings.
+- **Every admonition links its own glossary terms** ([Terms in Admonitions](#terms-in-admonitions)). A hover pop-up shows the admonition without the prose around it, so a link made only in that prose is lost there. Linking inside every box lets a reader follow any concept down to the axioms, one pop-up at a time. The rule for which words are linked is the same everywhere: a term is linked where it is used in its glossary-defined meaning.
 - **Gain is defined in the Introduction**, at the cumulative average's $\frac1k$, its first instance, so that every page that uses the word (Chapters 2 and 6 already did, before Chapter 7) comes after the definition. Chapter 7 defines only the *optimal gain*. Because "gain" is a defined word, the bulking example says "put on weight", not "gain weight" ([Spelling and Terminology](#spelling-and-terminology)).
 - **Tables printed by computed cells are fixed in `content/styles.css`**, not in the notebooks. marimo's row shading ignores the site's dark mode; one CSS rule gives these tables the plain rows of static tables in both themes, where rewriting about thirty tables as arrays or HTML would have cost readability and duplicated code ([Tables](#tables)).

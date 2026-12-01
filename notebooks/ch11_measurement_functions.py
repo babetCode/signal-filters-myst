@@ -372,7 +372,7 @@ def _(mo):
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **The plate weights are exact.** Certified calibration weights are accurate to a tiny fraction of a percent. If the $x_i$ themselves have random errors, the fitted slope is biased toward $0$ ([Wikipedia: Errors-in-variables models](https://en.wikipedia.org/wiki/Errors-in-variables_models)).
     - **The {term}`noise` has mean $0$, a common {term}`variance`, and no correlation.** If some plates are read more noisily than others, {term}`least squares` is still {term}`unbiased` but no longer the most accurate; weighting each squared residual by the inverse of its noise variance is better ([Wikipedia: Weighted least squares](https://en.wikipedia.org/wiki/Weighted_least_squares)). If the offset drifts *during* the calibration, the readings share a slowly changing error, which biases $\hat c$, and the variance formulas no longer apply.
-    - **The sensor is linear.** Real load cells deviate slightly from a straight line, and they show hysteresis (the reading depends on whether the load was increasing or decreasing) and creep (a slow drift under constant load). Use plates spanning the whole working range, since the corollary shows that extrapolation amplifies errors.
+    - **The sensor is linear.** Real load cells deviate slightly from a straight line, and they show hysteresis (the reading depends on whether the load was increasing or decreasing) and creep (a slow drift under constant load). Use plates spanning the whole working range, since the {term}`corollary` shows that extrapolation amplifies errors.
     - **At least two different plate weights.** With a single plate, $S_{xx} = 0$, and any line through the average reading fits equally well: one known weight cannot determine two parameters. This is the first appearance of this chapter's main obstacle.
     - **Outliers.** Squaring gives large residuals a large influence. One mistaken reading (say, someone leaning on the platform) can tilt the line.
     ///
@@ -522,7 +522,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the previous theorem, the {term}`filter`'s {term}`estimates <estimate>` are those of Chapter 9's filter applied to $y_k = (z_k - \hat c)/\hat h$. With $Q = 0$ and first-measurement initialization that filter's {term}`gains <gain>` are $1/k$ ([Chapter 7](#ch7-thm-optimal-gains-for-a-constant), [Chapter 9](#ch9-thm-no-process-noise)), so $\hat x_N$ is the average $\frac1N\sum_{k=1}^N y_k$. By linearity of expectation, $\mathbb E[\hat x_N] = (hx + c - \hat c)/\hat h$; subtract $x = \hat h x/\hat h$. $\blacksquare$
+    By the previous {term}`theorem`, the {term}`filter`'s {term}`estimates <estimate>` are those of Chapter 9's filter applied to $y_k = (z_k - \hat c)/\hat h$. With $Q = 0$ and first-measurement initialization that filter's {term}`gains <gain>` are $1/k$ ([Chapter 7](#ch7-thm-optimal-gains-for-a-constant), [Chapter 9](#ch9-thm-no-process-noise)), so $\hat x_N$ is the average $\frac1N\sum_{k=1}^N y_k$. By linearity of expectation, $\mathbb E[\hat x_N] = (hx + c - \hat c)/\hat h$; subtract $x = \hat h x/\hat h$. $\blacksquare$
     ///
 
     The filter's reported variance $P_N$ shrinks like $1/N$, but the bias stays. The filter becomes *confidently wrong*. A 1% error in $h$ is an error of about 0.7 kg at 70 kg; an offset that has drifted by 10,000 counts is a 0.25 kg error for everyone.

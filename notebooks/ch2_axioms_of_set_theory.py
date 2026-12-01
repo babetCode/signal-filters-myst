@@ -62,7 +62,7 @@ def display_settings(dedent, mo, plt):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Chapter 1](#ch1): [statements](#ch1-sec-statements) and [predicates](#ch1-sec-predicates-and-variables); [the connectives](#ch1-sec-connectives-and-truth-tables) $\neg, \land, \lor, \rightarrow, \leftrightarrow$; [the quantifiers](#ch1-sec-quantifiers) $\forall$, $\exists$, $\exists!$ and [the bounded forms](#ch1-sec-bounded-quantifiers) $\forallin{x}{A}$, $\existsin{x}{A}$; [the notations](#ch1-sec-definitions-and-longleftrightarrow) $:=$ (defining an object) and $:\Longleftrightarrow$ (defining a property); and [the proof techniques](#ch1-sec-proof-techniques) (direct proof, contradiction, cases, proving $\leftrightarrow$ in two directions).
+    - [Chapter 1](#ch1): [statements](#ch1-sec-statements) and [predicates](#ch1-sec-predicates-and-variables); [the connectives](#ch1-sec-connectives-and-truth-tables) $\neg, \land, \lor, \rightarrow, \leftrightarrow$; [the quantifiers](#ch1-sec-quantifiers) $\forall$, $\exists$, $\exists!$ and [the bounded forms](#ch1-sec-bounded-quantifiers) $\forallin{x}{A}$, $\existsin{x}{A}$; [the notations](#ch1-sec-definitions-and-longleftrightarrow) $:=$ (defining an object) and $:\Longleftrightarrow$ (defining a property); and [the proof techniques](#ch1-sec-proof-techniques) (direct {term}`proof`, contradiction, cases, proving $\leftrightarrow$ in two directions).
     - [Appendix A](#appa) (optional): the formal language behind the notation of this chapter.
     ///
     """)
@@ -76,7 +76,7 @@ def _(mo):
 
     $$\hat x_k = \hat x_{k-1} + \tfrac1k\,(z_k - \hat x_{k-1}).$$
 
-    Writing "and so on" is easy. Proving that such a rule defines exactly one estimate for *every* step $k$ is not, because it needs precise notions of the steps $k$ (the natural numbers), of "a value for every step" (a function), and of the pairs $(k, \hat x_k)$ that make up such a function. This chapter builds all three from the axioms of Zermelo–Fraenkel set theory with the Axiom of Choice (ZFC). It ends with the Recursion Theorem: an initial value and an update rule determine exactly one sequence[^sequence-informal] of estimates. Everything later in the book rests on the same foundation; for example, the probabilities of [Chapter 4](#ch4-sec-kolmogorovs-axioms) are functions whose inputs are sets.
+    Writing "and so on" is easy. Proving that such a rule defines exactly one estimate for *every* step $k$ is not, because it needs precise notions of the steps $k$ (the natural numbers), of "a value for every step" (a function), and of the pairs $(k, \hat x_k)$ that make up such a function. This chapter builds all three from the axioms of Zermelo–Fraenkel {term}`set theory <theory>` with the [Axiom of Choice](#ch2-ax-choice) (ZFC). It ends with the Recursion Theorem: an initial value and an update rule determine exactly one sequence[^sequence-informal] of estimates. Everything later in the book rests on the same foundation; for example, the probabilities of [Chapter 4](#ch4-sec-kolmogorovs-axioms) are functions whose inputs are sets.
 
     [^sequence-informal]: Used informally here; *sequence* is defined precisely in [Chapter 3](#ch3-sec-indexed-families-and-sequences).
     """)
@@ -87,7 +87,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// attention | 🗝️ **Key Idea**
-    Every object in this book (numbers, pairs, {term}`functions <function>`, {term}`signals <signal>`, probabilities) is a set, built by a small number of {term}`axioms <axiom>`. The payoff comes at the end of the chapter: the Recursion Theorem proves that an update rule $\hat x_k = G(k, \hat x_{k-1})$ and an initial value $\hat x_0$ define exactly one {term}`estimate` for every step $k$.
+    Every object in this book (numbers, pairs, {term}`functions <function>`, {term}`signals <signal>`, probabilities) is a set, built by a small number of {term}`axioms <axiom>`. The payoff comes at the end of the chapter: the [Recursion Theorem](#ch2-thm-recursion) proves that an update rule $\hat x_k = G(k, \hat x_{k-1})$ and an initial value $\hat x_0$ define exactly one {term}`estimate` for every step $k$.
     ///
     """)
     return
@@ -101,7 +101,7 @@ def _(mo):
 
     Informally, a *set* is a collection of objects, called its *elements* (or *members*). We write $x \in A$ for "$x$ is an element of $A$" and $x \notin A$ for $\neg(x \in A)$.
 
-    Neither "set" nor "is an element of" gets a glossary entry. A {term}`definition` is a necessary-and-sufficient test stated in words that were defined earlier, and these are the first words of the theory: there are no earlier words to define them with. They are *primitive notions*. We never say what a set *is*; the axioms below say only how sets behave, and every other term in the book is defined, directly or indirectly, from $\in$ and $=$ using the logic of [Chapter 1](#ch1).
+    Neither "set" nor "is an element of" gets a glossary entry. A {term}`definition` is a necessary-and-sufficient test stated in words that were defined earlier, and these are the first words of the {term}`theory`: there are no earlier words to define them with. They are *primitive notions*. We never say what a set *is*; the axioms below say only how sets behave, and every other term in the book is defined, directly or indirectly, from $\in$ and $=$ using the logic of [Chapter 1](#ch1).
 
     Two conventions follow. First, everything is a set: numbers, ordered pairs, functions, and signals will all be particular sets, and every variable in this chapter stands for a set. Second, $a = b$ means that $a$ and $b$ are the same set, so equal sets have exactly the same properties. That is a law of logic, not an axiom.
 
@@ -125,20 +125,20 @@ def _(mo):
     <!-- label: ch2-sec-the-axioms-of-zfc -->
     ## The Axioms of ZFC
 
-    Why axioms at all? The naive rule "every property defines a set" is contradictory, as we prove under Separation below. Zermelo–Fraenkel set theory replaces that rule with ten specific set-building {term}`axioms <axiom>`[^zfc-variants], each a sentence about $\in$ and $=$, which mathematicians assume to be free of contradictions[^zfc-consistency]. For each axiom we give it in words, then in symbols, and then define the notation it justifies, immediately, so that nothing is used before it is introduced.
+    Why axioms at all? The naive rule "every property defines a set" is contradictory, as we prove under [Separation](#ch2-ax-separation) below. Zermelo–Fraenkel {term}`set theory <theory>` replaces that rule with ten specific set-building {term}`axioms <axiom>`[^zfc-variants], each a {term}`sentence` about $\in$ and $=$, which mathematicians assume to be free of contradictions[^zfc-consistency]. For each axiom we give it in words, then in symbols, and then define the notation it justifies, immediately, so that nothing is used before it is introduced.
 
     | # | Axiom | What it provides |
     |:---:|:---|:---|
-    | 1 | Extensionality | sets with the same elements are equal, so names are unambiguous |
-    | 2 | Empty Set | $\emptyset$ |
-    | 3 | Pairing | $\{a, b\}$ and $\{a\}$ |
-    | 4 | Union | $\bigcup F$ and $A \cup B$ |
+    | 1 | [Extensionality](#ch2-ax-extensionality) | sets with the same elements are equal, so names are unambiguous |
+    | 2 | [Empty Set](#ch2-ax-empty-set) | $\emptyset$ |
+    | 3 | [Pairing](#ch2-ax-pairing) | $\{a, b\}$ and $\{a\}$ |
+    | 4 | [Union](#ch2-ax-union) | $\bigcup F$ and $A \cup B$ |
     | 5 | Separation | $\{x \in A : \varphi(x)\}$, $A \cap B$, $\bigcap F$, $A \setminus B$ |
-    | 6 | Power Set | $\mathcal P(A)$ |
-    | 7 | Replacement | $\{t(x) : x \in A\}$ |
-    | 8 | Infinity | an inductive set, and from it the natural numbers $\mathbb N$ |
-    | 9 | Regularity | no set is an element of itself |
-    | 10 | Choice | a choice set for any family of nonempty sets that share no elements |
+    | 6 | [Power Set](#ch2-ax-power-set) | $\mathcal P(A)$ |
+    | 7 | [Replacement](#ch2-ax-replacement) | $\{t(x) : x \in A\}$ |
+    | 8 | [Infinity](#ch2-ax-infinity) | an inductive set, and from it the natural numbers $\mathbb N$ |
+    | 9 | [Regularity](#ch2-ax-regularity) | no set is an element of itself |
+    | 10 | [Choice](#ch2-ax-choice) | a choice set for any family of nonempty sets that share no elements |
 
     [^zfc-variants]: Formulations of ZFC differ slightly. Empty Set is often omitted because it follows from Separation applied to any set (for example, the one provided by Infinity) with the predicate $x \neq x$, and Separation is sometimes omitted because it follows from Replacement and Empty Set. We list all ten because each one justifies notation. Set theory is also not the only possible foundation: [category theory](https://en.wikipedia.org/wiki/Category_theory) and [type theory](https://en.wikipedia.org/wiki/Type_theory) are alternatives, and type theory underlies proof assistants such as [Lean](https://lean-lang.org) and [Rocq](https://rocq-prover.org).
 
@@ -153,15 +153,18 @@ def _(mo):
     <!-- label: ch2-sec-1-extensionality -->
     ### 1. Extensionality
 
+    /// admonition | 🧱 **Axiom (Extensionality)**
+        attrs: {class: axiom, id: ch2-ax-extensionality}
     **In words.** Two sets with the same elements are equal.
 
     **In symbols.**
 
     $$\forall A\,\forall B\,\big[\forall x\,(x \in A \leftrightarrow x \in B) \rightarrow A = B\big].$$
+    ///
 
     The converse (equal sets have the same elements) is a law of logic. So a set is completely determined by its elements; the order and repetition in a listing play no role.
 
-    **What it builds.** Extensionality creates no sets, but it makes names unambiguous.
+    **What it builds.** [Extensionality](#ch2-ax-extensionality) creates no sets, but it makes names unambiguous.
 
     /// admonition | 📐 **Lemma (Uniqueness)**
         attrs: {class: lemma, id: ch2-lem-uniqueness}
@@ -170,7 +173,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose $A$ and $A'$ both have this property. Then for every $x$, $x \in A \leftrightarrow \psi(x) \leftrightarrow x \in A'$, so $A = A'$ by Extensionality. $\blacksquare$
+    Suppose $A$ and $A'$ both have this property. Then for every $x$, $x \in A \leftrightarrow \psi(x) \leftrightarrow x \in A'$, so $A = A'$ by [Extensionality](#ch2-ax-extensionality). $\blacksquare$
     ///
 
     Every axiom below that creates a set says "there is a set $A$ with $\forall x\,(x \in A \leftrightarrow \psi(x))$" for some predicate $\psi$. By the Uniqueness Lemma that set is unique, so we may give it a name, such as $\emptyset$ or $\{a, b\}$, introduced with $:=$. A name introduced this way is pure shorthand: every statement that uses it can be rewritten as a statement about $\in$ and $=$ alone, and the name makes no new theorems provable. In logic this is called an *extension by definitions*. [Appendix A: Extension by Definitions](#appa-sec-extension-by-definitions) gives the precise rules, including the rules for notation that names a set only under a stated condition (a *proviso*), such as the function value $f(a)$ defined later in this chapter.
@@ -184,7 +187,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\rightarrow$) Every set is a {term}`subset` of itself. ($\leftarrow$) If $A \subseteq B$ and $B \subseteq A$, then for every $x$ both $x \in A \rightarrow x \in B$ and $x \in B \rightarrow x \in A$ hold, that is, $x \in A \leftrightarrow x \in B$. By Extensionality, $A = B$. $\blacksquare$
+    ($\rightarrow$) Every set is a {term}`subset` of itself. ($\leftarrow$) If $A \subseteq B$ and $B \subseteq A$, then for every $x$ both $x \in A \rightarrow x \in B$ and $x \in B \rightarrow x \in A$ hold, that is, $x \in A \leftrightarrow x \in B$. By [Extensionality](#ch2-ax-extensionality), $A = B$. $\blacksquare$
     ///
 
     To prove that two sets are equal, then, we show either that they have the same elements or that each is a subset of the other.
@@ -198,11 +201,14 @@ def _(mo):
     <!-- label: ch2-sec-2-empty-set -->
     ### 2. Empty Set
 
+    /// admonition | 🧱 **Axiom (Empty Set)**
+        attrs: {class: axiom, id: ch2-ax-empty-set}
     **In words.** There is a set with no elements.
 
     **In symbols.**
 
     $$\exists A\,\forall x\,(x \notin A).$$
+    ///
 
     **What it builds.** A set with no elements is a set $A$ with $\forall x\,(x \in A \leftrightarrow x \neq x)$, since $x \neq x$ is never true. By the Uniqueness Lemma there is exactly one such set.
 
@@ -213,7 +219,7 @@ def _(mo):
     $$\forall x\,(x \notin \emptyset).$$
     ///
 
-    The empty set is a subset of every set: $\emptyset \subseteq A$ says $\forallin{x}{\emptyset}\,(x \in A)$, which is vacuously true because there is no $x \in \emptyset$ (recall the conditional in [Chapter 1](#ch1-sec-vacuous-truth)). A set $A$ is *nonempty* iff $A \neq \emptyset$. By Extensionality, this holds iff $A$ has at least one element: a set with no elements has the same elements as $\emptyset$.
+    The empty set is a subset of every set: $\emptyset \subseteq A$ says $\forallin{x}{\emptyset}\,(x \in A)$, which is vacuously true because there is no $x \in \emptyset$ (recall the conditional in [Chapter 1](#ch1-sec-vacuous-truth)). A set $A$ is *nonempty* iff $A \neq \emptyset$. By [Extensionality](#ch2-ax-extensionality), this holds iff $A$ has at least one element: a set with no elements has the same elements as $\emptyset$.
     """)
     return
 
@@ -224,18 +230,21 @@ def _(mo):
     <!-- label: ch2-sec-3-pairing -->
     ### 3. Pairing
 
+    /// admonition | 🧱 **Axiom (Pairing)**
+        attrs: {class: axiom, id: ch2-ax-pairing}
     **In words.** For any sets $a$ and $b$, there is a set whose elements are exactly $a$ and $b$.
 
     **In symbols.**
 
     $$\forall a\,\forall b\,\exists P\,\forall x\,\big(x \in P \leftrightarrow (x = a \lor x = b)\big).$$
+    ///
 
-    **What it builds.** By the Uniqueness Lemma the set $P$ is unique. We name it $\{a, b\}$, so that $x \in \{a, b\} \leftrightarrow (x = a \lor x = b)$. Pairing a set with itself gives a set with exactly one element.
+    **What it builds.** By the Uniqueness Lemma the set $P$ is unique. We name it $\{a, b\}$, so that $x \in \{a, b\} \leftrightarrow (x = a \lor x = b)$. [Pairing](#ch2-ax-pairing) a set with itself gives a set with exactly one element.
 
     /// note | 📖 **Definition**
     <u>**Singleton**</u>
 
-    The singleton of a set $a$ is the set $\{a\} := \{a, a\}$ given by the [Pairing axiom](#ch2-sec-3-pairing). Its only element is $a$:
+    The singleton of a set $a$ is the set $\{a\} := \{a, a\}$ given by the [Pairing axiom](#ch2-ax-pairing). Its only element is $a$:
     $$x \in \{a\} \leftrightarrow x = a.$$
     ///
 
@@ -252,11 +261,14 @@ def _(mo):
     <!-- label: ch2-sec-4-union -->
     ### 4. Union
 
+    /// admonition | 🧱 **Axiom (Union)**
+        attrs: {class: axiom, id: ch2-ax-union}
     **In words.** For any set $F$, there is a set whose elements are exactly the elements of the elements of $F$.
 
     **In symbols.**
 
     $$\forall F\,\exists U\,\forall x\,\big(x \in U \leftrightarrow \existsin{A}{F}\,(x \in A)\big).$$
+    ///
 
     **What it builds.** By the Uniqueness Lemma the set $U$ is unique.
 
@@ -275,12 +287,12 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By definition, $x \in \bigcup\{A, B\}$ iff $x \in C$ for some $C \in \{A, B\}$, that is, for some $C$ with $C = A$ or $C = B$. This holds iff $x \in A$ or $x \in B$. $\blacksquare$
+    By {term}`definition`, $x \in \bigcup\{A, B\}$ iff $x \in C$ for some $C \in \{A, B\}$, that is, for some $C$ with $C = A$ or $C = B$. This holds iff $x \in A$ or $x \in B$. $\blacksquare$
     ///
 
     Because $\lor$ is commutative and associative, so is $\cup$: $A \cup B = B \cup A$ and $(A \cup B) \cup C = A \cup (B \cup C)$, since in each case both sides have the same elements. For any sets $a$, $b$, $c$, the set $\bigcup\{\{a, b\}, \{b, c\}\} = \{a, b\} \cup \{b, c\}$ has exactly the elements $a$, $b$, $c$. At the other extreme, $\bigcup \emptyset = \emptyset$, because no $A \in \emptyset$ contributes elements.
 
-    **Roster notation.** Pairing and Union together let us list sets explicitly: $\{a, b, c\} := \{a, b\} \cup \{c\}$, then $\{a, b, c, d\} := \{a, b, c\} \cup \{d\}$, and so on for any list written out in full. By the [Binary Union lemma](#ch2-lem-binary-union), $x \in \{a, b, c\} \leftrightarrow (x = a \lor x = b \lor x = c)$.
+    **Roster notation.** [Pairing](#ch2-ax-pairing) and [Union](#ch2-ax-union) together let us list sets explicitly: $\{a, b, c\} := \{a, b\} \cup \{c\}$, then $\{a, b, c, d\} := \{a, b, c\} \cup \{d\}$, and so on for any list written out in full. By the [Binary Union lemma](#ch2-lem-binary-union), $x \in \{a, b, c\} \leftrightarrow (x = a \lor x = b \lor x = c)$.
     """)
     return
 
@@ -291,13 +303,16 @@ def _(mo):
     <!-- label: ch2-sec-5-separation -->
     ### 5. Separation
 
-    **In words.** For any set $A$ and any predicate $\varphi(x)$, the elements of $A$ that satisfy $\varphi$ form a set.
+    /// admonition | 🧱 **Axiom (Separation)**
+        attrs: {class: axiom, id: ch2-ax-separation}
+    **In words.** For any set $A$ and any {term}`predicate` $\varphi(x)$, the elements of $A$ that satisfy $\varphi$ form a set.
 
-    **In symbols.** For each {term}`predicate` $\varphi(x, p_1, \ldots, p_n)$ in which the letter $B$ does not occur (formally, each {term}`formula`; see [Appendix A: Formal Syntax](#appa-sec-formal-syntax)), the following is an axiom:
+    **In symbols.** For each {term}`predicate` $\varphi(x, p_1, \ldots, p_n)$ in which the letter $B$ does not occur (formally, each {term}`formula`; see [Appendix A: Formal Syntax](#appa-sec-formal-syntax)), the following is an {term}`axiom`:
 
     $$\forall p_1 \cdots \forall p_n\,\forall A\,\exists B\,\forall x\,\big(x \in B \leftrightarrow (x \in A \land \varphi(x, p_1, \ldots, p_n))\big).$$
+    ///
 
-    The sets $p_1, \ldots, p_n$ are *parameters*: they let $\varphi$ refer to other sets. Separation is an *axiom schema*, one axiom for each predicate, because "for every predicate $\varphi$" is not a statement about sets and cannot be written inside the logic of Chapter 1.
+    The sets $p_1, \ldots, p_n$ are *parameters*: they let $\varphi$ refer to other sets. [Separation](#ch2-ax-separation) is an *axiom schema*, one axiom for each predicate, because "for every predicate $\varphi$" is not a statement about sets and cannot be written inside the logic of Chapter 1.
 
     **What it builds.** By the Uniqueness Lemma the set $B$ is unique. We write it as
 
@@ -314,9 +329,9 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose, for contradiction, that such a set $V$ exists. By Separation, $R := \{x \in V : x \notin x\}$ is a set, and $R \in V$ because every set is in $V$. By the definition of $R$,
+    Suppose, for contradiction, that such a set $V$ exists. By [Separation](#ch2-ax-separation), $R := \{x \in V : x \notin x\}$ is a set, and $R \in V$ because every set is in $V$. By the {term}`definition` of $R$,
     $$R \in R \;\leftrightarrow\; (R \in V \land R \notin R) \;\leftrightarrow\; R \notin R,$$
-    where the second step uses $R \in V$. A statement equivalent to its own negation is a contradiction. $\blacksquare$
+    where the second step uses $R \in V$. A {term}`statement` equivalent to its own negation is a contradiction. $\blacksquare$
     ///
 
     The same argument is [Russell's paradox](https://en.wikipedia.org/wiki/Russell%27s_paradox) (1901). It shows that the naive rule "for every predicate $\varphi$, the collection $\{x : \varphi(x)\}$ is a set" is contradictory: applied to $\varphi(x) := x \notin x$, it produces a set $R$ with $R \in R \leftrightarrow R \notin R$. ZFC avoids the paradox by building new sets only from sets already known to exist[^proper-class].
@@ -329,7 +344,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Separation gives the remaining basic operations on sets.
+    Separation gives the remaining basic {term}`operations <operation>` on sets.
 
     /// note | 📖 **Definition**
     <u>**Intersection**</u>
@@ -373,11 +388,14 @@ def _(mo):
     <!-- label: ch2-sec-6-power-set -->
     ### 6. Power Set
 
-    **In words.** For any set $A$, there is a set whose elements are exactly the subsets of $A$.
+    /// admonition | 🧱 **Axiom (Power Set)**
+        attrs: {class: axiom, id: ch2-ax-power-set}
+    **In words.** For any set $A$, there is a set whose elements are exactly the {term}`subsets <subset>` of $A$.
 
     **In symbols.**
 
     $$\forall A\,\exists P\,\forall x\,(x \in P \leftrightarrow x \subseteq A).$$
+    ///
 
     **What it builds.** By the Uniqueness Lemma the set $P$ is unique.
 
@@ -390,7 +408,7 @@ def _(mo):
 
     For example, $\mathcal P(\emptyset) = \{\emptyset\}$, and if $a \neq b$, then $\mathcal P(\{a, b\}) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$. For every set $A$, both $\emptyset \in \mathcal P(A)$ and $A \in \mathcal P(A)$.
 
-    Separation only shrinks sets, and Pairing and Union enlarge them modestly; Power Set is the axiom that produces genuinely larger sets ([Chapter 3](#ch3-thm-cantor) proves Cantor's theorem, which makes "larger" precise). Below, it supplies the room needed for Cartesian products and sets of functions. In [Chapter 4](#ch4-sec-sigma-algebras), the events of a probability space are elements of $\mathcal P(\Omega)$, where $\Omega$ is the set of possible outcomes.
+    [Separation](#ch2-ax-separation) only shrinks sets, and [Pairing](#ch2-ax-pairing) and [Union](#ch2-ax-union) enlarge them modestly; [Power Set](#ch2-ax-power-set) is the axiom that produces genuinely larger sets ([Chapter 3](#ch3-thm-cantor) proves Cantor's theorem, which makes "larger" precise). Below, it supplies the room needed for Cartesian products and sets of functions. In [Chapter 4](#ch4-sec-sigma-algebras), the events of a probability space are elements of $\mathcal P(\Omega)$, where $\Omega$ is the set of possible outcomes.
     """)
     return
 
@@ -401,11 +419,14 @@ def _(mo):
     <!-- label: ch2-sec-7-replacement -->
     ### 7. Replacement
 
-    **In words.** If a predicate assigns to each element $x$ of a set $A$ exactly one set $y$, then the assigned sets form a set.
+    /// admonition | 🧱 **Axiom (Replacement)**
+        attrs: {class: axiom, id: ch2-ax-replacement}
+    **In words.** If a {term}`predicate` assigns to each element $x$ of a set $A$ exactly one set $y$, then the assigned sets form a set.
 
-    **In symbols.** For each predicate $\varphi(x, y, p_1, \ldots, p_n)$ in which $B$ does not occur, the following is an axiom (we suppress the parameters $p_1, \ldots, p_n$ inside $\varphi$ for readability):
+    **In symbols.** For each predicate $\varphi(x, y, p_1, \ldots, p_n)$ in which $B$ does not occur, the following is an {term}`axiom` (we suppress the parameters $p_1, \ldots, p_n$ inside $\varphi$ for readability):
 
     $$\forall p_1 \cdots \forall p_n\,\forall A\,\Big[\forallin{x}{A}\,\exists! y\,\varphi(x, y) \;\rightarrow\; \exists B\,\forall y\,\big(y \in B \leftrightarrow \existsin{x}{A}\,\varphi(x, y)\big)\Big].$$
+    ///
 
     **What it builds.** When the hypothesis $\forallin{x}{A}\,\exists! y\,\varphi(x, y)$ holds, the set $B$ is unique, and we write $\{y : \existsin{x}{A}\,\varphi(x, y)\}$ for it. This notation has a proviso: it names a set only when the hypothesis holds, and we use it only then.
 
@@ -423,7 +444,7 @@ def _(mo):
     A' &:= \{x \in A : \psi(x)\}.
     \end{aligned}$$
 
-    Then $y$ is an element iff $y = t(x)$ for some $x \in A$ with $\psi(x)$. Taking $t(x) := x$ gives back Separation's $\{x \in A : \psi(x)\}$.
+    Then $y$ is an element iff $y = t(x)$ for some $x \in A$ with $\psi(x)$. Taking $t(x) := x$ gives back [Separation](#ch2-ax-separation)'s $\{x \in A : \psi(x)\}$.
 
     For example, if $A = \{\emptyset, \{\emptyset\}\}$, then
 
@@ -434,7 +455,7 @@ def _(mo):
 
     The outputs need not be elements of $A$, and different inputs may give the same output; the set collects each output once.
 
-    Separation can only collect elements of a set we already have; Replacement needs no such ambient set. In this book it is mostly a convenience that makes notation such as $\{t(x) : x \in A\}$ legitimate without first finding a set that contains all the outputs[^replacement-strength].
+    Separation can only collect elements of a set we already have; [Replacement](#ch2-ax-replacement) needs no such ambient set. In this book it is mostly a convenience that makes notation such as $\{t(x) : x \in A\}$ legitimate without first finding a set that contains all the outputs[^replacement-strength].
 
     [^replacement-strength]: Replacement is nevertheless strictly stronger than Separation: without it one cannot prove that $\{\mathbb N, \mathcal P(\mathbb N), \mathcal P(\mathcal P(\mathbb N)), \ldots\}$ is a set, where $\mathbb N$ is the set of natural numbers defined below. See [Zermelo set theory](https://en.wikipedia.org/wiki/Zermelo_set_theory).
     """)
@@ -447,7 +468,7 @@ def _(mo):
     <!-- label: ch2-sec-8-infinity -->
     ### 8. Infinity
 
-    Pairing and Union let us form, from any set $x$, a set that contains everything in $x$ and also $x$ itself.
+    [Pairing](#ch2-ax-pairing) and [Union](#ch2-ax-union) let us form, from any set $x$, a set that contains everything in $x$ and also $x$ itself.
 
     /// note | 📖 **Definition**
     <u>**Successor**</u>
@@ -464,13 +485,16 @@ def _(mo):
     \operatorname{succ}(\{\emptyset, \{\emptyset\}\}) &= \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}, \quad \ldots
     \end{aligned}$$
 
-    These will be the natural numbers $1, 2, 3, \ldots$, with $0 := \emptyset$. Each step is justified by the axioms so far, but none of them provides a single set containing all of these sets. The Axiom of Infinity does.
+    These will be the natural numbers $1, 2, 3, \ldots$, with $0 := \emptyset$. Each step is justified by the axioms so far, but none of them provides a single set containing all of these sets. The [Axiom of Infinity](#ch2-ax-infinity) does.
 
-    **In words.** There is a set that contains $\emptyset$ and contains the successor of each of its elements.
+    /// admonition | 🧱 **Axiom (Infinity)**
+        attrs: {class: axiom, id: ch2-ax-infinity}
+    **In words.** There is a set that contains $\emptyset$ and contains the {term}`successor` of each of its elements.
 
     **In symbols.**
 
     $$\exists I\,\big(\emptyset \in I \land \forallin{x}{I}\,(\operatorname{succ}(x) \in I)\big).$$
+    ///
 
     **What it builds.** The property in parentheses gets a name.
 
@@ -481,7 +505,7 @@ def _(mo):
     $$I \text{ is inductive} \;:\Longleftrightarrow\; \emptyset \in I \land \forallin{x}{I}\,\big(\operatorname{succ}(x) \in I\big).$$
     ///
 
-    So the Axiom of Infinity says that an inductive set exists. Such a set contains $\emptyset$, $\operatorname{succ}(\emptyset)$, $\operatorname{succ}(\operatorname{succ}(\emptyset))$, and so on; each of these is an element of all later ones, and no set is an element of itself (Regularity, below), so no two of them are equal, and an inductive set is infinite[^infinite-informal]. The other axioms cannot prove that any inductive set exists[^hereditarily-finite]. Every infinite object in this book, from the time index $k$ to the real line, rests on this axiom. The natural numbers are defined from it under Natural Numbers below.
+    So the Axiom of Infinity says that an inductive set exists. Such a set contains $\emptyset$, $\operatorname{succ}(\emptyset)$, $\operatorname{succ}(\operatorname{succ}(\emptyset))$, and so on; each of these is an element of all later ones, and no set is an element of itself ([Regularity](#ch2-ax-regularity), below), so no two of them are equal, and an inductive set is infinite[^infinite-informal]. The other axioms cannot prove that any inductive set exists[^hereditarily-finite]. Every infinite object in this book, from the time index $k$ to the real line, rests on this axiom. The natural numbers are defined from it under Natural Numbers below.
 
     [^infinite-informal]: Used informally here; *finite* and *infinite* are defined precisely in [Chapter 3](#ch3-sec-countable-and-uncountable-sets).
 
@@ -496,13 +520,16 @@ def _(mo):
     <!-- label: ch2-sec-9-regularity -->
     ### 9. Regularity
 
+    /// admonition | 🧱 **Axiom (Regularity)**
+        attrs: {class: axiom, id: ch2-ax-regularity}
     **In words.** Every nonempty set $A$ has an element $x$ that has no element in common with $A$.
 
     **In symbols.**
 
     $$\forall A\,\big(A \neq \emptyset \rightarrow \existsin{x}{A}\,(x \cap A = \emptyset)\big).$$
+    ///
 
-    **What it builds.** Nothing. Regularity (also called Foundation) forbids membership loops: there is no set with $x \in x$ (proved next), and no sets with $x \in y$ and $y \in x$ (apply Regularity to $\{x, y\}$: its element $x$ has $y$ in common with it, and its element $y$ has $x$ in common with it). More generally, it forbids [infinite descending membership chains](https://en.wikipedia.org/wiki/Axiom_of_regularity), so every set is built up in stages from $\emptyset$. Ordinary mathematics rarely needs it. We use it once, through the [No Set Is an Element of Itself theorem](#ch2-thm-no-set-is-an-element-of-itself) below, to prove that different natural numbers have different successors.
+    **What it builds.** Nothing. [Regularity](#ch2-ax-regularity) (also called Foundation) forbids membership loops: there is no set with $x \in x$ (proved next), and no sets with $x \in y$ and $y \in x$ (apply Regularity to $\{x, y\}$: its element $x$ has $y$ in common with it, and its element $y$ has $x$ in common with it). More generally, it forbids [infinite descending membership chains](https://en.wikipedia.org/wiki/Axiom_of_regularity), so every set is built up in stages from $\emptyset$. Ordinary mathematics rarely needs it. We use it once, through the [No Set Is an Element of Itself theorem](#ch2-thm-no-set-is-an-element-of-itself) below, to prove that different natural numbers have different successors.
 
     /// admonition | 📐 **Theorem (No Set Is an Element of Itself)**
         attrs: {class: theorem, id: ch2-thm-no-set-is-an-element-of-itself}
@@ -511,7 +538,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Suppose, for contradiction, that $x \in x$. The {term}`singleton` $\{x\}$ is nonempty, so by Regularity it has an element $y$ with $y \cap \{x\} = \emptyset$. The only element of $\{x\}$ is $x$, so $y = x$ and $x \cap \{x\} = \emptyset$. But $x \in x$ and $x \in \{x\}$, so $x \in x \cap \{x\}$, a contradiction. $\blacksquare$
+    Suppose, for contradiction, that $x \in x$. The {term}`singleton` $\{x\}$ is nonempty, so by [Regularity](#ch2-ax-regularity) it has an element $y$ with $y \cap \{x\} = \emptyset$. The only element of $\{x\}$ is $x$, so $y = x$ and $x \cap \{x\} = \emptyset$. But $x \in x$ and $x \in \{x\}$, so $x \in x \cap \{x\}$, a contradiction. $\blacksquare$
     ///
     """)
     return
@@ -523,6 +550,8 @@ def _(mo):
     <!-- label: ch2-sec-10-choice -->
     ### 10. Choice
 
+    /// admonition | 🧱 **Axiom (Choice)**
+        attrs: {class: axiom, id: ch2-ax-choice}
     **In words.** For any set $F$ of nonempty sets, no two of which have an element in common, there is a set $C$ that contains exactly one element of each member of $F$.
 
     **In symbols.**
@@ -531,8 +560,9 @@ def _(mo):
     \forall F\,\Big[&\Big(\forallin{A}{F}\,(A \neq \emptyset) \land \forallin{A}{F}\,\forallin{B}{F}\,\big(A \neq B \rightarrow A \cap B = \emptyset\big)\Big)\\
     &\rightarrow \exists C\,\forallin{A}{F}\,\exists! x\,(x \in A \cap C)\Big].
     \end{aligned}$$
+    ///
 
-    Such a set $C$ is called a *choice set* for $F$. Unlike the other set-building axioms, Choice does not determine its set: it asserts that a selection exists without giving a rule for making it, and a choice set is generally not unique, so Choice introduces no notation.
+    Such a set $C$ is called a *choice set* for $F$. Unlike the other set-building axioms, [Choice](#ch2-ax-choice) does not determine its set: it asserts that a selection exists without giving a rule for making it, and a choice set is generally not unique, so Choice introduces no notation.
 
     **Why it is needed.** Finitely many choices need no axiom: from "$A_1$ is nonempty" a proof may say "let $x_1 \in A_1$," and a proof can contain finitely many such steps. For infinitely many sets with no rule for picking an element, the other axioms are not enough: Choice can be neither proved nor disproved from them [@godel1938; @cohen1963]; see [Axiom of choice](https://en.wikipedia.org/wiki/Axiom_of_choice). Most of mathematics, including this book, accepts it. [Chapter 3](#ch3-thm-countable-unions-of-countable-sets) uses it to show that a countable union of countable sets is countable, and [Chapter 4](#ch4-thm-vitali) uses it to construct the Vitali set, a set of numbers in $[0, 1)$ to which no probability can be assigned consistently. That example is why probabilities are assigned only to a chosen collection of *events* rather than to every subset of the outcomes. An equivalent form of Choice that uses functions appears under Functions below.
     """)
@@ -550,14 +580,14 @@ def _(mo):
     <!-- label: ch2-sec-ordered-pairs -->
     ### Ordered Pairs
 
-    A measurement taken at step $k$ is naturally the pair "step $k$, value $z_k$", and the order matters: step 2 with value 5 is not step 5 with value 2. Sets built by Pairing are unordered ($\{a, b\} = \{b, a\}$), so we need a set that also records which element comes first. The standard choice is due to [Kuratowski](https://en.wikipedia.org/wiki/Ordered_pair) (1921).
+    A measurement taken at step $k$ is naturally the pair "step $k$, value $z_k$", and the order matters: step 2 with value 5 is not step 5 with value 2. Sets built by [Pairing](#ch2-ax-pairing) are unordered ($\{a, b\} = \{b, a\}$), so we need a set that also records which element comes first. The standard choice is due to [Kuratowski](https://en.wikipedia.org/wiki/Ordered_pair) (1921).
 
     /// note | 📖 **Definition**
     <u>**Ordered pair**</u>
 
     The ordered pair of sets $a$ and $b$ is
     $$(a, b) := \{\{a\}, \{a, b\}\},$$
-    the set whose elements are the {term}`singleton` $\{a\}$ and the set $\{a, b\}$, both given by the [Pairing axiom](#ch2-sec-3-pairing). Its first coordinate is $a$ and its second coordinate is $b$. A set $p$ is an ordered pair iff $p = (a, b)$ for some sets $a$ and $b$.
+    the set whose elements are the {term}`singleton` $\{a\}$ and the set $\{a, b\}$, both given by the [Pairing axiom](#ch2-ax-pairing). Its first coordinate is $a$ and its second coordinate is $b$. A set $p$ is an ordered pair iff $p = (a, b)$ for some sets $a$ and $b$.
     ///
 
     The set $(a, b)$ exists by three applications of Pairing. The particular set $\{\{a\}, \{a, b\}\}$ is only a device[^other-pairs]; everything we ever use about ordered pairs is the following property, which says that an ordered pair determines its coordinates and their order.
@@ -593,7 +623,7 @@ def _(mo):
     <!-- label: ch2-sec-cartesian-products -->
     ### Cartesian Products
 
-    Given sets $X$ and $Y$, we want the set of all ordered pairs $(a, b)$ with $a \in X$ and $b \in Y$. Separation can only select from a set that already exists, so we first find a set that contains every such pair.
+    Given sets $X$ and $Y$, we want the set of all ordered pairs $(a, b)$ with $a \in X$ and $b \in Y$. [Separation](#ch2-ax-separation) can only select from a set that already exists, so we first find a set that contains every such pair.
 
     /// admonition | 📐 **Lemma (Pairs Lie in a Power Set)**
         attrs: {class: lemma, id: ch2-lem-pairs-lie-in-a-power-set}
@@ -602,7 +632,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Since $a$ and $b$ are elements of $X \cup Y$, the sets $\{a\}$ and $\{a, b\}$ are *subsets* of $X \cup Y$, that is, *elements* of $\mathcal P(X \cup Y)$. Therefore $(a, b) = \{\{a\}, \{a, b\}\}$ is a *subset* of $\mathcal P(X \cup Y)$, that is, an *element* of $\mathcal P(\mathcal P(X \cup Y))$. $\blacksquare$
+    Since $a$ and $b$ are elements of $X \cup Y$, the sets $\{a\}$ and $\{a, b\}$ are *{term}`subsets <subset>`* of $X \cup Y$, that is, *elements* of $\mathcal P(X \cup Y)$. Therefore $(a, b) = \{\{a\}, \{a, b\}\}$ is a *subset* of $\mathcal P(X \cup Y)$, that is, an *element* of $\mathcal P(\mathcal P(X \cup Y))$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
@@ -623,7 +653,7 @@ def _(mo):
     A relation is a set $R$ whose elements are all {term}`ordered pairs <ordered pair>`. For a relation $R$, we write $a \mathrel{R} b$ for $(a, b) \in R$. A relation from $X$ to $Y$ is a relation $R \subseteq X \times Y$, and a relation on $X$ is a relation $R \subseteq X \times X$.
     ///
 
-    A relation is identified with the collection of pairs it relates. We often build one by Separation from a Cartesian product, using the shorthand
+    A relation is identified with the collection of pairs it relates. We often build one by [Separation](#ch2-ax-separation) from a Cartesian product, using the shorthand
 
     $$\begin{aligned}
     &\{(x, y) \in X \times Y : \varphi(x, y)\}\\
@@ -649,7 +679,7 @@ def _(mo):
 
     The domain of a {term}`relation` $R$ is the set of first coordinates of its elements,
     $$\operatorname{dom} R := \Big\{a \in \bigcup\bigcup R : \exists b\,\big((a, b) \in R\big)\Big\},$$
-    so that, by the Coordinates Lemma, $a \in \operatorname{dom} R \leftrightarrow \exists b\,\big((a, b) \in R\big)$.
+    so that, by the [Coordinates Lemma](#ch2-lem-coordinates), $a \in \operatorname{dom} R \leftrightarrow \exists b\,\big((a, b) \in R\big)$.
     ///
 
     /// note | 📖 **Definition**
@@ -657,7 +687,7 @@ def _(mo):
 
     The range of a {term}`relation` $R$ is the set of second coordinates of its elements,
     $$\operatorname{ran} R := \Big\{b \in \bigcup\bigcup R : \exists a\,\big((a, b) \in R\big)\Big\},$$
-    so that, by the Coordinates Lemma, $b \in \operatorname{ran} R \leftrightarrow \exists a\,\big((a, b) \in R\big)$.
+    so that, by the [Coordinates Lemma](#ch2-lem-coordinates), $b \in \operatorname{ran} R \leftrightarrow \exists a\,\big((a, b) \in R\big)$.
     ///
     """)
     return
@@ -703,22 +733,22 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    ($\rightarrow$) Equal sets have the same {term}`domains <domain>` and the same values. ($\leftarrow$) We show $f \subseteq g$. Every element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f$ and $b = f(a)$. Then $a \in \operatorname{dom} g$ and $b = f(a) = g(a)$, so $(a, b) = (a, g(a)) \in g$. Exchanging the roles of $f$ and $g$ gives $g \subseteq f$, so $f = g$ by Double Inclusion. $\blacksquare$
+    ($\rightarrow$) Equal sets have the same {term}`domains <domain>` and the same values. ($\leftarrow$) We show $f \subseteq g$. Every element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f$ and $b = f(a)$. Then $a \in \operatorname{dom} g$ and $b = f(a) = g(a)$, so $(a, b) = (a, g(a)) \in g$. Exchanging the roles of $f$ and $g$ gives $g \subseteq f$, so $f = g$ by [Double Inclusion](#ch2-lem-double-inclusion). $\blacksquare$
     ///
 
-    **Functions given by a rule.** If $t(x)$ is an expression that names a set for each $x \in X$, Replacement gives the set
+    **Functions given by a rule.** If $t(x)$ is an expression that names a set for each $x \in X$, [Replacement](#ch2-ax-replacement) gives the set
 
     $$(x \mapsto t(x)) := \{(x, t(x)) : x \in X\}.$$
 
     It is a function with domain $X$ and value $t(a)$ at each $a \in X$. Indeed, each of its elements is a pair $(x, t(x))$ with $x \in X$, so its domain is $X$; and if $(a, b)$ is an element, then $(a, b) = (x, t(x))$ for some $x \in X$, so $a = x$ and $b = t(a)$ by the Characteristic Property, which means $a$ has only the partner $t(a)$. If moreover $t(x) \in Y$ for every $x \in X$, then $(x \mapsto t(x)) : X \to Y$.
 
-    **Sets of functions.** If $f : X \to Y$, then $f \subseteq X \times Y$, because each element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f = X$ and $b \in \operatorname{ran} f \subseteq Y$. So $f \in \mathcal P(X \times Y)$, and Separation gives the set of all functions from $X$ to $Y$:
+    **Sets of functions.** If $f : X \to Y$, then $f \subseteq X \times Y$, because each element of $f$ is a pair $(a, b)$ with $a \in \operatorname{dom} f = X$ and $b \in \operatorname{ran} f \subseteq Y$. So $f \in \mathcal P(X \times Y)$, and [Separation](#ch2-ax-separation) gives the set of all functions from $X$ to $Y$:
 
     $$Y^X := \{f \in \mathcal P(X \times Y) : f \text{ is a function} \land \operatorname{dom} f = X\}.$$
 
     Then $f \in Y^X \leftrightarrow f : X \to Y$ (for "$\rightarrow$", note that $f \subseteq X \times Y$ forces $\operatorname{ran} f \subseteq Y$). For a function $f$ whose domain is a Cartesian product, we write $f(a, b)$ for $f((a, b))$.
 
-    **Choice, restated.** With functions available, the Axiom of Choice takes a more familiar form.
+    **[Choice](#ch2-ax-choice), restated.** With functions available, the Axiom of Choice takes a more familiar form.
 
     /// admonition | 📐 **Theorem (Choice Functions)**
         attrs: {class: theorem, id: ch2-thm-choice-functions}
@@ -727,12 +757,12 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The members of $F$ may share elements, so we first make {term}`disjoint` copies of them by tagging each element with the set it came from. For $A \in F$, let $A' := \{A\} \times A$, the set of pairs $(A, x)$ with $x \in A$, and let $F' := \{A' : A \in F\}$ (Replacement).
+    The members of $F$ may share elements, so we first make {term}`disjoint` copies of them by tagging each element with the set it came from. For $A \in F$, let $A' := \{A\} \times A$, the set of pairs $(A, x)$ with $x \in A$, and let $F' := \{A' : A \in F\}$ ([Replacement](#ch2-ax-replacement)).
 
     - Each $A'$ is nonempty: $A$ has an element $x$, and $(A, x) \in A'$.
     - Different members of $F'$ have no element in common: if $p \in A' \cap B'$, then $p = (A, x) = (B, y)$ for some $x$ and $y$, so $A = B$ by the Characteristic Property, and hence $A' = B'$.
 
-    By the Axiom of Choice, $F'$ has a choice set $C$. Let $c := C \cap \bigcup F'$. Every element of $c$ lies in some $A'$, so it is a pair $(A, x)$ with $A \in F$ and $x \in A$; in particular, $c$ is a {term}`relation`. For each $A \in F$, the elements of $c$ with first coordinate $A$ are exactly the elements of $A' \cap C$ (an element $(A, x)$ of $c$ lies in some $B'$, and the Characteristic Property forces $B = A$), and $A' \cap C$ has exactly one element. Hence $c$ is a {term}`function` with $\operatorname{dom} c = F$ and $c(A) \in A$ for every $A \in F$, so $\operatorname{ran} c \subseteq \bigcup F$. $\blacksquare$
+    By the [Axiom of Choice](#ch2-ax-choice), $F'$ has a choice set $C$. Let $c := C \cap \bigcup F'$. Every element of $c$ lies in some $A'$, so it is a pair $(A, x)$ with $A \in F$ and $x \in A$; in particular, $c$ is a {term}`relation`. For each $A \in F$, the elements of $c$ with first coordinate $A$ are exactly the elements of $A' \cap C$ (an element $(A, x)$ of $c$ lies in some $B'$, and the Characteristic Property forces $B = A$), and $A' \cap C$ has exactly one element. Hence $c$ is a {term}`function` with $\operatorname{dom} c = F$ and $c(A) \in A$ for every $A \in F$, so $\operatorname{ran} c \subseteq \bigcup F$. $\blacksquare$
     ///
 
     Such a $c$ is called a *choice function* for $F$. Conversely, if no two members of $F$ share an element and $c$ is a choice function for $F$, then $\operatorname{ran} c$ is a choice set for $F$: it contains $c(A) \in A$, and any $x \in A \cap \operatorname{ran} c$ equals $c(B)$ for some $B \in F$ with $x \in A \cap B$, which forces $B = A$ and $x = c(A)$. So the theorem is equivalent to the Axiom of Choice.
@@ -749,7 +779,7 @@ def _(mo):
     <!-- label: ch2-sec-the-smallest-inductive-set -->
     ### The Smallest Inductive Set
 
-    The Axiom of Infinity provides an inductive set, but possibly one with extra elements. The natural numbers are the sets that belong to *every* inductive set. Fix an inductive set $I_0$ (one exists by Infinity) and define
+    The [Axiom of Infinity](#ch2-ax-infinity) provides an inductive set, but possibly one with extra elements. The natural numbers are the sets that belong to *every* inductive set. Fix an inductive set $I_0$ (one exists by Infinity) and define
 
     $$\mathbb N := \{n \in I_0 : \forall I\,(I \text{ is inductive} \rightarrow n \in I)\}.$$
 
@@ -772,7 +802,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Every {term}`inductive set` contains $\emptyset$, so $\emptyset \in \mathbb N$. If $n \in \mathbb N$ and $I$ is inductive, then $n \in I$, so $\operatorname{succ}(n) \in I$; since this holds for every inductive $I$, $\operatorname{succ}(n) \in \mathbb N$. So $\mathbb N$ is inductive. The inclusion $\mathbb N \subseteq I$ is the definition of $\mathbb N$. $\blacksquare$
+    Every {term}`inductive set` contains $\emptyset$, so $\emptyset \in \mathbb N$. If $n \in \mathbb N$ and $I$ is inductive, then $n \in I$, so $\operatorname{succ}(n) \in I$; since this holds for every inductive $I$, $\operatorname{succ}(n) \in \mathbb N$. So $\mathbb N$ is inductive. The inclusion $\mathbb N \subseteq I$ is the {term}`definition` of $\mathbb N$. $\blacksquare$
     ///
 
     We name the first few natural numbers:
@@ -786,7 +816,7 @@ def _(mo):
 
     Each natural number is the set of the natural numbers before it (proved under Arithmetic and Order below). These are the [von Neumann numerals](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers). As in the rest of the book, $\mathbb N = \{0, 1, 2, \ldots\}$ starts at $0$; the time index $k = 0$ is the initial condition, and measurements start at $k = 1$.
 
-    Explore the numerals below: the slider picks $n$, and the panel writes $n$ using only braces and $\emptyset$, lists its elements, and checks two facts: $n$ is transitive (proved under Induction below) and $n \notin n$ (proved under Regularity).
+    Explore the numerals below: the slider picks $n$, and the panel writes $n$ using only braces and $\emptyset$, lists its elements, and checks two facts: $n$ is transitive (proved under Induction below) and $n \notin n$ (proved under [Regularity](#ch2-ax-regularity)).
     """)
     return
 
@@ -865,7 +895,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The hypotheses say that $T$ is inductive, so $\mathbb N \subseteq T$ by the Smallest Inductive Set theorem. Together with $T \subseteq \mathbb N$, Double Inclusion gives $T = \mathbb N$. $\blacksquare$
+    The hypotheses say that $T$ is inductive, so $\mathbb N \subseteq T$ by the [Smallest Inductive Set theorem](#ch2-thm-smallest-inductive-set). Together with $T \subseteq \mathbb N$, [Double Inclusion](#ch2-lem-double-inclusion) gives $T = \mathbb N$. $\blacksquare$
     ///
 
     In practice we apply the theorem to $T := \{n \in \mathbb N : P(n)\}$ for a predicate $P$. To prove $\forallin{n}{\mathbb N}\,P(n)$ by induction, we prove
@@ -932,9 +962,9 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    (1) and (2) say that $\mathbb N$ is inductive (Smallest Inductive Set), and (5) is the Induction theorem. (3) holds because $n \in \operatorname{succ}(n)$, while $0 = \emptyset$ has no elements.
+    (1) and (2) say that $\mathbb N$ is inductive ([Smallest Inductive Set](#ch2-thm-smallest-inductive-set)), and (5) is the [Induction theorem](#ch2-thm-induction). (3) holds because $n \in \operatorname{succ}(n)$, while $0 = \emptyset$ has no elements.
 
-    (4) Suppose $\operatorname{succ}(m) = \operatorname{succ}(n)$ but $m \neq n$. Since $m \in \operatorname{succ}(m) = \operatorname{succ}(n) = n \cup \{n\}$ and $m \neq n$, we get $m \in n$. The same argument with $m$ and $n$ exchanged gives $n \in m$. Now $n$ is transitive (Transitivity Lemma), so $m \in n$ gives $m \subseteq n$, and then $n \in m$ gives $n \in n$. This contradicts the theorem that no set is an element of itself. $\blacksquare$
+    (4) Suppose $\operatorname{succ}(m) = \operatorname{succ}(n)$ but $m \neq n$. Since $m \in \operatorname{succ}(m) = \operatorname{succ}(n) = n \cup \{n\}$ and $m \neq n$, we get $m \in n$. The same argument with $m$ and $n$ exchanged gives $n \in m$. Now $n$ is transitive ([Transitivity Lemma](#ch2-lem-transitivity)), so $m \in n$ gives $m \subseteq n$, and then $n \in m$ gives $n \in n$. This contradicts the [theorem that no set is an element of itself](#ch2-thm-no-set-is-an-element-of-itself). $\blacksquare$
     ///
 
     Property 4 says that different natural numbers have different successors; in the language of [Chapter 3](#ch3-sec-injections-surjections-and-bijections), the function $(n \mapsto \operatorname{succ}(n)) : \mathbb N \to \mathbb N$ is *injective*[^injective-informal].
@@ -964,7 +994,7 @@ def _(mo):
         attrs: {class: proof}
     *Construction.* Call a set $R \subseteq \mathbb N \times A$ *closed* if $(0, a) \in R$ and, for all $n$ and $x$, $(n, x) \in R$ implies $(\operatorname{succ}(n), g(x)) \in R$. The set $\mathbb N \times A$ itself is closed, so the set
     $$\mathcal C := \{R \in \mathcal P(\mathbb N \times A) : R \text{ is closed}\}$$
-    is nonempty, and we may define $h := \bigcap \mathcal C$. By the General Intersection Lemma, $h \subseteq R$ for every closed $R$. Moreover, $h$ is itself closed: $(0, a)$ lies in every closed $R$, hence in $h$; and if $(n, x) \in h$, then $(n, x)$ lies in every closed $R$, so $(\operatorname{succ}(n), g(x))$ lies in every closed $R$, hence in $h$. In particular, $h \subseteq \mathbb N \times A$.
+    is nonempty, and we may define $h := \bigcap \mathcal C$. By the [General Intersection Lemma](#ch2-lem-general-intersection), $h \subseteq R$ for every closed $R$. Moreover, $h$ is itself closed: $(0, a)$ lies in every closed $R$, hence in $h$; and if $(n, x) \in h$, then $(n, x)$ lies in every closed $R$, so $(\operatorname{succ}(n), g(x))$ lies in every closed $R$, hence in $h$. In particular, $h \subseteq \mathbb N \times A$.
 
     *Key observation.* If $(m, z) \in h$, then $h \setminus \{(m, z)\}$ is not closed: otherwise $h \subseteq h \setminus \{(m, z)\}$, which is false because $(m, z) \in h$.
 
@@ -977,7 +1007,7 @@ def _(mo):
 
     *Existence.* Since $h \subseteq \mathbb N \times A$ and every $n \in \mathbb N$ has exactly one partner in $h$, $h$ is a {term}`function` with $\operatorname{dom} h = \mathbb N$ and $\operatorname{ran} h \subseteq A$, that is, $h : \mathbb N \to A$. Because $h$ is closed, $(0, a) \in h$ gives $h(0) = a$, and $(n, h(n)) \in h$ gives $(\operatorname{succ}(n), g(h(n))) \in h$, that is, $h(\operatorname{succ}(n)) = g(h(n))$.
 
-    *Uniqueness.* Let $h' : \mathbb N \to A$ also satisfy both equations, and let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$ because $h(0) = a = h'(0)$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(h(n)) = g(h'(n)) = h'(\operatorname{succ}(n))$. By Induction $E = \mathbb N$, so $h = h'$ by Equality of Functions. $\blacksquare$
+    *Uniqueness.* Let $h' : \mathbb N \to A$ also satisfy both equations, and let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$ because $h(0) = a = h'(0)$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(h(n)) = g(h'(n)) = h'(\operatorname{succ}(n))$. By Induction $E = \mathbb N$, so $h = h'$ by [Equality of Functions](#ch2-lem-equality-of-functions). $\blacksquare$
     ///
 
     The rule of a filter also depends on the step number, through the gain and the measurement, so we need a version in which $g$ sees $n$ as well.
@@ -990,11 +1020,11 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Existence.* We recurse on pairs (step, value). Apply the Recursion Theorem to the set $\mathbb N \times A$, the starting value $(0, a)$, and the {term}`function` $G : \mathbb N \times A \to \mathbb N \times A$ given by $G(n, x) := (\operatorname{succ}(n), g(n, x))$. This yields $H : \mathbb N \to \mathbb N \times A$ with $H(0) = (0, a)$ and $H(\operatorname{succ}(n)) = G(H(n))$. By induction, the first coordinate of $H(n)$ is $n$: this holds for $n = 0$, and if $H(n) = (n, x)$, then $H(\operatorname{succ}(n)) = G(n, x) = (\operatorname{succ}(n), g(n, x))$.
+    *Existence.* We recurse on pairs (step, value). Apply the [Recursion Theorem](#ch2-thm-recursion) to the set $\mathbb N \times A$, the starting value $(0, a)$, and the {term}`function` $G : \mathbb N \times A \to \mathbb N \times A$ given by $G(n, x) := (\operatorname{succ}(n), g(n, x))$. This yields $H : \mathbb N \to \mathbb N \times A$ with $H(0) = (0, a)$ and $H(\operatorname{succ}(n)) = G(H(n))$. By induction, the first coordinate of $H(n)$ is $n$: this holds for $n = 0$, and if $H(n) = (n, x)$, then $H(\operatorname{succ}(n)) = G(n, x) = (\operatorname{succ}(n), g(n, x))$.
 
     Let $h := \operatorname{ran} H$. Its elements are the pairs $H(n)$, and $H(n)$ is the only one of them with first coordinate $n$, so $h$ is a function with $\operatorname{dom} h = \mathbb N$, $\operatorname{ran} h \subseteq A$, and $H(n) = (n, h(n))$. Then $H(0) = (0, a)$ gives $h(0) = a$, and $H(\operatorname{succ}(n)) = (\operatorname{succ}(n), g(n, h(n)))$ gives $h(\operatorname{succ}(n)) = g(n, h(n))$, by the Characteristic Property.
 
-    *Uniqueness.* If $h'$ also satisfies both equations, let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(n, h(n)) = g(n, h'(n)) = h'(\operatorname{succ}(n))$. By Induction and Equality of Functions, $h = h'$. $\blacksquare$
+    *Uniqueness.* If $h'$ also satisfies both equations, let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(n, h(n)) = g(n, h'(n)) = h'(\operatorname{succ}(n))$. By Induction and [Equality of Functions](#ch2-lem-equality-of-functions), $h = h'$. $\blacksquare$
     ///
     """)
     return
@@ -1006,7 +1036,7 @@ def _(mo):
     /// attention | 🗝️ **Key Idea**
     A {term}`filter` is a recursion with a step index. Given an initial {term}`estimate` $\hat x_0 \in A$ and an update rule $G$ that computes the estimate at each step $k \ge 1$ from $k$ and the previous estimate,
     $$\hat x_k = G(k, \hat x_{k-1}),$$
-    the Recursion Theorem with a Step Index, applied to $g(n, x) := G(\operatorname{succ}(n), x)$, gives exactly one {term}`function` $k \mapsto \hat x_k$ on all of $\mathbb N$.
+    the [Recursion Theorem](#ch2-thm-recursion) with a Step Index, applied to $g(n, x) := G(\operatorname{succ}(n), x)$, gives exactly one {term}`function` $k \mapsto \hat x_k$ on all of $\mathbb N$.
     ///
 
     Here $A$ is the set of possible estimates (the real numbers, in Part I). The step index matters because the rule changes with $k$: for the cumulative average, $G(k, x) = x + \tfrac1k\,(z_k - x)$ depends on $k$ through the gain $\tfrac1k$ and through the measurement $z_k$, which is a fixed parameter of the rule[^measurements-fixed]. The theorem guarantees that the estimates exist and are unambiguous; it says nothing about whether they are *good*. That question occupies the rest of Part I.
@@ -1085,7 +1115,7 @@ def _(gain_choice, graphic, mo, np, plt, scale_z, steps_slider):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The update must be defined for every value it can receive.** The theorem requires $g : A \to A$ (or $g : \mathbb N \times A \to A$): defined on all of $A$, with values in $A$. If a rule is undefined for some value the recursion can reach, the recursion stops there. For example, an update containing $1/(\hat x_{k-1} - c)$ is undefined as soon as some {term}`estimate` equals $c$.
+    - **The update must be defined for every value it can receive.** The {term}`theorem` requires $g : A \to A$ (or $g : \mathbb N \times A \to A$): defined on all of $A$, with values in $A$. If a rule is undefined for some value the recursion can reach, the recursion stops there. For example, an update containing $1/(\hat x_{k-1} - c)$ is undefined as soon as some {term}`estimate` equals $c$.
     - **The rule may use only the previous value and the step index.** Rules that refer to later values need not define anything, as the constant-function example above shows. Rules that use several earlier values, such as $h(n+2) = g(h(n), h(n+1))$, reduce to the theorem by recursing on pairs $(h(n), h(n+1))$, just as the Introduction's {term}`alpha-beta filter` carries the pair (estimate, rate) from step to step.
     - **The theorem is about exact values.** A computer evaluates $h(1), h(2), \ldots$ in finite-precision arithmetic, so the computed values can drift from the exact ones over many steps. [Chapter 14](#ch14-sec-numerical-stability) discusses this for the {term}`Kalman filter <kalman filter>`.
     ///
@@ -1140,7 +1170,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Each statement is proved by induction from the recursive equations above; the full proofs are in [Appendix B: Arithmetic on the Natural Numbers](#appb-sec-arithmetic-on-the-natural-numbers). To see the pattern, here is $0 + n = n$, by induction on $n$: $0 + 0 = 0$ by the first equation for addition, and if $0 + n = n$, then $0 + (n + 1) = (0 + n) + 1 = n + 1$ by the second.
+    Each {term}`statement` is proved by induction from the recursive equations above; the full {term}`proofs <proof>` are in [Appendix B: Arithmetic on the Natural Numbers](#appb-sec-arithmetic-on-the-natural-numbers). To see the pattern, here is $0 + n = n$, by induction on $n$: $0 + 0 = 0$ by the first equation for addition, and if $0 + n = n$, then $0 + (n + 1) = (0 + n) + 1 = n + 1$ by the second.
     ///
     """)
     return
@@ -1152,11 +1182,11 @@ def _(mo):
     <!-- label: ch2-sec-summary -->
     ## Summary
 
-    - **Sets and $\in$ are primitive.** Extensionality says a set is determined by its elements, so a set specified by a membership condition is unique and can be named.
-    - **Each axiom justifies notation, defined right after it:** $\emptyset$ (Empty Set); $\{a, b\}$ and $\{a\}$ (Pairing); $\bigcup F$ and $A \cup B$ (Union); $\{x \in A : \varphi(x)\}$, $A \cap B$, $\bigcap F$ for $F \neq \emptyset$, and $A \setminus B$ (Separation); $\mathcal P(A)$ (Power Set); $\{t(x) : x \in A\}$ (Replacement).
+    - **Sets and $\in$ are primitive.** [Extensionality](#ch2-ax-extensionality) says a set is determined by its elements, so a set specified by a membership condition is unique and can be named.
+    - **Each axiom justifies notation, defined right after it:** $\emptyset$ ([Empty Set](#ch2-ax-empty-set)); $\{a, b\}$ and $\{a\}$ ([Pairing](#ch2-ax-pairing)); $\bigcup F$ and $A \cup B$ ([Union](#ch2-ax-union)); $\{x \in A : \varphi(x)\}$, $A \cap B$, $\bigcap F$ for $F \neq \emptyset$, and $A \setminus B$ ([Separation](#ch2-ax-separation)); $\mathcal P(A)$ ([Power Set](#ch2-ax-power-set)); $\{t(x) : x \in A\}$ ([Replacement](#ch2-ax-replacement)).
     - **Separation builds only subsets of existing sets**, which avoids Russell's paradox; there is no set of all sets.
     - **Ordered pairs** $(a, b) := \{\{a\}, \{a, b\}\}$ satisfy $(a, b) = (c, d) \leftrightarrow (a = c \land b = d)$. From them we built Cartesian products, relations, and functions (with domain, range, codomain, and the set $Y^X$).
-    - **Infinity, Regularity, Choice.** Infinity provides an inductive set; Regularity gives $x \notin x$; Choice provides choice sets and, equivalently, choice functions.
+    - **[Infinity](#ch2-ax-infinity), [Regularity](#ch2-ax-regularity), [Choice](#ch2-ax-choice).** Infinity provides an inductive set; Regularity gives $x \notin x$; Choice provides choice sets and, equivalently, choice functions.
     - **Natural numbers.** $\mathbb N$ is the smallest inductive set, which gives induction; the Peano axioms are theorems.
     - **Recursion.** A starting value and an update rule define exactly one function on $\mathbb N$. With a step index, this is the filter recursion $\hat x_k = G(k, \hat x_{k-1})$.
     - **Arithmetic and order** on $\mathbb N$ are defined by recursion; their properties are proved in Appendix B.

@@ -97,7 +97,6 @@ def _(mo):
     ### Definitions
 
     - Provide precise definitions whenever a word's intended meaning is different or more specific than its colloquial one.
-    - Define each word before it is used and only use it with exactly that meaning afterwards.
     - Each definition of a word is a set of requirements which are necessary and sufficient[^necessary-sufficient] to be in the category labeled by the word:
 
     /// note | 📖 **Definition**
@@ -105,7 +104,11 @@ def _(mo):
     (Of a word or symbol) a set of requirements which are necessary and sufficient to be in the category labeled by the word or symbol.
     ///
 
-    [^necessary-sufficient]: Used informally here; *necessary* and *sufficient* conditions are made precise in [Chapter 1](#ch1-sec-necessary-and-sufficient-conditions).
+    - If possible, define each word before it is used and only use it with exactly that meaning afterwards. If a formally defined word must be used before the definition is given, flag it with a footnote such as
+
+        > Used informally here; [necessary and sufficient conditions](#ch1-sec-necessary-and-sufficient-conditions) are made precise in Chapter 1.
+
+    [^necessary-sufficient]: Used informally here; [necessary and sufficient conditions](#ch1-sec-necessary-and-sufficient-conditions) are made precise in Chapter 1.
     """)
     return
 
@@ -116,7 +119,7 @@ def _(mo):
     <!-- label: index-sec-understanding -->
     ### Understanding
 
-    - Order concepts by dependency so that nothing is used before it is introduced.
+    - If possible, order concepts by dependency so that nothing is used before it is introduced. If, in some scenario, the reader's understanding would improve by referencing a future concept that is not worth full introducing yet, this should be made explicit, such as "\"
     - When possible, start with a concrete example, then generalize; intuition makes formalism feel motivated rather than arbitrary.
     - Justify steps rather than asserting them. Include a derivation or proof when possible and link to one when it isn't.
     - Make examples interactive, so readers can change an input and see the result.

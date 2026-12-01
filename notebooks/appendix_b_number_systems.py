@@ -66,7 +66,7 @@ def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
     - [Chapter 2](#ch2): all of it, especially [induction](#ch2-thm-induction), [the Recursion Theorem](#ch2-thm-recursion), [Equality of Functions](#ch2-lem-equality-of-functions), and the [recursive definitions](#ch2-sec-arithmetic-and-order) of $+$, $\cdot$, and $<$ on $\mathbb N$.
-    - [Chapter 3](#ch3) (optional): the definitions of a {term}`field`, an {term}`ordered field`, an {term}`upper bound`, a {term}`supremum`, a {term}`complete ordered field`, and a {term}`bijective` {term}`function`. Each is restated here where it is first needed, so this appendix can be read directly after Chapter 2.
+    - [Chapter 3](#ch3) (optional): the {term}`definitions <definition>` of a {term}`field`, an {term}`ordered field`, an {term}`upper bound`, a {term}`supremum`, a {term}`complete ordered field`, and a {term}`bijective` {term}`function`. Each is restated here where it is first needed, so this appendix can be read directly after Chapter 2.
     ///
     """)
     return
@@ -114,7 +114,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Induction on $a$. $0 + 0 = 0$ by definition. If $0 + a = a$, then $0 + (a + 1) = (0 + a) + 1 = a + 1$.
+    1. Induction on $a$. $0 + 0 = 0$ by {term}`definition`. If $0 + a = a$, then $0 + (a + 1) = (0 + a) + 1 = a + 1$.
     2. Induction on $b$. For $b = 0$: $(a + 1) + 0 = a + 1 = (a + 0) + 1$. If the claim holds for $b$, then $(a + 1) + (b + 1) = \big((a + 1) + b\big) + 1 = \big((a + b) + 1\big) + 1 = \big(a + (b + 1)\big) + 1$.
     3. Induction on $c$. For $c = 0$: $(a + b) + 0 = a + b = a + (b + 0)$. If the claim holds for $c$, then $(a + b) + (c + 1) = \big((a + b) + c\big) + 1 = \big(a + (b + c)\big) + 1 = a + \big((b + c) + 1\big) = a + \big(b + (c + 1)\big)$.
     4. Induction on $b$. For $b = 0$: $a + 0 = a = 0 + a$ by part 1. If $a + b = b + a$, then $a + (b + 1) = (a + b) + 1 = (b + a) + 1 = (b + 1) + a$ by part 2.
@@ -166,8 +166,8 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. $a \in b \cup \{b\}$ iff $a \in b$ or $a = b$. Then $0 \le a$ by induction on $a$: $0 \le 0$, and if $0 \le a$, then $0 < a + 1$ by the first part.
-    2. $c$ is transitive (Chapter 2, Transitivity Lemma), so $b \in c$ gives $b \subseteq c$, and $a \in b$ gives $a \in c$.
-    3. *At most one holds:* $a < a$ is impossible because no set is an element of itself, and $a < b$ together with $b < a$ would give $a < a$ by part 2. *At least one holds:* first we show that $a < b$ implies $a + 1 \le b$, by induction on $b$. For $b = 0$ there is nothing to prove, since nothing is an element of $0$. If it holds for $b$ and $a < b + 1$, then either $a = b$, so $a + 1 = b + 1$, or $a < b$, so $a + 1 \le b < b + 1$ by the induction hypothesis; either way $a + 1 \le b + 1$. Now we prove "$a < b$ or $a = b$ or $b < a$ for every $b$" by induction on $a$. For $a = 0$ it holds because $0 \le b$. Suppose it holds for $a$, and let $b \in \mathbb N$. If $b < a$ or $b = a$, then $b < a + 1$ by part 1. If $a < b$, then $a + 1 \le b$ by the claim just shown. In every case the statement holds for $a + 1$.
+    2. $c$ is transitive (Chapter 2, [Transitivity Lemma](#ch2-lem-transitivity)), so $b \in c$ gives $b \subseteq c$, and $a \in b$ gives $a \in c$.
+    3. *At most one holds:* $a < a$ is impossible because no set is an element of itself, and $a < b$ together with $b < a$ would give $a < a$ by part 2. *At least one holds:* first we show that $a < b$ implies $a + 1 \le b$, by induction on $b$. For $b = 0$ there is nothing to prove, since nothing is an element of $0$. If it holds for $b$ and $a < b + 1$, then either $a = b$, so $a + 1 = b + 1$, or $a < b$, so $a + 1 \le b < b + 1$ by the induction hypothesis; either way $a + 1 \le b + 1$. Now we prove "$a < b$ or $a = b$ or $b < a$ for every $b$" by induction on $a$. For $a = 0$ it holds because $0 \le b$. Suppose it holds for $a$, and let $b \in \mathbb N$. If $b < a$ or $b = a$, then $b < a + 1$ by part 1. If $a < b$, then $a + 1 \le b$ by the claim just shown. In every case the {term}`statement` holds for $a + 1$.
     4. ($\leftarrow$) $a \le a + k$, by induction on $k$: $a \le a + 0$, and if $a \le a + k$, then $a \le a + k < (a + k) + 1 = a + (k + 1)$. ($\rightarrow$) Induction on $b$. If $a \le 0$, then $a = 0$ (nothing is an element of $0$), and $a + 0 = 0$. If the claim holds for $b$ and $a \le b + 1$, then either $a = b + 1 = a + 0$, or $a < b + 1$, so $a \le b$ by part 1 and $a + k = b$ for some $k$, giving $a + (k + 1) = b + 1$. *Uniqueness:* if $a + k = a + k'$, then $k = k'$ by commutativity and cancellation.
     5. ($\rightarrow$) By part 4, $b = a + k$, and $k \neq 0$ since $a \neq b$; so $k = j + 1$ for some $j$. Then $b + c = (a + c) + (j + 1) = \big((a + c) + j\big) + 1$, and $a + c \le (a + c) + j < \big((a + c) + j\big) + 1$, so $a + c < b + c$. ($\leftarrow$) If $a < b$ fails, then $b \le a$ by trichotomy, so $b + c \le a + c$ by ($\rightarrow$), which together with $a + c < b + c$ contradicts trichotomy. The statement for $\le$ follows by combining this with cancellation.
     6. ($\rightarrow$) As in part 5, $b = a + k$ with $k \neq 0$. Write $k = j + 1$ and $c = i + 1$. Then $kc = ki + k = (ki + j) + 1$, so $bc = ac + kc = \big(ac + (ki + j)\big) + 1$, and $ac \le ac + (ki + j) < bc$ by parts 4 and 1. ($\leftarrow$) If $ac < bc$ but $a < b$ fails, then $b \le a$, so $bc \le ac$ by ($\rightarrow$), contradicting trichotomy. *Cancellation:* if $a \neq b$, then $a < b$ or $b < a$, so $ac < bc$ or $bc < ac$; either way $ac \neq bc$.
@@ -211,7 +211,7 @@ def _(mo):
 
     For an {term}`equivalence relation` $\sim$ on $X$, the quotient set is the set of all {term}`equivalence classes <equivalence class>`,
     $$X/{\sim} := \{[x] : x \in X\},$$
-    which is a set by Replacement.
+    which is a set by [Replacement](#ch2-ax-replacement).
     ///
 
     In the scale example, each class is the set of true weights that produce one display value, and the quotient set corresponds to the set of possible displays.
@@ -228,7 +228,7 @@ def _(mo):
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
     1. Reflexivity.
-    2. ($\leftarrow$) Suppose $x \sim y$. If $z \in [x]$, then $z \sim x$ and $x \sim y$, so $z \sim y$, that is, $z \in [y]$. If $z \in [y]$, then $z \sim y$ and $y \sim x$ (symmetry), so $z \in [x]$. By Extensionality, $[x] = [y]$. ($\rightarrow$) By part 1, $x \in [x] = [y]$, so $x \sim y$.
+    2. ($\leftarrow$) Suppose $x \sim y$. If $z \in [x]$, then $z \sim x$ and $x \sim y$, so $z \sim y$, that is, $z \in [y]$. If $z \in [y]$, then $z \sim y$ and $y \sim x$ (symmetry), so $z \in [x]$. By [Extensionality](#ch2-ax-extensionality), $[x] = [y]$. ($\rightarrow$) By part 1, $x \in [x] = [y]$, so $x \sim y$.
     3. If $z \in [x] \cap [y]$, then $z \sim x$ and $z \sim y$, so $x \sim z$ and $z \sim y$, so $x \sim y$, and $[x] = [y]$ by part 2. $\blacksquare$
     ///
 
@@ -255,7 +255,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. *Existence.* Let $\circledast := \{(([x], [y]), [x \star y]) : (x, y) \in X \times X\}$, a set by Replacement. Every element of $(X/{\sim}) \times (X/{\sim})$ has the form $([x], [y])$, so it is a first coordinate of some element of $\circledast$. Suppose two elements of $\circledast$ have the same first coordinate, $([x], [y]) = ([x'], [y'])$. Then $[x] = [x']$ and $[y] = [y']$ (Characteristic Property of Ordered Pairs), so $x \sim x'$ and $y \sim y'$ (Equivalence Classes, part 2), so $x \star y \sim x' \star y'$ (compatibility), so $[x \star y] = [x' \star y']$. Hence $\circledast$ is a {term}`function` with the required property. *Uniqueness.* Any function with the property has the same {term}`domain` as $\circledast$ and the same value at every $([x], [y])$, so it equals $\circledast$ by Equality of Functions.
+    1. *Existence.* Let $\circledast := \{(([x], [y]), [x \star y]) : (x, y) \in X \times X\}$, a set by [Replacement](#ch2-ax-replacement). Every element of $(X/{\sim}) \times (X/{\sim})$ has the form $([x], [y])$, so it is a first coordinate of some element of $\circledast$. Suppose two elements of $\circledast$ have the same first coordinate, $([x], [y]) = ([x'], [y'])$. Then $[x] = [x']$ and $[y] = [y']$ ([Characteristic Property of Ordered Pairs](#ch2-thm-characteristic-property-of-ordered-pairs) of Chapter 2), so $x \sim x'$ and $y \sim y'$ ([Equivalence Classes](#appb-lem-equivalence-classes), part 2), so $x \star y \sim x' \star y'$ (compatibility), so $[x \star y] = [x' \star y']$. Hence $\circledast$ is a {term}`function` with the required property. *Uniqueness.* Any function with the property has the same {term}`domain` as $\circledast$ and the same value at every $([x], [y])$, so it equals $\circledast$ by [Equality of Functions](#ch2-lem-equality-of-functions) of Chapter 2.
     2. The same argument with one argument instead of two.
     3. Let $\bar\rho := \{([x], [y]) : (x, y) \in X \times X \land x \mathrel{\rho} y\}$. If $x \mathrel{\rho} y$, then $[x] \mathrel{\bar\rho} [y]$ by construction. Conversely, if $[x] \mathrel{\bar\rho} [y]$, then $([x], [y]) = ([x'], [y'])$ for some $x', y'$ with $x' \mathrel{\rho} y'$; then $x' \sim x$ and $y' \sim y$, and compatibility gives $x \mathrel{\rho} y$. Two {term}`relations <relation>` on $X/{\sim}$ with the stated property contain exactly the same pairs, so $\bar\rho$ is unique. $\blacksquare$
     ///
@@ -263,7 +263,7 @@ def _(mo):
     In each construction below, $x \star y = y \star x$ holds literally for representatives. Then compatibility needs checking in one argument only: if $x \sim x'$ always implies $x \star y \sim x' \star y$, then $x \star y \sim x' \star y = y \star x' \sim y' \star x' = x' \star y'$.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    Compatibility is essential. On pairs of {term}`natural numbers` with nonzero second entry, read informally as fractions, let $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$. This is an {term}`equivalence relation`: reflexivity and symmetry follow from commutativity, and if $ad = bc$ and $cf = de$, then $(af)d = (ad)f = (bc)f = b(cf) = b(de) = (be)d$, so $af = be$ by cancellation ($d \neq 0$; Order on $\mathbb N$, part 6). The rule "numerator plus denominator", $(a, b) \mapsto a + b$, is not compatible: $(1, 2) \approx (2, 4)$, but $1 + 2 = 3$ while $2 + 4 = 6$. So "the numerator plus the denominator of a fraction" is not a {term}`function` of the fraction; the set built in the proof above would be a {term}`relation` in which one class has two partners.
+    Compatibility is essential. On pairs of {term}`natural numbers` with nonzero second entry, read informally as fractions, let $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$. This is an {term}`equivalence relation`: reflexivity and symmetry follow from commutativity, and if $ad = bc$ and $cf = de$, then $(af)d = (ad)f = (bc)f = b(cf) = b(de) = (be)d$, so $af = be$ by cancellation ($d \neq 0$; Order on $\mathbb N$, part 6). The rule "numerator plus denominator", $(a, b) \mapsto a + b$, is not compatible: $(1, 2) \approx (2, 4)$, but $1 + 2 = 3$ while $2 + 4 = 6$. So "the numerator plus the denominator of a fraction" is not a {term}`function` of the fraction; the set built in the {term}`proof` above would be a {term}`relation` in which one class has two partners.
     ///
     """)
     return
@@ -369,7 +369,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// tip | **Identifying $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$**
-    Strictly speaking, $\mathbb N$ is not a {term}`subset` of $\mathbb Z$: the {term}`integer <integers>` $\iota(n) = [(n, 0)]$ is a set of {term}`ordered pairs <ordered pair>`, not the von Neumann numeral $n$. But $\iota$ is {term}`injective` and preserves $+$, $\cdot$, and $<$, so every statement about {term}`natural numbers` translates into the same statement about their images. We therefore *identify* each $n \in \mathbb N$ with $\iota(n)$ and write $\mathbb N \subseteq \mathbb Z$. (If one insists on a literal inclusion, one can replace $\mathbb Z$ by an isomorphic copy that contains $\mathbb N$ itself; nothing in the theory changes.) The same remark applies to the embeddings $\mathbb Z \to \mathbb Q$ and $\mathbb Q \to \mathbb R$ below. With these identifications, $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, every integer is $m - n$ for some $m, n \in \mathbb N$, and the positive integers are the elements of $\mathbb N \setminus \{0\}$.
+    Strictly speaking, $\mathbb N$ is not a {term}`subset` of $\mathbb Z$: the {term}`integer <integers>` $\iota(n) = [(n, 0)]$ is a set of {term}`ordered pairs <ordered pair>`, not the von Neumann numeral $n$. But $\iota$ is {term}`injective` and preserves $+$, $\cdot$, and $<$, so every {term}`statement` about {term}`natural numbers` translates into the same statement about their images. We therefore *identify* each $n \in \mathbb N$ with $\iota(n)$ and write $\mathbb N \subseteq \mathbb Z$. (If one insists on a literal inclusion, one can replace $\mathbb Z$ by an isomorphic copy that contains $\mathbb N$ itself; nothing in the theory changes.) The same remark applies to the embeddings $\mathbb Z \to \mathbb Q$ and $\mathbb Q \to \mathbb R$ below. With these identifications, $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, every integer is $m - n$ for some $m, n \in \mathbb N$, and the positive integers are the elements of $\mathbb N \setminus \{0\}$.
     ///
     """)
     return
@@ -410,8 +410,8 @@ def _(mo):
         attrs: {class: proof}
     The ring laws give $x \cdot 0 = 0$ (from $x \cdot 0 = x(0 + 0) = x \cdot 0 + x \cdot 0$), $(-x)y = -(xy)$ (since $(-x)y + xy = (-x + x)y = 0$), and hence $(-x)(-y) = xy$.
 
-    1. Add $-x$ to both sides of $x < y$ (addition axiom); for the converse, add $x$.
-    2. If $x < y$, then $0 < y - x$ by part 1, so $0 < (y - x)z = yz - xz$ by the multiplication axiom, and $xz < yz$ by part 1. Conversely, if $xz < yz$ but $x < y$ fails, then $y \le x$ by trichotomy, so $yz \le xz$, which contradicts trichotomy. The statement for $\le$ follows, because $x = y$ implies $xz = yz$, and $xz = yz$ implies $x = y$ (otherwise $x < y$ or $y < x$ would give $xz \neq yz$).
+    1. Add $-x$ to both sides of $x < y$ (addition {term}`axiom`); for the converse, add $x$.
+    2. If $x < y$, then $0 < y - x$ by part 1, so $0 < (y - x)z = yz - xz$ by the multiplication axiom, and $xz < yz$ by part 1. Conversely, if $xz < yz$ but $x < y$ fails, then $y \le x$ by trichotomy, so $yz \le xz$, which contradicts trichotomy. The {term}`statement` for $\le$ follows, because $x = y$ implies $xz = yz$, and $xz = yz$ implies $x = y$ (otherwise $x < y$ or $y < x$ would give $xz \neq yz$).
     3. If $0 < x$, then $0 < x \cdot x$ by the multiplication axiom. If $x < 0$, then $0 < -x$ by part 1, and $x^2 = (-x)(-x) > 0$. In particular $0 < 1 \cdot 1 = 1$.
     4. $x^{-1} \neq 0$, since $x x^{-1} = 1 \neq 0 = x \cdot 0$. If $x^{-1} < 0$, then part 2 with $z = x$ gives $1 = x^{-1}x < 0 \cdot x = 0$, contradicting part 3.
     5. If $0 \le x < y$, then $0 < y$, so $x \cdot x \le x \cdot y$ (by part 2 if $0 < x$; if $x = 0$, both sides are $0$) and $x \cdot y < y \cdot y$ (part 2); hence $x^2 < y^2$. For the second claim: if $y \le x$, then $y^2 \le x^2$ by the first claim (or equality), contradicting $x^2 < y^2$. $\blacksquare$
@@ -472,9 +472,9 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. Each {term}`field` axiom reduces to the laws of $\mathbb Z$. Some hold already for representatives: for instance, both $(a/b + c/d) + e/f$ and $a/b + (c/d + e/f)$ have the representative $(adf + bcf + bde,\ bdf)$. The others hold up to $\approx$, using $(bu)/(bv) = u/v$ for $b \neq 0$ (because $(bu)v = (bv)u$). For example, $a/b + (-a)/b = 0/b^2 = 0/1$; $(a/b)(b/a) = (ab)/(ba) = 1/1$; and both sides of the distributive law reduce to $(acf + ade)/(bdf)$. Also $0/1 \neq 1/1$ because $0 \cdot 1 \neq 1 \cdot 1$. For the order axioms, take positive denominators $b, d, f$. *Trichotomy* comes from trichotomy in $\mathbb Z$, since $a/b = c/d$ iff $ad = bc$. *Transitivity:* from $ad < bc$ and $cf < de$, multiplying by $f$ and by $b$ gives $adf < bcf < bde$, so $(af)d < (be)d$, and cancelling $d$ gives $af < be$. *Addition:* $a/b + e/f < c/d + e/f$ means $(af + be)(df) < (cf + de)(bf)$, that is, $adf^2 < bcf^2$, which holds iff $ad < bc$ because $f^2 > 0$. *Multiplication:* $0 < a/b$ iff $0 < a$, so $0 < a/b$ and $0 < c/d$ give $0 < ac$, that is, $0 < (ac)/(bd)$.
+    1. Each {term}`field` {term}`axiom` reduces to the laws of $\mathbb Z$. Some hold already for representatives: for instance, both $(a/b + c/d) + e/f$ and $a/b + (c/d + e/f)$ have the representative $(adf + bcf + bde,\ bdf)$. The others hold up to $\approx$, using $(bu)/(bv) = u/v$ for $b \neq 0$ (because $(bu)v = (bv)u$). For example, $a/b + (-a)/b = 0/b^2 = 0/1$; $(a/b)(b/a) = (ab)/(ba) = 1/1$; and both sides of the distributive law reduce to $(acf + ade)/(bdf)$. Also $0/1 \neq 1/1$ because $0 \cdot 1 \neq 1 \cdot 1$. For the order axioms, take positive denominators $b, d, f$. *Trichotomy* comes from trichotomy in $\mathbb Z$, since $a/b = c/d$ iff $ad = bc$. *Transitivity:* from $ad < bc$ and $cf < de$, multiplying by $f$ and by $b$ gives $adf < bcf < bde$, so $(af)d < (be)d$, and cancelling $d$ gives $af < be$. *Addition:* $a/b + e/f < c/d + e/f$ means $(af + be)(df) < (cf + de)(bf)$, that is, $adf^2 < bcf^2$, which holds iff $ad < bc$ because $f^2 > 0$. *Multiplication:* $0 < a/b$ iff $0 < a$, so $0 < a/b$ and $0 < c/d$ give $0 < ac$, that is, $0 < (ac)/(bd)$.
     2. $a/1 = c/1$ iff $a = c$; $a/1 + c/1 = (a + c)/1$; $(a/1)(c/1) = (ac)/1$; and $a/1 < c/1$ iff $a < c$.
-    3. From $p < q$, the addition axiom gives $p + p < p + q$, that is, $2p < p + q$. Also $0 < 1$ gives $1 < 2$, so $0 < 2$ and $0 < 2^{-1}$ (Inequality Rules, parts 3 and 4). Multiplying by $2^{-1}$ gives $p < \tfrac{p + q}{2}$. Likewise $p + q < 2q$ gives $\tfrac{p + q}{2} < q$. $\blacksquare$
+    3. From $p < q$, the addition axiom gives $p + p < p + q$, that is, $2p < p + q$. Also $0 < 1$ gives $1 < 2$, so $0 < 2$ and $0 < 2^{-1}$ ([Inequality Rules](#appb-lem-inequality-rules), parts 3 and 4). Multiplying by $2^{-1}$ gives $p < \tfrac{p + q}{2}$. Likewise $p + q < 2q$ gives $\tfrac{p + q}{2} < q$. $\blacksquare$
     ///
 
     As with $\mathbb Z$, we identify $a \in \mathbb Z$ with $a/1$, so $\mathbb Z \subseteq \mathbb Q$. Then $a/b = a \cdot b^{-1}$, every rational number equals $a/b$ for some $a \in \mathbb Z$ and some positive integer $b$, and a rational $a/b$ with $b > 0$ is positive iff $a > 0$.
@@ -504,7 +504,7 @@ def _(mo):
         attrs: {class: proof}
     Suppose $q^2 = 2$ and write $q = a/b$ with $b > 0$. Then $a \neq 0$ (since $0^2 \neq 2$), and replacing $q$ by $-q$ if necessary, $a > 0$. Now $a^2/b^2 = 2/1$ means $a^2 = 2b^2$ in $\mathbb Z$. So the set
     $$B := \{b \in \mathbb N : b > 0 \land \existsin{a}{\mathbb N}\,(a > 0 \land a^2 = 2b^2)\}$$
-    is nonempty, and by well-ordering it has a least element $b$; fix $a > 0$ with $a^2 = 2b^2$. Since $b^2 > 0$, we have $b^2 < 2b^2 = a^2 < 4b^2 = (2b)^2$, so $b < a < 2b$ by Inequality Rules, part 5. Let $a' := 2b - a$ and $b' := a - b$. Both are positive, and $b' < b$ because $a < 2b$. Using $a^2 = 2b^2$ twice,
+    is nonempty, and by well-ordering it has a least element $b$; fix $a > 0$ with $a^2 = 2b^2$. Since $b^2 > 0$, we have $b^2 < 2b^2 = a^2 < 4b^2 = (2b)^2$, so $b < a < 2b$ by [Inequality Rules](#appb-lem-inequality-rules), part 5. Let $a' := 2b - a$ and $b' := a - b$. Both are positive, and $b' < b$ because $a < 2b$. Using $a^2 = 2b^2$ twice,
     $$\begin{aligned}
     a'^2 &= 4b^2 - 4ab + a^2 = 3a^2 - 4ab,\\
     2b'^2 &= 2a^2 - 4ab + 2b^2 = 3a^2 - 4ab.
@@ -529,7 +529,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Nonempty:* $0 \in S$. *Bounded above by 2:* if $q \in S$ and $2 < q$, then $q > 0$, and $4 < q^2$ by Inequality Rules, part 5, so $q \notin S$, a contradiction. Hence $q \le 2$ for every $q \in S$.
+    *Nonempty:* $0 \in S$. *Bounded above by 2:* if $q \in S$ and $2 < q$, then $q > 0$, and $4 < q^2$ by [Inequality Rules](#appb-lem-inequality-rules), part 5, so $q \notin S$, a contradiction. Hence $q \le 2$ for every $q \in S$.
 
     *No {term}`supremum`.* Suppose $\sigma \in \mathbb Q$ is a supremum of $S$. Since $1 \in S$, $\sigma \ge 1 > 0$. By the [No Rational Square Root of 2 lemma](#appb-lem-no-rational-square-root-of-2), $\sigma^2 \neq 2$, so there are two cases.
 
@@ -627,7 +627,7 @@ def _(mo):
 
     $$\mathbb R := \{\alpha \in \mathcal P(\mathbb Q) : \alpha \text{ is a Dedekind cut}\},$$
 
-    a set by Power Set and Separation. In this section, lowercase Greek letters $\alpha, \beta, \gamma, \sigma$ denote cuts.
+    a set by [Power Set](#ch2-ax-power-set) and [Separation](#ch2-ax-separation). In this section, lowercase Greek letters $\alpha, \beta, \gamma, \sigma$ denote cuts.
 
     /// admonition | 📐 **Lemma (Rational Cuts)**
         attrs: {class: lemma, id: appb-lem-rational-cuts}
@@ -646,7 +646,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $0 \in S$ and $2 \notin S$. *Downward closed:* let $p \in S$ and $q < p$. If $q < 0$, then $q \in S$. Otherwise $0 \le q < p$, so $p > 0$, hence $p^2 < 2$, and $q^2 < p^2 < 2$ (Inequality Rules, part 5), so $q \in S$. *No greatest element:* if $p < 0$, then $0 \in S$ is larger; if $p = 0$, then $1 \in S$ is larger; if $p > 0$, then $\varphi(p) \in S$ is larger. *Not rational:* $r$ is a {term}`supremum` of $r^*$ in $\mathbb Q$. Indeed, $r$ is an {term}`upper bound` of $r^*$, and if $u < r$, then $\tfrac{u + r}{2} \in r^*$ exceeds $u$, so $u$ is not an upper bound; hence every upper bound is $\ge r$. Since $S$ has no supremum in $\mathbb Q$, $S \neq r^*$. $\blacksquare$
+    $0 \in S$ and $2 \notin S$. *Downward closed:* let $p \in S$ and $q < p$. If $q < 0$, then $q \in S$. Otherwise $0 \le q < p$, so $p > 0$, hence $p^2 < 2$, and $q^2 < p^2 < 2$ ([Inequality Rules](#appb-lem-inequality-rules), part 5), so $q \in S$. *No greatest element:* if $p < 0$, then $0 \in S$ is larger; if $p = 0$, then $1 \in S$ is larger; if $p > 0$, then $\varphi(p) \in S$ is larger. *Not rational:* $r$ is a {term}`supremum` of $r^*$ in $\mathbb Q$. Indeed, $r$ is an {term}`upper bound` of $r^*$, and if $u < r$, then $\tfrac{u + r}{2} \in r^*$ exceeds $u$, so $u$ is not an upper bound; hence every upper bound is $\ge r$. Since $S$ has no supremum in $\mathbb Q$, $S \neq r^*$. $\blacksquare$
     ///
 
     This cut is the real number $\sqrt 2$.
@@ -660,7 +660,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Any two cuts are comparable under $\subseteq$:* suppose $\alpha \not\subseteq \beta$, and pick $p \in \alpha \setminus \beta$. Let $q \in \beta$. If $p \le q$, then $p \in \beta$ (by downward closure, or because $p = q$), which is false; so $q < p$, and $q \in \alpha$ by downward closure of $\alpha$. Hence $\beta \subseteq \alpha$. *Trichotomy:* by comparability, at least one of $\alpha \subsetneq \beta$, $\alpha = \beta$, $\beta \subsetneq \alpha$ holds; $\alpha \subsetneq \beta$ and $\beta \subsetneq \alpha$ cannot both hold by Double Inclusion, and neither is compatible with $\alpha = \beta$. *Transitivity:* $\alpha \subseteq \beta \subseteq \gamma$ gives $\alpha \subseteq \gamma$, and $\alpha = \gamma$ would give $\beta \subseteq \alpha$, hence $\alpha = \beta$, which is false. *Rationals:* if $r < s$, then $r^* \subseteq s^*$ (since $q < r$ implies $q < s$) and $r \in s^* \setminus r^*$, so $r^* < s^*$. The converse follows by trichotomy in $\mathbb Q$ and in $\mathbb R$. $\blacksquare$
+    *Any two cuts are comparable under $\subseteq$:* suppose $\alpha \not\subseteq \beta$, and pick $p \in \alpha \setminus \beta$. Let $q \in \beta$. If $p \le q$, then $p \in \beta$ (by downward closure, or because $p = q$), which is false; so $q < p$, and $q \in \alpha$ by downward closure of $\alpha$. Hence $\beta \subseteq \alpha$. *Trichotomy:* by comparability, at least one of $\alpha \subsetneq \beta$, $\alpha = \beta$, $\beta \subsetneq \alpha$ holds; $\alpha \subsetneq \beta$ and $\beta \subsetneq \alpha$ cannot both hold by [Double Inclusion](#ch2-lem-double-inclusion) of Chapter 2, and neither is compatible with $\alpha = \beta$. *Transitivity:* $\alpha \subseteq \beta \subseteq \gamma$ gives $\alpha \subseteq \gamma$, and $\alpha = \gamma$ would give $\beta \subseteq \alpha$, hence $\alpha = \beta$, which is false. *Rationals:* if $r < s$, then $r^* \subseteq s^*$ (since $q < r$ implies $q < s$) and $r \in s^* \setminus r^*$, so $r^* < s^*$. The converse follows by trichotomy in $\mathbb Q$ and in $\mathbb R$. $\blacksquare$
     ///
 
     [^cauchy]: The other standard construction takes equivalence classes of Cauchy sequences of rationals ([Appendix C](#appc-sec-subsequences-and-cauchy-sequences)) under the relation "the difference tends to 0". It uses the quotient construction again and generalizes to completing other spaces. Dedekind cuts need no sequences and make order and suprema immediate. See [Construction of the real numbers](https://en.wikipedia.org/wiki/Construction_of_the_real_numbers).
@@ -680,7 +680,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\beta$ be an {term}`upper bound` of $\mathcal A$, and let $\sigma := \bigcup \mathcal A$, a set by the Axiom of Union. First, $\sigma$ is a cut:
+    Let $\beta$ be an {term}`upper bound` of $\mathcal A$, and let $\sigma := \bigcup \mathcal A$, a set by the [Axiom of Union](#ch2-ax-union). First, $\sigma$ is a cut:
 
     - $\sigma \neq \emptyset$, because $\mathcal A$ has an element $\alpha$, and $\alpha \neq \emptyset$.
     - $\sigma \neq \mathbb Q$, because every $\alpha \in \mathcal A$ satisfies $\alpha \subseteq \beta$, so $\sigma \subseteq \beta \neq \mathbb Q$.
@@ -738,7 +738,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Proved above: $<$ satisfies trichotomy and transitivity, the least-upper-bound property holds, $\alpha + \beta$ is a cut, $0^*$ is an additive identity, and $\iota$ is {term}`injective` and preserves $<$ and $+$. The remaining verifications (that $-\alpha$, $\alpha\beta$, and $\alpha^{-1}$ are cuts, and that the other {term}`field` and order axioms hold) each reduce to the corresponding property of $\mathbb Q$, but they are long, and we do not repeat them. Complete proofs are in @rudin1976 [appendix to Chapter 1], and in @enderton1977 [Chapter 5]. The one step that needs more than the ordered-field axioms of $\mathbb Q$ is $\alpha + (-\alpha) = 0^*$, which uses the Archimedean property of $\mathbb Q$: for rationals $w > 0$ and $p$, some {term}`natural number <natural numbers>` $n$ has $nw > p$.
+    Proved above: $<$ satisfies trichotomy and transitivity, the least-upper-bound property holds, $\alpha + \beta$ is a cut, $0^*$ is an additive identity, and $\iota$ is {term}`injective` and preserves $<$ and $+$. The remaining verifications (that $-\alpha$, $\alpha\beta$, and $\alpha^{-1}$ are cuts, and that the other {term}`field` and order {term}`axioms <axiom>` hold) each reduce to the corresponding property of $\mathbb Q$, but they are long, and we do not repeat them. Complete {term}`proofs <proof>` are in @rudin1976 [appendix to Chapter 1], and in @enderton1977 [Chapter 5]. The one step that needs more than the ordered-field axioms of $\mathbb Q$ is $\alpha + (-\alpha) = 0^*$, which uses the Archimedean property of $\mathbb Q$: for rationals $w > 0$ and $p$, some {term}`natural number <natural numbers>` $n$ has $nw > p$.
     ///
 
     Following the identification remark, we identify each $r \in \mathbb Q$ with $r^*$, so that $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, and the cut $S$ is the real number $\sqrt 2$, which is not rational.

@@ -61,7 +61,7 @@ def _(mo):
     - [Chapter 17](#ch17): [rotation matrices and their properties](#ch17-thm-properties-of-rotation-matrices) (especially $\mathbf R(\mathbf u\times\mathbf v) = \mathbf R\mathbf u\times\mathbf R\mathbf v$), [ZYX Euler angles and their extraction](#ch17-thm-euler-angles-from-a-rotation-matrix), [Rodrigues' formula](#ch17-thm-rodrigues-formula), [Euler's rotation theorem](#ch17-thm-eulers-rotation-theorem), {term}`rotation vectors <rotation vector>` and $\operatorname{Exp}$, [angular velocity](#ch17-sec-angular-velocity), and [the constant-angular-velocity theorem](#ch17-thm-constant-angular-velocity). The rotation angle is written $\vartheta$ because $\theta$ is pitch.
     - [Appendix D: Cross Products and Skew-Symmetric Matrices](#appd-sec-cross-products-and-skew-symmetric-matrices): $\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b(\mathbf a\cdot\mathbf c) - \mathbf c(\mathbf a\cdot\mathbf b)$ and $(\mathbf a\times\mathbf b)\cdot\mathbf c = \mathbf a\cdot(\mathbf b\times\mathbf c)$.
     - [Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential): $\tfrac{d}{dt}\exp(t\mathbf A) = \mathbf A\exp(t\mathbf A) = \exp(t\mathbf A)\mathbf A$ and $\exp(-\mathbf A) = \exp(\mathbf A)^{-1}$.
-    - [Chapter 3](#ch3): the definition of a {term}`field`, for one remark.
+    - [Chapter 3](#ch3): the {term}`definition` of a {term}`field`, for one remark.
     ///
     """)
     return
@@ -90,7 +90,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Quaternion**</u>
 
-    A quaternion is an element $q = [q_w, q_x, q_y, q_z]$ of $\mathbb H := \mathbb R^4$, also written $q = q_w + q_x\,i + q_y\,j + q_z\,k$. Its *scalar part* is $q_w$ and its *vector part* is $\mathbf q_v := [q_x, q_y, q_z]^\top \in \mathbb R^3$; we write $q = [q_w, \mathbf q_v]$. Quaternions are added and multiplied by real numbers as vectors of $\mathbb R^4$, and multiplied with each other by the {term}`Hamilton product <hamilton product>`.
+    A quaternion is an element $q = [q_w, q_x, q_y, q_z]$ of $\mathbb H := \mathbb R^4$, also written $q = q_w + q_x\,i + q_y\,j + q_z\,k$. Its *scalar part* is $q_w$ and its *{term}`vector` part* is $\mathbf q_v := [q_x, q_y, q_z]^\top \in \mathbb R^3$; we write $q = [q_w, \mathbf q_v]$. Quaternions are added and multiplied by real numbers as vectors of $\mathbb R^4$, and multiplied with each other by the {term}`Hamilton product <hamilton product>`.
     ///
 
     We identify a real number $a$ with the quaternion $[a, \mathbf 0]$ and a vector $\mathbf v \in \mathbb R^3$ with the *pure* quaternion $[0, \mathbf v]$; in particular $i$, $j$, $k$ are $[0, \mathbf e_x]$, $[0, \mathbf e_y]$, $[0, \mathbf e_z]$. Quaternions are plain (not bold) because they are not elements of $\mathbb R^3$.
@@ -127,7 +127,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $p = [a, \mathbf u]$, $q = [b, \mathbf v]$, $r = [c, \mathbf w]$. Expanding with the definition,
+    Write $p = [a, \mathbf u]$, $q = [b, \mathbf v]$, $r = [c, \mathbf w]$. Expanding with the {term}`definition`,
     $$\begin{aligned}
     (p\otimes q)\otimes r = \big[&abc - c\,\mathbf u\cdot\mathbf v - a\,\mathbf v\cdot\mathbf w - b\,\mathbf u\cdot\mathbf w - (\mathbf u\times\mathbf v)\cdot\mathbf w,\\
     &\mathbf s - (\mathbf u\cdot\mathbf v)\mathbf w + (\mathbf u\times\mathbf v)\times\mathbf w\big],
@@ -259,7 +259,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By associativity and the conjugate lemma, $(p\otimes q)\otimes[0, \mathbf v]\otimes(p\otimes q)^* = p\otimes\big(q\otimes[0, \mathbf v]\otimes q^*\big)\otimes p^* = p\otimes[0, \mathbf R(q)\mathbf v]\otimes p^* = [0, \mathbf R(p)\mathbf R(q)\mathbf v]$ for every $\mathbf v$. Next, $\mathbf R(q^*)\mathbf R(q) = \mathbf R(q^*\otimes q) = \mathbf R(1) = \mathbf I$, so $\mathbf R(q^*) = \mathbf R(q)^{-1} = \mathbf R(q)^\top$. $\blacksquare$
+    By associativity and the [conjugate lemma](#ch18-lem-conjugates), $(p\otimes q)\otimes[0, \mathbf v]\otimes(p\otimes q)^* = p\otimes\big(q\otimes[0, \mathbf v]\otimes q^*\big)\otimes p^* = p\otimes[0, \mathbf R(q)\mathbf v]\otimes p^* = [0, \mathbf R(p)\mathbf R(q)\mathbf v]$ for every $\mathbf v$. Next, $\mathbf R(q^*)\mathbf R(q) = \mathbf R(q^*\otimes q) = \mathbf R(1) = \mathbf I$, so $\mathbf R(q^*) = \mathbf R(q)^{-1} = \mathbf R(q)^\top$. $\blacksquare$
     ///
 
     Composing two attitudes costs 16 multiplications with quaternions and 27 with $3\times 3$ matrices, and a quaternion needs four numbers of storage instead of nine.
@@ -323,7 +323,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The entries of $\mathbf R(q)$ are polynomials in $q$, so the map is {term}`continuous`. It is {term}`surjective` by Euler's rotation theorem and the quaternion-rotation theorem ($\mathbf R(\mathbf u, \vartheta) = \mathbf R([\cos\tfrac\vartheta2, \sin\tfrac\vartheta2\mathbf u])$). Each rotation has exactly the two {term}`preimages <preimage>` $\pm q$, which are distinct because $q \ne 0$. For the local condition, fix $\mathbf R_0 \in SO(3)$ and let $i$ be the index of the largest of the four expressions $1 + r_{11} + r_{22} + r_{33}$, $1 + r_{11} - r_{22} - r_{33}$, ... at $\mathbf R_0$, which is at least $1$. These expressions are continuous in the entries, so on a small enough ball $B$ around $\mathbf R_0$ the $i$-th one stays positive. On $B\cap SO(3)$ the algorithm above with index $i$ defines a continuous $g_+$ with $\mathbf R(g_+(\mathbf R)) = \mathbf R$ and $i$-th component positive; $g_- := -g_+$ is a second one. Every preimage of $\mathbf R \in B$ is $\pm g_+(\mathbf R)$, so $f^{-1}[B\cap SO(3)]$ is the {term}`union` of the {term}`images <image>` of $g_+$ and $g_-$, which are {term}`disjoint` (the sign of the $i$-th component differs), and $f$ is a bijection from each onto $B\cap SO(3)$ with continuous inverse $g_\pm$. $\blacksquare$
+    The entries of $\mathbf R(q)$ are polynomials in $q$, so the map is {term}`continuous`. It is {term}`surjective` by [Euler's rotation theorem](#ch17-thm-eulers-rotation-theorem) of Chapter 17 and the [quaternion-rotation theorem](#ch18-thm-quaternion-rotation) ($\mathbf R(\mathbf u, \vartheta) = \mathbf R([\cos\tfrac\vartheta2, \sin\tfrac\vartheta2\mathbf u])$). Each rotation has exactly the two {term}`preimages <preimage>` $\pm q$, which are distinct because $q \ne 0$. For the local condition, fix $\mathbf R_0 \in SO(3)$ and let $i$ be the index of the largest of the four expressions $1 + r_{11} + r_{22} + r_{33}$, $1 + r_{11} - r_{22} - r_{33}$, ... at $\mathbf R_0$, which is at least $1$. These expressions are continuous in the entries, so on a small enough ball $B$ around $\mathbf R_0$ the $i$-th one stays positive. On $B\cap SO(3)$ the algorithm above with index $i$ defines a continuous $g_+$ with $\mathbf R(g_+(\mathbf R)) = \mathbf R$ and $i$-th component positive; $g_- := -g_+$ is a second one. Every preimage of $\mathbf R \in B$ is $\pm g_+(\mathbf R)$, so $f^{-1}[B\cap SO(3)]$ is the {term}`union` of the {term}`images <image>` of $g_+$ and $g_-$, which are {term}`disjoint` (the sign of the $i$-th component differs), and $f$ is a bijection from each onto $B\cap SO(3)$ with continuous inverse $g_\pm$. $\blacksquare$
     ///
     """)
     return
@@ -378,7 +378,7 @@ def _(mo):
     <!-- label: ch18-sec-conversions -->
     ## Conversions
 
-    **Axis–angle and rotation vector.** By the quaternion-rotation theorem, the rotation vector $\boldsymbol\theta = \vartheta\mathbf u$ corresponds to
+    **Axis–angle and rotation vector.** By the [quaternion-rotation theorem](#ch18-thm-quaternion-rotation), the rotation vector $\boldsymbol\theta = \vartheta\mathbf u$ corresponds to
     $$\operatorname{Exp}_q(\boldsymbol\theta) := \Big[\cos\frac{\|\boldsymbol\theta\|}{2},\ \sin\frac{\|\boldsymbol\theta\|}{2}\,\frac{\boldsymbol\theta}{\|\boldsymbol\theta\|}\Big]\ \ (\boldsymbol\theta \ne \mathbf 0),\qquad \operatorname{Exp}_q(\mathbf 0) := [1, \mathbf 0],$$
     so that $\mathbf R(\operatorname{Exp}_q(\boldsymbol\theta)) = \operatorname{Exp}(\boldsymbol\theta)$. For a small rotation vector, $\operatorname{Exp}_q(\delta\boldsymbol\theta) \approx [1, \tfrac12\delta\boldsymbol\theta]$, since $\cos x = 1 - O(x^2)$ and $\sin x = x + O(x^3)$. Conversely, a unit quaternion with $\mathbf q_v \ne \mathbf 0$ has angle $\vartheta = 2\operatorname{atan2}(\|\mathbf q_v\|, q_w) \in (0, 2\pi)$ and axis $\mathbf q_v/\|\mathbf q_v\|$; replacing $q$ by $-q$ first when $q_w < 0$ gives the rotation vector $\operatorname{Log}_q(q)$ with $\|\operatorname{Log}_q(q)\| \le \pi$.
 
@@ -689,7 +689,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    *Step 1: $q^*\otimes\dot q$ is pure.* Let $\Omega := q^*\otimes\dot q$. Differentiating $q^*\otimes q = 1$ with the product rule gives $\dot q^*\otimes q + q^*\otimes\dot q = 0$, and $\dot q^*\otimes q = (q^*\otimes\dot q)^* = \Omega^*$ by the conjugate lemma. So $\Omega^* = -\Omega$, meaning the scalar part of $\Omega$ is zero: $\Omega = [0, \mathbf a]$ for some $\mathbf a \in \mathbb R^3$. Multiplying $\Omega = q^*\otimes\dot q$ on the left by $q$ gives $\dot q = q\otimes\Omega$.
+    *Step 1: $q^*\otimes\dot q$ is pure.* Let $\Omega := q^*\otimes\dot q$. Differentiating $q^*\otimes q = 1$ with the product rule gives $\dot q^*\otimes q + q^*\otimes\dot q = 0$, and $\dot q^*\otimes q = (q^*\otimes\dot q)^* = \Omega^*$ by the [conjugate lemma](#ch18-lem-conjugates). So $\Omega^* = -\Omega$, meaning the scalar part of $\Omega$ is zero: $\Omega = [0, \mathbf a]$ for some $\mathbf a \in \mathbb R^3$. Multiplying $\Omega = q^*\otimes\dot q$ on the left by $q$ gives $\dot q = q\otimes\Omega$.
 
     *Step 2: identify $\mathbf a$.* Fix $\mathbf v \in \mathbb R^3$ and write $v := [0, \mathbf v]$. Differentiating $[0, \mathbf R(q)\mathbf v] = q\otimes v\otimes q^*$,
     $$\begin{aligned}

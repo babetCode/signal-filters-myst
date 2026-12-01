@@ -88,7 +88,7 @@ def _(mo):
     ///
 
     /// tip | **How the proofs in this chapter are organized**
-    The general definition of the {term}`expected value` is a Lebesgue integral, and every theorem in this chapter holds for all {term}`random variables <random variable>` for which the expectations involved exist. We prove each theorem completely for random variables that are discrete or have a (joint) density, which covers every example in this book, and we link to a proof of the general case.
+    The general {term}`definition` of the {term}`expected value` is a Lebesgue integral, and every {term}`theorem` in this chapter holds for all {term}`random variables <random variable>` for which the expectations involved exist. We prove each theorem completely for random variables that are discrete or have a (joint) density, which covers every example in this book, and we link to a {term}`proof` of the general case.
     ///
     """)
     return
@@ -187,7 +187,7 @@ def _(mo):
     $$\sum_{y \in D} |y|\, p_Y(y) = \sum_{y \in D}\ \sum_{g(\mathbf c) = y} |g(\mathbf c)|\, p(\mathbf c) = \sum_{\mathbf c \in C} |g(\mathbf c)|\, p(\mathbf c).$$
     Hence $\mathbb E[Y]$ exists iff the right side is finite. In that case the series is absolutely {term}`convergent`, so the same regrouping without {term}`absolute values <absolute value>` is allowed and gives $\mathbb E[Y] = \sum_{\mathbf c \in C} g(\mathbf c)\, p(\mathbf c)$.
 
-    *Part 2.* Not given here. For $n = 1$ and $g$ affine it follows from Chapter 5's density of $aX + b$ by a substitution, but in general $Y$ need not be discrete or {term}`continuous <continuous random variable>`, and the proof needs the Lebesgue integral ([Wikipedia: Law of the unconscious statistician](https://en.wikipedia.org/wiki/Law_of_the_unconscious_statistician)). $\blacksquare$
+    *Part 2.* Not given here. For $n = 1$ and $g$ affine it follows from Chapter 5's density of $aX + b$ by a substitution, but in general $Y$ need not be discrete or {term}`continuous <continuous random variable>`, and the {term}`proof` needs the Lebesgue integral ([Wikipedia: Law of the unconscious statistician](https://en.wikipedia.org/wiki/Law_of_the_unconscious_statistician)). $\blacksquare$
     ///
 
     For example, for the crude scale, $\mathbb E[V^2] = (-1)^2 \cdot \tfrac14 + 0 + 1^2 \cdot \tfrac14 = \tfrac12$; and for $U \sim \mathcal U(0, 1)$, $\mathbb E[U^2] = \int_0^1 u^2\,du = \tfrac13$.
@@ -217,7 +217,7 @@ def _(mo):
     $$\sum_{\mathbf c \in C} |g(\mathbf c)|\,p(\mathbf c) \le \sum_{i} |a_i| \sum_{\mathbf c \in C} |c_i|\, p(\mathbf c) + |b| \sum_{\mathbf c \in C} p(\mathbf c) < \infty,$$
     so $\mathbb E[g(\mathbf X)]$ exists by LOTUS. Splitting the absolutely {term}`convergent` {term}`series` term by term gives $\sum_i a_i \mathbb E[X_i] + b$.
 
-    *Part 1, density case.* Same computation with LOTUS part 2: integrating $|x_i|\,f(\mathbf x)$ over all variables except $x_i$ first (Fubini) gives $\int |x_i|\, f_{X_i}(x_i)\,dx_i$, by the definition of the {term}`marginal density`, which is a density of $X_i$ ([Chapter 5](#ch5-thm-the-marginal-density-is-a-density)).
+    *Part 1, density case.* Same computation with LOTUS part 2: integrating $|x_i|\,f(\mathbf x)$ over all variables except $x_i$ first (Fubini) gives $\int |x_i|\, f_{X_i}(x_i)\,dx_i$, by the {term}`definition` of the {term}`marginal density`, which is a density of $X_i$ ([Chapter 5](#ch5-thm-the-marginal-density-is-a-density)).
 
     *Part 2.* If $Y$ is discrete, then $p_Y(y) \le \mathbb P(Y < 0) = 0$ for $y < 0$, so every term of $\sum y\,p_Y(y)$ is $\ge 0$. If $Y$ has a density $f_Y$, then $\int_{-M}^0 f_Y = \mathbb P(-M < Y \le 0) = \mathbb P(Y = 0) = 0$ for every $M > 0$, so $\big|\int_{-M}^0 y\,f_Y(y)\,dy\big| \le M\int_{-M}^0 f_Y = 0$ and $\mathbb E[Y] = \int_0^\infty y\,f_Y(y)\,dy \ge 0$. More generally, if $Y = g(\mathbf X)$ with $g \ge 0$ and $\mathbf X$ as in either case of LOTUS, LOTUS writes $\mathbb E[Y]$ as a sum or integral of nonnegative terms. If $X \le Y$, then $Y - X \ge 0$, so $\mathbb E[Y] - \mathbb E[X] = \mathbb E[Y - X] \ge 0$ by part 1.
 
@@ -317,7 +317,7 @@ def _(mo):
     \int_{-M}^{M} z^2 \varphi(z)\,dz &= \big[-z\varphi(z)\big]_{-M}^{M} + \int_{-M}^{M}\varphi(z)\,dz\\
     &= -2M\varphi(M) + \int_{-M}^{M}\varphi(z)\,dz.
     \end{aligned}$$
-    Since $e^{t} \ge 1 + t \ge t$ for $t \ge 0$ ([Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), $e^{M^2/2} \ge M^2/2$, so $0 \le M\varphi(M) \le \frac{2}{M\sqrt{2\pi}} \to 0$. Hence $\mathbb E[Z^2] = 1$ and, since $\mathbb E[Z] = 0$, $\operatorname{Var}(Z) = 1$. For $X \sim \mathcal N(\mu, \sigma^2)$, Chapter 5's affine corollary gives $Z := (X - \mu)/\sigma \sim \mathcal N(0, 1)$, so $\operatorname{Var}(Z) = 1$ by the first case. Since $X = \mu + \sigma Z$, part 3 of the previous theorem gives $\operatorname{Var}(X) = \sigma^2$. $\blacksquare$
+    Since $e^{t} \ge 1 + t \ge t$ for $t \ge 0$ ([Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm)), $e^{M^2/2} \ge M^2/2$, so $0 \le M\varphi(M) \le \frac{2}{M\sqrt{2\pi}} \to 0$. Hence $\mathbb E[Z^2] = 1$ and, since $\mathbb E[Z] = 0$, $\operatorname{Var}(Z) = 1$. For $X \sim \mathcal N(\mu, \sigma^2)$, Chapter 5's [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables) gives $Z := (X - \mu)/\sigma \sim \mathcal N(0, 1)$, so $\operatorname{Var}(Z) = 1$ by the first case. Since $X = \mu + \sigma Z$, part 3 of the previous {term}`theorem` gives $\operatorname{Var}(X) = \sigma^2$. $\blacksquare$
     ///
 
     So the parameters of $\mathcal N(\mu, \sigma^2)$ are its mean and variance, which justifies the notation. In the standard measurement-noise model, each $V_k$ has mean $0$ and variance $\sigma^2$; Chapter 7 will call this variance $R$. The crude scale's noise $V$ has $\operatorname{Var}(V) = \mathbb E[V^2] - 0^2 = \tfrac12$ kg$^2$.
@@ -353,7 +353,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mu := \mathbb E[X]$, $\nu := \mathbb E[Y]$. (1) $(X - \mu)(Y - \nu) = XY - \nu X - \mu Y + \mu\nu$; linearity gives $\mathbb E[XY] - \mu\nu$. (2) Immediate from the definition. (3) By linearity, $(aX + bY + c) - \mathbb E[aX + bY + c] = a(X - \mu) + b(Y - \nu)$; multiply by $W - \mathbb E[W]$ and use linearity. The second argument follows by symmetry. $\blacksquare$
+    Let $\mu := \mathbb E[X]$, $\nu := \mathbb E[Y]$. (1) $(X - \mu)(Y - \nu) = XY - \nu X - \mu Y + \mu\nu$; linearity gives $\mathbb E[XY] - \mu\nu$. (2) Immediate from the {term}`definition`. (3) By linearity, $(aX + bY + c) - \mathbb E[aX + bY + c] = a(X - \mu) + b(Y - \nu)$; multiply by $W - \mathbb E[W]$ and use linearity. The second argument follows by symmetry. $\blacksquare$
     ///
 
     Covariance has units (kg$^2$ for two readings in kg), so its size is hard to judge alone. Dividing by the standard deviations makes it dimensionless.
@@ -392,7 +392,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the theorem on products, $\mathbb E[XY] = \mathbb E[X]\,\mathbb E[Y]$, so $\operatorname{Cov}(X, Y) = 0$ by part 1 of the properties of {term}`covariance`. $\blacksquare$
+    By the [theorem on products](#ch6-thm-expectation-of-a-product), $\mathbb E[XY] = \mathbb E[X]\,\mathbb E[Y]$, so $\operatorname{Cov}(X, Y) = 0$ by part 1 of the properties of {term}`covariance`. $\blacksquare$
     ///
 
     **Uncorrelated does not imply independent.** Let $X$ take the values $-1, 0, 1$ with probability $\tfrac13$ each, and let $Y := X^2$. Then $\mathbb E[X] = 0$ and $\mathbb E[XY] = \mathbb E[X^3] = \tfrac13(-1 + 0 + 1) = 0$, so $\operatorname{Cov}(X, Y) = 0$. But $X$ and $Y$ are far from independent; $Y$ is a function of $X$:
@@ -419,7 +419,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $Y_i := X_i - \mathbb E[X_i]$. By linearity, $\sum_i a_i X_i - \mathbb E\big[\sum_i a_i X_i\big] = \sum_i a_i Y_i$. Expanding the square of a finite sum, $\big(\sum_i a_i Y_i\big)^2 = \sum_i\sum_j a_i a_j Y_i Y_j$, and each $Y_iY_j$ has finite mean by the finite-second-moment lemma. Linearity gives $\operatorname{Var}\big(\sum_i a_i X_i\big) = \sum_i\sum_j a_i a_j\,\mathbb E[Y_iY_j] = \sum_i\sum_j a_i a_j\operatorname{Cov}(X_i, X_j)$. The second form separates the terms with $i = j$ from the pairs $i \ne j$, which appear twice by symmetry. $\blacksquare$
+    Let $Y_i := X_i - \mathbb E[X_i]$. By linearity, $\sum_i a_i X_i - \mathbb E\big[\sum_i a_i X_i\big] = \sum_i a_i Y_i$. Expanding the square of a finite sum, $\big(\sum_i a_i Y_i\big)^2 = \sum_i\sum_j a_i a_j Y_i Y_j$, and each $Y_iY_j$ has finite mean by the [finite-second-moment lemma](#ch6-lem-finite-second-moment). Linearity gives $\operatorname{Var}\big(\sum_i a_i X_i\big) = \sum_i\sum_j a_i a_j\,\mathbb E[Y_iY_j] = \sum_i\sum_j a_i a_j\operatorname{Cov}(X_i, X_j)$. The second form separates the terms with $i = j$ from the pairs $i \ne j$, which appear twice by symmetry. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Bienaymé)**
@@ -510,7 +510,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By linearity, $\mathbb E[\bar X_k] = \frac1k\sum_{i=1}^k \mu = \mu$. By Bienaymé's corollary with every $a_i = \frac1k$, $\operatorname{Var}(\bar X_k) = \sum_{i=1}^k \frac{1}{k^2}\sigma^2 = \frac{\sigma^2}{k}$. $\blacksquare$
+    By linearity, $\mathbb E[\bar X_k] = \frac1k\sum_{i=1}^k \mu = \mu$. By [Bienaymé's corollary](#ch6-cor-bienayme) with every $a_i = \frac1k$, $\operatorname{Var}(\bar X_k) = \sum_{i=1}^k \frac{1}{k^2}\sigma^2 = \frac{\sigma^2}{k}$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Averaging Measurements)**
@@ -522,7 +522,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $\mathbb E[Z_i] = x$, $\operatorname{Var}(Z_i) = \operatorname{Var}(V_i) = \sigma^2$, and $\operatorname{Cov}(Z_i, Z_j) = \operatorname{Cov}(V_i, V_j) = 0$ for $i \ne j$, since adding constants changes neither {term}`variances <variance>` nor {term}`covariances <covariance>`. The theorem gives $\mathbb E[\bar Z_k] = x$ for every $x$ and $\operatorname{Var}(\bar Z_k) = \sigma^2/k$; the bias–variance decomposition gives the MSE. The normal case is Chapter 5's corollary on linear combinations of independent normals. $\blacksquare$
+    $\mathbb E[Z_i] = x$, $\operatorname{Var}(Z_i) = \operatorname{Var}(V_i) = \sigma^2$, and $\operatorname{Cov}(Z_i, Z_j) = \operatorname{Cov}(V_i, V_j) = 0$ for $i \ne j$, since adding constants changes neither {term}`variances <variance>` nor {term}`covariances <covariance>`. The {term}`theorem` gives $\mathbb E[\bar Z_k] = x$ for every $x$ and $\operatorname{Var}(\bar Z_k) = \sigma^2/k$; the bias–variance decomposition gives the MSE. The normal case is Chapter 5's [corollary on linear combinations of independent normals](#ch5-cor-linear-combinations-of-independent-normals). $\blacksquare$
     ///
 
     This is the promise of the Introduction, now a theorem. With the canonical scale ($\sigma = 0.5$ kg, 30 readings in 3 s), the cumulative average after 3 s has standard deviation $0.5/\sqrt{30} \approx 0.091$ kg, and about 95% of the time it lands within $\pm 0.18$ kg of the true weight. The improvement is slow, though: the standard deviation falls like $1/\sqrt k$, so halving it takes four times as many readings.
@@ -552,7 +552,7 @@ def _(mo):
     *Discrete case.* $p_X(x) = 0$ for $x < 0$, so every term of $\mathbb E[X] = \sum_{x \in C} x\,p_X(x)$ is nonnegative. Dropping the terms with $x < a$ and then replacing $x$ by $a$ in the rest,
     $$\mathbb E[X] \ge \sum_{x \in C,\ x \ge a} x\,p_X(x) \ge a \sum_{x \in C,\ x \ge a} p_X(x) = a\,\mathbb P(X \ge a).$$
 
-    *Density case.* As in the proof of positivity, $\int_{-\infty}^0 x f_X(x)\,dx = 0$, so
+    *Density case.* As in the {term}`proof` of positivity, $\int_{-\infty}^0 x f_X(x)\,dx = 0$, so
     $$\begin{aligned}
     \mathbb E[X] = \int_0^\infty x f_X(x)\,dx &\ge \int_a^\infty x f_X(x)\,dx\\
     &\ge a\int_a^\infty f_X(x)\,dx = a\,\mathbb P(X \ge a).
@@ -581,7 +581,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the theorem on the {term}`sample mean`, $\mathbb E[\bar X_k] = \mu$ and $\operatorname{Var}(\bar X_k) = \sigma^2/k$. Chebyshev's inequality gives the bound. Since $0 \le \mathbb P(|\bar X_k - \mu| \ge \varepsilon) \le \sigma^2/(k\varepsilon^2)$ and the right side tends to $0$, the squeeze theorem ([Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits)) gives the limit. $\blacksquare$
+    By the [theorem on the sample mean](#ch6-thm-mean-and-variance-of-the-sample-mean), $\mathbb E[\bar X_k] = \mu$ and $\operatorname{Var}(\bar X_k) = \sigma^2/k$. Chebyshev's inequality gives the bound. Since $0 \le \mathbb P(|\bar X_k - \mu| \ge \varepsilon) \le \sigma^2/(k\varepsilon^2)$ and the right side tends to $0$, the squeeze theorem ([Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits)) gives the limit. $\blacksquare$
     ///
 
     The law is a statement about probabilities: for large $k$, all but a tiny fraction of the possible sample paths have a sample mean within $\varepsilon$ of $\mu$. The *strong* law of large numbers says more: for an i.i.d. sequence with finite mean, $\bar X_k \to \mu$ as $k \to \infty$ almost surely ([Wikipedia: Law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers)).
@@ -712,7 +712,7 @@ def _(mo):
     For normal and uniform noise, the fraction of misses falls to $0$ as $k$ grows, always below Chebyshev's bound, and the histogram of sample means narrows like $1/\sqrt k$. For uniform noise the histogram also looks normal for moderate $k$, a first glimpse of the central limit theorem (Chapter 8). For the heavy-tailed noise, the fraction of misses levels off instead of going to $0$: the sample mean of a few hundred readings is about as unreliable as that of a few dozen, because an occasional huge reading drags the average away and new readings never fully dilute it.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    The averaging theorems use three assumptions about the {term}`noise`. Here is what happens when each fails.
+    The averaging {term}`theorems <theorem>` use three assumptions about the {term}`noise`. Here is what happens when each fails.
 
     - **Zero mean.** If the noise has mean $\beta \ne 0$ (a scale that reads high), then $\mathbb E[\bar Z_k] = x + \beta$ and the weak law says $\bar Z_k$ converges to $x + \beta$: averaging converges, confidently, to the wrong answer. Readings alone cannot reveal $\beta$; it takes {term}`calibration` against a known weight (Chapter 11).
     - **{term}`Uncorrelated <uncorrelated>` noise.** Suppose every pair of noise values has correlation $\rho > 0$, as when a swaying person makes consecutive readings err together. The variance-of-sums theorem gives
@@ -766,7 +766,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the [EMA Weights lemma](#ch6-lem-ema-weights) and linearity, $\mathbb E[\hat X_k] = \sum_i w_{k,i}\,x = x$ for every $x$. By Bienaymé's corollary, $\operatorname{Var}(\hat X_k) = \sigma^2\sum_i w_{k,i}^2$. Let $r := (1 - \alpha)^2$, so $0 \le r < 1$. Then
+    By the [EMA Weights lemma](#ch6-lem-ema-weights) and linearity, $\mathbb E[\hat X_k] = \sum_i w_{k,i}\,x = x$ for every $x$. By [Bienaymé's corollary](#ch6-cor-bienayme), $\operatorname{Var}(\hat X_k) = \sigma^2\sum_i w_{k,i}^2$. Let $r := (1 - \alpha)^2$, so $0 \le r < 1$. Then
     $$\begin{aligned}
     \sum_{i=1}^k w_{k,i}^2 &= r^{k-1} + \alpha^2\sum_{i=2}^{k} r^{k-i} = r^{k-1} + \alpha^2\sum_{j=0}^{k-2} r^{j}\\
     &= r^{k-1} + \alpha^2\,\frac{1 - r^{k-1}}{1 - r}
@@ -790,7 +790,7 @@ def _(mo):
         attrs: {class: proof}
     For any weights with $\sum_{i=1}^k w_i = 1$,
     $$\sum_{i=1}^k\Big(w_i - \frac1k\Big)^2 = \sum_{i=1}^k w_i^2 - \frac2k\sum_{i=1}^k w_i + \frac{k}{k^2} = \sum_{i=1}^k w_i^2 - \frac1k,$$
-    so $\sum_i w_i^2 \ge \frac1k$, with equality iff every $w_i = \frac1k$. Multiply by $\sigma^2$ and use the theorem. $\blacksquare$
+    so $\sum_i w_i^2 \ge \frac1k$, with equality iff every $w_i = \frac1k$. Multiply by $\sigma^2$ and use the {term}`theorem`. $\blacksquare$
     ///
 
     Chapter 7 proves a stronger statement: when combining a running estimate with each new reading, the gains $1/k$ of the cumulative average are the best possible for a constant value about which nothing is known before the first reading. So why did the Introduction use an EMA at all? Because real true values move.

@@ -160,7 +160,7 @@ def _(mo):
     /// note | 📖 **Definition**
     <u>**Sigma points**</u>
 
-    For a {term}`vector` $\boldsymbol\mu \in \mathbb R^n$ and a {term}`covariance matrix` $\boldsymbol\Sigma \in \mathbb R^{n \times n}$, a {term}`finite` list of points $\boldsymbol\chi_0, \ldots, \boldsymbol\chi_{N-1} \in \mathbb R^n$ together with *mean weights* $W_0^{(m)}, \ldots, W_{N-1}^{(m)}$ and *covariance weights* $W_0^{(c)}, \ldots, W_{N-1}^{(c)}$ such that
+    For a {term}`vector` $\boldsymbol\mu \in \mathbb R^n$ and a {term}`covariance matrix` $\boldsymbol\Sigma \in \mathbb R^{n \times n}$, a {term}`finite` list of points $\boldsymbol\chi_0, \ldots, \boldsymbol\chi_{N-1} \in \mathbb R^n$ together with *mean weights* $W_0^{(m)}, \ldots, W_{N-1}^{(m)}$ and *{term}`covariance` weights* $W_0^{(c)}, \ldots, W_{N-1}^{(c)}$ such that
     $$\begin{aligned}
     \sum_{i} W_i^{(m)} &= 1,\\
     \sum_{i} W_i^{(m)}\boldsymbol\chi_i &= \boldsymbol\mu,\\
@@ -195,7 +195,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Write $c := \sqrt{n + \lambda}$. The mean weights sum to $\frac{\lambda}{n + \lambda} + \frac{2n}{2(n + \lambda)} = \frac{\lambda + n}{n + \lambda} = 1$. In $\sum_i W_i^{(m)}\boldsymbol\chi_i$, the terms $\pm c\,\mathbf a_j$ of each pair $\boldsymbol\chi_j, \boldsymbol\chi_{n+j}$ have equal weights and cancel, leaving $\boldsymbol\mu\sum_i W_i^{(m)} = \boldsymbol\mu$. In the {term}`covariance` sum the $i = 0$ term vanishes because $\boldsymbol\chi_0 - \boldsymbol\mu = \mathbf 0$, whatever $W_0^{(c)}$ is; each pair contributes $2 \cdot \frac{1}{2c^2}\,c^2\,\mathbf a_j\mathbf a_j^\top = \mathbf a_j\mathbf a_j^\top$. By the Outer-Product Expansion, the total is $\sum_j\mathbf a_j\mathbf a_j^\top = \mathbf L\mathbf L^\top = \boldsymbol\Sigma$. $\blacksquare$
+    Write $c := \sqrt{n + \lambda}$. The mean weights sum to $\frac{\lambda}{n + \lambda} + \frac{2n}{2(n + \lambda)} = \frac{\lambda + n}{n + \lambda} = 1$. In $\sum_i W_i^{(m)}\boldsymbol\chi_i$, the terms $\pm c\,\mathbf a_j$ of each pair $\boldsymbol\chi_j, \boldsymbol\chi_{n+j}$ have equal weights and cancel, leaving $\boldsymbol\mu\sum_i W_i^{(m)} = \boldsymbol\mu$. In the {term}`covariance` sum the $i = 0$ term vanishes because $\boldsymbol\chi_0 - \boldsymbol\mu = \mathbf 0$, whatever $W_0^{(c)}$ is; each pair contributes $2 \cdot \frac{1}{2c^2}\,c^2\,\mathbf a_j\mathbf a_j^\top = \mathbf a_j\mathbf a_j^\top$. By the [Outer-Product Expansion](#ch16-lem-outer-product-expansion), the total is $\sum_j\mathbf a_j\mathbf a_j^\top = \mathbf L\mathbf L^\top = \boldsymbol\Sigma$. $\blacksquare$
     ///
 
     The proof used only $\mathbf L\mathbf L^\top = \boldsymbol\Sigma$, so any matrix square root would do; Cholesky is simply the cheapest.
@@ -350,7 +350,7 @@ def _(mo):
         attrs: {class: proof}
     Write $\boldsymbol\delta := \mathbf x - \boldsymbol\mu$ and $\boldsymbol\delta_i := \boldsymbol\chi_i - \boldsymbol\mu$, so $\boldsymbol\delta_0 = \mathbf 0$ and $\boldsymbol\delta_{n+j} = -\boldsymbol\delta_j$.
 
-    *Part 1.* By the Scaled Sigma Points lemma, $\bar{\mathbf y} = \mathbf F\sum_i W_i^{(m)}\boldsymbol\chi_i + \mathbf b\sum_i W_i^{(m)} = \mathbf F\boldsymbol\mu + \mathbf b$. Then $\mathbf y_i - \bar{\mathbf y} = \mathbf F\boldsymbol\delta_i$, so $\mathbf P_{yy} = \mathbf F\big(\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)\mathbf F^\top = \mathbf F\boldsymbol\Sigma\mathbf F^\top$ and $\mathbf P_{xy} = \big(\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)\mathbf F^\top = \boldsymbol\Sigma\mathbf F^\top$. Chapter 13's Covariance Rules give the same true values: $\operatorname{Cov}(\mathbf F\mathbf x + \mathbf b) = \mathbf F\boldsymbol\Sigma\mathbf F^\top$ and $\operatorname{Cov}(\mathbf x, \mathbf F\mathbf x + \mathbf b) = \operatorname{Cov}(\mathbf x, \mathbf x)\mathbf F^\top = \boldsymbol\Sigma\mathbf F^\top$.
+    *Part 1.* By the [Scaled Sigma Points lemma](#ch16-lem-scaled-sigma-points), $\bar{\mathbf y} = \mathbf F\sum_i W_i^{(m)}\boldsymbol\chi_i + \mathbf b\sum_i W_i^{(m)} = \mathbf F\boldsymbol\mu + \mathbf b$. Then $\mathbf y_i - \bar{\mathbf y} = \mathbf F\boldsymbol\delta_i$, so $\mathbf P_{yy} = \mathbf F\big(\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)\mathbf F^\top = \mathbf F\boldsymbol\Sigma\mathbf F^\top$ and $\mathbf P_{xy} = \big(\sum_i W_i^{(c)}\boldsymbol\delta_i\boldsymbol\delta_i^\top\big)\mathbf F^\top = \boldsymbol\Sigma\mathbf F^\top$. Chapter 13's [Covariance Rules](#ch13-lem-covariance-rules) give the same true values: $\operatorname{Cov}(\mathbf F\mathbf x + \mathbf b) = \mathbf F\boldsymbol\Sigma\mathbf F^\top$ and $\operatorname{Cov}(\mathbf x, \mathbf F\mathbf x + \mathbf b) = \operatorname{Cov}(\mathbf x, \mathbf x)\mathbf F^\top = \boldsymbol\Sigma\mathbf F^\top$.
 
     *Part 2.* Fix a component $\phi_l$. Expanding every monomial of $\phi_l(\boldsymbol\mu + \boldsymbol\delta)$ and grouping terms by their degree in $\boldsymbol\delta$ gives
     $$\phi_l(\boldsymbol\mu + \boldsymbol\delta) = c + \mathbf g^\top\boldsymbol\delta + \boldsymbol\delta^\top\mathbf M\boldsymbol\delta + t(\boldsymbol\delta),$$
@@ -374,7 +374,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $T$ be the {term}`Taylor polynomial <taylor polynomial>` of degree 3 of $\phi$ at $\mu$ and $r := \phi - T$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, $|r(t)| \le \frac{M}{24}(t - \mu)^4$ for every $t$, so $\mathbb E[\phi(x)]$ exists. The weighted sum $\bar y = \sum_i W_i^{(m)}\phi(\chi_i)$ is linear in $\phi$, and by Part 2 of the theorem it is exact for $T$, so
+    Let $T$ be the {term}`Taylor polynomial <taylor polynomial>` of degree 3 of $\phi$ at $\mu$ and $r := \phi - T$. By [Taylor's theorem](#appc-thm-taylors-theorem-with-lagrange-remainder) with the Lagrange remainder, $|r(t)| \le \frac{M}{24}(t - \mu)^4$ for every $t$, so $\mathbb E[\phi(x)]$ exists. The weighted sum $\bar y = \sum_i W_i^{(m)}\phi(\chi_i)$ is linear in $\phi$, and by Part 2 of the {term}`theorem` it is exact for $T$, so
     $$\bar y - \mathbb E[\phi(x)] = \sum_i W_i^{(m)}r(\chi_i) - \mathbb E[r(x)].$$
     Here $r(\chi_0) = r(\mu) = 0$, and the other two points have the positive weight $\frac{1}{2(1+\lambda)}$ and lie at distance $\sqrt{1 + \lambda}\,\sigma$ from $\mu$, so $\big|\sum_i W_i^{(m)}r(\chi_i)\big| \le 2\cdot\frac{1}{2(1+\lambda)}\cdot\frac{M}{24}(1+\lambda)^2\sigma^4 = \frac{M(1+\lambda)}{24}\sigma^4$. A normal variable has $\mathbb E[(x - \mu)^4] = 3\sigma^4$ ([Wikipedia: Normal distribution, Moments](https://en.wikipedia.org/wiki/Normal_distribution#Moments)), so $\big|\mathbb E[r(x)]\big| \le \frac{3M}{24}\sigma^4$. Add the two bounds. $\blacksquare$
     ///
@@ -390,7 +390,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The mean follows from Part 2 of the theorem. Let $c^2 := 1 + \lambda = \alpha_{\text{UT}}^2(1 + \kappa)$. The points are $\mu$ and $\mu \pm c\sigma$, so $y_0 - \bar y = -\sigma^2$ and $y_\pm - \bar y = \pm 2\mu c\sigma + (c^2 - 1)\sigma^2$. Hence
+    The mean follows from Part 2 of the {term}`theorem`. Let $c^2 := 1 + \lambda = \alpha_{\text{UT}}^2(1 + \kappa)$. The points are $\mu$ and $\mu \pm c\sigma$, so $y_0 - \bar y = -\sigma^2$ and $y_\pm - \bar y = \pm 2\mu c\sigma + (c^2 - 1)\sigma^2$. Hence
     $$\begin{aligned}
     P_{yy} &= W_0^{(c)}\sigma^4 + \frac{1}{2c^2}\Big[\big(2\mu c\sigma + (c^2-1)\sigma^2\big)^2\\
     &\qquad + \big({-2\mu c\sigma} + (c^2-1)\sigma^2\big)^2\Big]\\
@@ -840,7 +840,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Part 1 of the Exactness theorem, the {term}`prediction` gives $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, and the update gives $\hat{\mathbf z}_k = \mathbf H\hat{\mathbf x}_k^-$, $\mathbf S_k = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$, and $\mathbf P_{xz,k} = \mathbf P_k^-\mathbf H^\top$. Hence $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the {term}`Kalman gain <kalman gain>`, and the state update is Chapter 13's. Finally $\mathbf K_k\mathbf S_k\mathbf K_k^\top = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}\mathbf H\mathbf P_k^- = \mathbf K_k\mathbf H\mathbf P_k^-$, so $\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-$. $\blacksquare$
+    By Part 1 of the [Exactness theorem](#ch16-thm-exactness-of-the-unscented-transform), the {term}`prediction` gives $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, and the update gives $\hat{\mathbf z}_k = \mathbf H\hat{\mathbf x}_k^-$, $\mathbf S_k = \mathbf H\mathbf P_k^-\mathbf H^\top + \mathbf R$, and $\mathbf P_{xz,k} = \mathbf P_k^-\mathbf H^\top$. Hence $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the {term}`Kalman gain <kalman gain>`, and the state update is Chapter 13's. Finally $\mathbf K_k\mathbf S_k\mathbf K_k^\top = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}\mathbf H\mathbf P_k^- = \mathbf K_k\mathbf H\mathbf P_k^-$, so $\mathbf P_k = (\mathbf I - \mathbf K_k\mathbf H)\mathbf P_k^-$. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**

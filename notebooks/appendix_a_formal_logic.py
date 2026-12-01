@@ -61,7 +61,7 @@ def _(mo):
     [Chapter 1](#ch1) treated logic as a working tool: statements, their meanings, and rules for proving them, all described in English. This appendix makes each of those notions exact, for the language of set theory used in [Chapter 2](#ch2). It is optional: nothing on the main path depends on it. It answers two questions the main path takes on trust: what exactly counts as a statement of set theory, and why the informal proofs of the book establish what they claim.
 
     /// attention | 🗝️ **Key Idea**
-    A formal language has three layers. **Syntax** says which strings of symbols are {term}`formulas <formula>` and which {term}`sequences <sequence>` of formulas are {term}`proofs <formal proof>`, without reference to meaning. **Semantics** says what a formula means in a given {term}`structure`. The **Soundness and Completeness Theorem** says the two agree: a {term}`sentence` is provable from a {term}`theory` iff it is true in every structure in which the theory's {term}`axioms <axiom>` are true.
+    A formal language has three layers. **Syntax** says which strings of symbols are {term}`formulas <formula>` and which {term}`sequences <sequence>` of formulas are {term}`proofs <formal proof>`, without reference to meaning. **Semantics** says what a formula means in a given {term}`structure`. The **[Soundness and Completeness Theorem](#appa-thm-soundness-and-completeness)** says the two agree: a {term}`sentence` is provable from a {term}`theory` iff it is true in every structure in which the theory's {term}`axioms <axiom>` are true.
     ///
 
     Throughout, we reason *about* the formal language in English and informal mathematics, the **metalanguage**. Symbols such as $\varphi$, $\psi$, $\mathfrak A$, $\models$, and $\vdash$ belong to the metalanguage: they name formulas, structures, and relations between them, and are not symbols of the formal language itself. The last section, The Metatheory, discusses what this informal background assumes.
@@ -326,7 +326,7 @@ def _(mo):
     A collection of {term}`sentences <sentence>`, called the {term}`axioms <axiom>` of the theory.
     ///
 
-    ZFC is a theory with infinitely many axioms, because Separation and Replacement are *schemas*: one axiom for each formula. (Some texts reserve "theory" for a collection of sentences closed under logical consequence; we do not.)
+    ZFC is a theory with infinitely many axioms, because [Separation](#ch2-ax-separation) and [Replacement](#ch2-ax-replacement) are *schemas*: one axiom for each formula. (Some texts reserve "theory" for a collection of sentences closed under logical consequence; we do not.)
 
     Being an {term}`axiom` and being true are different kinds of property. A sentence is an axiom *of a theory*: a matter of which sentences were chosen. A sentence is true or false *in a structure*: a matter of what the symbols are interpreted to mean. The two meet in the notion of {term}`model`: $\mathfrak A$ is a model of a theory $T$ iff every axiom of $T$ is true in $\mathfrak A$. The axioms of ZFC are intended to be true in the intended structure of all sets, but nothing in the definitions forces that: $(\mathbb N, <)$ is a perfectly good structure in which some ZFC axioms are true and others false.
 
@@ -366,7 +366,7 @@ def _(mo):
     Let $\mathfrak A$ have a single object $a$, with $a \mathrel{E} a$. $\text{Ext}$ is true in $\mathfrak A$: any two choices of $x$ and $y$ are both $a$, so the conclusion $x = y$ is true. $\text{Emp}$ is false in $\mathfrak A$: the only candidate for $x$ is $a$, and $y = a$ satisfies $y \mathrel{E} x$. So $\mathfrak A$ is a counter-model. $\blacksquare$
     ///
 
-    This is how logicians show that an axiom does not follow from the others: they build a model of the others in which it fails. The same method shows that the Axiom of Choice does not follow from the other ZFC axioms, though the models needed are far from finite.
+    This is how logicians show that an axiom does not follow from the others: they build a model of the others in which it fails. The same method shows that the [Axiom of Choice](#ch2-ax-choice) does not follow from the other ZFC axioms, though the models needed are far from finite.
     """)
     return
 
@@ -377,7 +377,7 @@ def _(mo):
     <!-- label: appa-sec-try-it-a-structure-checker -->
     ### Try It: A Structure Checker
 
-    Build a structure with up to four objects $a, b, c, d$ by choosing which objects are "members" of which (a check at "$a$ E $b$" means $a \mathrel{E} b$). The checker evaluates each sentence below with the satisfaction clauses, by brute force over all assignments, and reports whether the structure is a model of it. For a false sentence that begins with $\forall$, it shows a counterexample for the leading universal variables; for a true sentence that begins with $\exists$, it shows a witness. Start from a preset, then edit the checkboxes. The preset "One self-member" with 1 object is the counter-model from the [Extensionality Does Not Imply Empty Set theorem](#appa-thm-extensionality-does-not-imply-empty-set). Can you find a counter-model with more objects? You will not find a structure satisfying both Pairing and Regularity: no finite one exists[^finite-pairing], a first hint that models of set theory must be infinite.
+    Build a structure with up to four objects $a, b, c, d$ by choosing which objects are "members" of which (a check at "$a$ E $b$" means $a \mathrel{E} b$). The checker evaluates each sentence below with the satisfaction clauses, by brute force over all assignments, and reports whether the structure is a model of it. For a false sentence that begins with $\forall$, it shows a counterexample for the leading universal variables; for a true sentence that begins with $\exists$, it shows a witness. Start from a preset, then edit the checkboxes. The preset "One self-member" with 1 object is the counter-model from the [Extensionality Does Not Imply Empty Set theorem](#appa-thm-extensionality-does-not-imply-empty-set). Can you find a counter-model with more objects? You will not find a structure satisfying both [Pairing](#ch2-ax-pairing) and [Regularity](#ch2-ax-regularity): no finite one exists[^finite-pairing], a first hint that models of set theory must be infinite.
 
     [^finite-pairing]: Suppose a structure has $n$ objects and satisfies Pairing. For each of the $n(n+1)/2$ ways to choose two objects or one object, Pairing requires an object whose members are exactly those chosen, and objects with different members are different objects. So $n \ge n(n+1)/2$, which forces $n = 1$. With a single object $a$, Pairing (with $x = y = a$) requires $a \mathrel{E} a$, and then Regularity fails for $x = a$, because the only member of $a$ is $a$ itself, which shares the member $a$ with $a$.
     """)
@@ -707,17 +707,17 @@ def _(mo):
     An operation of a {term}`theory` $T$ is a new symbol $F$ together with a {term}`formula` $\delta(x_1, \ldots, x_n, y)$, its *defining formula*, such that $T \vdash \forall x_1 \cdots \forall x_n\, \exists! y\, \delta(x_1, \ldots, x_n, y)$. The expression $F(x_1, \ldots, x_n)$ stands for "the unique $y$ such that $\delta(x_1, \ldots, x_n, y)$". An operation with $n = 0$ is a *constant*: a name for one particular object.
     ///
 
-    In ZFC, each axiom that asserts the existence of a set with prescribed elements yields an operation, with Extensionality supplying uniqueness (Chapter 2's Uniqueness Lemma):
+    In ZFC, each axiom that asserts the existence of a set with prescribed elements yields an operation, with [Extensionality](#ch2-ax-extensionality) supplying uniqueness (Chapter 2's Uniqueness Lemma):
 
     | Axiom | Operation | Defining formula |
     |:---|:---|:---|
-    | Empty Set | $\emptyset$ (a constant) | $\forall w\,(w \notin y)$ |
-    | Pairing | $\{x_1, x_2\}$ | $\forall w\,(w \in y \leftrightarrow w = x_1 \lor w = x_2)$ |
-    | Union | $\bigcup x_1$ | $\forall w\,(w \in y \leftrightarrow \exists z\,(z \in x_1 \land w \in z))$ |
-    | Power Set | $\mathcal P(x_1)$ | $\forall w\,(w \in y \leftrightarrow w \subseteq x_1)$ |
-    | Separation | $\{w \in x_1 : \varphi\}$ | $\forall w\,(w \in y \leftrightarrow w \in x_1 \land \varphi)$, one operation for each formula $\varphi$, with $\varphi$'s other free variables as further arguments |
+    | [Empty Set](#ch2-ax-empty-set) | $\emptyset$ (a constant) | $\forall w\,(w \notin y)$ |
+    | [Pairing](#ch2-ax-pairing) | $\{x_1, x_2\}$ | $\forall w\,(w \in y \leftrightarrow w = x_1 \lor w = x_2)$ |
+    | [Union](#ch2-ax-union) | $\bigcup x_1$ | $\forall w\,(w \in y \leftrightarrow \exists z\,(z \in x_1 \land w \in z))$ |
+    | [Power Set](#ch2-ax-power-set) | $\mathcal P(x_1)$ | $\forall w\,(w \in y \leftrightarrow w \subseteq x_1)$ |
+    | [Separation](#ch2-ax-separation) | $\{w \in x_1 : \varphi\}$ | $\forall w\,(w \in y \leftrightarrow w \in x_1 \land \varphi)$, one operation for each formula $\varphi$, with $\varphi$'s other free variables as further arguments |
 
-    Replacement also yields an operation, but one with a proviso (below). Infinity and Choice assert that a set exists without determining it uniquely, so they yield no operation directly. Operations may also be defined from earlier ones, such as $A \cup B := \bigcup\{A, B\}$.
+    [Replacement](#ch2-ax-replacement) also yields an operation, but one with a proviso (below). [Infinity](#ch2-ax-infinity) and [Choice](#ch2-ax-choice) assert that a set exists without determining it uniquely, so they yield no operation directly. Operations may also be defined from earlier ones, such as $A \cup B := \bigcup\{A, B\}$.
 
     <!-- label: appa-sec-terms -->
     ### Terms
@@ -760,7 +760,7 @@ def _(mo):
     <!-- label: appa-sec-provisos -->
     ### Provisos
 
-    Some notation names an object only under a condition. The main example is function application: in [Chapter 2](#ch2-sec-functions), $f(a)$ names a set only when $f$ is a function and $a$ is in its domain. Another is Replacement notation $\{y : \existsin{x}{A}\, \varphi\}$, which names a set only when $\forallin{x}{A}\, \exists! y\, \varphi$. For such notation we are given a *proviso* $D(x_1, \ldots, x_n)$ and a proof of only
+    Some notation names an object only under a condition. The main example is function application: in [Chapter 2](#ch2-sec-functions), $f(a)$ names a set only when $f$ is a function and $a$ is in its domain. Another is [Replacement](#ch2-ax-replacement) notation $\{y : \existsin{x}{A}\, \varphi\}$, which names a set only when $\forallin{x}{A}\, \exists! y\, \varphi$. For such notation we are given a *proviso* $D(x_1, \ldots, x_n)$ and a proof of only
 
     $$T \vdash \forall x_1 \cdots \forall x_n\, \big(D \rightarrow \exists! y\, \delta\big).$$
 
@@ -822,7 +822,7 @@ def _(mo):
     <!-- label: appa-sec-the-intended-structure-is-not-a-set -->
     ### The Intended Structure Is Not a Set
 
-    [Chapter 2](#ch2-thm-no-set-of-all-sets) proves, from Separation, that there is no set of all sets (the theorem No Set of All Sets, which is Russell's paradox). So the domain of the intended structure, the collection of all sets, is not a set. Collections like it, defined by a formula (here $x = x$) but too large to be sets, are called *proper classes*. Our definition of {term}`structure` says "collection" precisely so that it covers the intended structure informally.
+    [Chapter 2](#ch2-thm-no-set-of-all-sets) proves, from [Separation](#ch2-ax-separation), that there is no set of all sets (the theorem No Set of All Sets, which is Russell's paradox). So the domain of the intended structure, the collection of all sets, is not a set. Collections like it, defined by a formula (here $x = x$) but too large to be sets, are called *proper classes*. Our definition of {term}`structure` says "collection" precisely so that it covers the intended structure informally.
 
     The cost is that "true in the intended structure" cannot be defined inside ZFC: no single formula $\text{True}(x)$ of the language of set theory satisfies $\text{True}(\ulcorner\sigma\urcorner) \leftrightarrow \sigma$ for the code $\ulcorner\sigma\urcorner$ of every sentence $\sigma$ (Tarski's undefinability theorem; see [Tarski's undefinability theorem (Wikipedia)](https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem)). For this reason the main path never claims a result is "true" in an absolute sense: it claims that the result is *provable from ZFC*, and hence, by soundness, true in every model of ZFC.
 

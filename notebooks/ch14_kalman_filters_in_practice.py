@@ -349,7 +349,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The error is $\hat{\mathbf x}_2 - [p_2, \dot p]^\top = [v_2,\ (v_2 - v_1)/\Delta t]^\top$, which has mean $\mathbf 0$. Its entries have {term}`variances <variance>` $R$ and $2R/\Delta t^2$ and {term}`covariance` $\operatorname{Cov}(v_2, (v_2 - v_1)/\Delta t) = R/\Delta t$ (Chapter 13's Covariance Rules, using $\operatorname{Cov}(v_1, v_2) = 0$). $\blacksquare$
+    The error is $\hat{\mathbf x}_2 - [p_2, \dot p]^\top = [v_2,\ (v_2 - v_1)/\Delta t]^\top$, which has mean $\mathbf 0$. Its entries have {term}`variances <variance>` $R$ and $2R/\Delta t^2$ and {term}`covariance` $\operatorname{Cov}(v_2, (v_2 - v_1)/\Delta t) = R/\Delta t$ (Chapter 13's [Covariance Rules](#ch13-lem-covariance-rules), using $\operatorname{Cov}(v_1, v_2) = 0$). $\blacksquare$
     ///
 
     The table runs the Kalman filter on the cart's first two position readings (10 Hz, $R = 0.25\ \text{m}^2$, $\mathbf Q = \mathbf 0$, $\hat{\mathbf x}_0 = \mathbf 0$) with $\mathbf P_0 = \lambda\mathbf I$ for growing $\lambda$. Its estimate after the second reading approaches the two-point initialization.
@@ -398,7 +398,7 @@ def _(mo):
     For the cart we know more than this: it starts at rest near the origin. The filters below use $\hat{\mathbf x}_0 = \mathbf 0$ and $\mathbf P_0 = \operatorname{diag}(1\ \text{m}^2,\ 0.25\ \text{m}^2/\text{s}^2)$, honest but not tight.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **The theorem and the lemma assume the first readings are valid.** If the first reading is an outlier, a diffuse {term}`prior` hands the {term}`filter` that outlier as its {term}`estimate`. {term}`Gating <gating>` (below) cannot help, because with a huge $\mathbf P^-$ every reading looks plausible. Robust start-ups use the median of a few readings.
+    - **The {term}`theorem` and the {term}`lemma` assume the first readings are valid.** If the first reading is an outlier, a diffuse {term}`prior` hands the {term}`filter` that outlier as its {term}`estimate`. {term}`Gating <gating>` (below) cannot help, because with a huge $\mathbf P^-$ every reading looks plausible. Robust start-ups use the median of a few readings.
     - **The two-point lemma assumes constant velocity between the readings.** If the object accelerates, add the {term}`process noise` accumulated over $\Delta t$ to $\mathbf P_2$.
     - **Unobservable states are not initialized by data.** Their initial uncertainty persists (Chapter 13, Observability), so $\mathbf P_0$ for them must be honest.
     ///
@@ -446,7 +446,7 @@ def _(mo):
     p(t_k) &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}\int_{t_{k-1}}^{t}a(s)\,ds\,dt\\
     &= p(t_{k-1}) + \Delta t\,\dot p(t_{k-1}) + \int_{t_{k-1}}^{t_k}(t_k - s)\,a(s)\,ds.
     \end{aligned}$$
-    For {term}`white noise` these formulas are taken as the definition of the solution. So $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf w_k = \int_{t_{k-1}}^{t_k}\mathbf g(s)a(s)\,ds$ and $\mathbf g(s) := [t_k - s,\ 1]^\top$. By (W), applied entry by entry, and the substitution $\tau = t_k - s$,
+    For {term}`white noise` these formulas are taken as the {term}`definition` of the solution. So $\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf w_k$ with $\mathbf w_k = \int_{t_{k-1}}^{t_k}\mathbf g(s)a(s)\,ds$ and $\mathbf g(s) := [t_k - s,\ 1]^\top$. By (W), applied entry by entry, and the substitution $\tau = t_k - s$,
     $$\begin{aligned}
     \mathbf Q_{\text{cw}} &= q\int_{t_{k-1}}^{t_k}\mathbf g(s)\mathbf g(s)^\top ds = q\int_0^{\Delta t}\begin{bmatrix}\tau^2 & \tau \\ \tau & 1\end{bmatrix}d\tau\\
     &= q\begin{bmatrix}\tfrac13\Delta t^3 & \tfrac12\Delta t^2 \\ \tfrac12\Delta t^2 & \Delta t\end{bmatrix}.
@@ -538,7 +538,7 @@ def _(mo):
     &\mathbf P\big(\mathbf A^{-1} + \mathbf H^\top\mathbf R^{-1}\mathbf H\big)\\
     &\quad= \mathbf I + \mathbf A\mathbf H^\top\Big[\mathbf R^{-1} - \mathbf S^{-1} - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\mathbf R^{-1}\Big]\mathbf H.
     \end{aligned}$$
-    The bracket is $\mathbf R^{-1} - \mathbf S^{-1}(\mathbf R + \mathbf H\mathbf A\mathbf H^\top)\mathbf R^{-1} = \mathbf R^{-1} - \mathbf S^{-1}\mathbf S\mathbf R^{-1} = \mathbf 0$, so the product is $\mathbf I$. For square {term}`matrices <matrix>` a one-sided inverse is two-sided (the Invertible Matrix Theorem in [Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), which proves the first formula. Next,
+    The bracket is $\mathbf R^{-1} - \mathbf S^{-1}(\mathbf R + \mathbf H\mathbf A\mathbf H^\top)\mathbf R^{-1} = \mathbf R^{-1} - \mathbf S^{-1}\mathbf S\mathbf R^{-1} = \mathbf 0$, so the product is $\mathbf I$. For square {term}`matrices <matrix>` a one-sided inverse is two-sided (the [Invertible Matrix Theorem](#appd-thm-invertible-matrix-theorem) in [Appendix D: Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank)), which proves the first formula. Next,
     $$\begin{aligned}
     \mathbf P\mathbf H^\top\mathbf R^{-1} &= \mathbf A\mathbf H^\top\big(\mathbf I - \mathbf S^{-1}\mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1}\\
     &= \mathbf A\mathbf H^\top\mathbf S^{-1}\big(\mathbf S - \mathbf H\mathbf A\mathbf H^\top\big)\mathbf R^{-1} = \mathbf A\mathbf H^\top\mathbf S^{-1} = \mathbf K.
@@ -928,9 +928,9 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\boldsymbol\Sigma = \mathbf L\mathbf L^\top$ be the {term}`Cholesky decomposition <cholesky decomposition>` and $\mathbf u := \mathbf L^{-1}\mathbf y$. Since $\mathbf L^{-1}$ is invertible, $\mathbf u$ is normal with mean $\mathbf 0$ and {term}`covariance` $\mathbf L^{-1}\boldsymbol\Sigma\mathbf L^{-\top} = \mathbf I$ (Chapter 12, Theorem: Invertible Affine Maps Preserve Normality). Its density is therefore a product of $d$ standard normal densities, so its components are independent standard normals ([Chapter 5](#ch5-thm-factorization-criteria)). Then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y = \mathbf y^\top\mathbf L^{-\top}\mathbf L^{-1}\mathbf y = \mathbf u^\top\mathbf u = \sum_i u_i^2 \sim \chi^2_{d}$.
+    Let $\boldsymbol\Sigma = \mathbf L\mathbf L^\top$ be the {term}`Cholesky decomposition <cholesky decomposition>` and $\mathbf u := \mathbf L^{-1}\mathbf y$. Since $\mathbf L^{-1}$ is invertible, $\mathbf u$ is normal with mean $\mathbf 0$ and {term}`covariance` $\mathbf L^{-1}\boldsymbol\Sigma\mathbf L^{-\top} = \mathbf I$ (Chapter 12, [Theorem: Invertible Affine Maps Preserve Normality](#ch12-thm-invertible-affine-maps-preserve-normality)). Its density is therefore a product of $d$ standard normal densities, so its components are independent standard normals ([Chapter 5](#ch5-thm-factorization-criteria)). Then $\mathbf y^\top\boldsymbol\Sigma^{-1}\mathbf y = \mathbf y^\top\mathbf L^{-\top}\mathbf L^{-1}\mathbf y = \mathbf u^\top\mathbf u = \sum_i u_i^2 \sim \chi^2_{d}$.
 
-    For the {term}`innovation`: by Chapter 13, $\tilde{\mathbf y}_k$ is a constant {term}`matrix` $\mathbf A$ times the stacked {term}`vector` $\boldsymbol\xi$ of the independent normal sources of assumption (A6), and $\boldsymbol\xi$ is multivariate normal (Chapter 12, Corollary: Stacking Independent Normal Vectors). Its covariance $\mathbf A\operatorname{Cov}(\boldsymbol\xi)\mathbf A^\top = \mathbf S_k$ is {term}`positive definite`, which forces the rows of $\mathbf A$ to be linearly independent (if $\mathbf a^\top\mathbf A = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$). For such $\mathbf A$, Chapter 12 states that $\mathbf A\boldsymbol\xi$ is again normal. So $\tilde{\mathbf y}_k \sim \mathcal N(\mathbf 0, \mathbf S_k)$, and the first part applies. $\blacksquare$
+    For the {term}`innovation`: by Chapter 13, $\tilde{\mathbf y}_k$ is a constant {term}`matrix` $\mathbf A$ times the stacked {term}`vector` $\boldsymbol\xi$ of the independent normal sources of assumption (A6), and $\boldsymbol\xi$ is multivariate normal (Chapter 12, [Corollary: Stacking Independent Normal Vectors](#ch12-cor-stacking-independent-normal-vectors)). Its covariance $\mathbf A\operatorname{Cov}(\boldsymbol\xi)\mathbf A^\top = \mathbf S_k$ is {term}`positive definite`, which forces the rows of $\mathbf A$ to be linearly independent (if $\mathbf a^\top\mathbf A = \mathbf 0$ then $\mathbf a^\top\mathbf S_k\mathbf a = 0$, so $\mathbf a = \mathbf 0$). For such $\mathbf A$, Chapter 12 states that $\mathbf A\boldsymbol\xi$ is again normal. So $\tilde{\mathbf y}_k \sim \mathcal N(\mathbf 0, \mathbf S_k)$, and the first part applies. $\blacksquare$
     ///
 
     /// note | 📖 **Definition**
@@ -1034,7 +1034,7 @@ def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
     - **Lock-out.** A gate trusts the {term}`filter`'s own $\mathbf S_k$. If the filter has diverged, or its {term}`covariance` is too small for any other reason, *valid* readings fail the gate, the filter never gets corrected, and it rejects everything from then on. Monitor the rejection rate and re-initialize when it is far above $1 - F_{\chi^2_{m}}(\gamma)$.
-    - **{term}`Gating <gating>` makes the {term}`gain` data-dependent.** Whether a reading is used depends on its value, so Chapter 13's proofs no longer apply exactly, and $\mathbf P_k$ becomes slightly optimistic. For rare, large outliers the effect is negligible.
+    - **{term}`Gating <gating>` makes the {term}`gain` data-dependent.** Whether a reading is used depends on its value, so Chapter 13's {term}`proofs <proof>` no longer apply exactly, and $\mathbf P_k$ becomes slightly optimistic. For rare, large outliers the effect is negligible.
     - **Small outliers pass.** A glitch of one or two $\sqrt S$ is indistinguishable from {term}`noise` and is used. If such errors are common, the {term}`measurement noise` is not Gaussian, and $\mathbf R$ or the noise model should change instead.
     - **The thresholds assume Gaussian {term}`innovations <innovation>`**, assumption (A6). Heavy-tailed noise produces more large innovations than $\chi^2$ predicts, and a 99% gate then rejects more than 1% of valid readings.
     ///
@@ -1066,7 +1066,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By Chapter 13, $\mathbf e_k = \hat{\mathbf x}_k - \mathbf x_k$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0 = \hat{\mathbf x}_0 - \mathbf x_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_k$, so under (A6) it is a constant matrix times the stacked {term}`vector` of independent normal sources. Its mean is $\mathbf 0$ and its {term}`covariance` is $\mathbf P_k$ (Chapter 13, because the {term}`filter`'s matrices are the true ones), which is {term}`positive definite`. Exactly as for the {term}`innovation` in the proof of the Lemma on normalized quadratic forms, $\mathbf e_k \sim \mathcal N(\mathbf 0, \mathbf P_k)$, and that Lemma gives $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$. The statement for the innovation is part of the same Lemma. $\blacksquare$
+    By Chapter 13, $\mathbf e_k = \hat{\mathbf x}_k - \mathbf x_k$ is a sum of constant {term}`matrices <matrix>` times $\mathbf e_0 = \hat{\mathbf x}_0 - \mathbf x_0, \mathbf w_1, \ldots, \mathbf w_k, \mathbf v_1, \ldots, \mathbf v_k$, so under (A6) it is a constant matrix times the stacked {term}`vector` of independent normal sources. Its mean is $\mathbf 0$ and its {term}`covariance` is $\mathbf P_k$ (Chapter 13, because the {term}`filter`'s matrices are the true ones), which is {term}`positive definite`. Exactly as for the {term}`innovation` in the {term}`proof` of the Lemma on normalized quadratic forms, $\mathbf e_k \sim \mathcal N(\mathbf 0, \mathbf P_k)$, and that Lemma gives $\epsilon^{\mathbf x}_k \sim \chi^2_{n}$. The {term}`statement` for the innovation is part of the same Lemma. $\blacksquare$
     ///
 
     One run gives one $\epsilon^{\mathbf x}_k$ per step, which scatters widely. Averaging $N$ independent simulated runs sharpens the test.
@@ -1078,7 +1078,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The {term}`distribution` of a sum of {term}`independent random variables` is determined by their individual distributions ([Chapter 5](#ch5-sec-sums-of-independent-random-variables)). So we may take $s^{(i)} = \sum_{j=1}^d u_{ij}^2$ with all $Nd$ variables $u_{ij}$ independent standard normal. The total is then a sum of $Nd$ such squares, which has distribution $\chi^2_{Nd}$ by definition. $\blacksquare$
+    The {term}`distribution` of a sum of {term}`independent random variables` is determined by their individual distributions ([Chapter 5](#ch5-sec-sums-of-independent-random-variables)). So we may take $s^{(i)} = \sum_{j=1}^d u_{ij}^2$ with all $Nd$ variables $u_{ij}$ independent standard normal. The total is then a sum of $Nd$ such squares, which has distribution $\chi^2_{Nd}$ by {term}`definition`. $\blacksquare$
     ///
 
     **The test.** Simulate $N$ independent runs, and at each step $k$ average the NEES over the runs: $\bar\epsilon^{\mathbf x}_k := \frac1N\sum_i\epsilon^{\mathbf x,(i)}_k$, where $\epsilon^{\mathbf x,(i)}_k$ is the NEES of run $i$. For a consistent filter, $N\bar\epsilon^{\mathbf x}_k \sim \chi^2_{Nn}$, so $\bar\epsilon^{\mathbf x}_k$ lies in

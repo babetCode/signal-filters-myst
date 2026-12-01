@@ -23,7 +23,7 @@ Every page in `content/myst.yml`'s toc is listed in order. Parts are `##`
 headings and the pages inside them `###` headings (a page outside any part,
 such as Home, is a `##` heading beside the parts). Under each page heading is
 a nested list of its headings (nested by level), and under each heading the
-glossary terms, results (theorems, lemmas, corollaries), and other labeled
+glossary terms, axioms, results (theorems, lemmas, corollaries), and other labeled
 blocks it contains, in the order the page presents them. Every entry is a
 cross-reference: pages link to their frontmatter `label` (or, without one,
 to their file), headings and results to their
@@ -261,10 +261,11 @@ def scan_page(text: str, page_link: str, source: str) -> tuple[str | None, list[
             if kind == "proof" and label is None:
                 continue
             display = f"{kind.title()} ({arg})" if arg else kind.title()
+            icon = "🧱" if kind == "axiom" else "📐"
             if label:
-                add(f"📐 [{display}](#{label})")
+                add(f"{icon} [{display}](#{label})")
             else:
-                add(f"📐 [{display}]({page_link})")
+                add(f"{icon} [{display}]({page_link})")
                 warn(f"{source}: {kind} '{arg}' has no label; linked to its page")
         elif label:
             add(f"🏷️ [{arg or label}](#{label})")

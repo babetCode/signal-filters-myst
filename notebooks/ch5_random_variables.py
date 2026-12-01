@@ -64,7 +64,7 @@ def _(Path):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Introduction](#intro): [the bathroom-scale example](#intro-sec-measurements-and-definitions), [the notation](#intro-sec-measurements-and-definitions) $x_k$ (true value) and $z_k$ (measurement), and the definitions of {term}`signal` and {term}`noise`.
+    - [Introduction](#intro): [the bathroom-scale example](#intro-sec-measurements-and-definitions), [the notation](#intro-sec-measurements-and-definitions) $x_k$ (true value) and $z_k$ (measurement), and the {term}`definitions <definition>` of {term}`signal` and {term}`noise`.
     - [Chapter 3](#ch3): {term}`preimages <preimage>` and the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations); {term}`countable` sets, including that $\mathbb Q$ and $\mathbb N \times \mathbb N$ are countable; the [Archimedean property](#ch3-thm-archimedean-property) and the [density of $\mathbb Q$ in $\mathbb R$](#ch3-thm-density-of-the-rationals); {term}`supremum` and {term}`infimum`; {term}`intervals <interval>`.
     - [Chapter 4](#ch4): {term}`probability spaces <probability space>`; the {term}`generated sigma-algebra` and the {term}`Borel sigma-algebra`; [monotonicity](#ch4-thm-monotonicity), [finite and countable additivity](#ch4-thm-finite-additivity), [the union bound](#ch4-thm-union-bound), and [continuity from below and above](#ch4-thm-continuity-from-below); [Lebesgue measure](#ch4-thm-lebesgue-measure) on $[0,1]$; {term}`independent events`; {term}`almost surely`.
     - [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity): limits, including one-sided limits.
@@ -134,7 +134,7 @@ def _(mo):
 
     ($\mathcal B(\mathbb R) \subseteq \mathcal G$.) It suffices to show that every interval is in $\mathcal G$, because $\mathcal B(\mathbb R)$ is the smallest $\sigma$-algebra containing the intervals. Fix $a, b \in \mathbb R$.
 
-    - $(-\infty, b] \in \mathcal G$ by definition.
+    - $(-\infty, b] \in \mathcal G$ by {term}`definition`.
     - $(-\infty, b) = \bigcup_{n=1}^{\infty} (-\infty, b - \tfrac1n]$. Each set on the right is contained in $(-\infty, b)$. Conversely, if $x < b$, the Archimedean property gives an $n$ with $\tfrac1n < b - x$, so $x \in (-\infty, b - \tfrac1n]$. A {term}`countable` {term}`union` of members of $\mathcal G$ is in $\mathcal G$.
     - $(a, \infty) = \mathbb R \setminus (-\infty, a]$ and $[a, \infty) = \mathbb R \setminus (-\infty, a)$ are {term}`complements <complement>` of members of $\mathcal G$.
     - Every bounded interval is the {term}`intersection` of one of the two left-unbounded rays above with one of the two right-unbounded rays; for example $(a, b] = (a, \infty) \cap (-\infty, b]$ and $[a, b) = [a, \infty) \cap (-\infty, b)$. A $\sigma$-algebra is closed under {term}`finite` intersections, by De Morgan's laws.
@@ -182,7 +182,7 @@ def _(mo):
         attrs: {class: proof}
     ($\Rightarrow$) Each ray $(-\infty, b]$ is a Borel set.
 
-    ($\Leftarrow$) Let $\mathcal A := \{B \subseteq \mathbb R : X^{-1}[B] \in \mathcal F\}$, the collection of "good" sets. We show $\mathcal A$ is a {term}`sigma-algebra` on $\mathbb R$, using the lemma of [Chapter 3](#ch3-lem-preimages-preserve-set-operations) that {term}`preimages <preimage>` preserve {term}`complements <complement>` and {term}`unions <union>`.
+    ($\Leftarrow$) Let $\mathcal A := \{B \subseteq \mathbb R : X^{-1}[B] \in \mathcal F\}$, the collection of "good" sets. We show $\mathcal A$ is a {term}`sigma-algebra` on $\mathbb R$, using the {term}`lemma` of [Chapter 3](#ch3-lem-preimages-preserve-set-operations) that {term}`preimages <preimage>` preserve {term}`complements <complement>` and {term}`unions <union>`.
 
     - $\mathbb R \in \mathcal A$, since $X^{-1}[\mathbb R] = \Omega \in \mathcal F$.
     - If $B \in \mathcal A$, then $X^{-1}[\mathbb R \setminus B] = \Omega \setminus X^{-1}[B] \in \mathcal F$, so $\mathbb R \setminus B \in \mathcal A$.
@@ -233,7 +233,7 @@ def _(mo):
     - $XY = \tfrac14\big((X+Y)^2 - (X-Y)^2\big)$, which is built from the previous three cases.
     - $g(X)$: $(g \circ X)^{-1}[B] = X^{-1}\big[g^{-1}[B]\big]$, and $g^{-1}[B]$ is Borel whenever $B$ is.
 
-    That {term}`continuous` {term}`functions <function>` are Borel is a standard fact we state without proof: the {term}`preimage` of an open set under a continuous function is open, and open sets are Borel ([Wikipedia: Measurable function](https://en.wikipedia.org/wiki/Measurable_function)). $\blacksquare$
+    That {term}`continuous` {term}`functions <function>` are Borel is a standard fact we state without {term}`proof`: the {term}`preimage` of an open set under a continuous function is open, and open sets are Borel ([Wikipedia: Measurable function](https://en.wikipedia.org/wiki/Measurable_function)). $\blacksquare$
     ///
 
     For example, if $U$ is the uniformly random number above, then $V := 2U - 1$ is a random variable whose values are spread over $[-1, 1]$: a crude model of scale noise between $-1$ and $+1$ kg.
@@ -492,7 +492,7 @@ def _(mo):
         attrs: {class: proof}
     1. By property 4 of CDFs, $\mathbb P(a < X \le b) = \int_{-\infty}^b f_X - \int_{-\infty}^a f_X = \int_a^b f_X$, by additivity of the integral over adjacent {term}`intervals <interval>`.
     2. A (possibly improper) integral is a {term}`continuous` {term}`function` of its upper limit ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus), [Appendix C: Improper Integrals](#appc-sec-improper-integrals)), so $F_X$ is continuous. By property 5 of CDFs, $\mathbb P(X = x) = F_X(x) - F_X(x^-) = 0$. The equalities follow by finite additivity, adding or removing endpoints of probability $0$.
-    3. This is the first part of the fundamental theorem of calculus applied to $F_X(x) = \int_{-\infty}^x f_X$. $\blacksquare$
+    3. This is the [first part of the fundamental theorem of calculus](#appc-thm-fundamental-theorem-of-calculus-part-1) (Appendix C) applied to $F_X(x) = \int_{-\infty}^x f_X$. $\blacksquare$
     ///
 
     **Remarks.**
@@ -567,7 +567,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    $Y$ is a {term}`random variable` by the theorem on building random variables. Fix $y \in \mathbb R$ and put $t_y := \frac{y - b}{a}$. We use the substitution $t = \frac{s - b}{a}$, $dt = \frac{ds}{a}$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)), applied on bounded {term}`intervals <interval>` and then extended to the {term}`improper integrals <improper integral>` by letting the infinite endpoint go to infinity.
+    $Y$ is a {term}`random variable` by the [theorem on building random variables](#ch5-thm-building-random-variables). Fix $y \in \mathbb R$ and put $t_y := \frac{y - b}{a}$. We use the substitution $t = \frac{s - b}{a}$, $dt = \frac{ds}{a}$ ([Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus)), applied on bounded {term}`intervals <interval>` and then extended to the {term}`improper integrals <improper integral>` by letting the infinite endpoint go to infinity.
 
     *Case $a > 0$.* $\{Y \le y\} = \{X \le t_y\}$, so
     $$F_Y(y) = \int_{-\infty}^{t_y} f_X(t)\,dt = \int_{-\infty}^{y} f_X\!\Big(\frac{s - b}{a}\Big) \frac{1}{a}\,ds.$$
@@ -593,13 +593,13 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. By the theorem,
+    1. By the {term}`theorem`,
     $$\begin{aligned}
     f_{aX+b}(y) &= \frac{1}{|a|} \cdot \frac{1}{\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(\frac{y-b}{a} - \mu\big)^2}{2\sigma^2}\Big)\\
     &= \frac{1}{|a|\sigma\sqrt{2\pi}} \exp\!\Big(-\frac{\big(y - (a\mu + b)\big)^2}{2a^2\sigma^2}\Big),
     \end{aligned}$$
     which is $\varphi_{a\mu + b,\, |a|\sigma}(y)$.
-    2. Take $a = \frac1\sigma$, $b = -\frac\mu\sigma$ in part 1. For the second statement, apply part 1 to $Z \sim \mathcal N(0, 1)$ with $a = \sigma$, $b = \mu$.
+    2. Take $a = \frac1\sigma$, $b = -\frac\mu\sigma$ in part 1. For the second {term}`statement`, apply part 1 to $Z \sim \mathcal N(0, 1)$ with $a = \sigma$, $b = \mu$.
     3. By the theorem with $a = d - c$, $b = c$, the density of $c + (d-c)U$ at $y$ is $\frac{1}{d-c}$ if $0 \le \frac{y-c}{d-c} \le 1$, that is, if $c \le y \le d$, and $0$ otherwise. $\blacksquare$
     ///
 
@@ -816,13 +816,13 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The {term}`events <event>` $\{X \le x, Y \le n\}$ increase with $n$, and their {term}`union` is $\{X \le x\}$ because every real number $Y(\omega)$ is at most some {term}`integer <integers>` $n$. Continuity from below and Fubini's theorem give
+    The {term}`events <event>` $\{X \le x, Y \le n\}$ increase with $n$, and their {term}`union` is $\{X \le x\}$ because every real number $Y(\omega)$ is at most some {term}`integer <integers>` $n$. Continuity from below and [Fubini's theorem](#appc-thm-tonelli-and-fubini) (Appendix C) give
     $$\begin{aligned}
     F_X(x) &= \lim_{n \to \infty} \int_{-\infty}^{x}\int_{-\infty}^{n} f(s, t)\,dt\,ds\\
     &= \lim_{n \to \infty} \int_{-\infty}^{n}\int_{-\infty}^{x} f(s, t)\,ds\,dt\\
     &= \int_{-\infty}^{\infty}\int_{-\infty}^{x} f(s, t)\,ds\,dt.
     \end{aligned}$$
-    The last step is the definition of an {term}`improper integral` in $t$. Exchanging the order once more, $F_X(x) = \int_{-\infty}^x \int_{-\infty}^\infty f(s,t)\,dt\,ds = \int_{-\infty}^x f_X(s)\,ds$. Taking $x \to \infty$ shows $\int f_X = 1$, so $f_X$ is a PDF and a density of $X$. For $n$ variables, integrate out one variable at a time. $\blacksquare$
+    The last step is the {term}`definition` of an {term}`improper integral` in $t$. Exchanging the order once more, $F_X(x) = \int_{-\infty}^x \int_{-\infty}^\infty f(s,t)\,dt\,ds = \int_{-\infty}^x f_X(s)\,ds$. Taking $x \to \infty$ shows $\int f_X = 1$, so $f_X$ is a PDF and a density of $X$. For $n$ variables, integrate out one variable at a time. $\blacksquare$
     ///
 
     **Example.** Let $(X, Y)$ have joint density $f(x, y) = x + y$ for $(x, y) \in [0,1]^2$ and $f = 0$ elsewhere. It is a valid joint density: $\int_0^1\int_0^1 (x + y)\,dy\,dx = \int_0^1 (x + \tfrac12)\,dx = 1$. The marginal density of $X$ is $f_X(x) = \int_0^1 (x + y)\,dy = x + \tfrac12$ for $x \in [0, 1]$ (and $0$ elsewhere), and by symmetry $f_Y(y) = y + \tfrac12$ on $[0, 1]$.
@@ -888,7 +888,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    For Borel sets $B_i$, $\{g_i(X_i) \in B_i\} = \{X_i \in g_i^{-1}[B_i]\}$, and each $g_i^{-1}[B_i]$ is Borel. Apply the definition of independence to the Borel sets $g_i^{-1}[B_i]$. $\blacksquare$
+    For Borel sets $B_i$, $\{g_i(X_i) \in B_i\} = \{X_i \in g_i^{-1}[B_i]\}$, and each $g_i^{-1}[B_i]$ is Borel. Apply the {term}`definition` of independence to the Borel sets $g_i^{-1}[B_i]$. $\blacksquare$
     ///
 
     For example, if the noise values $V_1, \ldots, V_n$ are independent, so are the readings $x_1 + V_1, \ldots, x_n + V_n$. We also need to *group* independent random variables, for example to know that $V_1 + V_2$ is independent of $V_3$. A function $g : \mathbb R^m \to \mathbb R$ is Borel iff $g^{-1}[B] \in \mathcal B(\mathbb R^m)$ for every $B \in \mathcal B(\mathbb R)$; continuous functions, such as sums, products, and linear combinations, are Borel, by the same fact about open sets as in one dimension. For Borel $g$, $g(X_1, \ldots, X_m)$ is a random variable, because $\{g(X_1, \ldots, X_m) \in B\} = \{(X_1, \ldots, X_m) \in g^{-1}[B]\}$ is an event by the [Vectors of Random Variables lemma](#ch5-lem-vectors-of-random-variables).
@@ -956,7 +956,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not given here. The proof integrates the {term}`joint density` $f_X(x) f_Y(y)$ over the half-plane $\{(x, y) : x + y \le s\}$, which is not a box, so it needs the Lebesgue integral ([Wikipedia: Convolution of probability distributions](https://en.wikipedia.org/wiki/Convolution_of_probability_distributions)). The formula is the discrete one with the sum replaced by an integral.
+    Not given here. The {term}`proof` integrates the {term}`joint density` $f_X(x) f_Y(y)$ over the half-plane $\{(x, y) : x + y \le s\}$, which is not a box, so it needs the Lebesgue integral ([Wikipedia: Convolution of probability distributions](https://en.wikipedia.org/wiki/Convolution_of_probability_distributions)). The formula is the discrete one with the sum replaced by an integral.
     ///
 
     For example, if $X, Y \sim \mathcal U(0, 1)$ are independent, then $(f_X * f_Y)(s) = \int_0^1 \mathbf 1[0 \le s - x \le 1]\,dx$ is the length of $[0, 1] \cap [s - 1, s]$, which is $s$ for $0 \le s \le 1$, $2 - s$ for $1 \le s \le 2$, and $0$ otherwise: again a triangle. For normal random variables the convolution can be computed exactly, and the result is the most useful fact of this section.
@@ -968,7 +968,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    First let $\mu_1 = \mu_2 = 0$, and write $a := \sigma_1$, $b := \sigma_2$, $c := \sqrt{a^2 + b^2}$. By the convolution theorem, $X + Y$ has density
+    First let $\mu_1 = \mu_2 = 0$, and write $a := \sigma_1$, $b := \sigma_2$, $c := \sqrt{a^2 + b^2}$. By the [convolution theorem](#ch5-thm-continuous-convolution), $X + Y$ has density
     $$h(s) = \int_{-\infty}^{\infty} \frac{1}{2\pi a b} \exp\!\Big(-\frac{x^2}{2a^2} - \frac{(s - x)^2}{2b^2}\Big)\,dx.$$
     Complete the square in $x$. Over the common denominator $2a^2b^2$, the numerator of the exponent's negative is
     $$\begin{aligned}
@@ -982,7 +982,7 @@ def _(mo):
     \end{aligned}$$
     because $\varphi_{m, \tau}$ integrates to $1$. So $X + Y \sim \mathcal N(0, c^2)$.
 
-    In general, $X - \mu_1 \sim \mathcal N(0, \sigma_1^2)$ and $Y - \mu_2 \sim \mathcal N(0, \sigma_2^2)$ by the affine corollary, and they are independent by the theorem on {term}`functions <function>` of {term}`independent random variables`. By the first case their sum is $\mathcal N(0, \sigma_1^2 + \sigma_2^2)$, and adding the constant $\mu_1 + \mu_2$ gives the claim by the affine corollary again. $\blacksquare$
+    In general, $X - \mu_1 \sim \mathcal N(0, \sigma_1^2)$ and $Y - \mu_2 \sim \mathcal N(0, \sigma_2^2)$ by the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables), and they are independent by the [theorem on functions of independent random variables](#ch5-thm-functions-of-independent-random-variables). By the first case their sum is $\mathcal N(0, \sigma_1^2 + \sigma_2^2)$, and adding the constant $\mu_1 + \mu_2$ gives the claim by the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables) again. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Linear Combinations of Independent Normals)**
@@ -993,7 +993,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Terms with $a_i = 0$ contribute nothing, so drop them; by the theorem on {term}`functions <function>` of {term}`independent random variables`, the remaining $a_i X_i$ are independent, and $a_i X_i \sim \mathcal N(a_i\mu_i, a_i^2\sigma_i^2)$ by the affine corollary. Induct on the number of terms: by the grouping theorem, the sum of the first $m - 1$ terms is independent of the $m$-th, so the theorem applies to them. Finally add $b$ using the affine corollary. $\blacksquare$
+    Terms with $a_i = 0$ contribute nothing, so drop them; by the [theorem on functions of independent random variables](#ch5-thm-functions-of-independent-random-variables), the remaining $a_i X_i$ are independent, and $a_i X_i \sim \mathcal N(a_i\mu_i, a_i^2\sigma_i^2)$ by the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables). Induct on the number of terms: by the [grouping theorem](#ch5-thm-grouping), the sum of the first $m - 1$ terms is independent of the $m$-th, so the {term}`theorem` applies to them. Finally add $b$ using the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables). $\blacksquare$
     ///
 
     For example, if $V_1, \ldots, V_k$ are i.i.d. $\mathcal N(0, \sigma^2)$, then their average $\frac1k\sum_{i=1}^k V_i$ (take $a_i = \frac1k$) is $\mathcal N(0, \sigma^2/k)$: the width parameter of the average is $\sqrt k$ times smaller than that of a single noise value. Chapter 6 proves that this $\sigma^2/k$ law holds for *any* noise distribution with a variance, normal or not.
@@ -1084,7 +1084,7 @@ def _(mo):
     - *Independent:* the noise has no memory; one reading's error says nothing about the next.
     - *Normal:* the shape of the scatter is the bell curve.
 
-    Under the model, $Z_k \sim \mathcal N(x_k, \sigma^2)$ by the affine corollary, and $Z_1, Z_2, \ldots$ are independent by the theorem on functions of independent random variables. For the scale, $x_k = 70$ kg and $\sigma = 0.5$ kg, and a seeded generator (seed 1) produced the Introduction's readings. A model is *chosen*, not proved, so the right question is how well it matches reality. The widget below simulates readings $70 + V$ with $V \sim \mathcal N(\mu, \sigma^2)$ and compares their histogram, scaled so its total area is $1$, with the density $\varphi_{70 + \mu,\, \sigma}$. With $n = 30$, $\mu = 0$, and $\sigma = 0.5$, the readings are the Introduction's 30 samples (before it rounds them to 0.01 kg).
+    Under the model, $Z_k \sim \mathcal N(x_k, \sigma^2)$ by the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables), and $Z_1, Z_2, \ldots$ are independent by the theorem on functions of independent random variables. For the scale, $x_k = 70$ kg and $\sigma = 0.5$ kg, and a seeded generator (seed 1) produced the Introduction's readings. A model is *chosen*, not proved, so the right question is how well it matches reality. The widget below simulates readings $70 + V$ with $V \sim \mathcal N(\mu, \sigma^2)$ and compares their histogram, scaled so its total area is $1$, with the density $\varphi_{70 + \mu,\, \sigma}$. With $n = 30$, $\mu = 0$, and $\sigma = 0.5$, the readings are the Introduction's 30 samples (before it rounds them to 0.01 kg).
     """)
     return
 
@@ -1155,14 +1155,14 @@ def _(mo):
     mo.md(r"""
     Three things to notice:
 
-    - Moving $\mu$ shifts the whole histogram and changing $\sigma$ stretches it, without changing its shape. That is the affine corollary at work: every reading is $70 + \mu + \sigma Z$ for the same standard normal samples $Z$ (and the bins, $\sigma/3$ wide, stretch with them), so the fractions within $\sigma$ and $2\sigma$ do not move.
+    - Moving $\mu$ shifts the whole histogram and changing $\sigma$ stretches it, without changing its shape. That is the [affine corollary](#ch5-cor-affine-maps-of-normal-and-uniform-random-variables) at work: every reading is $70 + \mu + \sigma Z$ for the same standard normal samples $Z$ (and the bins, $\sigma/3$ wide, stretch with them), so the fractions within $\sigma$ and $2\sigma$ do not move.
     - With $n = 30$ the histogram is a ragged approximation of the bell; with $n = 20{,}000$ it is nearly indistinguishable from it. The fraction of readings in a bin is an average of indicator random variables, and Chapter 6 proves that such averages converge to the bin's probability.
     - A nonzero $\mu$ moves every reading the same way. No amount of averaging can detect or remove it from readings alone: the data would look exactly like an honest scale weighing a different person.
 
     /// caution | ⚠️ **Assumptions and Failure Modes**
     The standard model can fail in each of its parts. The most common failures for a scale, and where this book deals with them:
 
-    - **{term}`Quantization <quantization>`.** Readings are discrete multiples of a resolution $\Delta$. The error is close to $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$ only when $\sigma \gg \Delta$; when $\sigma \lesssim \Delta$ it is a nearly {term}`deterministic` offset that averaging cannot remove (the quantization theorem above; Chapter 9).
+    - **{term}`Quantization <quantization>`.** Readings are discrete multiples of a resolution $\Delta$. The error is close to $\mathcal U(-\tfrac\Delta2, \tfrac\Delta2)$ only when $\sigma \gg \Delta$; when $\sigma \lesssim \Delta$ it is a nearly {term}`deterministic` offset that averaging cannot remove (the [quantization theorem](#ch5-thm-quantization-error-is-nearly-uniform) above; Chapter 9).
     - **Outliers.** The normal model says a $5\sigma$ error happens about once in two million readings. Real sensors produce gross errors far more often: someone leans on the counter, a pet steps on the scale, a cable glitches. Normal {term}`noise` has *light tails*; real noise often has *heavy tails*. A single outlier can drag an average far off. Chapter 8 shows how the best {term}`estimator` changes for non-normal noise, and Chapter 14 rejects outliers by {term}`gating`.
     - **Drift.** The zero point of a load cell creeps with temperature, so the noise is no longer centered at zero and no longer identically distributed. This is a slowly varying offset, a {term}`sensor bias`, which Chapter 11 estimates.
     - **Correlated noise.** A person sways at about once per second, so consecutive readings at 10 samples/s err in the same direction. The noise values are then *dependent*, and averaging helps much less than the $\sigma^2/k$ law suggests (Chapter 6 quantifies this with {term}`covariances <covariance>`; Chapter 10 tests for it).

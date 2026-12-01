@@ -118,7 +118,7 @@ MYST_ADMONITION_KINDS = {
 
 # Classes that turn a block into a `prf:` directive instead of an admonition.
 # Every other class is passed through to MyST's `:class:` (e.g. `dropdown`).
-PRF_ROLE_CLASSES = {"theorem", "lemma", "corollary", "proof"}
+PRF_ROLE_CLASSES = {"axiom", "theorem", "lemma", "corollary", "proof"}
 
 # A glossary definition: a `/// note` block whose body starts with `<u>**Term**</u>`.
 GLOSSARY_TERM_PATTERN = re.compile(r"<u>\*\*(?P<term>[^\n]+?)\*\*</u>[ \t]*$")
@@ -461,8 +461,8 @@ def convert_glossary(title: str, term: str, definition: str, options: list[str])
 
 
 def convert_result(role: str, title: str, body: str, options: list[str], source: str) -> str:
-    """A theorem, lemma, corollary, or proof: a MyST `prf:` directive, never
-    numbered (results are referred to by name). MyST's book theme draws no
+    """An axiom, theorem, lemma, corollary, or proof: a MyST `prf:` directive,
+    never numbered (axioms and results are referred to by name). MyST's book theme draws no
     end-of-proof mark, so a proof's own `$\\blacksquare$` is kept."""
     if role == "proof":
         return "\n".join([":::{prf:proof}", *options, ":enumerated: false", body, ":::"])
@@ -487,8 +487,8 @@ def apply_admonitions(content: str, source: str = "") -> str:
     into MyST syntax:
 
     - a `/// note` block starting with `<u>**Term**</u>` becomes a glossary entry;
-    - a block with a role class (`theorem`, `lemma`, `corollary`, `proof`)
-      becomes the matching `prf:` directive;
+    - a block with a role class (`axiom`, `theorem`, `lemma`, `corollary`,
+      `proof`) becomes the matching `prf:` directive;
     - any other block becomes a `:::{<kind> icon=false}` admonition.
 
     MyST icons are always off (`icon=false`). The `id` becomes `:label:`, and

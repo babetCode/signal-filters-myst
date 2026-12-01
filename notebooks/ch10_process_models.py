@@ -198,7 +198,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $y_0 := \alpha x_0 + \beta x_0'$ and $y_k := a_k y_{k-1} + b_k(\alpha u_k + \beta u_k')$ be the states produced by the combined initial state and inputs. We show $y_k = \alpha x_k + \beta x_k'$ by induction on $k$. For $k = 0$ it holds by definition. If it holds for $k - 1$, then
+    Let $y_0 := \alpha x_0 + \beta x_0'$ and $y_k := a_k y_{k-1} + b_k(\alpha u_k + \beta u_k')$ be the states produced by the combined initial state and inputs. We show $y_k = \alpha x_k + \beta x_k'$ by induction on $k$. For $k = 0$ it holds by {term}`definition`. If it holds for $k - 1$, then
     $$\begin{aligned}
     y_k &= a_k(\alpha x_{k-1} + \beta x_{k-1}') + b_k(\alpha u_k + \beta u_k')\\
     &= \alpha(a_k x_{k-1} + b_k u_k) + \beta(a_k x_{k-1}' + b_k u_k') = \alpha x_k + \beta x_k'. \;\blacksquare
@@ -1086,7 +1086,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Passing is not proof.** White {term}`innovations <innovation>` mean the data do not contradict the model; they do not show that the model is right. Small errors (here, a few percent in TDEE) pass easily, and the test has little power with little data.
+    - **Passing is not {term}`proof`.** White {term}`innovations <innovation>` mean the data do not contradict the model; they do not show that the model is right. Small errors (here, a few percent in TDEE) pass easily, and the test has little power with little data.
     - **Failing does not say what is wrong.** A wrong model, a wrong $Q$, a wrong $R$, or correlated {term}`measurement noise` all produce correlated innovations. Combine the test with the mean and NIS checks, and with what we know about the {term}`system`.
     - **The band is approximate.** It relies on a large-$N$ approximation and on the innovations being independent with a common {term}`distribution`. With 20 lags, about one value outside the band is expected by chance alone.
     - **Early innovations** depend on the initial guess $\hat x_0$ and $P_0$. If those are badly wrong, discard the first few innovations before testing.

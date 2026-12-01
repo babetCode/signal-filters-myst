@@ -57,7 +57,7 @@ def display_settings(Path, dedent, mo, plt):
 def _(mo):
     mo.md(r"""
     /// important | 🔗 **Prerequisites**
-    - [Chapter 4](#ch4): {term}`almost surely`, and [continuity of probability from below](#ch4-thm-continuity-from-below) (one lemma only).
+    - [Chapter 4](#ch4): {term}`almost surely`, and [continuity of probability from below](#ch4-thm-continuity-from-below) (one {term}`lemma` only).
     - [Chapter 5](#ch5): {term}`random variables <random variable>`, [joint and marginal densities](#ch5-sec-joint-distributions), [independence as factorization of the joint density](#ch5-thm-factorization-criteria), and the {term}`normal distribution`.
     - [Chapter 6](#ch6): [linearity of expectation](#ch6-thm-linearity-and-positivity-of-expectation), {term}`variance`, {term}`covariance`, the {term}`correlation coefficient`, and [Chebyshev's inequality](#ch6-thm-chebyshevs-inequality).
     - [Chapter 7](#ch7) and [Chapter 11](#ch11): the {term}`optimal gains <optimal gain>` $P^-/(P^- + R)$ and $P^-h/(h^2P^- + R)$, and [the tare-offset example](#ch11-sec-two-unknowns-one-reading).
@@ -187,7 +187,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Symmetry: $\operatorname{Cov}(x_i, x_j) = \operatorname{Cov}(x_j, x_i)$. For the quadratic form, the linearity lemma gives $\mathbb E[\mathbf a^\top\mathbf x] = \mathbf a^\top\boldsymbol\mu$ and
+    Symmetry: $\operatorname{Cov}(x_i, x_j) = \operatorname{Cov}(x_j, x_i)$. For the quadratic form, the [linearity lemma](#ch12-lem-linearity-for-random-matrices) gives $\mathbb E[\mathbf a^\top\mathbf x] = \mathbf a^\top\boldsymbol\mu$ and
     $$\begin{aligned}
     \mathbf a^\top\boldsymbol\Sigma\,\mathbf a &= \mathbb E\big[\mathbf a^\top(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf a\big]\\
     &= \mathbb E\big[(\mathbf a^\top\mathbf x - \mathbf a^\top\boldsymbol\mu)^2\big] = \operatorname{Var}(\mathbf a^\top\mathbf x),
@@ -222,7 +222,7 @@ def _(mo):
 
     /// admonition | 📐 **Corollary (Two Components)**
         attrs: {class: corollary, id: ch12-cor-two-components}
-    Let $\sigma_x, \sigma_y > 0$. The {term}`matrix` $\begin{bmatrix}\sigma_x^2 & \rho\sigma_x\sigma_y\\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ is {term}`positive semidefinite` iff $|\rho| \le 1$, and {term}`positive definite` iff $|\rho| < 1$. In particular, every {term}`correlation coefficient` lies in $[-1, 1]$, which gives a second proof of Chapter 6's bound.
+    Let $\sigma_x, \sigma_y > 0$. The {term}`matrix` $\begin{bmatrix}\sigma_x^2 & \rho\sigma_x\sigma_y\\ \rho\sigma_x\sigma_y & \sigma_y^2\end{bmatrix}$ is {term}`positive semidefinite` iff $|\rho| \le 1$, and {term}`positive definite` iff $|\rho| < 1$. In particular, every {term}`correlation coefficient` lies in $[-1, 1]$, which gives a second {term}`proof` of Chapter 6's bound.
     ///
 
     /// admonition | ✍️ **Proof**
@@ -251,7 +251,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    The mean follows from the linearity lemma. Then $\mathbf y - \mathbb E[\mathbf y] = \mathbf A(\mathbf x - \boldsymbol\mu)$, so
+    The mean follows from the [linearity lemma](#ch12-lem-linearity-for-random-matrices). Then $\mathbf y - \mathbb E[\mathbf y] = \mathbf A(\mathbf x - \boldsymbol\mu)$, so
     $$\begin{aligned}
     \operatorname{Cov}(\mathbf y) &= \mathbb E\big[\mathbf A(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\mathbf A^\top\big]\\
     &= \mathbf A\,\mathbb E\big[(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)^\top\big]\,\mathbf A^\top = \mathbf A\boldsymbol\Sigma\mathbf A^\top. \;\blacksquare
@@ -287,8 +287,8 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. The first is the definition; for the second, {term}`transpose` the {term}`matrix` inside the expectation, using $(\mathbf u\mathbf v^\top)^\top = \mathbf v\mathbf u^\top$.
-    2. The centered {term}`vectors <vector>` are $\mathbf A(\mathbf x - \boldsymbol\mu_x)$ and $\mathbf B(\mathbf y - \boldsymbol\mu_y)$; pull $\mathbf A$ and $\mathbf B^\top$ out of the expectation with the linearity lemma.
+    1. The first is the {term}`definition`; for the second, {term}`transpose` the {term}`matrix` inside the expectation, using $(\mathbf u\mathbf v^\top)^\top = \mathbf v\mathbf u^\top$.
+    2. The centered {term}`vectors <vector>` are $\mathbf A(\mathbf x - \boldsymbol\mu_x)$ and $\mathbf B(\mathbf y - \boldsymbol\mu_y)$; pull $\mathbf A$ and $\mathbf B^\top$ out of the expectation with the [linearity lemma](#ch12-lem-linearity-for-random-matrices).
     3. Expand $\mathbb E\big[(\mathbf u + \mathbf v)(\mathbf u + \mathbf v)^\top\big]$ for the centered vectors $\mathbf u = \mathbf x - \boldsymbol\mu_x$, $\mathbf v = \mathbf y - \boldsymbol\mu_y$ into four terms and use linearity.
     4. Each entry $\operatorname{Cov}(x_i, y_j)$ is $0$, because {term}`independent random variables` are {term}`uncorrelated` ([Chapter 6](#ch6-thm-independent-implies-uncorrelated)).
     5. Compare entries block by block with the definitions. $\blacksquare$
@@ -342,7 +342,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Not proven here. For every Borel set $B \subseteq \mathbb R^n$, $\mathbb P(\mathbf x \in B) = \mathbb P\big(\mathbf y \in \mathbf A^{-1}(B - \mathbf b)\big) = \int_{\mathbf A^{-1}(B - \mathbf b)} f_{\mathbf y}(\mathbf y)\,d\mathbf y$. The change-of-variables theorem for multiple integrals, applied to the invertible map $\mathbf y = \mathbf A^{-1}(\mathbf x - \mathbf b)$ whose {term}`Jacobian <jacobian>` {term}`determinant` is the constant $\det\mathbf A^{-1} = 1/\det\mathbf A$, turns this into $\int_B f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)\,|\det\mathbf A|^{-1}\,d\mathbf x$. See [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) and [Wikipedia: Integration by substitution (substitution for multiple variables)](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables). $\blacksquare$
+    Not proven here. For every Borel set $B \subseteq \mathbb R^n$, $\mathbb P(\mathbf x \in B) = \mathbb P\big(\mathbf y \in \mathbf A^{-1}(B - \mathbf b)\big) = \int_{\mathbf A^{-1}(B - \mathbf b)} f_{\mathbf y}(\mathbf y)\,d\mathbf y$. Appendix C's [change-of-variables theorem](#appc-thm-change-of-variables) for multiple integrals, applied to the invertible map $\mathbf y = \mathbf A^{-1}(\mathbf x - \mathbf b)$ whose {term}`Jacobian <jacobian>` {term}`determinant` is the constant $\det\mathbf A^{-1} = 1/\det\mathbf A$, turns this into $\int_B f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)\,|\det\mathbf A|^{-1}\,d\mathbf x$. See [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) and [Wikipedia: Integration by substitution (substitution for multiple variables)](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables). $\blacksquare$
     ///
     """)
     return
@@ -355,15 +355,15 @@ def _(mo):
         attrs: {class: theorem, id: ch12-thm-existence-mean-and-covariance-of-the-multivariate-normal}
     Let $\boldsymbol\mu \in \mathbb R^n$, let $\boldsymbol\Sigma$ be {term}`positive definite` with Cholesky factor $\mathbf L$ ($\boldsymbol\Sigma = \mathbf L\mathbf L^\top$), and let $\mathbf y$ be a standard normal {term}`vector` as above. Then:
 
-    1. $\mathbf x := \mathbf L\mathbf y + \boldsymbol\mu$ has the {term}`distribution` $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$; in particular, the density in the definition integrates to $1$;
+    1. $\mathbf x := \mathbf L\mathbf y + \boldsymbol\mu$ has the {term}`distribution` $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$; in particular, the density in the {term}`definition` integrates to $1$;
     2. every {term}`random vector` with distribution $\mathcal N(\boldsymbol\mu, \boldsymbol\Sigma)$ has mean $\boldsymbol\mu$ and {term}`covariance` $\boldsymbol\Sigma$.
     ///
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    1. $\mathbf L$ is invertible (lemma above), so by the previous theorem $\mathbf x$ has density
+    1. $\mathbf L$ is invertible ({term}`lemma` above), so by the previous {term}`theorem` $\mathbf x$ has density
     $$f_{\mathbf x}(\mathbf x) = \frac{(2\pi)^{-n/2}}{|\det\mathbf L|}\exp\Big(-\tfrac12\big(\mathbf L^{-1}(\mathbf x - \boldsymbol\mu)\big)^\top\big(\mathbf L^{-1}(\mathbf x - \boldsymbol\mu)\big)\Big).$$
-    The exponent is $-\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = -\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L\mathbf L^\top)^{-1}(\mathbf x - \boldsymbol\mu)$, and $|\det\mathbf L| = (\det\boldsymbol\Sigma)^{1/2}$ because $\det\boldsymbol\Sigma = (\det\mathbf L)^2$. So $f_{\mathbf x}$ is exactly the density in the definition. Being the density of a {term}`random vector`, it integrates to $1$.
+    The exponent is $-\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = -\tfrac12(\mathbf x - \boldsymbol\mu)^\top(\mathbf L\mathbf L^\top)^{-1}(\mathbf x - \boldsymbol\mu)$, and $|\det\mathbf L| = (\det\boldsymbol\Sigma)^{1/2}$ because $\det\boldsymbol\Sigma = (\det\mathbf L)^2$. So $f_{\mathbf x}$ is exactly the density in the {term}`definition`. Being the density of a {term}`random vector`, it integrates to $1$.
     2. For $\mathbf x$ from part 1, the affine-transformation theorem gives mean $\mathbf L\mathbf 0 + \boldsymbol\mu = \boldsymbol\mu$ and {term}`covariance` $\mathbf L\mathbf I\mathbf L^\top = \boldsymbol\Sigma$. Means and covariances are computed from the density alone ([Chapter 6](#ch6-thm-lotus)), so every random vector with this density has the same mean and covariance. $\blacksquare$
     ///
 
@@ -376,7 +376,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $g$ be the $\mathcal N(\mathbf m, \boldsymbol\Sigma)$ density and $\kappa_{\boldsymbol\Sigma} := (2\pi)^{-n/2}(\det\boldsymbol\Sigma)^{-1/2}$ its constant. Then $f = (\kappa/\kappa_{\boldsymbol\Sigma})\,g$. Both $f$ and $g$ integrate to $1$ (the latter by the previous theorem), so $\kappa/\kappa_{\boldsymbol\Sigma} = 1$. $\blacksquare$
+    Let $g$ be the $\mathcal N(\mathbf m, \boldsymbol\Sigma)$ density and $\kappa_{\boldsymbol\Sigma} := (2\pi)^{-n/2}(\det\boldsymbol\Sigma)^{-1/2}$ its constant. Then $f = (\kappa/\kappa_{\boldsymbol\Sigma})\,g$. Both $f$ and $g$ integrate to $1$ (the latter by the previous {term}`theorem`), so $\kappa/\kappa_{\boldsymbol\Sigma} = 1$. $\blacksquare$
     ///
 
     /// admonition | 📐 **Theorem (Invertible Affine Maps Preserve Normality)**
@@ -386,12 +386,12 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Let $\mathbf m := \mathbf A\boldsymbol\mu + \mathbf b$. By the change-of-variables theorem, $\mathbf y := \mathbf A\mathbf x + \mathbf b$ has density $f_{\mathbf x}\big(\mathbf A^{-1}(\mathbf y - \mathbf b)\big)/|\det\mathbf A|$. Since $\mathbf A^{-1}(\mathbf y - \mathbf b) - \boldsymbol\mu = \mathbf A^{-1}(\mathbf y - \mathbf m)$, the exponent is
+    Let $\mathbf m := \mathbf A\boldsymbol\mu + \mathbf b$. By Appendix C's [change-of-variables theorem](#appc-thm-change-of-variables), $\mathbf y := \mathbf A\mathbf x + \mathbf b$ has density $f_{\mathbf x}\big(\mathbf A^{-1}(\mathbf y - \mathbf b)\big)/|\det\mathbf A|$. Since $\mathbf A^{-1}(\mathbf y - \mathbf b) - \boldsymbol\mu = \mathbf A^{-1}(\mathbf y - \mathbf m)$, the exponent is
     $$\begin{aligned}
     &-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A^{-1})^\top\boldsymbol\Sigma^{-1}\mathbf A^{-1}(\mathbf y - \mathbf m)\\
     &\quad= -\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m).
     \end{aligned}$$
-    So the density of $\mathbf y$ is a constant times $\exp\big(-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m)\big)$, where $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is {term}`positive definite` (lemma above). By the normalization lemma, $\mathbf y \sim \mathcal N(\mathbf m, \mathbf A\boldsymbol\Sigma\mathbf A^\top)$. $\blacksquare$
+    So the density of $\mathbf y$ is a constant times $\exp\big(-\tfrac12(\mathbf y - \mathbf m)^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}(\mathbf y - \mathbf m)\big)$, where $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is {term}`positive definite` ({term}`lemma` above). By the [normalization lemma](#ch12-lem-normalization), $\mathbf y \sim \mathcal N(\mathbf m, \mathbf A\boldsymbol\Sigma\mathbf A^\top)$. $\blacksquare$
     ///
 
     The same conclusion holds for any $\mathbf A \in \mathbb R^{m\times n}$ whose $m$ rows are linearly independent, so that $\mathbf A\boldsymbol\Sigma\mathbf A^\top$ is still positive definite. One proof extends $\mathbf A$ to an invertible matrix by adding rows and then keeps only the first $m$ components, using the marginal theorem below ([Wikipedia: Multivariate normal distribution](https://en.wikipedia.org/wiki/Multivariate_normal_distribution)). We only need the invertible case.
@@ -412,7 +412,7 @@ def _(mo):
     &\qquad + (\mathbf v - \boldsymbol\mu_v)^\top\boldsymbol\Sigma_v^{-1}(\mathbf v - \boldsymbol\mu_v)\big]\Big)\\
     &\quad= \exp\Big(-\tfrac12\,\mathbf d^\top\mathbf D^{-1}\mathbf d\Big),
     \end{aligned}$$
-    with $\mathbf d$ the stacked deviation from the stacked mean. Apply the normalization lemma. $\blacksquare$
+    with $\mathbf d$ the stacked deviation from the stacked mean. Apply the [normalization lemma](#ch12-lem-normalization). $\blacksquare$
     ///
     """)
     return
@@ -442,7 +442,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    By the invertible-affine-map theorem, $\mathbf y := \mathbf L^{-1}(\mathbf x - \boldsymbol\mu) \sim \mathcal N\big(\mathbf 0, \mathbf L^{-1}\boldsymbol\Sigma(\mathbf L^{-1})^\top\big) = \mathcal N(\mathbf 0, \mathbf I)$. The $\mathcal N(\mathbf 0, \mathbf I)$ density is the product of $n$ standard normal densities, so $y_1, \ldots, y_n$ are independent standard normal {term}`random variables <random variable>` ([Chapter 5](#ch5-thm-factorization-criteria)). And $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2 = (\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf y^\top\mathbf y = \sum_{i=1}^n y_i^2$. $\blacksquare$
+    By the [invertible-affine-map theorem](#ch12-thm-invertible-affine-maps-preserve-normality), $\mathbf y := \mathbf L^{-1}(\mathbf x - \boldsymbol\mu) \sim \mathcal N\big(\mathbf 0, \mathbf L^{-1}\boldsymbol\Sigma(\mathbf L^{-1})^\top\big) = \mathcal N(\mathbf 0, \mathbf I)$. The $\mathcal N(\mathbf 0, \mathbf I)$ density is the product of $n$ standard normal densities, so $y_1, \ldots, y_n$ are independent standard normal {term}`random variables <random variable>` ([Chapter 5](#ch5-thm-factorization-criteria)). And $d_{\boldsymbol\Sigma}(\mathbf x, \boldsymbol\mu)^2 = (\mathbf x - \boldsymbol\mu)^\top(\mathbf L^{-1})^\top\mathbf L^{-1}(\mathbf x - \boldsymbol\mu) = \mathbf y^\top\mathbf y = \sum_{i=1}^n y_i^2$. $\blacksquare$
     ///
 
     For $n = 1$ this is [Chapter 9](#ch9-sec-checking-the-noise-levels)'s normalized innovation squared, $\tilde y_k^2/S_k$. In two dimensions the distribution has a simple closed form.
@@ -455,7 +455,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With $\mathbf y$ as in the previous proof, the probability is the integral of the $\mathcal N(\mathbf 0, \mathbf I)$ density over the disk $y_1^2 + y_2^2 \le r^2$. In polar coordinates $y_1 = s\cos\theta$, $y_2 = s\sin\theta$, whose area element is $s\,ds\,d\theta$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
+    With $\mathbf y$ as in the previous {term}`proof`, the probability is the integral of the $\mathcal N(\mathbf 0, \mathbf I)$ density over the disk $y_1^2 + y_2^2 \le r^2$. In polar coordinates $y_1 = s\cos\theta$, $y_2 = s\sin\theta$, whose area element is $s\,ds\,d\theta$ ([Appendix C: Multiple Integrals](#appc-sec-multiple-integrals)),
     $$\begin{aligned}
     \int_0^{2\pi}\!\!\int_0^r \frac{1}{2\pi}e^{-s^2/2}\,s\,ds\,d\theta &= \int_0^r s\,e^{-s^2/2}\,ds\\
     &= \Big[-e^{-s^2/2}\Big]_0^r = 1 - e^{-r^2/2},
@@ -479,7 +479,7 @@ def _(mo):
 
     /// admonition | 📐 **Theorem (Shape and Optimality of the Confidence Ellipse)**
         attrs: {class: theorem, id: ch12-thm-shape-and-optimality-of-the-confidence-ellipse}
-    Let $\boldsymbol\Sigma = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$ with $\mathbf Q = [\mathbf q_1\ \mathbf q_2]$ orthogonal and $\boldsymbol\Lambda = \operatorname{diag}(\lambda_1, \lambda_2)$ (spectral theorem), and let $r_p := \sqrt{-2\ln(1-p)}$.
+    Let $\boldsymbol\Sigma = \mathbf Q\boldsymbol\Lambda\mathbf Q^\top$ with $\mathbf Q = [\mathbf q_1\ \mathbf q_2]$ orthogonal and $\boldsymbol\Lambda = \operatorname{diag}(\lambda_1, \lambda_2)$ (Appendix D's [spectral theorem](#appd-thm-spectral-theorem)), and let $r_p := \sqrt{-2\ln(1-p)}$.
 
     1. $\lambda_1, \lambda_2 > 0$, and in the rotated coordinates $\mathbf u := \mathbf Q^\top(\mathbf x - \boldsymbol\mu)$,
     $$E_p = \Big\{\boldsymbol\mu + \mathbf Q\mathbf u : \frac{u_1^2}{\lambda_1} + \frac{u_2^2}{\lambda_2} \le r_p^2\Big\}.$$
@@ -684,7 +684,7 @@ def _(mo):
         attrs: {class: proof}
     The {term}`marginal density` of $\mathbf z$ is $f_{\mathbf z}(\mathbf z) = \int_{\mathbb R^n} f(\mathbf x, \mathbf z)\,d\mathbf x$ ([Chapter 5](#ch5-thm-the-marginal-density-is-a-density), with $n$ variables integrated out). In $(\ast)$, for fixed $\mathbf z$ the last factor is $1/\kappa_{x\mid z}$ times the $\mathcal N(\mathbf m(\mathbf z), \boldsymbol\Sigma_{x\mid z})$ density in $\mathbf x$, so its integral over $\mathbf x$ is $1/\kappa_{x\mid z}$, whatever $\mathbf z$ is. Hence
     $$f_{\mathbf z}(\mathbf z) = \frac{\kappa}{\kappa_{x\mid z}}\exp\Big(-\tfrac12(\mathbf z - \boldsymbol\mu_z)^\top\boldsymbol\Sigma_{zz}^{-1}(\mathbf z - \boldsymbol\mu_z)\Big),$$
-    and the normalization lemma gives $\mathbf z \sim \mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$. For $\mathbf x$, note that $[\mathbf z; \mathbf x]$ is obtained from $[\mathbf x; \mathbf z]$ by an invertible {term}`linear map` (a reordering of components), so it is normal with mean $[\boldsymbol\mu_z; \boldsymbol\mu_x]$ and the blocks of $\boldsymbol\Sigma$ rearranged accordingly; apply the first part with the roles exchanged. $\blacksquare$
+    and the [normalization lemma](#ch12-lem-normalization) gives $\mathbf z \sim \mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$. For $\mathbf x$, note that $[\mathbf z; \mathbf x]$ is obtained from $[\mathbf x; \mathbf z]$ by an invertible {term}`linear map` (a reordering of components), so it is normal with mean $[\boldsymbol\mu_z; \boldsymbol\mu_x]$ and the blocks of $\boldsymbol\Sigma$ rearranged accordingly; apply the first part with the roles exchanged. $\blacksquare$
     ///
 
     /// admonition | 📐 **Corollary (Uncorrelated Jointly Normal Vectors Are Independent)**
@@ -694,7 +694,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    With $\boldsymbol\Sigma_{xz} = \mathbf 0$ we have $\mathbf G = \mathbf 0$, $\mathbf m(\mathbf z) = \boldsymbol\mu_x$, and $\boldsymbol\Sigma_{x\mid z} = \boldsymbol\Sigma_{xx}$, so by $(\ast)$ the {term}`joint density` is a constant times the product of the exponentials of the $\mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$ and $\mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_{xx})$ densities. By the theorem these are the {term}`marginal densities <marginal density>`, so $f(\mathbf x, \mathbf z) = c\,f_{\mathbf x}(\mathbf x)f_{\mathbf z}(\mathbf z)$ for a constant $c$; integrating both sides over $\mathbb R^{n+m}$ gives $c = 1$. $\blacksquare$
+    With $\boldsymbol\Sigma_{xz} = \mathbf 0$ we have $\mathbf G = \mathbf 0$, $\mathbf m(\mathbf z) = \boldsymbol\mu_x$, and $\boldsymbol\Sigma_{x\mid z} = \boldsymbol\Sigma_{xx}$, so by $(\ast)$ the {term}`joint density` is a constant times the product of the exponentials of the $\mathcal N(\boldsymbol\mu_z, \boldsymbol\Sigma_{zz})$ and $\mathcal N(\boldsymbol\mu_x, \boldsymbol\Sigma_{xx})$ densities. By the {term}`theorem` these are the {term}`marginal densities <marginal density>`, so $f(\mathbf x, \mathbf z) = c\,f_{\mathbf x}(\mathbf x)f_{\mathbf z}(\mathbf z)$ for a constant $c$; integrating both sides over $\mathbb R^{n+m}$ gives $c = 1$. $\blacksquare$
     ///
 
     Chapter 6 showed that uncorrelated random variables need not be independent. For *jointly* normal ones they must be.
@@ -715,7 +715,7 @@ def _(mo):
 
     /// admonition | ✍️ **Proof**
         attrs: {class: proof}
-    Divide $(\ast)$ by the formula for $f_{\mathbf z}$ in the proof of the marginal theorem. The factors depending only on $\mathbf z$ cancel, leaving
+    Divide $(\ast)$ by the formula for $f_{\mathbf z}$ in the {term}`proof` of the [marginal theorem](#ch12-thm-marginals-of-a-multivariate-normal). The factors depending only on $\mathbf z$ cancel, leaving
     $$\frac{f(\mathbf x, \mathbf z)}{f_{\mathbf z}(\mathbf z)} = \kappa_{x\mid z}\exp\Big(-\tfrac12\big(\mathbf x - \mathbf m(\mathbf z)\big)^\top\boldsymbol\Sigma_{x\mid z}^{-1}\big(\mathbf x - \mathbf m(\mathbf z)\big)\Big),$$
     which is the $\mathcal N(\mathbf m(\mathbf z), \boldsymbol\Sigma_{x\mid z})$ density, and $\mathbf m(\mathbf z) = \boldsymbol\mu_x + \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}(\mathbf z - \boldsymbol\mu_z)$. $\blacksquare$
     ///
@@ -820,7 +820,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     /// caution | ⚠️ **Assumptions and Failure Modes**
-    - **Joint normality, not just normal components.** Let $x \sim \mathcal N(0, 1)$ and let $s = \pm 1$ with probability $\tfrac12$ each, independent of $x$. Then $z := s\,x$ is also $\mathcal N(0, 1)$ and $\operatorname{Cov}(x, z) = \mathbb E[s]\,\mathbb E[x^2] = 0$, yet $|z| = |x|$, so they are far from independent. By the corollary, $[x; z]$ cannot be jointly normal. The conditioning theorem needs the *joint* {term}`distribution` to be normal.
+    - **Joint normality, not just normal components.** Let $x \sim \mathcal N(0, 1)$ and let $s = \pm 1$ with probability $\tfrac12$ each, independent of $x$. Then $z := s\,x$ is also $\mathcal N(0, 1)$ and $\operatorname{Cov}(x, z) = \mathbb E[s]\,\mathbb E[x^2] = 0$, yet $|z| = |x|$, so they are far from independent. By the {term}`corollary`, $[x; z]$ cannot be jointly normal. The [conditioning theorem](#ch12-thm-conditioning-a-joint-normal-distribution) needs the *joint* {term}`distribution` to be normal.
     - **Without normality** the formula still gives the best linear {term}`estimate`, but it is no longer the conditional distribution. With outliers or multimodal errors the best nonlinear estimate can be much better ([Chapter 8](#ch8-sec-when-the-noise-is-not-normal)), and the reported {term}`covariance` $\boldsymbol\Sigma_{x\mid z}$ no longer describes the actual spread given the observed value.
     - **The covariances must be right.** The update uses $\boldsymbol\Sigma_{xz}$ and $\boldsymbol\Sigma_{zz}$ as given. If they are wrong (a mis-tuned {term}`filter`), the mean moves by the wrong amount and the reported covariance is wrong, even though the formula is applied perfectly.
     - **Numerics.** Computing $\boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$ by subtraction can lose symmetry or positive definiteness through rounding when the result is much smaller than $\boldsymbol\Sigma_{xx}$. Chapter 13's {term}`Joseph form <joseph form>` is the standard remedy.
@@ -841,7 +841,7 @@ def _(mo):
 
     **The joint distribution.** By the stacking corollary, $[\mathbf x; \mathbf v]$ is normal with block-diagonal covariance. And
     $$\begin{bmatrix}\mathbf x\\ \mathbf z\end{bmatrix} = \begin{bmatrix}\mathbf I & \mathbf 0\\ \mathbf H & \mathbf I\end{bmatrix}\begin{bmatrix}\mathbf x\\ \mathbf v\end{bmatrix},$$
-    where the matrix is invertible (its inverse has $-\mathbf H$ in place of $\mathbf H$). By the invertible-affine-map theorem, $[\mathbf x; \mathbf z]$ is jointly normal with mean $[\hat{\mathbf x}^-;\ \mathbf H\hat{\mathbf x}^-]$ and covariance
+    where the matrix is invertible (its inverse has $-\mathbf H$ in place of $\mathbf H$). By the [invertible-affine-map theorem](#ch12-thm-invertible-affine-maps-preserve-normality), $[\mathbf x; \mathbf z]$ is jointly normal with mean $[\hat{\mathbf x}^-;\ \mathbf H\hat{\mathbf x}^-]$ and covariance
     $$\begin{bmatrix}\mathbf I & \mathbf 0\\ \mathbf H & \mathbf I\end{bmatrix}\begin{bmatrix}\mathbf P^- & \mathbf 0\\ \mathbf 0 & \mathbf R\end{bmatrix}\begin{bmatrix}\mathbf I & \mathbf H^\top\\ \mathbf 0 & \mathbf I\end{bmatrix} = \begin{bmatrix}\mathbf P^- & \mathbf P^-\mathbf H^\top\\ \mathbf H\mathbf P^- & \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R\end{bmatrix}.$$
 
     **Conditioning.** Read off $\boldsymbol\Sigma_{xx} = \mathbf P^-$, $\boldsymbol\Sigma_{xz} = \mathbf P^-\mathbf H^\top$, and $\boldsymbol\Sigma_{zz} = \mathbf S := \mathbf H\mathbf P^-\mathbf H^\top + \mathbf R$, the covariance of the measurement. The conditioning theorem says that, given the measurement $\mathbf z$, the state is normal with

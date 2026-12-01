@@ -439,7 +439,7 @@ def _(mo):
     2. **Tilt error** $\delta\boldsymbol\theta = [0, \varepsilon, 0]^\top$ in the initial attitude (constant, since the {term}`gyroscope` is perfect): $\ \delta p_x(t) = \tfrac12\,g\sin\varepsilon\;t^2 \approx \tfrac12\,g\,\varepsilon\,t^2$ and $\delta p_y = 0$.
     3. **Gyroscope bias** $\mathbf b_g = [0, b, 0]^\top$ with $b \ne 0$, with the correct initial attitude: $\ \delta p_x(t) = -\,g\,\dfrac{bt - \sin bt}{b^2} = -\tfrac16\,g\,b\,t^3\,\big(1 + O\big((bt)^2\big)\big)$ and $\delta p_y = 0$.
 
-    Each statement also holds for the other horizontal axis, with signs given by the same computation.
+    Each {term}`statement` also holds for the other horizontal axis, with signs given by the same computation.
     ///
 
     /// admonition | ✍️ **Proof**
