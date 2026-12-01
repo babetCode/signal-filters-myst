@@ -119,7 +119,7 @@ def _(mo):
     <!-- label: index-sec-understanding -->
     ### Understanding
 
-    - If possible, order concepts by dependency so that nothing is used before it is introduced. If, in some scenario, the reader's understanding would improve by referencing a future concept that is not worth full introducing yet, this should be made explicit, such as "\"
+    - If possible, order concepts by dependency so that nothing is used before it is introduced. If, in some scenario, the reader's understanding would improve by referencing a future concept that is not worth fully introducing, this should be made explicit, such as "Not every subset of $\mathbb R$ is a {term}`borel set`." test
     - When possible, start with a concrete example, then generalize; intuition makes formalism feel motivated rather than arbitrary.
     - Justify steps rather than asserting them. Include a derivation or proof when possible and link to one when it isn't.
     - Make examples interactive, so readers can change an input and see the result.

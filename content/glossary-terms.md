@@ -12,6 +12,9 @@ triple: index six; index seven; index eight
 
 :::{glossary}
 
+Borel set
+: An element of the {term}`Borel sigma-algebra`.
+
 Continuous time
 : (Of a {term}`signal`) defined at every instant along a continuous time axis (often denoted $x(t)$), where $t$ can take any real value.
 
