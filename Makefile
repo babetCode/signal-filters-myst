@@ -8,11 +8,11 @@ EVAL_FLAG = $(if $(NO_EVAL),--no-eval)
 # (scripts/marimo_plugin.py)
 export MARIMO_NO_CACHE = $(NO_CACHE)
 
-.PHONY: sync-notebooks build-html start preview clean \
-        book-build book-start book-dev check check-examples
+.PHONY: sync build-html start preview clean \
+        build book-start book-dev check check-examples
 
 # Export marimo notebooks from notebooks/ to .md files in content/nb/
-sync-notebooks:
+sync:
 	uv run python scripts/sync_notebooks.py $(EVAL_FLAG) && uv run python scripts/toc_generator.py
 
 # Build static HTML in content/_build/html/; pages whose cells are unchanged
@@ -28,11 +28,14 @@ start:
 preview:
 	uv run python scripts/preview.py
 
+# Build and preview
+bview: build preview
+
 # Full static build (used by CI)
-book-build: sync-notebooks build-html
+build: sync build-html
 
 # Export once, then start the dev server
-book-start: sync-notebooks start
+book-start: sync start
 
 # Export, watch notebooks, and start the dev server with live reload
 book-write:

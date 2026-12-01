@@ -72,8 +72,11 @@ project:
   plugins:
     # Runs jupyter-book-marimo once per page, with a page cache (see the script).
     - ../scripts/marimo_plugin.mjs
+  static_files:
+    - STYLEGUIDE.md
   toc:
-    - file: nb/index.md
+    - file: index.md
+    - file: about.md
     - file: nb/toc.md
     - file: nb/introduction.md
       title: Introduction
@@ -119,7 +122,7 @@ project:
         - file: nb/appendix_b_number_systems.md
         - file: nb/appendix_c_calculus.md
         - file: nb/appendix_d_linear_algebra.md
-    - file: index-terms.md
+    - file: book-index.md
 site:
   template: book-theme
   options:
