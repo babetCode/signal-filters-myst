@@ -18,7 +18,7 @@ sync:
 # Build static HTML in content/_build/html/; pages whose cells are unchanged
 # come from .marimo-cache/
 build-html:
-	cd content && uv run jupyter-book book-build --html --strict
+	cd content && uv run jupyter-book build --html --strict
 
 # Dev server for content/; does not watch notebooks
 start:
