@@ -9,7 +9,7 @@ EVAL_FLAG = $(if $(NO_EVAL),--no-eval)
 export MARIMO_NO_CACHE = $(NO_CACHE)
 
 .PHONY: sync build-html start preview clean \
-        build book-start book-dev check check-examples
+        book-build book-start book-dev check check-examples
 
 # Export marimo notebooks from notebooks/ to .md files in content/nb/
 sync:
@@ -18,7 +18,7 @@ sync:
 # Build static HTML in content/_build/html/; pages whose cells are unchanged
 # come from .marimo-cache/
 build-html:
-	cd content && uv run jupyter-book build --html --strict
+	cd content && uv run jupyter-book book-build --html --strict
 
 # Dev server for content/; does not watch notebooks
 start:
@@ -29,10 +29,10 @@ preview:
 	uv run python scripts/preview.py
 
 # Build and preview
-bview: build preview
+bview: book-build preview
 
 # Full static build (used by CI)
-build: sync build-html
+book-build: sync build-html
 
 # Export once, then start the dev server
 book-start: sync start
