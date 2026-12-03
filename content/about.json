@@ -1,0 +1,112 @@
+{
+  "description": "Concept DAG for the whole about page, as an adjacency list. Each concept maps each of its dependencies to the roles that dependency plays (definitional, motivational, justificational). Terms are defined inline in the section that first uses them and have no node. Premises are stated, not proved; facts about outside sources cite them; reasoned arguments count as proofs.",
+  "target": "about",
+  "baseline": {
+    "directed-graphs": "https://en.wikipedia.org/wiki/Directed_graph",
+    "recursion": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
+    "depth-first-traversal": "https://en.wikipedia.org/wiki/Depth-first_search"
+  },
+  "citations": {
+    "labbe-kalman-filters": "@labbe_kalman_filters",
+    "bishop": "TODO: 'BISHOP' in the intro is not yet a citation",
+    "jupyter-book-marimo": "https://github.com/marimo-team/jupyter-book-marimo",
+    "konigs-lemma": "https://en.wikipedia.org/wiki/K%C5%91nig%27s_lemma"
+  },
+  "concepts": {
+    "about": {
+      "section": "about",
+      "premises": [
+        "Goal 1: be more precise than an introductory text such as Labbe's, while needing less prerequisite knowledge than a formal textbook such as Bishop's.",
+        "Goal 2: be interactive in the browser, with no downloads or configuration."
+      ],
+      "definition": "This book's approach: write each text with the writing process so that it meets the writing principles, and publish it with jupyter-book-marimo.",
+      "key_property": "The approach meets both goals. Goal 1: a text the writing process produces meets the writing principles (well-defined language and justified steps through groundedness, minimal prerequisites through the choice of B, concision through focus; readability is left to judgment). Goal 2: by the publishing architecture's key property.",
+      "hook": "Labbe's book: approachable but less precise than wanted, and inconvenient to read interactively (intro and its footnotes).",
+      "terms": [],
+      "dependencies": {
+        "publishing-architecture": ["definitional", "justificational"],
+        "writing-principles": ["definitional", "justificational"],
+        "writing-process": ["definitional", "justificational"]
+      }
+    },
+    "publishing-architecture": {
+      "section": "about-publishing-architechture",
+      "definition": "The book is published to the web with jupyter-book-marimo.",
+      "key_property": "Readers can run the book's interactive code in the browser, with no downloads or configuration (cites jupyter-book-marimo).",
+      "terms": [],
+      "dependencies": {}
+    },
+    "writing-principles": {
+      "section": "about-sec-writing-principles",
+      "premises": [
+        "Textbook writing uses well-defined language and gives a more complete understanding, so readers with the prerequisites get the most out of it.",
+        "Accessible writing needs minimal prerequisite knowledge and is easier to read, so more readers get something out of it."
+      ],
+      "definition": "Writing that (1) uses well-defined language, (2) provides a complete understanding, (3) requires minimal prerequisite knowledge, and (4) is concise and easy to read, as spelled out in the Definitions, Understanding, Prerequisites, and Concision subsections.",
+      "key_property": "Writing that meets all four principles lets the most readers get the most out of it (argued from the premises).",
+      "core_subsections": [
+        "about-sec-definitions",
+        "about-sec-understanding",
+        "about-sec-prerequisites",
+        "about-sec-concision"
+      ],
+      "terms": ["definition"],
+      "flagged_terms": {
+        "necessary and sufficient": "#ch1-sec-necessary-and-sufficient-conditions",
+        "borel set": "glossary"
+      },
+      "dependencies": {}
+    },
+    "writing-process": {
+      "section": "about-sec-writing-process",
+      "definition": "The writing process on (C, B) runs Plan to get the plan, Draft to write T from it, and Edit to check T and repair its errors, in that order.",
+      "key_property": "Guarantee: if G is acyclic with every node reachable from C, T passes Coverage, and every section is self-contained and tight, then T teaches C from B. Self-similarity: each section teaches its concept c from B_c, and the concept DAG for any d in G is the part of G reachable from d.",
+      "example": "#about-sec-writing-process-example",
+      "terms": ["target", "baseline", "step", "key property", "covers", "teaches", "grounded", "focused", "gap", "clutter"],
+      "dependencies": {
+        "plan": ["definitional", "justificational"],
+        "draft": ["definitional", "justificational"],
+        "edit": ["definitional", "justificational"]
+      }
+    },
+    "plan": {
+      "section": "about-sec-writing-process-plan",
+      "definition": "Step 0: fix B. Step 1: specify each concept, list its dependencies with their roles, drop those in B, and plan the rest, breaking any cycle. Step 2: traverse G depth-first from C for the depth-first tree and draft order.",
+      "key_property": "G is finite and acyclic, every node is reachable from C, the draft order puts every concept after its dependencies, and G depends only on C and B.",
+      "terms": ["closed under dependency", "well-defined concept space", "primitive", "obligation", "near miss", "dependency", "dependent", "definitional", "motivational", "justificational", "lemma", "term", "in progress", "child", "depth-first tree", "draft order", "plan"],
+      "dependencies": {}
+    },
+    "draft": {
+      "section": "about-sec-writing-process-draft",
+      "definition": "One section per concept, nested as the depth-first tree, each written for a reader holding B_c, with an introduction, body, core, and conclusion.",
+      "key_property": "The section for c covers exactly the concepts reachable from c that B_c lacks, all before c's core.",
+      "terms": ["section", "B_c", "introduction", "hook", "motivation", "preview", "body", "core", "conclusion", "purpose", "summary", "remotivation", "closing remarks"],
+      "dependencies": {
+        "plan": ["definitional", "justificational"]
+      }
+    },
+    "edit": {
+      "section": "about-sec-writing-process-edit",
+      "definition": "Run the six checks (Terms, Claims, Steps, Use, Relevance, Coverage) on every section, trace each error to the plan or the section, repair it, and repeat until no check fails.",
+      "key_property": "If no check fails, T teaches C from B (proved in the Writing Process core).",
+      "terms": ["error", "Terms", "Claims", "Steps", "Use", "Relevance", "Coverage", "self-contained", "tight"],
+      "dependencies": {
+        "plan": ["definitional"],
+        "draft": ["definitional"]
+      }
+    }
+  },
+  "outside_text": {
+    "about-sec-writing-process-example": "Linked example for writing-process; its concepts (Euclid's lemma, Bézout's identity, gcd, division with remainder) do not join G."
+  },
+  "depth_first_tree": {
+    "about": ["publishing-architecture", "writing-principles", "writing-process"],
+    "publishing-architecture": [],
+    "writing-principles": [],
+    "writing-process": ["plan", "draft", "edit"],
+    "plan": [],
+    "draft": [],
+    "edit": []
+  },
+  "draft_order": ["publishing-architecture", "writing-principles", "plan", "draft", "edit", "writing-process", "about"]
+}
