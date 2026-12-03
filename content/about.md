@@ -4,13 +4,14 @@ description: "About the book"
 label: about
 ---
   
+% About: intro
 My goal for this project was to write an intuitive (and mostly rigorous) guide to Kalman filtering. I was inspired by *Kalman and Bayesian Filters in Python* [@labbe_kalman_filters], a fantastic book by Roger Labbe. However, I wanted to do a couple of things differently:
 
-1. While simplified language made his book more appoachable, I was sometimes left wanting a more precise understanding of how the terms were defined[^introductory]. However, I did not yet have the prerequisite understanding to fully grasp formal textbooks such as *Optimal Filtering* [@anderson2005]. I wanted something to bridge this gap with more precision, but requiring less prerequisite knowledge.
+1. I found the setup slightly inconvenient for interactive reading[^ipynb-setup]. I wanted an interactive resource that worked right away in the browser, with no downloads or configuration needed.
 
-2. I found the setup slightly inconvenient for interactive reading[^ipynb-setup]. I wanted and interactive resource that worked right away in the browser, with no downloads or configuration needed.
+2. While simplified language made his book more approachable, I was sometimes left wanting a more precise understanding of how the terms were defined[^introductory]. However, I did not yet have the prerequisite understanding to fully grasp formal textbooks such as *Optimal Filtering* [@anderson2005]. I wanted something to bridge this gap with more precision, but requiring less prerequisite knowledge.
 
-Therefore, most of my decisions for structuring this book fell into two categories: writing principles and publishing architechture.
+Therefore, most of my decisions for structuring this book fall into three parts. The publishing architecture serves the first goal. The writing principles and the writing process serve the second. Together these aim to create a convenient expereince that the most readers can get the most out of. Only the Writing Process section assumes any background: [directed graphs](https://en.wikipedia.org/wiki/Directed_graph) (nodes, edges, paths, cycles), [recursion](https://en.wikipedia.org/wiki/Recursion_(computer_science)), and [depth-first traversal](https://en.wikipedia.org/wiki/Depth-first_search).
 
 [^introductory]: His goal was to make a simplified, introductory text. As Labbe states in his preface: "If you are a hobbyist this book should provide everything you need. If you are serious about Kalman filters you’ll need more."
 
@@ -22,18 +23,16 @@ Therefore, most of my decisions for structuring this book fell into two categori
 
     At the time of Labbe's writing, this was the best option available for reactive notebooks. However, he also notes in his documentation, "this is admittedly a somewhat cumbersome interface to a book."
 
-    To get around this, I have also created a [fork of his book](https://github.com/babetCode/Kalman-and-Bayesian-Filters-in-Python) on GitHub which
-    - Includes a `pyproject.toml` file, so that if you have [uv](https://docs.astral.sh/uv/) installed you can run the book immediately with a single command.
-    - Publishes the `.ipynb` files to a [jupyter-book](https://jupyterbook.org/) so that you can read on the web without downloading (not interactive, but I prefer it to the PDF).
-
 (about-publishing-architechture)=
-## Publishing Architechture
+## Publishing Architecture
 
+% Publishing Architecture: intro, core, and conclusion
 By using [jupyter-book-marimo](https://github.com/marimo-team/jupyter-book-marimo) to publish content to the web, this book can run interactive code in the browser without any downloads or configuration on the user end.
   
 (about-sec-writing-principles)=
 ## Writing Principles
 
+% Writing Principles: intro
 In my pursuit of a middle ground between introduction and textbook, I've made the following notes-to-self:
 
 - I like textbook writing because it uses well defined language and provides a more complete understanding of material (so those who have the prerequisite knowledge can get the most out of it).
@@ -46,6 +45,9 @@ Therefore, my favorite writing (where the most people can get the most out of it
 3. Require minimal prerequisite knowledge
 4. Be concise and easy to read
 
+The four subsections below make each principle precise.
+
+% Writing Principles: core
 (about-sec-definitions)=
 ### Definitions
 
@@ -70,7 +72,7 @@ Definition
 
 - If possible, order concepts by dependency so that nothing is used before it is introduced. If, in some scenario, the reader's understanding would improve by referencing a future concept that is not worth fully introducing, this should be made explicit, such as
 
-    > Not every subset of $\mathbb R$ is a {term}`borel set`."
+    > Not every subset of $\mathbb R$ is a {term}`borel set`.
 - When it helps the reader, start with a concrete example, then generalize; intuition makes formalism feel motivated rather than arbitrary.
 - Justify steps rather than asserting them. Include a derivation or proof when possible and link to one when it isn't.
 - Make examples interactive, so readers can change an input and see the result.
