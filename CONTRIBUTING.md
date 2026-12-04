@@ -1,6 +1,4 @@
-# Contributing
-
-This page is the single reference for writing and revising the book's pages. If a question comes up that this guide does not settle, ask the main author rather than inventing a convention. Many rules below are checked by `make check`; [Checking a Notebook](#checking-a-notebook) lists which.
+This page is the single reference for writing and revising the book's pages. If a question comes up that this guide does not settle, ask me rather than inventing a convention. Many rules below are checked by `make check`; [Checking a Notebook](#checking-a-notebook) lists which.
 
 ## Contents
 

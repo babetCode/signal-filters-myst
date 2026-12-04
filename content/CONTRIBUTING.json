@@ -1,0 +1,643 @@
+{
+  "description": "Concept DAG for CONTRIBUTING.md, as an adjacency list, produced by Plan. Each concept maps each of its dependencies to the roles that dependency plays (definitional, motivational, justificational). Terms are defined inline in the section that first uses them and have no node. A convention's rules are requirements of its definition, and their rationale is its key property. Group nodes (notebook-files, markdown-elements, links-and-terms, writing-style, figures-and-interactive) are defined by their members' rules and combine their members' key properties. Premises are stated, not proved; facts about outside sources cite them; reasoned arguments count as proofs. The writing-process subtree (writing-process, plan, draft, edit) has the same specifications and edges as in about.json, so the two plans compose; CONTRIBUTING.md becomes its only home.",
+  "target": "contributing",
+  "baseline": {
+    "writing-principles": "#about-sec-writing-principles",
+    "book-pages": "The book's pages: each symbol, term, result, or running example this guide names is linked to the page that defines it.",
+    "directed-graphs": "https://en.wikipedia.org/wiki/Directed_graph",
+    "recursion": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
+    "depth-first-traversal": "https://en.wikipedia.org/wiki/Depth-first_search",
+    "marimo": "https://docs.marimo.io",
+    "myst-markdown": "https://mystmd.org/guide",
+    "jupyter-book": "https://jupyterbook.org",
+    "python": "https://docs.python.org/3/",
+    "numpy": "https://numpy.org/doc/stable/",
+    "matplotlib": "https://matplotlib.org/stable/",
+    "markdown": "https://commonmark.org/help/",
+    "latex-math": "https://en.wikibooks.org/wiki/LaTeX/Mathematics",
+    "html-css": "https://developer.mozilla.org/en-US/docs/Web",
+    "yaml": "https://yaml.org/spec/",
+    "git": "https://git-scm.com/doc",
+    "shell-and-make": "https://www.gnu.org/software/make/manual/",
+    "uv": "https://docs.astral.sh/uv/",
+    "bibtex": "https://www.bibtex.org/"
+  },
+  "citations": {
+    "jupyter-book-marimo": "https://marimo-team.github.io/jupyter-book-marimo",
+    "marimo-islands": "https://docs.marimo.io/guides/island_example/",
+    "myst-directives": "https://mystmd.org/guide/directives",
+    "myst-frontmatter": "https://mystmd.org/guide/frontmatter",
+    "konigs-lemma": "https://en.wikipedia.org/wiki/K%C5%91nig%27s_lemma",
+    "mifflin1990": "@mifflin1990",
+    "wishnofsky1958": "@wishnofsky1958"
+  },
+  "concepts": {
+    "contributing": {
+      "section": "contributing",
+      "definition": "A conforming page is a new or revised notebook, notebooks/*.py, that is planned, drafted, and edited by the writing process; laid out as the page anatomy says; written in the book's conventions (notebook files, notation, markdown elements, links and terms, writing style, figures and interactive elements, code the reader sees, page width, running examples); added to the book as Adding a Page says, if it is new; and passes the checks. Besides its notebook, a contribution only adds entries to content/refs.bib and abbreviations to content/myst.yml: the rest of content/myst.yml, scripts/, other notebooks, and the rest of content/ change only when the main author asks. Where this guide is silent, the contributor asks the main author rather than inventing a convention.",
+      "key_property": "A conforming page (1) teaches its key concept from its Prerequisites box (page-anatomy, from the writing process's guarantee); (2) is interactive, with at least one element that teaches what static text cannot (figures-and-interactive); (3) builds strictly and runs without errors (checks); (4) renders the same in the marimo editor and on the site, in both themes, with nothing scrolling sideways at 606 px (notebook-files, markdown-elements, figures-and-interactive, code-the-reader-sees, page-width); and (5) agrees with every other page in notation, wording, terms, labels, and running-example numbers (notation, writing-style, links-and-terms, markdown-elements, running-examples), which holds because the files every page shares change only through the main author or by additions.",
+      "hook": "Many authors, human and agent, write the book's pages. Without one standard they drift apart: a symbol or term changes meaning between pages, links and the build break, and figures become unreadable in dark mode.",
+      "terms": ["conforming page", "contribution", "main author"],
+      "dependencies": {
+        "writing-process": ["definitional", "justificational"],
+        "build-pipeline": ["definitional", "justificational"],
+        "notebook-files": ["definitional", "justificational"],
+        "notation": ["definitional", "justificational"],
+        "markdown-elements": ["definitional", "justificational"],
+        "links-and-terms": ["definitional", "justificational"],
+        "page-anatomy": ["definitional", "justificational"],
+        "writing-style": ["definitional", "justificational"],
+        "figures-and-interactive": ["definitional", "justificational"],
+        "code-the-reader-sees": ["definitional", "justificational"],
+        "page-width": ["definitional", "justificational"],
+        "running-examples": ["definitional", "justificational"],
+        "checks": ["definitional", "justificational"],
+        "adding-a-page": ["definitional"],
+        "frontmatter": ["definitional"],
+        "citations": ["definitional"]
+      }
+    },
+    "writing-process": {
+      "section": "contributing-sec-writing-process",
+      "definition": "The writing process on (C, B) runs Plan to get the plan, Draft to write T from it, and Edit to check T and repair its errors, in that order.",
+      "key_property": "Guarantee: if G is acyclic with every node reachable from C, T passes Coverage, and every section is self-contained and tight, then T teaches C from B. Self-similarity: each section teaches its concept c from B_c, and the concept DAG for any d in G is the part of G reachable from d.",
+      "example": "#contributing-sec-writing-process-example",
+      "terms": ["target", "baseline", "step", "key property", "covers", "teaches", "grounded", "focused", "gap", "clutter"],
+      "dependencies": {
+        "plan": ["definitional", "justificational"],
+        "draft": ["definitional", "justificational"],
+        "edit": ["definitional", "justificational"]
+      }
+    },
+    "plan": {
+      "section": "contributing-sec-writing-process-plan",
+      "definition": "Step 0: fix B. Step 1: specify each concept, list its dependencies with their roles, drop those in B, and plan the rest, breaking any cycle. Step 2: traverse G depth-first from C for the depth-first tree and draft order.",
+      "key_property": "G is finite and acyclic, every node is reachable from C, the draft order puts every concept after its dependencies, and G depends only on C and B.",
+      "terms": ["closed under dependency", "well-defined concept space", "primitive", "obligation", "near miss", "dependency", "dependent", "definitional", "motivational", "justificational", "lemma", "term", "in progress", "child", "depth-first tree", "draft order", "plan"],
+      "dependencies": {}
+    },
+    "draft": {
+      "section": "contributing-sec-writing-process-draft",
+      "definition": "One section per concept, nested as the depth-first tree, each written for a reader holding B_c, with an introduction, body, core, and conclusion.",
+      "key_property": "The section for c covers exactly the concepts reachable from c that B_c lacks, all before c's core.",
+      "terms": ["section", "B_c", "introduction", "hook", "motivation", "preview", "body", "core", "conclusion", "purpose", "summary", "remotivation", "closing remarks"],
+      "dependencies": {
+        "plan": ["definitional", "justificational"]
+      }
+    },
+    "edit": {
+      "section": "contributing-sec-writing-process-edit",
+      "definition": "Run the six checks (Terms, Claims, Steps, Use, Relevance, Coverage) on every section, trace each error to the plan or the section, repair it, and repeat until no check fails.",
+      "key_property": "If no check fails, T teaches C from B (proved in the Writing Process core).",
+      "terms": ["error", "Terms", "Claims", "Steps", "Use", "Relevance", "Coverage", "self-contained", "tight"],
+      "dependencies": {
+        "plan": ["definitional"],
+        "draft": ["definitional"]
+      }
+    },
+    "build-pipeline": {
+      "section": "contributing-sec-how-the-book-is-built",
+      "definition": "Every page is a marimo notebook, notebooks/*.py. scripts/sync_notebooks.py exports each notebook to MyST Markdown in content/nb/*.md: a prose cell (one that displays a static mo.md string) becomes plain MyST text, and every other cell, including computed markdown (an mo.md cell whose text depends on other variables), becomes a {marimo} directive that runs as an island in the reader's browser. The script also rewrites marimo syntax for admonitions, glossary entries, frontmatter, and # jb: options into MyST, and warns about whatever it cannot convert. scripts/toc_generator.py builds content/nb/toc.md, which lists every page in order with its headings, glossary terms, and results. Jupyter Book 2 with jupyter-book-marimo builds content/ into a static site; the strict build fails on any unresolved term, label, or citation. content/myst.yml holds the page order, the part titles, and the book-wide settings. Builds run each notebook in the project environment (pyproject.toml, uv.lock) and cache its output in .marimo-cache/. The commands used while writing are make book-write, make check, make check-examples, make book-build (NO_CACHE=1 re-runs every page), make preview, make sync-notebooks, and make clean; the Makefile's comments describe the rest.",
+      "key_property": "Every generated file is computed from the notebooks and the project configuration, so notebooks/*.py is the source of truth: an edit there reaches the site at the next build, and a hand edit to content/nb/ (git-ignored) is overwritten. A page re-runs only when its code cells, its # /// script block, or uv.lock change, or a figure it links to is missing; an edit to a prose cell never re-runs it. Assumption: every package a notebook imports is also in pyproject.toml (uv add --dev); the build warns when the two disagree.",
+      "terms": ["export", "prose cell", "computed markdown", "island", "sync script", "strict build", "source of truth", "make book-write", "make check", "make check-examples", "make book-build", "make preview", "make sync-notebooks", "make clean"],
+      "dependencies": {}
+    },
+    "notebook-files": {
+      "section": "contributing-sec-notebook-files",
+      "definition": "A notebook is a copy of the skeleton whose frontmatter, cell options, marimo usage, and determinism, speed, and safety follow their subsections.",
+      "key_property": "Every notebook runs top to bottom, reproducibly and in about 20 s, works reactively in the marimo editor, and exports to MyST without sync warnings.",
+      "terms": [],
+      "dependencies": {
+        "cell-options": ["definitional", "justificational"],
+        "skeleton": ["definitional", "justificational"],
+        "frontmatter": ["definitional", "justificational"],
+        "marimo-rules": ["definitional", "justificational"],
+        "determinism": ["definitional", "justificational"]
+      }
+    },
+    "cell-options": {
+      "section": "contributing-sec-cell-options",
+      "definition": "Cell settings that marimo does not export itself (it exports hide_code, the cell name, disabled, and the column) are set by a # jb: comment on a cell's first line: # jb: option1=value1 option2=value2. The options are include, editor, server-output, echo, eval, output, error, hide-output, and unparsable, each with a default and an effect (table). This book uses include=false for every cell the reader should not see (imports, display settings, data, figure-saving cells, and code whose source the page shows separately) and editor=true with server-output=false only on a cell the reader is invited to edit that ends in an expression the reader sees. It never uses echo=true, leaves every other option at its default, and has no other # jb: comments.",
+      "key_property": "Each option has exactly one use, so a cell's # jb: line tells how the reader meets it. echo=true is excluded because static source has no syntax highlighting and does not wrap on the site; server-output=false on an editor cell avoids duplicated output when the reader re-runs it.",
+      "terms": ["# jb: option"],
+      "dependencies": {
+        "build-pipeline": ["definitional"]
+      }
+    },
+    "skeleton": {
+      "section": "contributing-sec-skeleton",
+      "definition": "Every notebook is a copy of the skeleton, changing only the title, the frontmatter values, and the dependencies. The skeleton has a # /// script block, an App with app_title and css_file=\"notebook-styles.css\", and three named cells at the top, in this order: frontmatter (a jb-frontmatter comment, which the sync script merges into the page's frontmatter), imports (every import and nothing else; include=false), and display_settings (plt.style.use, the graphic helper, and any other display-only setup; include=false). Prose cells follow, one mo.md cell per subsection. Hidden setup that later cells read (generated data, constants, helpers) goes in include=false cells with descriptive names such as data, simulator, or plot_helpers, preferably one data cell. File name: ch<n>_<slug>.py or appendix_<l>_<slug>.py. Title: app_title is the page title (\"<n>. <Title>\", \"Appendix <L>: <Title>\", \"Home\", \"Introduction\"), never repeated as a # heading. Dependencies: only what the notebook imports, with the exact specifiers in ALLOWED_DEPENDENCIES in scripts/check_notebooks.py. css_file stays; the sync script comments it out of the exported frontmatter.",
+      "key_property": "Every notebook has the same structure and pinned dependencies, so the sync script, the checks, and the build treat every page the same way, and every setup cell can be found by name.",
+      "example": "The skeleton file itself.",
+      "terms": ["skeleton", "named cell", "graphic helper", "app_title", "data cell"],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"],
+        "cell-options": ["definitional"]
+      }
+    },
+    "frontmatter": {
+      "section": "contributing-sec-frontmatter",
+      "definition": "Each key of a page's frontmatter comes from exactly one source. app_title gives title. content/myst.yml, under project:, gives numbering, math (the site's LaTeX macros), abbreviations, license, and the book's own title, authors, and abstract; MyST merges numbering, math, and abbreviations into every page. The jb-frontmatter comment gives, in this order: subtitle (title case; every page except Home), short_title (at most 40 characters; required when the title is longer), description (one plain-text sentence of at most 160 characters, with no markdown, math, or HTML, and symbols spelled in words), label (the page label: index, intro, ch1 to ch21, appa to appd), and rarely abbreviations (only one that must not apply on other pages). Values are double-quoted, nested keys indented 2 spaces, and no other key is set on a page without the main author's approval. Abbreviations are defined once, in content/myst.yml, alphabetically, with one expansion each. MyST matches each key case-sensitively anywhere in prose, longest first, and a null value claims its text without showing anything, so after adding an abbreviation, run make sync-notebooks and add a null entry for every word it matches inside. Every sync warning is fixed.",
+      "key_property": "Each key has one source, so no per-page copy can drift from the book's (as per-page abbreviation copies once did). Link previews and search results show each page's description, and every abbreviation expands on hover without matching inside other words.",
+      "counterexample": "Without diff: null, the abbreviation iff would match inside 'different'.",
+      "terms": ["page label", "abbreviation"],
+      "dependencies": {
+        "skeleton": ["definitional"],
+        "build-pipeline": ["definitional"]
+      }
+    },
+    "marimo-rules": {
+      "section": "contributing-sec-marimo-rules",
+      "definition": "Every global name is defined in exactly one cell; cell-local names start with _; a cell's signature lists every global it reads, and its return tuple every global other cells use. A string with backslashes is raw (r\"\"\"), and an rf\"\"\" string doubles its literal braces, LaTeX braces included. A prose cell is @app.cell(hide_code=True), def _(mo):, and mo.md(r\"\"\" ... \"\"\") with its content indented 4 spaces. Computed markdown is kept small and limited to plain text and math, because {term} references, citations, footnotes, labels, and cross-reference links do not work in it on the site. A widget is created in one cell, its .value is read in another, and it is displayed with its output.",
+      "key_property": "marimo runs the notebook reactively (each cell re-runs exactly when a global it reads changes), and every prose cell exports as MyST text, so its links, terms, and citations work on the site.",
+      "example": "mo.vstack([slider, graphic(fig)])",
+      "terms": [],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"],
+        "skeleton": ["motivational"]
+      }
+    },
+    "determinism": {
+      "section": "contributing-sec-determinism-speed-and-safety",
+      "definition": "Every random generator is seeded with a fixed seed (rng = np.random.default_rng(<seed>)); a notebook's total run time stays under about 20 s (vectorize, and keep Monte Carlo sizes modest); and eval and exec are never called on user input, which a small purpose-built parser reads instead.",
+      "key_property": "Every build produces the same page, so numbers stated in the prose match the output; builds stay fast; and since cells run in the reader's browser, a reader's input cannot run arbitrary code.",
+      "terms": [],
+      "dependencies": {
+        "build-pipeline": ["justificational"]
+      }
+    },
+    "notation": {
+      "section": "contributing-sec-notation",
+      "definition": "Every page uses the global notation (a table of symbol, meaning, and the page that introduces it), and Chapters 17-21 use the orientation conventions identically: the ENU navigation frame, the FLU body frame, R^n_b from body to navigation, ZYX Euler angles, Hamilton scalar-first quaternions, the kinematics, the specific force, the IMU models, and the right (body-frame) error-state perturbation. A page that needs a symbol not listed defines it in the text before using it.",
+      "key_property": "A symbol means the same thing on every page, so a result from one page can be used on another without translation. The table also records the choices that avoid clashes (a blackboard-bold P against P_k; subscripted unscented-transform parameters against the gains alpha and beta).",
+      "premises": ["The orientation conventions are the author's choices; the text notes that the JPL quaternion convention differs and that Earth rotation is neglected."],
+      "core_subsections": ["contributing-sec-global-notation", "contributing-sec-orientation-conventions"],
+      "terms": [],
+      "dependencies": {}
+    },
+    "markdown-elements": {
+      "section": "contributing-sec-markdown-elements",
+      "definition": "A page's admonitions, definitions, labels, citations, results and proofs, tables, math, and footnotes take the forms their subsections give.",
+      "key_property": "Each element has one form per role and renders the same in the marimo editor and on the site, and every label and citation key it introduces is unique and resolves under the strict build.",
+      "terms": [],
+      "dependencies": {
+        "admonitions": ["definitional", "justificational"],
+        "definition-boxes": ["definitional", "justificational"],
+        "labels": ["definitional", "justificational"],
+        "citations": ["definitional", "justificational"],
+        "results-and-proofs": ["definitional", "justificational"],
+        "tables": ["definitional", "justificational"],
+        "math": ["definitional", "justificational"],
+        "footnotes": ["definitional", "justificational"]
+      }
+    },
+    "admonitions": {
+      "section": "contributing-sec-admonitions",
+      "definition": "Admonitions are written in marimo's /// syntax, which the sync script converts to MyST, and each role has exactly one form, its kind reserved for it: Definition (note), Key Idea (attention), Assumptions and Failure Modes (caution), Tip (tip), Prerequisites (important), and Axiom, Theorem, Lemma, Corollary, and Proof (admonition with the role class axiom, theorem, lemma, corollary, or proof). An optional attrs line, attrs: {class: ..., id: ...} indented 4 spaces, follows the title: a role class turns the block into the matching prf: directive and is required on every axiom, result, and proof; the only other class is dropdown, allowed on Proof and Tip boxes; id is exported as :label:. Icons are always off. Every block ends with /// alone on a line, and admonitions never nest. Three roles give the form of Draft's jobs: a Key Idea box states what a reader should remember from a section (the summary job); an Assumptions and Failure Modes box follows every major result's proof and lists each assumption and what goes wrong when it fails (the core's assumptions and the closing remarks' counterexample); a Tip holds what a reader can skip without losing the thread.",
+      "key_property": "A box's look tells its role, the same box renders in the marimo editor and on the site, and keeping important free for Prerequisites is why axioms, results, and proofs use /// admonition with role classes. Assumption: every sync warning is fixed (unknown attrs key, mismatched title word, unsupported kind), and blocks never nest, because the sync regexes end a block at the first /// line.",
+      "terms": ["admonition", "role", "role class", "attrs line", "Key Idea", "Assumptions and Failure Modes", "Tip", "dropdown"],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"],
+        "draft": ["definitional"]
+      }
+    },
+    "definition-boxes": {
+      "section": "contributing-sec-definitions",
+      "definition": "A definition is a glossary entry inside a Definition box: the body's first line is <u>**Term**</u>, then a blank line, then the definition. The term is in sentence case with no math; the definition is a necessary-and-sufficient test that uses only words already defined; secondary terms defined in the same box are italicized there, get no glossary entry of their own, and are linked through the main term.",
+      "key_property": "A {term} reference to the entry works on every page, and hovering over it shows the whole box.",
+      "example": "The Covariance box.",
+      "terms": ["glossary entry", "secondary term"],
+      "dependencies": {
+        "admonitions": ["definitional"]
+      }
+    },
+    "labels": {
+      "section": "contributing-sec-labels",
+      "definition": "A label names a page, heading, table, or figure that links can point to, and is unique across the book. A page's label is its frontmatter label; every other label has the form <page>-<kind>-<slug>, in lowercase ASCII with hyphens, where kind is sec, ax, thm, lem, cor, fig, or tbl and the slug comes from the heading or result name. A heading, table, or figure gets its label from an HTML comment, <!-- label: ... -->, on its own line immediately before it in the same prose cell; the sync script converts it to (label)= and warns about a label not in this form. Every ## and ### heading in a prose cell has a label. A label is derived once and never changes; before removing one, grep notebooks/*.py for links to it. No heading is wrapped in an invisible div to make a link target.",
+      "key_property": "Every link target is unique and permanent, so a link keeps resolving after the heading it points to is renamed. The comment is invisible in the marimo editor, unlike a raw (label)= line; an invisible div would also list unseen sections in the page outline, be read aloud by screen readers, depend on the theme's classes, and show as a raw directive in marimo.",
+      "example": "<!-- label: ch4-sec-kolmogorovs-axioms --> before ## Kolmogorov's Axioms. Labels that still name pounds show labels outliving renames.",
+      "premises": ["No figure or table has a label yet; the first one must be confirmed against the strict build. Heading and result labels are confirmed to resolve across pages."],
+      "terms": ["label"],
+      "dependencies": {
+        "frontmatter": ["definitional"],
+        "build-pipeline": ["definitional"]
+      }
+    },
+    "citations": {
+      "section": "contributing-sec-citations-and-web-links",
+      "definition": "Every published work (book, paper, preprint, datasheet) is cited by its content/refs.bib key: [@key] usually, @key when the authors are part of the sentence, [@key, Ch. 5] for a part, [see @key] with a lead-in, and [@a; @b] for several. A missing work is added to refs.bib before it is cited, without changing other entries: keyed by first author and year (a descriptive key for datasheets and undated works), with details from its DOI record or publisher, never from memory, and a doi, or else a url. Every other web resource (Wikipedia, software documentation, project sites) is an inline markdown link to a URL confirmed to be correct.",
+      "key_property": "Every outside source is either in one bibliography with checked details, where the strict build fails on an unknown key, or a confirmed link.",
+      "terms": ["refs.bib key"],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"]
+      }
+    },
+    "results-and-proofs": {
+      "section": "contributing-sec-theorems-lemmas-corollaries-and-proofs",
+      "definition": "A result is a Theorem (a main result), a Lemma (a result used mainly to prove another), or a Corollary (a result that follows from a preceding one by a short argument). Every result has a name, in title case and in parentheses in its box's title, where the word before the parentheses matches the role class, and an id, a label of kind thm, lem, or cor. Its proof follows immediately in a Proof box and ends with a blacksquare (MyST draws no end-of-proof mark of its own); when a proof is not given, the Proof box says so and cites one. Each ZFC axiom in Chapter 2 is an axiom block with an id of kind ax, under its own heading, holding only the axiom in words and in symbols, with everything else in the prose around it. Axioms, results, and proofs are not numbered (:enumerated: false).",
+      "key_property": "Every axiom and result can be referred to by name from any page, and hovering over a link to one shows exactly that statement. Numbers would be a second way to refer to them, one that MyST restarts on every page and the marimo editor does not show.",
+      "example": "Theorem (Optimal Gain) with its dropdown proof and the MyST it exports to; Axiom (Pairing).",
+      "terms": ["result", "theorem", "lemma", "corollary", "axiom block"],
+      "dependencies": {
+        "admonitions": ["definitional"],
+        "labels": ["definitional"],
+        "citations": ["definitional"]
+      }
+    },
+    "tables": {
+      "section": "contributing-sec-tables",
+      "definition": "Every table is introduced by a sentence saying what it compares. Its separator row has explicit alignment (:--- for text, :---: for short entries such as symbols, numbers, or yes/no); cells are short, with <br> before a formula that follows prose in a cell. A table whose entries come from code is a markdown table in computed markdown, never a LaTeX array, hand-written HTML, mo.ui.table, or a displayed DataFrame.",
+      "key_property": "Static and computed tables look the same in both themes: a rule in content/styles.css replaces marimo's row shading, which ignores dark mode, for markdown tables only, so no notebook needs a workaround (rewriting about thirty tables as arrays or HTML would have cost readability and duplicated code).",
+      "terms": [],
+      "dependencies": {
+        "build-pipeline": ["definitional"]
+      }
+    },
+    "math": {
+      "section": "contributing-sec-math",
+      "definition": "Inline math is $...$ and display math $$...$$; a display is part of its sentence and carries its punctuation. Every mathematical symbol is written in LaTeX wherever LaTeX renders (prose, headings, admonition titles, table cells, figure labels in matplotlib mathtext, widget labels), and no Unicode math character appears anywhere in a notebook or in content/myst.yml. In a plain-text field, where LaTeX cannot render (app_title, the description, content/myst.yml, {term} link text, code, image alt text, dropdown and radio options), a symbol is spelled in words or written in ASCII. Symbols follow the notation. The four macros existsin, forallin, existssubseteq, and forallsubseteq are defined once for the site in content/myst.yml; a notebook that uses them also has an include=false cell in display_settings that calls mo.latex with their newcommand definitions and then mo.output.clear(), copied from notebooks/ch1_language_of_logic.py. No new macros are added.",
+      "key_property": "Each symbol has one written form, which renders in both the marimo editor and on the site and avoids the publishing problems Unicode has caused.",
+      "example": "app_title \"The Optimal Alpha\"; {term}`sigma-algebra` for a term whose name contains a symbol.",
+      "terms": ["plain-text field"],
+      "dependencies": {
+        "notation": ["definitional"],
+        "frontmatter": ["definitional"],
+        "skeleton": ["definitional"],
+        "cell-options": ["definitional"]
+      }
+    },
+    "footnotes": {
+      "section": "contributing-sec-footnotes",
+      "definition": "A footnote ([^name]) is defined in the same mo.md cell that references it. Footnotes hold remarks that would interrupt the sentence, and standard terms the text does not otherwise use (such as sentence in formal logic), which may instead go in an appendix; anything the argument depends on belongs in the text.",
+      "key_property": "The text reads without interruption and never depends on a footnote, while readers can still connect the book's terms to other texts.",
+      "terms": [],
+      "dependencies": {}
+    },
+    "links-and-terms": {
+      "section": "contributing-sec-links-and-terms",
+      "definition": "A page links its glossary terms, cross-references, the terms in its admonitions, and its informal first uses as their subsections say.",
+      "key_property": "Every link lands on the target its text names, and from any sentence or box a reader can follow every term to its definition and on down to the axioms; this is how the book keeps prerequisites minimal.",
+      "terms": [],
+      "dependencies": {
+        "glossary-terms": ["definitional", "justificational"],
+        "cross-references": ["definitional", "justificational"],
+        "terms-in-admonitions": ["definitional", "justificational"],
+        "informal-first-use": ["definitional", "justificational"]
+      }
+    },
+    "glossary-terms": {
+      "section": "contributing-sec-glossary-terms",
+      "definition": "Each term is defined exactly once in the book, in a Definition box; before defining one, check that it does not exist (grep notebooks/*.py for <u>**...**</u>, or read content/nb/toc.md). A term is referenced as {term}`variance` or {term}`variances <variance>`, with the glossary name in lowercase, wherever it is used in its defined meaning: at its first such use in each section. Only terms that exist or that the page defines are referenced. Link text is a plain-text field, so a term whose name contains a symbol is linked by its name in words.",
+      "key_property": "Every term has one definition, one hover away from each section that uses it, and the strict build fails on a reference to a term that does not exist.",
+      "example": "{term}`variances <variance>`",
+      "terms": [],
+      "dependencies": {
+        "definition-boxes": ["definitional"],
+        "build-pipeline": ["definitional", "justificational"],
+        "math": ["definitional"]
+      }
+    },
+    "cross-references": {
+      "section": "contributing-sec-cross-references",
+      "definition": "A link points to the most specific target that contains what is referenced (the theorem, definition, or section; a whole page only when the whole page is meant) and has the form [link text](#label), never [](#label); a defined term is linked with {term}, not a label. Between them, the link text and its sentence name the target and, if it is on another page, that page, in one of three forms: the link text names the target; the link text names the page and the section; or the sentence names the target and a parenthetical link names the page. Until a target has a label, the link points to its page and the link text names the section.",
+      "key_property": "A reader, and the hover preview, lands on exactly what is referred to, and the sentence alone says what and where it is; every cross-reference has the same form.",
+      "counterexample": "[](#label) renders a page-relative number such as 'Theorem 3'.",
+      "terms": ["most specific target", "link text"],
+      "dependencies": {
+        "labels": ["definitional"],
+        "glossary-terms": ["definitional"]
+      }
+    },
+    "terms-in-admonitions": {
+      "section": "contributing-sec-terms-in-admonitions",
+      "definition": "Every admonition (Definition, axiom, result, Proof, Key Idea, Tip, Prerequisites, Assumptions and Failure Modes) links its own terms: the first use of a term in a box is linked even if the prose around the box already linked it, and every axiom and result the box names is linked to its label.",
+      "key_property": "A hover pop-up shows a box without the prose around it, so these links are what let a reader follow every unfamiliar word in a box, one pop-up at a time, down through every layer it is built on to the axioms and back. This is how the book keeps prerequisites minimal without asking every reader to read every chapter.",
+      "example": "From Signal, hover over function, then relation, ordered pair, singleton, and the Pairing axiom.",
+      "terms": ["hover pop-up"],
+      "dependencies": {
+        "glossary-terms": ["definitional"],
+        "admonitions": ["definitional"],
+        "cross-references": ["definitional", "justificational"]
+      }
+    },
+    "informal-first-use": {
+      "section": "contributing-sec-words-used-before-their-definition",
+      "definition": "When a word must be used informally before its definition, its first informal use carries a footnote that says so and links to the definition: 'Used informally here; defined precisely in [Chapter 4: Kolmogorov's Axioms](#ch4-sec-kolmogorovs-axioms).' This footnote is the form of the informal flag that Draft's introduction and Edit's Terms check require.",
+      "key_property": "A reader never mistakes an informal use for the definition and always knows where the definition is.",
+      "terms": [],
+      "dependencies": {
+        "footnotes": ["definitional"],
+        "cross-references": ["definitional"],
+        "draft": ["definitional"],
+        "edit": ["definitional"]
+      }
+    },
+    "page-anatomy": {
+      "section": "contributing-sec-page-anatomy",
+      "definition": "Each page is the section for its key concept, written by Draft's template, and the page anatomy gives the page-level form of Draft's jobs. Introduction: the Prerequisites box, the page's first prose cell, is how the page declares its B: exactly what the page uses from earlier pages, appendices, and outside resources, each item linked to its most specific target (or to a whole chapter when it lists several concepts from it), with an item the page can do without marked '(optional; ...)'. The opening paragraph does the introduction's other jobs; its hook says why the key concept matters for filtering. Body and core: ## sections and ### subsections, in title case and never #, since the page already has a title; the key concept's core goes under its own heading after its children. Conclusion: ## Summary does the purpose, summary, and remotivation jobs; ## What's Next is a closing remark that links the next page and says which question it answers, required when the page sets up necessary content for another page (when another page's Prerequisites box lists a non-optional item from it). Home has no Prerequisites box, Summary, or What's Next, and the Introduction has no Prerequisites box. Main path and appendices: a main-path page never sacrifices precision (every definition precise, every result proved or cited); appendices hold foundational material many readers already know; a main-path page that relies on an appendix result lists that section in its Prerequisites box.",
+      "key_property": "Each page teaches its key concept from its Prerequisites box: by the writing process's self-similarity, a section drafted by Draft's template that passes Edit teaches its concept from its B, and the box declares that B. Every page another page needs ends with a What's Next link onward, so a reader can move through the book along its dependencies. Assumption: the box lists everything the page uses, which is Edit's Steps check with the box as B.",
+      "example": "A Prerequisites box listing [Chapter 6: Variance of a Linear Combination](#ch6-thm-variance-of-a-linear-combination) and, marked optional, [Appendix C: Derivatives](#appc-sec-derivatives).",
+      "terms": ["key concept", "Prerequisites box", "opening paragraph", "Summary", "What's Next", "sets up necessary content", "main path", "appendix"],
+      "dependencies": {
+        "draft": ["definitional"],
+        "writing-process": ["justificational"],
+        "edit": ["justificational"],
+        "admonitions": ["definitional", "motivational"],
+        "cross-references": ["definitional", "motivational"]
+      }
+    },
+    "writing-style": {
+      "section": "contributing-sec-writing",
+      "definition": "A page's prose follows the rules of precise language, voice, units and numbers, and spelling and terminology.",
+      "key_property": "Each sentence has one reading, its grammatical person says whether it is argument or the reader's own situation, and each quantity, number, and word is written the same way on every page.",
+      "terms": [],
+      "dependencies": {
+        "precise-language": ["definitional", "justificational"],
+        "voice": ["definitional", "justificational"],
+        "units-and-numbers": ["definitional", "justificational"],
+        "spelling-and-terminology": ["definitional", "justificational"]
+      }
+    },
+    "precise-language": {
+      "section": "contributing-sec-precise-language",
+      "definition": "Eleven rules, each from proofreading: (1) quantifiers are 'every' or 'each' and 'some' or 'at least one', never 'any'; (2) every axiom and result referred to is named and linked, not 'the lemma' or 'this', unless the sentence continues the previous one's thought; (3) every pronoun and abstract noun has an antecedent in the same or the previous sentence, and a sentence asserting a relationship names both sides; (4) types stay straight: an object is never said to be something of a different kind; (5) only a definition looks like a definition, and italics in running text mark a word being defined in that sentence; (6) every forward reference says what is coming and where; (7) the imperative is only for mathematical steps and thought experiments; (8) 'conversely', 'so', 'hence', 'therefore', and 'similarly' are used only in their logical sense; (9) 'clearly', 'obviously', 'trivially', and 'it is easy to see' never replace a reason, though they may describe the size of an observed effect; (10) unexpected generality is explained where it occurs; (11) the obvious question is answered, or linked, where it arises.",
+      "key_property": "Each sentence has exactly one reading, and every reference, connective, and claim of ease names what it relies on, so a reader holding the section's B can check it.",
+      "example": "The 'Clear' sentence of each rule's pair.",
+      "counterexample": "The 'Unclear' sentence of each pair: a near miss that breaks only that rule.",
+      "terms": [],
+      "dependencies": {
+        "results-and-proofs": ["definitional"],
+        "cross-references": ["definitional"]
+      }
+    },
+    "voice": {
+      "section": "contributing-sec-voice",
+      "definition": "Reasoning (derivations, proofs, claims, and choices) uses 'we'. 'You' is for the reader's own situation, in a thought experiment or example where the reader is the person in it, and for directions about using the book, such as how to read an appendix or what to do with an interactive element.",
+      "key_property": "The grammatical person tells the reader whether a sentence is part of the shared argument or about their own situation.",
+      "example": "'Substituting them confirms that these satisfy relations 1 and 2.'",
+      "counterexample": "'You can confirm by substitution that these satisfy relations 1 and 2.'",
+      "terms": [],
+      "dependencies": {}
+    },
+    "units-and-numbers": {
+      "section": "contributing-sec-units-and-numbers",
+      "definition": "Quantities are in SI units and units accepted for use with SI (minutes, hours, days, and degrees for angles), except food energy, which is in kcal; pounds, feet, miles, and other non-SI units are never used. A space separates a number from its unit (0.5 kg in prose; a spaced unit in math), and commas separate thousands (20,000 in prose; 20{,}000 in math).",
+      "key_property": "Every quantity on every page is in one system, so values from different pages can be compared and combined without conversion, and food energies match the food labels readers see.",
+      "terms": [],
+      "dependencies": {}
+    },
+    "spelling-and-terminology": {
+      "section": "contributing-sec-spelling-and-terminology",
+      "definition": "American spelling, spell-checked; 'Fraenkel', not 'Frankel'; AHRS is the attitude and heading reference system; the estimate of x_k before z_k is incorporated is the prediction until Chapter 8 defines prior; gain means only the factor by which a filter multiplies the innovation (1/k, alpha, beta, K_k), never a 'weight', so in the bulking example a person puts on weight; 'statement', never 'proposition'.",
+      "key_property": "Each word has one meaning throughout the book and is used only after the page that defines it: gain is defined in the Introduction at the cumulative average's 1/k, its first instance, before Chapters 2 and 6 use it, and Chapter 7 defines only the optimal gain; 'proposition' would be ambiguous because the logic chapter's word is 'statement'.",
+      "terms": [],
+      "dependencies": {}
+    },
+    "figures-and-interactive": {
+      "section": "contributing-sec-figures-and-interactive-elements",
+      "definition": "A page's figures, per-theme figures, and interactive elements follow their subsections.",
+      "key_property": "Every figure reads the same in both themes and is described for readers who cannot see it, and every page is interactive, with each interactive element teaching what its introduction promises.",
+      "terms": [],
+      "dependencies": {
+        "figures": ["definitional", "justificational"],
+        "dark-mode-figures": ["definitional", "justificational"],
+        "interactive-elements": ["definitional", "justificational"]
+      }
+    },
+    "figures": {
+      "section": "contributing-sec-figures",
+      "definition": "An interactive figure is built in a cell that reads the widget values and outputs graphic(fig). A static figure is saved by an include=false cell to public/<page>_<name>.svg and shown by a prose cell with <img src=\"public/<page>_<name>.svg\" class=\"graphic\" alt=\"...\" />, whose alt text describes what the figure shows; running a notebook rewrites its SVGs, which are git-ignored. Figures have no captions: the sentence before a figure says what it shows. Plot style: the default matplotlib style, axis labels with SI units, ax.grid(visible=True, alpha=0.9, linewidth=0.4), italic titles, and labels and legends in the text's symbols. Color roles: measurements are hollow black circles (C0 for dense streams), estimates C1, truth a black solid line, predictions a red dotted line, and 2-sigma bands C1 shading at alpha=0.2.",
+      "key_property": "Figures look and read the same on every page, one color per role, describe themselves to readers who cannot see them, and never overwrite another notebook's file, because of the page prefix.",
+      "example": "ch7_gain_curve.svg",
+      "terms": ["color role"],
+      "dependencies": {
+        "skeleton": ["definitional"],
+        "cell-options": ["definitional"],
+        "units-and-numbers": ["definitional"],
+        "math": ["definitional"]
+      }
+    },
+    "dark-mode-figures": {
+      "section": "contributing-sec-figures-in-dark-mode",
+      "definition": "In dark mode, content/styles.css applies invert(1) hue-rotate(180deg) to every .graphic. A figure that shows data by color along a colormap (imshow, pcolormesh, a heatmap or scalogram, a filled contour plot, points colored by value) is drawn once per theme instead: css_dark, DARK_STYLE, themed_graphic, and save_themed, with their matplotlib.colors imports, are copied from the display_settings cell of ch22_wavelet_transforms.py into display_settings; the drawing is a function of no arguments that returns the figure; an interactive figure outputs themed_graphic(draw), and a static one calls save_themed(draw, \"<page>_<name>\") and shows both SVGs, classed light-only and dark-only, with the same alt text and without class graphic. In such a figure, lines and markers use cycle colors, shading behind data is translucent mid-gray (color=\"0.5\", alpha=0.24), and marks drawn on the colormap image stay as they are.",
+      "key_property": "In dark mode every colormap keeps its colors (bright where the colorbar is bright), and the dark copy matches the filtered figures around it because DARK_STYLE maps every non-colormap color through the filter's own formula. No single filter can darken a white background without reversing a lightness-encoded colormap, so figures without one keep the simpler filter.",
+      "counterexample": "Under the filter, viridis's dark purple for low values becomes pale lilac and its yellow for high values dark brown, so the brightest parts show the weakest values.",
+      "terms": ["per-theme figure"],
+      "dependencies": {
+        "figures": ["definitional", "motivational"],
+        "skeleton": ["definitional"]
+      }
+    },
+    "interactive-elements": {
+      "section": "contributing-sec-interactive-elements",
+      "definition": "Every page has at least one interactive element that teaches something static text cannot. Each is introduced by a paragraph immediately before it stating what it shows, what each control changes, and what to look for; shows only quantities defined in the text, labeled with the text's symbols; discloses anything random or arbitrary in it and how its displayed objects relate to each other; and is followed, where it helps, by the conclusion the reader should have reached. If a reader cannot say what an element demonstrates after reading its introduction, the introduction is rewritten or the element replaced.",
+      "key_property": "Every page is interactive in the browser (the book's second goal), and a reader learns from each interactive element what its introduction promises.",
+      "terms": ["interactive element"],
+      "dependencies": {}
+    },
+    "code-the-reader-sees": {
+      "section": "contributing-sec-code-the-reader-sees",
+      "definition": "Code is shown in one of three ways. Code the reader is invited to edit is a cell with # jb: editor=true server-output=false that ends in an expression the reader sees, preceded by its own prose cell holding the editable-code note word for word. Code the reader reads (reference implementations, models, simulators, data setup, and any cell that only defines names) is a fenced copy: a prose cell holding the code in a python block, in a plain \"\"\" string in which each \"\"\" of the code is written \"\\\"\\\" and the code has no backslash, placed immediately before its running cell, which has # jb: include=false; the copy matches the running cell exactly apart from the # jb: line and the final return, and whoever edits one updates the other. Code that is not run (fragments, pseudo-code, other libraries or languages) is a fenced block in a prose cell. Code the reader sees is ASCII only, uses names that match the text's symbols (x_hat, x_pred, P_pred, K, y_tilde), gives each function a one-line docstring saying what it returns in the text's quantities, and is short, with comments that say why a line exists or which equation it implements.",
+      "key_property": "The reader sees highlighted, wrapping code that is exactly the code that runs, can copy and type it, and can edit and re-run code wherever editing visibly changes a result.",
+      "example": "The editable-code note; the fenced copy of ema and its running cell.",
+      "terms": ["editable cell", "editable-code note", "fenced copy", "running cell"],
+      "dependencies": {
+        "cell-options": ["definitional"],
+        "marimo-rules": ["definitional"],
+        "notation": ["definitional"]
+      }
+    },
+    "page-width": {
+      "section": "contributing-sec-page-width",
+      "definition": "On a desktop screen the text column is 606 px wide in a browser window 768-1279 px wide and 634 px in a wider one, and an admonition's border and padding take about 36 px of it. Every element fits 606 px wherever a reasonable rewrite allows. Display math is checked by eye with a margin, and a display too wide is split with aligned inside $$...$$ (never align* or gathered): several equations go one per line, aligned at the relation; a chain breaks before a relation symbol; a long expression breaks before + or - with an indented continuation; a long left-hand side gets its own line; words inside a display end the line or the display; a wide matrix or table is named in blocks or split; the sentence's punctuation goes at the end of the last line. Every line of code the reader sees has at most 79 characters as shown on the page, shortened by breaking a docstring after its summary, moving a trailing comment above, breaking inside brackets, or naming a subexpression, with a fenced copy's running cell changed the same way. A computed table keeps its header and row labels short. A row of controls is laid out with mo.hstack([...], justify=\"start\", wrap=True).",
+      "key_property": "On a desktop screen nothing scrolls sideways: 79 characters of the code font at about 7.2 px each fit 606 px, aligned displays fit the column and render in both MyST and marimo, static tables wrap their cells, and rows of controls wrap. (On a phone some scrolling is unavoidable.)",
+      "example": "The aligned split of the alpha-beta update and of the error recursion for e_k.",
+      "terms": ["text column"],
+      "dependencies": {
+        "math": ["definitional"],
+        "code-the-reader-sees": ["definitional"],
+        "tables": ["definitional"],
+        "interactive-elements": ["definitional"],
+        "admonitions": ["definitional"]
+      }
+    },
+    "running-examples": {
+      "section": "contributing-sec-running-examples",
+      "definition": "Pages reuse the running examples exactly: the bathroom scale (Intro, Ch 2-9; readings scale_z), bulking (Intro, Ch 6, 9, 10, 13; canonical data bulk_z, with the Mifflin-St Jeor BMR and a fixed number of kcal per kg; a page that needs a different truth still uses the same noise seed), load-cell counts (Ch 11-13), the 1-D cart (Ch 14), the pendulum (Ch 15-16), and the IMU (Ch 19-21, in the orientation conventions, with the gait simulator of Ch 20 copied verbatim into Ch 21). Their numbers and seeds live only in scripts/running_examples.toml, and make check-examples runs every notebook and compares its data and constants with that file.",
+      "key_property": "Numbers agree from page to page, and a page that drifts from the file fails make check-examples. The examples' round SI values (70 kg, sigma = 0.5 kg, 0.1 kg/day) halve every deviation and quarter every variance of the original pound values, so the conversion left gains and other dimensionless results unchanged.",
+      "terms": ["running example"],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"],
+        "notation": ["definitional"],
+        "units-and-numbers": ["justificational"],
+        "determinism": ["definitional"]
+      }
+    },
+    "checks": {
+      "section": "contributing-sec-checking-a-notebook",
+      "definition": "After every change, from the project root (with PYTHONUTF8=1 on Windows outside make), run make check, uv run marimo check --strict on the notebook, uv run python on the notebook (no errors, about 20 s), make check-examples, and make book-build, and fix the notebook until all pass. make check reports an error for each broken rule in its table (fenced copies, editor cells, 79-character lines, echo, page anatomy, heading labels, glossary terms defined once, Unicode math, 'proposition', non-SI units, dependencies, and, through make check-examples, running-example data) and a note for each 'clearly', 'obviously', 'trivially', and 'it is easy to see', which is read. marimo check's MF007 warning on a fenced copy containing \"\"\" is expected and the only one allowed; marimo check --fix is never run on such a notebook. Then the rendered page (make preview, in a window about 1200 px wide) is checked by eye: admonitions render as boxes; links and term references, including those in hover pop-ups, go to the right place; nothing scrolls sideways; tables, math, and figures display without wrapping mid-formula; interactive elements work and match their introductions; and in dark mode every table is readable and every colormap looks as it does in light mode, with each per-theme figure shown exactly once.",
+      "key_property": "A page that passes the commands builds strictly (every term, label, and citation resolves), runs without errors in about 20 s, and breaks none of the rules make check tests; the by-eye list covers what no script measures: rendered width, hover links, interactive behavior, and dark mode.",
+      "terms": ["MF007"],
+      "dependencies": {
+        "build-pipeline": ["definitional", "justificational"],
+        "cell-options": ["definitional"],
+        "skeleton": ["definitional"],
+        "page-anatomy": ["definitional"],
+        "labels": ["definitional"],
+        "citations": ["definitional"],
+        "glossary-terms": ["definitional"],
+        "cross-references": ["definitional"],
+        "terms-in-admonitions": ["definitional"],
+        "admonitions": ["definitional"],
+        "tables": ["definitional"],
+        "math": ["definitional"],
+        "figures": ["definitional"],
+        "dark-mode-figures": ["definitional"],
+        "interactive-elements": ["definitional"],
+        "code-the-reader-sees": ["definitional"],
+        "page-width": ["definitional"],
+        "precise-language": ["definitional"],
+        "spelling-and-terminology": ["definitional"],
+        "units-and-numbers": ["definitional"],
+        "running-examples": ["definitional"]
+      }
+    },
+    "adding-a-page": {
+      "section": "contributing-sec-adding-a-page",
+      "definition": "A new page is created from the skeleton with its file name, app_title, subtitle, description, and label; the main author adds it to the table of contents in content/myst.yml; its Prerequisites box is written, every page it lists gets a What's Next section, and the page before it points to it; then the checks are run.",
+      "key_property": "The new page appears in the book's order, every page it needs points onward to it, and it passes the checks.",
+      "terms": [],
+      "dependencies": {
+        "skeleton": ["definitional"],
+        "frontmatter": ["definitional"],
+        "build-pipeline": ["definitional"],
+        "page-anatomy": ["definitional"],
+        "checks": ["definitional"]
+      }
+    }
+  },
+  "outside_text": {
+    "contributing-sec-writing-process-example": "Linked example for writing-process, moving here from about.md with the writing process; its concepts (Euclid's lemma, Bézout's identity, gcd, division with remainder) do not join G.",
+    "notebooks/ch22_wavelet_transforms.py": "Holds the per-theme figure helpers that dark-mode-figures says to copy; linked, not covered.",
+    "notebooks/ch1_language_of_logic.py": "Holds the LaTeX-macro cell that math says to copy; linked, not covered.",
+    "scripts/running_examples.toml": "The running examples' numbers and seeds; linked, never copied (running-examples).",
+    "scripts/check_notebooks.py": "Implements make check and holds ALLOWED_DEPENDENCIES; linked.",
+    "Makefile": "Its comments describe the commands not used while writing; linked."
+  },
+  "cycle_fixes": [
+    "page-anatomy <-> admonitions (definitional): the Prerequisites box's contents, its example, and '(optional; ...)' items move from admonitions to page-anatomy; admonitions only names the Prerequisites role and its form.",
+    "page-anatomy <-> cross-references (definitional): the rule for linking Prerequisites items moves from cross-references to page-anatomy.",
+    "admonitions <-> labels (definitional): admonitions says only that id is exported as :label:; the id's format and the warning about it move to labels and results-and-proofs, and the ban on invisible-div headings moves to labels.",
+    "labels <-> frontmatter (definitional): frontmatter defines the page labels (index, intro, ch1 to ch21, appa to appd), and labels builds every other label on them.",
+    "labels <-> results-and-proofs (definitional): results-and-proofs requires an id on every axiom and result; labels gives only the format.",
+    "definition-boxes <-> glossary-terms (definitional): the rule that each term is defined once moves from definition-boxes to glossary-terms.",
+    "footnotes <-> informal-first-use (definitional): footnotes no longer lists informal first uses; informal-first-use builds on footnotes.",
+    "precise-language <-> results-and-proofs (justificational): results-and-proofs justifies naming results without precise-language (names work on every page, numbers do not), so precise-language rule 2 can depend on it.",
+    "skeleton <-> cell-options (definitional): cell-options describes the book's uses of include=false without naming the skeleton's cells.",
+    "skeleton <-> frontmatter (definitional): the skeleton says only that its frontmatter cell's comment is merged into the page's frontmatter; frontmatter gives the keys.",
+    "named cells <-> math, dark-mode-figures (definitional): named cells merge into skeleton, whose display_settings holds any other display-only setup; math and dark-mode-figures say what they add there.",
+    "figures <-> dark-mode-figures (definitional): figures no longer mentions colormaps; dark-mode-figures builds on figures.",
+    "frontmatter <-> math (definitional): frontmatter states the plain-text rule for description directly; math depends on frontmatter for the macros.",
+    "page-width <-> math, code-the-reader-sees, tables, interactive-elements (definitional): every width rule moves to page-width, which depends on the elements it constrains."
+  ],
+  "dropped": {
+    "contents": "A navigation list, not a concept; if kept, it sits outside the section structure.",
+    "guiding-principles": "Replaced by the writing principles in B (#about-sec-writing-principles). Items 1, 2, 3, 5, 7, and 8 restate them; item 4 (example first) is superseded by Plan step 1a, which gives an example only when the statements alone would not let a reader name an instance; item 6 (interactivity) is the first requirement of interactive-elements. The claim that they come from notebooks/index.py is stale.",
+    "agent-scope": "Part of the definition of contributing.",
+    "commands": "Terms of build-pipeline.",
+    "named-cells": "Merged into skeleton.",
+    "web-links": "Merged into citations.",
+    "decisions": {
+      "Heading labels use an HTML comment": "labels",
+      "Glossary terms whose names contain a symbol": "math, glossary-terms",
+      "No Unicode math anywhere": "math",
+      "Results are not numbered": "results-and-proofs",
+      "Axioms, theorems, and proofs use /// admonition with role classes": "admonitions",
+      "Axioms are prf:axiom blocks holding only the axiom": "results-and-proofs",
+      "Fenced copies of running code": "code-the-reader-sees",
+      "editor=true is reserved for code the reader is invited to edit": "cell-options, code-the-reader-sees",
+      "Shared frontmatter lives in content/myst.yml": "frontmatter",
+      "Every page has a label, and links to whole pages use it": "frontmatter, cross-references",
+      "Licenses": "No node: it concerns the repository, not a page. Move it to the README, or leave it only in content/myst.yml.",
+      "SI units everywhere, with kcal for food energy": "units-and-numbers, running-examples",
+      "Reasoning uses we": "voice",
+      "What's Next is required exactly when another page needs this one": "page-anatomy",
+      "This guide keeps no copies of what the notebooks already say": "No node: it is Focus applied to this guide's own text.",
+      "Headings in this guide are unnumbered": "No node: a choice about this guide's own text.",
+      "Nothing should scroll sideways at 606 px": "page-width",
+      "Figures with a colormap are drawn once per theme": "dark-mode-figures",
+      "Every admonition links its own glossary terms": "terms-in-admonitions",
+      "Gain is defined in the Introduction": "spelling-and-terminology",
+      "Tables printed by computed cells are fixed in content/styles.css": "tables"
+    }
+  },
+  "notes": [
+    "Shared words: section, key property, introduction, summary, closing remark, step, and example keep the writing process's meanings throughout. The current guide uses 'section' for a heading (for example, a term is linked 'at its first use in each section'); Draft must either keep the writing process's meaning or say 'heading'.",
+    "What make check reports is stated in checks. Another section may say that its rule is checked only with a forward link to Checking a Notebook.",
+    "Page anatomy now requires the key concept's core (definition, key property, proof) under its own heading after the page's children; existing pages may not have one.",
+    "Other relocations, which avoid edges rather than cycles: 'statement, not proposition' is kept only in spelling-and-terminology; 'use the running examples' numbers exactly' and the running examples' seeds are kept only in running-examples; the footnotes rule no longer says 'main path'; terms-in-admonitions states its own rule for linking named axioms and results instead of citing precise-language rule 2.",
+    "The writing process's introduction in about.md assumes 'the four principles above'. In CONTRIBUTING.md the principles are in B, declared with a link in the introduction of contributing.",
+    "Baseline links not taken from CONTRIBUTING.md or about.json (python, numpy, matplotlib, markdown, latex-math, html-css, yaml, git, shell-and-make, uv, bibtex, jupyter-book) are unconfirmed; the Web Links rule requires confirming them before they go into the text."
+  ],
+  "depth_first_tree": {
+    "contributing": ["writing-process", "build-pipeline", "notebook-files", "notation", "markdown-elements", "links-and-terms", "page-anatomy", "writing-style", "figures-and-interactive", "code-the-reader-sees", "page-width", "running-examples", "checks", "adding-a-page"],
+    "writing-process": ["plan", "draft", "edit"],
+    "plan": [],
+    "draft": [],
+    "edit": [],
+    "build-pipeline": [],
+    "notebook-files": ["cell-options", "skeleton", "frontmatter", "marimo-rules", "determinism"],
+    "cell-options": [],
+    "skeleton": [],
+    "frontmatter": [],
+    "marimo-rules": [],
+    "determinism": [],
+    "notation": [],
+    "markdown-elements": ["admonitions", "definition-boxes", "labels", "citations", "results-and-proofs", "tables", "math", "footnotes"],
+    "admonitions": [],
+    "definition-boxes": [],
+    "labels": [],
+    "citations": [],
+    "results-and-proofs": [],
+    "tables": [],
+    "math": [],
+    "footnotes": [],
+    "links-and-terms": ["glossary-terms", "cross-references", "terms-in-admonitions", "informal-first-use"],
+    "glossary-terms": [],
+    "cross-references": [],
+    "terms-in-admonitions": [],
+    "informal-first-use": [],
+    "page-anatomy": [],
+    "writing-style": ["precise-language", "voice", "units-and-numbers", "spelling-and-terminology"],
+    "precise-language": [],
+    "voice": [],
+    "units-and-numbers": [],
+    "spelling-and-terminology": [],
+    "figures-and-interactive": ["figures", "dark-mode-figures", "interactive-elements"],
+    "figures": [],
+    "dark-mode-figures": [],
+    "interactive-elements": [],
+    "code-the-reader-sees": [],
+    "page-width": [],
+    "running-examples": [],
+    "checks": [],
+    "adding-a-page": []
+  },
+  "draft_order": [
+    "plan", "draft", "edit", "writing-process",
+    "build-pipeline",
+    "cell-options", "skeleton", "frontmatter", "marimo-rules", "determinism", "notebook-files",
+    "notation",
+    "admonitions", "definition-boxes", "labels", "citations", "results-and-proofs", "tables", "math", "footnotes", "markdown-elements",
+    "glossary-terms", "cross-references", "terms-in-admonitions", "informal-first-use", "links-and-terms",
+    "page-anatomy",
+    "precise-language", "voice", "units-and-numbers", "spelling-and-terminology", "writing-style",
+    "figures", "dark-mode-figures", "interactive-elements", "figures-and-interactive",
+    "code-the-reader-sees",
+    "page-width",
+    "running-examples",
+    "checks",
+    "adding-a-page",
+    "contributing"
+  ]
+}

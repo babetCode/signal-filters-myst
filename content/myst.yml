@@ -73,7 +73,7 @@ project:
     # Runs jupyter-book-marimo once per page, with a page cache (see the script).
     - ../scripts/marimo_plugin.mjs
   static_files:
-    - STYLEGUIDE.md
+    - ../CONTRIBUTING.md
   toc:
     - file: index.md
     - file: about.md
@@ -123,6 +123,7 @@ project:
         - file: nb/appendix_c_calculus.md
         - file: nb/appendix_d_linear_algebra.md
     - file: book-index.md
+    # - file: contributing_page.md
 site:
   template: book-theme
   options:
