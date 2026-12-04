@@ -32,3 +32,5 @@ notebooks/public/
 content/nb/
 
 settings.local.json
+
+phyphox_imu_viz_settings.json
