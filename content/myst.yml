@@ -123,7 +123,7 @@ project:
         - file: nb/appendix_c_calculus.md
         - file: nb/appendix_d_linear_algebra.md
     - file: book-index.md
-    # - file: contributing_page.md
+    - file: writing-process.md
 site:
   template: book-theme
   options:

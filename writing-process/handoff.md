@@ -1,14 +1,17 @@
 # Handoff: Writing Process, next steps
 
-*Written 2026-12-04 for a future conversation. The file being worked on is [writing-process.md](writing-process.md), in this folder.*
+*Written 2026-12-04 and updated 2026-12-05, for a future conversation. The file being worked on is [writing-process.md](writing-process.md), in this folder. It is published as its own page through [content/writing-process.md](../content/writing-process.md), which includes it, and `content/myst.yml` lists that page in the table of contents.*
 
 ## Context
 
-**What the file is.** It describes a writing process (Plan, then Draft, then Edit) that takes a target concept C and a reader baseline B and produces a text that teaches C from B. A worked example (Euclid's lemma) follows. It used to be the "Writing Process" section of `about.md`. The user is removing it from there, so this file will stand alone.
+**What the file is.** It describes a writing process (Plan, then Draft, then Edit) that takes a target concept C and a reader baseline B and produces a text that teaches C from B. A worked example (Euclid's lemma) follows. It used to be the "Writing Process" section of `about.md` and now stands alone.
 
 **The user's goals.**
 
-- **Primary, and the user's only priority:** a precise framework that takes (B, C) and outputs:
+- **Primary (restated 2026-12-05):** a process that lets both human and agentic authors plan, draft, edit, and verify the *structural validity* of technical teaching text. It should work in both directions:
+  - *plan first:* from a target C and a baseline B to a concept DAG, then to a text (what the file describes now);
+  - *text first:* from a text to its concept DAG, which can then be checked, as Lean blueprints do.
+- **The earlier statement of the primary goal (2026-12-04)** still describes the plan-first direction: a precise framework that takes (B, C) and outputs
   1. an acyclic hierarchy of concepts, terms and definitions, running from C down to a foundation of primitives and members of B;
   2. a template for writing a text from that hierarchy that teaches C from B.
 - **Nice-to-haves, only if they don't conflict with the primary goal:** use established terminology from existing fields instead of coining terms, and take on feedback from an outside reviewer (a friend).
@@ -20,11 +23,12 @@
 
 **How the user likes to work.**
 
-- Work from the named file. Don't explore the repo or probe tooling beyond what a task needs. Task 1 needs to read the old DAG JSON, and Task 2 needs to check link targets; both are in scope.
+- Work from the named file. Don't explore the repo or probe tooling beyond what a task needs.
 - The user checks Mermaid rendering themselves with the book's build.
-- For anything beyond the tasks below, propose and let the user decide.
+- For anything beyond the agreed tasks, propose and let the user decide.
+- `writing-process.md` uses CRLF line endings. Preserve them when editing with a script (in Python, open the file with `newline=""`).
 
-**What changed in the last session** (so the vocabulary below makes sense):
+**What changed on 2026-12-04** (so the vocabulary below makes sense):
 
 - **Node types.** G has three node types. *Concepts* and *terms* together are the *taught* nodes. *Given* nodes are members of B, cited proofs and linked examples, and they form the *foundation*.
 - **Interface and holding.** A concept's *interface* is its definition plus its key property with that property's assumptions. A reader *holds* a concept when they know its interface. B must be closed under definitional dependency, which makes it a down-set.
@@ -32,15 +36,53 @@
   - *Definitional:* the dependency occurs in the interface.
   - *Motivational:* it occurs in the examples.
   - *Justificational:* it occurs in the proof of the key property or of the definition's obligation. Obligation proofs moved here from definitional; that was a judgment call.
-- **Plan's key property.** It now rests on two stated assumptions: no infinite chain of distinct nodes, and finitely many cycle fixes. It also includes a new property, *Founded*: every path from C ends at a given node. Edges to nodes still in progress are called *back edges*, and the draft order is described as a *linear extension*.
+- **Plan's key property.** It rests on two stated assumptions: no infinite chain of distinct nodes, and finitely many cycle fixes. It includes *Founded*: every path from C ends at a given node. Edges to nodes still in progress are *back edges*, and the draft order is a *linear extension*.
 - **Fixed specifications.** Each node's specification is fixed once, from the node and B alone. This is what makes plans compose.
 - **The skeleton.** Draft first lays out a *skeleton* by walking the depth-first tree. Entering a concept emits its introduction, leaving it emits its core and conclusion, and leaving a term emits its definition. The writer then fills the skeleton with prose.
-- **Worked example.**
-  - It now has 4 concepts, 4 terms and 3 given nodes.
-  - gcd's proof now names induction, so all of B is reached (a judgment call).
-  - Counterexamples for results are no longer called near misses.
+- **Worked example.** It has 4 concepts, 4 terms and 3 given nodes. gcd's proof names induction, so all of B is reached (a judgment call). Counterexamples for results are not called near misses.
+
+**What changed on 2026-12-05:**
+
+- **Borrowed terms are linked** at their first use (Task 2, below, is done).
+- **Step 1c** now says that a link which only credits a term's source does not make the node given, since T still teaches it.
+- **A related-work paragraph** ends the Writing Process conclusion. It names Gagné's learning hierarchies, knowledge space theory, Ausubel's advance organizers, rhetorical structure theory, Reiter and Dale's stages of natural-language generation, and Lean blueprints, each as a parallel rather than a source.
+- **Lean blueprints, settled with the user:** the user developed the concept DAG first and learned about blueprints afterward. Blueprints inspired the aim of making the concept DAG work both ways. The related-work paragraph's last sentence states that aim, which the text doesn't yet deliver.
+
+## Open: restructure for both directions (decide before Tasks 1 and 3)
+
+On 2026-12-05 the user asked whether supporting text-first needs only small changes or a restructure, and what process would let an agent write better teaching text. The proposal below was made in conversation and **awaits the user's decision**. Don't apply it without approval.
+
+- **One source of truth.** Make the annotated text the source of truth, and treat G as a view extracted from it, the way a blueprint's graph is extracted from its LaTeX. Plan-first and text-first then become two ways of producing an annotated text, followed by the same verification.
+- **Annotations.**
+  - Each node is a labeled unit: a definition, a result, an example, or a proof (MyST's `prf:` directives are a candidate).
+  - Each use of a node is a cross-reference.
+  - The role follows from where the reference sits: in a statement it is definitional, in an example motivational, and in a proof justificational.
+- **Separate validity from layout.**
+  - The guarantee needs only an order that puts each node after its dependencies, plus the local checks. It doesn't need the nested depth-first layout.
+  - The skeleton becomes a recommended default.
+  - Coverage becomes: one defining unit per taught node, and the order respects G.
+- **Split Edit into two kinds of checks.**
+  - *Mechanical checks on the extracted G and the order:* acyclic, reachable, founded, ordered, and every dependency referenced in the part that matches its role.
+  - *Judgment checks:* no unreferenced (implicit) uses, every claim justified, every step follows.
+- **The caveat to keep in view.** Finding implicit uses is the hard part of text-first. It moves into extraction rather than going away. Blueprints have Lean to catch implicit uses; prose has only a careful reader.
+- **An agent workflow.**
+  - Plan as data, validated by a script and reviewed by a human.
+  - Draft each node with only B and its dependencies' interfaces in context.
+  - Extract G from the draft and diff it against the plan.
+  - Verify each section with a fresh agent that must cite where every step comes from.
+  - Check correctness and readability in separate passes.
+
+**Questions for the user:**
+
+- **Scope of text-first.** Only texts written with annotations, or arbitrary existing texts that an agent must annotate first?
+- **Annotation burden.** Reference every use, or the first use in each unit plus a linter for later uses?
+- **Layout.** Should the nested depth-first layout stay required, or become a default?
+
+**Blueprint ideas, assessed on 2026-12-04:** annotating the text and generating the graph from it is the proposal above. Tracking a status per node (planned, drafted, passed the checks), as `\leanok` does, is useful across a whole book but not needed for one section. Machine-checking the proofs in Lean is not worth it for this book: it is far too costly, and Edit's checks concern what each step relies on, which Lean doesn't check for prose.
 
 ## Task 1: Create `writing-process/writing-process-dag.json`
+
+**On hold until the restructure decision.** If annotations are adopted, generate this file from the annotated text instead of writing it by hand.
 
 This is the section's own concept DAG: the process applied to itself. The previous version lives in `content/about.json` (path from earlier notes; verify it). The user will rename that file to `about-dag.json` and reuse it for `about.md`, so don't rename or edit it.
 
@@ -61,68 +103,29 @@ This is the section's own concept DAG: the process applied to itself. The previo
 - **Given:**
   - *Declared in B:* directed graphs, recursion, depth-first traversal.
   - *Cited:* Kőnig's lemma.
-  - *Linked:* well-founded, linear extension, down-set, and the glossary entry for "definition".
+  - *Linked instead of taught:* well-founded, linear extension, down-set, post-order, and the glossary entry for "definition".
+  - Terms the text defines stay taught even when they now carry a source link (step 1c).
 
-**Questions for the user before building:**
+**Open question:** one node per defined term (about 60 nodes), or something coarser that matches the old JSON?
 
-- **Granularity.** One node per defined term (about 60 nodes), or something coarser that matches the old JSON?
-- **Do source links make a node given?** Task 2 adds links that only credit where a term comes from. Recommended answer: no. A node is given only when the text links to it *instead of* teaching it, so a term the text defines stays taught even with a source link. If the user agrees, add a sentence saying so to step 1c.
+## Task 2: Link every borrowed term and concept (done 2026-12-05)
 
-**A failure to expect:** "post-order" is used in Step 2 but is neither defined nor linked.
-
-## Task 2: Link every borrowed term and concept
-
-The user's rule: link each borrowed term at its first use, even when the text also defines it, so readers can see where the convention comes from. Verify every URL and anchor before adding it. Follow the file's existing style, an inline Markdown link on the term.
-
-**Inventory** (status as of this handoff; extend it as you read):
-
-| Term or idea | Where it appears | Candidate source | Status |
-|---|---|---|---|
-| directed graph, recursion, depth-first traversal | first line | Wikipedia | linked |
-| Kőnig's lemma | Plan, *Finite* | Wikipedia | linked |
-| well-founded | Plan, just before the properties | Wikipedia: Well-founded relation | linked |
-| linear extension | Plan, *Ordered* | Wikipedia: Linear extension | linked |
-| down-set | Step 0 | Wikipedia: Upper set (covers lower sets) | linked |
-| directed acyclic graph | intro ("concept DAG") | Wikipedia: Directed acyclic graph | needs link |
-| post-order, depth-first tree, back edge | Step 2, step 1d | Wikipedia: Depth-first search (check the anchors) | needs link |
-| primitive notion | Step 0 | Wikipedia: Primitive notion | needs link |
-| proof obligation, well-definedness | step 1a | Wikipedia: Well-defined expression; "proof obligation" comes from formal methods | needs link |
-| lemma | step 1b | Wikipedia: Lemma (mathematics) | needs link |
-| near miss | step 1a | Patrick Winston's 1970 thesis on learning from near misses (find a stable source) | needs link |
-| interface | intro | modular programming and information hiding (Parnas) | needs link |
-| holding a concept, B_c | intro, Step 0, Draft | knowledge space theory (Doignon and Falmagne), "knowledge state"; Wikipedia: Knowledge space | user's call |
-| prerequisite analysis | Plan as a whole | Gagné's learning hierarchies | user's call |
-| the Preview job | Draft template | Ausubel's advance organizer | user's call |
-| the core vs. the introduction and conclusion | Draft template | rhetorical structure theory (nucleus and satellite) | user's call |
-| Plan, skeleton, prose | the stages | the natural-language-generation pipeline: content determination, document structuring, realization (Reiter and Dale) | user's call |
-| the concept DAG as a whole | Plan | Lean blueprint (Patrick Massot's `leanblueprint`) | see below |
-
-In the "user's call" rows, the text gives its own name to an idea that exists elsewhere. Crediting those means either writing "cf. …" next to the term or adding a short related-work paragraph. Offer both and let the user choose.
-
-### The Lean blueprint claim
-
-The user wanted to say the whole process is "largely based on" Lean blueprints. Nothing in the last session suggested the framework was derived from blueprints. The parallel came up afterward, as precedent for typed nodes. Ask the user whether they actually started from blueprints. If not, describe it as a close parallel rather than a source, for example: "The concept DAG is the same kind of object as a Lean blueprint's dependency graph." Even with blueprints as the inspiration, "largely" overstates it.
-
-- **What the two share:**
-  - A graph whose nodes are definitions and results.
-  - Statement dependencies kept apart from proof dependencies, roughly definitional vs. justificational.
-  - A marker for results already available elsewhere: `\mathlibok` is roughly a given node.
-- **What blueprints lack:** a reader baseline, motivational dependencies, a section template, focus checks, nesting by a depth-first tree, and the guarantee.
-- **Opposite direction:** a blueprint derives its graph from annotations in the text, while this process derives the text from the graph.
-
-Check these details against the leanblueprint README before citing them.
-
-The user also asked how the process could be made more like a blueprint, and whether that would be a good idea. The last session's assessment, to confirm with the user:
-
-1. **Annotate the text and generate the graph from it**, the way blueprints use `\uses`, but split by role. Give each node a label in the Markdown and record its dependencies there. Then generate `writing-process-dag.json` and the Mermaid charts from those annotations. Probably worth it: the JSON and the text could no longer drift apart, and Edit's Use check becomes mechanical. It costs a small MyST plugin or script.
-2. **Track a status per node**, the way blueprints use `\leanok`: planned, drafted, passed the checks. Useful across a whole book, not needed for one section.
-3. **Machine-check the proofs in Lean.** Not a good idea for this book. It's far too costly for a textbook on signal filters. Edit's checks are about what each step relies on, which Lean doesn't check for prose.
+- **The rule followed:** link each borrowed term at its first use, even when the text also defines it, with an inline Markdown link on the term. Every URL and section anchor was checked.
+- **Linked:**
+  - *Main text:* theorem, lemma, interface, directed acyclic graph, dependencies, reachable, circular definition, closed under, primitive, proof obligation, counterexample, near miss, base case, back edge, child, depth-first tree, post-order, Hook, parent, induction, descendant, Self-similarity.
+  - *Worked example:* Euclid's lemma and the three members of B are linked where the example names them, as step 0 asks. Every other node is linked in its own table row, plus the Euclidean algorithm.
+- **Judgment calls:**
+  - *Proof obligation* links to Wikipedia's "Well-defined expression", since no article covers proof obligations well.
+  - *Integer combination* links to "Linear combination".
+  - *Near miss* links to Winston's 1970 MIT AI report through its permanent handle. The report is where the term comes from, though its abstract doesn't use the phrase.
+- **Left unlinked:** everyday words (example, proof, hypothesis, inference), coined terms, and Mermaid chart labels.
+- **Ideas the text names differently** are credited in the related-work paragraph (the user's choice) rather than with inline "cf." notes.
 
 ## Task 3: Style items for the user's final call
 
-These came from the reviewer or the last session and were left alone on purpose. For each one, read the current text, give a recommendation (do it, do part of it, or skip it, with one line of why), and wait for the user's decision before editing. Apply only the ones the user approves.
+These came from the reviewer or an earlier session and were left alone on purpose. For each one, read the current text, give a recommendation (do it, do part of it, or skip it, with one line of why), and wait for the user's decision before editing. Apply only the ones the user approves. Items 5, 7, 9 and 14 overlap with the restructure proposal, so settle that first.
 
-1. **Long sentences (reviewer's 7.1).** Break sentences that list several properties into lists. The main case is the key-property sentence in Plan's intro, which got longer in the last session.
+1. **Long sentences (reviewer's 7.1).** Break sentences that list several properties into lists. The main case is the key-property sentence in Plan's intro.
 2. **Repetition (7.2).** Two arguments are repeated across the intro, Plan, Draft, Edit and the closing summary: why groundedness prevents gaps and focus prevents clutter, and why plans compose. State each once.
 3. **Motivate before introducing vocabulary (5.1).** Many terms are defined before the procedure appears. Suggestion: open with a concrete problem, such as explaining the Kalman filter. What must the reader know? Which concepts are needed, in what order? Which proofs? How do you know nothing unnecessary was included? Then introduce C, B and T.
 4. **Informal guarantee up front (6.1).** Before Plan, state the goal informally: every concept is introduced before it is needed, every claim is justified, and everything contributes to the target. The intro already partly does this.
@@ -132,7 +135,7 @@ These came from the reviewer or the last session and were left alone on purpose.
    - dependencies may be overlooked;
    - planning and editing must finish;
    - the process checks the structure of each justification, not whether it is true or clear.
-7. **Template wording (2.3).** Say that every concept's section does the four jobs, but they need not be four visible parts. Option: frame the core as the required part (the nucleus, in rhetorical structure theory) and the jobs of the introduction and conclusion as optional (satellites).
+7. **Template wording (2.3).** Say that every concept's section does the four jobs, but they need not be four visible parts. Option: frame the core as the required part (the nucleus, in rhetorical structure theory, now cited in related work) and the jobs of the introduction and conclusion as optional (satellites).
 8. **One more sentence in Draft's proof (2.1).** Add: "Any dependency of c that is not a descendant of c in the depth-first tree must already have been visited and covered before the section for c begins." Alternatively, cite the white-path theorem.
 9. **G need not be a tree (the reviewer's note on Step 2).** Say explicitly that G is a DAG, and that the depth-first tree is the presentation hierarchy drawn from it.
 10. **Specifications ignore their dependents (4.1).** Emphasize this in Plan's intro and name the cost: material that is unused locally, like gcd's key property in the example.
@@ -148,9 +151,10 @@ These came from the reviewer or the last session and were left alone on purpose.
 ## Other open items (not style)
 
 - **Bézout's identity has no counterexample.** Step 1a calls for one in which an assumption fails (here, a = b = 0). Add one, or say why it's omitted.
+- **Related work promises more than the text delivers.** Its last sentence states the aim of running the process from text to DAG, which no part of the text describes yet. Resolve it with the restructure, or trim the sentence.
 - **Consequences of leaving `about.md`:**
-  - The intro's "On their own, the principles above can only be judged by feel" refers to principles that appeared earlier in `about.md`. It will point at nothing.
+  - The intro's "On their own, the principles above can only be judged by feel" refers to principles that appeared earlier in `about.md`. It now points at nothing.
   - The labels `about-sec-writing-process*` and the link `#about-sec-writing-process-example` still carry the old `about-` prefix.
-  - Headings start at `###`. A standalone file probably needs a top-level heading.
+  - The page wrapper sets the title "Writing Process", but the included file's headings start at `###`. Check the heading levels in the build.
   - `` {term}`definition` `` relies on the book's glossary. Check that it still resolves.
 - **The charts haven't been rendered.** The Plan, Draft and worked-example charts all changed. The worked-example chart (11 nodes, 16 edges) is the most likely to need layout work.
