@@ -72,11 +72,25 @@ On 2026-12-05 the user asked whether supporting text-first needs only small chan
   - Verify each section with a fresh agent that must cite where every step comes from.
   - Check correctness and readability in separate passes.
 
-**Questions for the user:**
+**The user's answers (2026-12-05):**
 
-- **Scope of text-first.** Only texts written with annotations, or arbitrary existing texts that an agent must annotate first?
-- **Annotation burden.** Reference every use, or the first use in each unit plus a linter for later uses?
-- **Layout.** Should the nested depth-first layout stay required, or become a default?
+- **Scope.** The process should be modular and optimized for annotated texts. Edit is the entry point for any text that changes after Draft, and its checks exist so that changes don't break anything. Edit should also accept an entirely unannotated text, with a modular step that annotates it so it can re-enter the cycle.
+- **Annotations.** Each node is annotated with the nodes it depends on. How many times a dependency is used doesn't matter. So: per-node dependency lists, as blueprints use `\uses`, with no mark at each use.
+- **Layout.** The user questions whether the skeleton is needed at all.
+- **The problem the framework addresses.** The user pointed to Grant Sanderson's (3Blue1Brown) remarks in an interview with Dwarkesh Patel, in the chapter "Good writing requires theory of mind that AI still lacks". The points the user endorsed:
+  - LLMs explain known ideas well, but reward-hack checklists: they produce polished text that hits every expected feature and is still bad.
+  - Writing isn't modular the way code is, because the text is the product.
+  - LLMs model readers poorly.
+  - Learners depend on a human author who curates a motivated order of ideas.
+  - Good exposition sometimes states something slightly wrong on purpose and corrects it later.
+
+**Follow-up proposal (2026-12-05), awaiting the user's decision:**
+
+- **Edit starts with a reading pass that produces annotations.** A reader holding exactly B_c lists what each unit uses and cites where each step comes from. Stored annotations, if any, are compared against that list. An unannotated text simply has nothing stored to compare.
+- **Replace the skeleton with a *motivated* property.** Each node is introduced only when something the reader is already pursuing needs it, and the text has said so. The skeleton guarantees this by construction (the parent's preview), which is its real purpose; it would become one way to satisfy the property.
+- **Allow provisional claims.** A deliberately simplified claim is allowed if it is marked, corrected later, and nothing's proof depends on it.
+- **Scope re-checks after an edit by interface.** A change to a node's proof or examples re-checks that node. A change to its interface also re-checks its dependents.
+- **Prefer checks that are hard to fake.** Favor graph checks, cited steps, and reader tests (a reader at B_c states and applies the interface) over checks for surface features like "has a hook". Caveat: an LLM reader already knows well-known material, so it isn't truly at B.
 
 **Blueprint ideas, assessed on 2026-12-04:** annotating the text and generating the graph from it is the proposal above. Tracking a status per node (planned, drafted, passed the checks), as `\leanok` does, is useful across a whole book but not needed for one section. Machine-checking the proofs in Lean is not worth it for this book: it is far too costly, and Edit's checks concern what each step relies on, which Lean doesn't check for prose.
 
