@@ -9,7 +9,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(app_title="Introduction", css_file="notebook-styles.css")
 
 
@@ -22,7 +22,6 @@ def frontmatter(mo):
     label: intro
     -->
     """)
-    return
 
 
 @app.cell
@@ -95,7 +94,6 @@ def _(mo):
     More measurements can allow for better {term}`estimates <estimate>`, even if *none* of the measurements are 100% precise.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -106,7 +104,6 @@ def _(mo):
     1. We can assume your weight does not change over short periods of time (a few seconds).
     2. Your weight can be represented by a single number.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -121,7 +118,6 @@ def _(mo):
 
     [^informal-function]: Used informally here: a function assigns to each input exactly one output. Functions are defined precisely in [Chapter 2](#ch2-sec-functions).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -133,7 +129,6 @@ def _(mo):
     A {term}`function` whose {term}`domain` is a set of times (or positions) and whose value at each time (or position) is the value of some quantity, such as a voltage, a force, or a weight, at that time (or position).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -148,7 +143,6 @@ def _(mo):
 
     Because nobody stands perfectly still, the force on the platform fluctuates as your weight shifts, so the measurements differ from your true weight. Even if you stood perfectly still, electrical fluctuations in the load cell and the ADC would remain. We call these differences **noise**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -160,7 +154,6 @@ def _(mo):
     The difference between a measured {term}`signal` and the true signal it represents. For measurements $z_k$ of true values $x_k$, the noise at step $k$ is $z_k - x_k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -170,7 +163,6 @@ def _(mo):
 
     Since the stream of measurements from the ADC constantly fluctuates, we can never know your true weight with 100% precision (remember, it's impossible to measure anything with 100% precision). The best we can do is to compute an **estimate** of it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -182,7 +174,6 @@ def _(mo):
     A value that is computed from measurements (and from assumptions fixed in advance, such as "the weight does not change") and is used in place of an unknown true value. We write $\hat x_k$ ("x hat") for the estimate of $x_k$ computed after the measurement $z_k$ has been incorporated.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -192,7 +183,6 @@ def _(mo):
 
     To keep the error small, we must remove as much of the noise as we can, hence the term **filter**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -204,7 +194,6 @@ def _(mo):
     An algorithm that maps a {term}`sequence` of measurements $z_1, z_2, z_3, \ldots$ to a sequence of {term}`estimates <estimate>` $\hat x_1, \hat x_2, \hat x_3, \ldots$ in such a way that each estimate $\hat x_k$ is computed from $z_1, \ldots, z_k$ only (together with choices fixed in advance, such as a starting value).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -216,7 +205,6 @@ def _(mo):
 
     [^informal-sequence]: Used informally here: a list $z_1, z_2, z_3, \ldots$ indexed by the steps. Sequences are defined precisely in [Chapter 3](#ch3-sec-indexed-families-and-sequences).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -224,7 +212,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/intro_filter_diagram.svg" class="graphic" alt="Flow diagram: a real-world value is measured by a measurement device, producing a sequence of digital measurements, which a filter turns into an estimate of the real-world value." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -246,7 +233,6 @@ def make_filter_diagram(IMAGES_DIR, flow, schemdraw):
         flow.Terminal().label("Estimate of the real-world value")
 
     _d.save(IMAGES_DIR / "intro_filter_diagram.svg")
-    return
 
 
 @app.cell(hide_code=True)
@@ -254,7 +240,6 @@ def _(mo):
     mo.md(r"""
     For our particular example of a scale measuring weight, this sequence looks like the following (each arrow is labeled with the output of the box before it):
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -262,7 +247,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/intro_scale_diagram.svg" class="graphic" alt="Flow diagram: force on the platform tenses and compresses strain gauges; the load cell outputs a continuous analog voltage; the ADC samples it into a sequence of digital measurements; the filter turns these into a weight estimate, shown as the scale reading." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -293,7 +277,6 @@ def make_scale_diagram(IMAGES_DIR, flow, schemdraw):
         flow.Terminal().label("Scale reading")
 
     _d.save(IMAGES_DIR / "intro_scale_diagram.svg")
-    return
 
 
 @app.cell(hide_code=True)
@@ -304,7 +287,6 @@ def _(mo):
 
     We have yet to explain *how* a filter could remove noise, but we're getting there. Imagine you step on the scale and the first 10 measurements look like this:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -312,7 +294,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/intro_weight_measurements_fig.svg" class="graphic" alt="Ten weight measurements taken 0.1 s apart, scattered between about 69.3 and 70.5 kg." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -343,7 +324,6 @@ def make_weight_measurements_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "intro_weight_measurements_fig.svg", metadata={"Date": None})
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -364,7 +344,6 @@ def _(mo):
 
     [^informal-variance]: Used informally here. Variance is defined in [Chapter 6](#ch6-thm-mean-and-variance-of-the-sample-mean), which also proves the result quoted here: the average of $k$ measurements whose noise has mean zero and variance $\sigma^2$, and is uncorrelated between measurements, has mean equal to the true value and variance $\sigma^2/k$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -382,7 +361,6 @@ def _(mo):
     - **The noise in different measurements is unrelated.** If you sway slowly back and forth, neighboring readings err in the same direction, and averaging $k$ of them reduces the {term}`variance` by much less than a factor of $k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -390,7 +368,6 @@ def _(mo):
     mo.md(r"""
     The most basic way to combine measurements is by averaging them. For example, if we only had the first two measurements, our estimate would be
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -398,7 +375,6 @@ def _(mo, scale_z):
     mo.md(rf"""
     $$({scale_z[0]:.2f} + {scale_z[1]:.2f})/2 = {(scale_z[0] + scale_z[1]) / 2:.2f}\text{{ kg}}.$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -406,7 +382,6 @@ def _(mo):
     mo.md(r"""
     After the third, we would have
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -414,7 +389,6 @@ def _(mo, scale_z):
     mo.md(rf"""
     $$({scale_z[0]:.2f} + {scale_z[1]:.2f} + {scale_z[2]:.2f})/3 = {(scale_z[0] + scale_z[1] + scale_z[2]) / 3:.2f}\text{{ kg}},$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -426,7 +400,6 @@ def _(mo):
 
     We don't actually need the whole list, though. The average only needs two numbers: the running sum $z_1 + z_2 + \cdots + z_k$ and the count $k$. But the sum has a different problem: it grows without bound. The HX711 reports each measurement as a 24-bit signed integer, which can be as large as $2^{23}$ in magnitude, while a 32-bit signed integer can hold numbers only up to about $2^{31}$ in magnitude. Since $2^{31}/2^{23} = 256$, a sum of more than 256 full-scale measurements can overflow: after about 26 seconds at 10 SPS, or about 3 seconds at 80 SPS. (Low-cost microcontrollers often lack floating-point hardware, so integer arithmetic is the natural choice.) Instead, we will store two different numbers: the count and the previous *average*, which can never grow larger than the measurements themselves.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -449,7 +422,6 @@ def _(mo):
 
     For $k = 1$ the same formula gives $\bar x_1 = \bar x_0 + (z_1 - \bar x_0) = z_1$ whatever starting value $\bar x_0$ we choose, so it holds for every $k \ge 1$. By writing each estimate in terms of the previous estimate, the factor $\frac1k$, and the new measurement, we can run this algorithm while storing only two numbers, $k$ and $\bar x_{k-1}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -457,7 +429,6 @@ def _(mo):
     mo.md(r"""
     The recursive form has a useful interpretation. Before $z_k$ arrives, our best guess for $x_k$ is $\bar x_{k-1}$: we assumed your weight does not change, so our estimate of $x_{k-1}$ is also our guess for $x_k$. A guess made *before* the measurement is called a **prediction**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -469,7 +440,6 @@ def _(mo):
     An {term}`estimate` of $x_k$ that is formed before the measurement $z_k$ is incorporated, that is, computed from $z_1, \ldots, z_{k-1}$ only (together with choices fixed in advance). We write it $\hat x_k^-$, where the minus sign means "before $z_k$".
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -477,7 +447,6 @@ def _(mo):
     mo.md(r"""
     The difference between what we measure and what we predicted is the part of $z_k$ that the prediction did not anticipate: the new information the measurement brings. It is therefore called the **innovation**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -489,7 +458,6 @@ def _(mo):
     The difference $\tilde y_k = z_k - \hat x_k^-$ between the measurement $z_k$ and the {term}`prediction` $\hat x_k^-$ of $x_k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -503,7 +471,6 @@ def _(mo):
 
     [^gain-name]: The name comes from electronics, where the gain of an amplifier is the factor by which it multiplies its input signal.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -515,7 +482,6 @@ def _(mo):
     The factor by which a {term}`filter` multiplies the {term}`innovation` $\tilde y_k$ to obtain the correction it adds to one of its {term}`estimates <estimate>`. In the update $\hat x_k = \hat x_k^- + \alpha\,\tilde y_k$, the gain is $\alpha$: with $\alpha = 0$ the estimate $\hat x_k$ equals the {term}`prediction` $\hat x_k^-$, and with $\alpha = 1$ it equals the measurement $z_k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -529,7 +495,6 @@ def _(mo):
 
     [^fixed-point]: In integer arithmetic, dividing by $k$ rounds the result. Storing the estimate with a few extra fractional bits (fixed-point arithmetic) keeps this rounding error small.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -539,7 +504,6 @@ def _(mo):
     We avoid storing every measurement, and keep every stored number bounded, by writing each {term}`estimate` in terms of the previous one: the new estimate is the {term}`prediction` plus the {term}`gain` times the {term}`innovation`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -547,7 +511,6 @@ def _(mo):
     mo.md(r"""
     This can be implemented in Python as:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -567,7 +530,6 @@ def _(mo):
         return np.array(estimates)
     ```
     """)
-    return
 
 
 @app.cell
@@ -593,7 +555,6 @@ def _(mo):
     mo.md(r"""
     Over 3 seconds, this looks like:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -601,7 +562,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/intro_cumulative_avg_fig.svg" class="graphic" alt="Thirty weight measurements over 3 seconds with their cumulative average, which settles close to the true weight of 70 kg." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -639,7 +599,6 @@ def make_cumulative_avg_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "intro_cumulative_avg_fig.svg", metadata={"Date": None})
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -647,7 +606,6 @@ def _(mo):
     mo.md(r"""
     As desired, the estimates (orange) have quickly stabilized relative to the measurements (circles), and they stay close to the true weight (black line), which the filter never sees. This is a reasonable algorithm for a scale, but real scales face one more complication.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -668,7 +626,6 @@ def _(mo):
 
     This equation is called the EMA.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -680,7 +637,6 @@ def _(mo):
     A {term}`filter` that, for a constant {term}`gain` $\alpha$ with $0 < \alpha < 1$ (in this context also called the *smoothing factor*), starts from an initial value $\hat x_0$ and computes each {term}`estimate` as $\hat x_k = \hat x_{k-1} + \alpha(z_k - \hat x_{k-1})$ for $k = 1, 2, 3, \ldots$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -703,7 +659,6 @@ def _(mo):
         $$\hat x_k = \sum_{n=0}^{k-1} \alpha(1-\alpha)^n z_{k-n} + (1-\alpha)^k\,\hat x_0.$$
         Each measurement is multiplied by $\alpha$ when it arrives and by $(1-\alpha)$ at every step afterward, so the measurement from $n$ steps ago, $z_{k-n}$ with $0 \le n \le k-1$, has weight $\alpha(1-\alpha)^n$: the weights decay exponentially with age. By the formula for a geometric sum ([Appendix C: Series](#appc-sec-series)), these weights add up to $1 - (1-\alpha)^k$, and the initial value $\hat x_0$ gets the remaining $(1-\alpha)^k$. With first-measurement initialization ($\hat x_0 = z_1$, described below), $z_1$ appears twice, and its total weight is $\alpha(1-\alpha)^{k-1} + (1-\alpha)^k = (1-\alpha)^{k-1}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -713,7 +668,6 @@ def _(mo):
     Each {term}`estimate` is chosen to be some value between the previous estimate $\hat{x}_{k-1}$ and the new measurement $z_k$. With a smaller $\alpha$ (closer to $0$), we choose closer to $\hat x_{k-1}$, which averages away more {term}`noise` but responds more slowly to real changes. With a larger $\alpha$ (closer to $1$), we choose closer to $z_k$, which responds faster but lets more noise through.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -728,7 +682,6 @@ def _(mo):
     2. *Zero initialization:* We set $\hat x_0 = 0$, so that the first estimate is $\hat x_1 = \alpha z_1$. This is fast and simple, but the filter takes some time to stabilize, especially with low $\alpha$ values: since each step multiplies the weight of $\hat x_0$ by $1-\alpha$, it still carries a weight of $(1-\alpha)^k$ after $k$ steps. With $\alpha = 0.1$, that is about 10% after 22 measurements, enough to pull a 70 kg reading down by about 7 kg, so the beginning of the filtered signal may need to be cropped out.
     3. *Calibration-period initialization:* We reserve some period of time at the beginning of data collection for calibration, during which we average the measurements. Then we set $\hat x_0$ equal to that average and begin filtering with our EMA. This is less computationally efficient and is more common in economic forecasting and stock predictions.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -739,7 +692,6 @@ def _(mo):
 
     Our EMA with first-measurement initialization can be implemented in Python as:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -761,7 +713,6 @@ def _(mo):
         return np.array(estimates)
     ```
     """)
-    return
 
 
 @app.cell
@@ -789,7 +740,6 @@ def _(mo):
     mo.md(r"""
     Use the slider to choose $\alpha$; the cumulative average (gray, dashed) is shown for comparison. Then tick the box to pick up a 5 kg cat halfway through, so that the true value is no longer constant.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -858,7 +808,6 @@ def _(ema_averages, ema_estimates, ema_truth, mo, scale_t):
     mo.md(rf"""
     After {scale_t[-1]:.0f} seconds, the EMA reads {ema_estimates[-1]:.2f} kg and the cumulative average reads {ema_averages[-1]:.2f} kg, while the true value is {ema_truth[-1]:.0f} kg.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -866,7 +815,6 @@ def _(mo):
     mo.md(r"""
     Without the cat, the EMA has no advantage: for a constant weight, the cumulative average has the smallest error variance (Chapter 7 proves this), and larger values of $\alpha$ visibly let more noise through. With the cat, the cumulative average is still about halfway between the old and new values at the end, because the 15 measurements taken before the cat still make up half of its average, while the EMA closes most of the gap, and closes it faster the larger $\alpha$ is. We have now built a simple filter of the kind found in many digital scales and other embedded devices.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -874,7 +822,6 @@ def _(mo):
     mo.md(r"""
     The EMA works because we've assumed that your true weight changes little between measurements: in a world with no noise, all of our measurements and estimates would equal the same true value $x_k$. Combining them therefore averages the noise, and under the zero-mean and unrelated-noise assumptions, this shrinks its variance. [Chapter 6](#ch6-thm-ema-of-a-constant-value) shows that for a constant true value, the variance of the EMA's error approaches $\frac{\alpha}{2-\alpha}$ times the variance of a single measurement's noise: about $0.05$ times for $\alpha = 0.1$. Unlike the variance of the cumulative average, which keeps shrinking like $\frac1k$, the variance of the EMA stops shrinking. That is the price of its constant attention to recent measurements.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -888,7 +835,6 @@ def _(mo):
     to estimate a real-world value with the assumption that it changes little between measurements. If we expect noisier measurements, we should pick a smaller $\alpha$; if we expect the true value to change faster, we should pick a larger one.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -896,7 +842,6 @@ def _(mo):
     mo.md(r"""
     If we expect our real-world value to change *steadily* between measurements, we will have to update our filtering strategy.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -928,7 +873,6 @@ def _(mo):
 
     [^informal-process-noise]: Used informally here. {term}`Process noise` is defined precisely in [Chapter 9](#ch9-sec-process-noise), which also shows how to choose $\alpha$ when both kinds of noise are present.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -938,7 +882,6 @@ def _(mo):
     If we can predict $x_k$ from $\hat x_{k-1}$ with a {term}`prediction` that would be exactly right without {term}`noise`, then we can combine the prediction with the measurement, using some {term}`gain` $\alpha$, so that part of the noise in each averages out.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -951,7 +894,6 @@ def _(mo):
 
     [^daily-noise]: Each daily reading is itself the output of the scale's own filter, so the scale's electrical noise is small. What remains is mostly real day-to-day variation in the water and food in your body. Since we want to track the slow trend in your weight, we treat that variation as noise: the "true value" $x_k$ is the trend.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -959,7 +901,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/intro_alpha_beta_weight_measurements_fig.svg" class="graphic" alt="Twenty-eight daily weigh-ins that scatter by about half a kilogram around a slowly rising trend, from about 70 kg to about 72.7 kg." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -991,7 +932,6 @@ def make_alpha_beta_weight_measurements_fig(
         IMAGES_DIR / "intro_alpha_beta_weight_measurements_fig.svg", metadata={"Date": None}
     )
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1017,7 +957,6 @@ def _(mo):
 
         All of these are rough population averages, so your true rate may well differ from the prediction; the rest of this section shows what happens when $\Delta x_k$ is wrong. Also, TDEE grows with body weight, so the same intake produces a slightly smaller increase as you grow; [Chapter 10](#ch10-sec-the-energy-balance-model) builds this into the prediction.
     """)
-    return
 
 
 @app.cell
@@ -1036,16 +975,7 @@ def step_example(bulk_z):
 
 
 @app.cell(hide_code=True)
-def _(
-    ex_est2,
-    ex_est3,
-    ex_innov2,
-    ex_innov3,
-    ex_pred2,
-    ex_pred3,
-    ex_z,
-    mo,
-):
+def _(ex_est2, ex_est3, ex_innov2, ex_innov3, ex_pred2, ex_pred3, ex_z, mo):
     mo.md(rf"""
     **Day 1:** The scale reads $z_1 = {ex_z[0]:.1f}$ kg. Using first-measurement initialization, we set our first estimate
 
@@ -1079,7 +1009,6 @@ def _(
 
     And then we continue in this fashion, repeating the prediction step and then the measurement update step for each of our future measurements.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1090,7 +1019,6 @@ def _(mo):
 
     In code, this could look like:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1116,7 +1044,6 @@ def _(mo):
         return np.array(predictions), np.array(estimates)
     ```
     """)
-    return
 
 
 @app.cell
@@ -1148,7 +1075,6 @@ def _(mo):
     mo.md(r"""
     Let's run this filter on all 28 days of measurements. In this simulation, the true weight (black line) rises by exactly 0.1 kg per day, so $\Delta x = 0.1$ kg/day is the correct expected change. Use the sliders to change $\alpha$ and the expected change $\Delta x$, which is the same for every day.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1213,7 +1139,6 @@ def _(af_alpha, af_dx, af_estimates, bulk_rate, bulk_x, mo, np):
     mo.md(rf"""
     With $\alpha = {af_alpha.value:.2f}$ and $\Delta x = {af_dx.value:.3f}$ kg/day, the estimates over the last week are on average {_last_week:+.2f} kg away from the true weight. The noise-free calculation below predicts a steady offset of {_offset:+.2f} kg.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1240,7 +1165,6 @@ def _(mo):
 
     (With noise, the errors fluctuate around this value.) Two consequences stand out. First, the offset is proportional to the error in $\Delta x$, so a wrong $\Delta x$ never washes out. Second, it grows as $\alpha$ shrinks, so the small $\alpha$ we want for averaging away noise makes the offset worse. For the EMA ($\Delta x = 0$), the offset is $-\frac{1-\alpha}{\alpha}c$: the EMA lags behind a steadily rising weight by $\frac{1-\alpha}{\alpha}$ steps' worth of change, which is the lag from the noise-versus-lag trade-off above.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1262,7 +1186,6 @@ def _(mo):
 
     [^informal-alpha-beta]: [Chapter 13](#ch13-sec-alpha-beta-revisited) defines the {term}`alpha-beta filter` formally and shows how to choose its gains $\alpha$ and $\beta$ as those of a steady-state Kalman filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1276,7 +1199,6 @@ def _(mo):
 
     [^ab-stability]: Together, the two error equations say that each step multiplies the pair $(e_{k-1}, d_{k-1})$ by a fixed matrix ([Appendix D: Matrices and Linear Maps](#appd-sec-matrices-and-linear-maps)), and the errors shrink to zero from every starting point exactly when both roots of $\lambda^2 - (2 - \alpha - \beta)\lambda + (1 - \alpha) = 0$, the eigenvalues of that matrix ([Appendix D: Eigenvalues and Eigenvectors](#appd-sec-eigenvalues-and-eigenvectors)), have magnitude less than 1. The [Jury stability criterion](https://en.wikipedia.org/wiki/Jury_stability_criterion) shows that this happens exactly when $0 < \alpha < 2$ and $0 < \beta < 4 - 2\alpha$. See also [Wikipedia: Alpha beta filter](https://en.wikipedia.org/wiki/Alpha_beta_filter).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1287,7 +1209,6 @@ def _(mo):
 
     In code, the alpha-beta filter needs only a few more lines than the alpha filter:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1318,7 +1239,6 @@ def _(mo):
         return np.array(predictions), np.array(estimates), np.array(changes)
     ```
     """)
-    return
 
 
 @app.cell
@@ -1355,7 +1275,6 @@ def _(mo):
     mo.md(r"""
     Try it on the same 28 days of data. The initial guess starts at $\widehat{\Delta x}_2 = 0$ ("I have no idea how fast my weight is going up"). Watch the lower panel, where $\beta$ pulls the expected change toward the true 0.1 kg/day. Then set $\beta = 0$ to get the alpha filter back, with its offset, or start from the careless guess of 0.5 kg/day.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1440,7 +1359,6 @@ def _(ab_changes, ab_estimates, bulk_rate, bulk_x, mo):
     mo.md(rf"""
     After 28 days, the alpha-beta filter estimates the change per day as {ab_changes[-1]:.3f} kg/day (true: {bulk_rate:.3f} kg/day) and your weight as {ab_estimates[-1]:.2f} kg (true: {bulk_x[-1]:.2f} kg).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1453,7 +1371,6 @@ def _(mo):
     - **{term}`Measurement noise <measurement noise>`, as before:** zero mean and unrelated from one measurement to the next. Water weight that persists for several days violates the second assumption, and the filters will partly mistake it for a real change.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1477,7 +1394,6 @@ def _(mo):
 
     Smaller gains average away more noise but respond more slowly to real changes. The second gain $\beta$ corrects the expected change using the same innovations, which removes the steady offset that a wrong expected change causes in the alpha filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1540,7 +1456,6 @@ def _(mo):
 
     We begin with [Chapter 1: Language of Logic](#ch1).
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -9,8 +9,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="14. Kalman Filters in Practice", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="14. Kalman Filters in Practice",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -22,7 +25,6 @@ def frontmatter(mo):
     label: ch14
     -->
     """)
-    return
 
 
 @app.cell
@@ -69,7 +71,6 @@ def _(mo):
     - Appendix D: [Cholesky Decomposition](#appd-sec-cholesky-decomposition); [The Matrix Exponential](#appd-sec-the-matrix-exponential).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -81,7 +82,6 @@ def _(mo):
     A {term}`Kalman filter <kalman filter>` is only as good as its model. Tune $\mathbf Q$, $\mathbf R$, and $\mathbf P_0$ from physical reasoning, then *check* them: when the model is right, the normalized errors $\mathbf e^\top\mathbf P^{-1}\mathbf e$ and normalized {term}`innovations <innovation>` $\tilde{\mathbf y}^\top\mathbf S^{-1}\tilde{\mathbf y}$ follow known {term}`chi-squared distributions <chi-squared distribution>`, and departures from those {term}`distributions <distribution>` reveal what is wrong.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -98,7 +98,6 @@ def _(mo):
     The state is $\mathbf x = [p, \dot p]^\top$ (position $p$ in m, velocity $\dot p$ in m/s; the letter $v$ stays reserved for measurement noise). The filter steps at the accelerometer's rate, $\Delta t = 0.01$ s, so a position reading arrives every tenth step. The true acceleration is held constant over each 10 ms step, so the truth is generated exactly by
     $$\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf B a_k, \qquad \mathbf F = \begin{bmatrix}1 & \Delta t \\ 0 & 1\end{bmatrix}, \qquad \mathbf B = \begin{bmatrix}\tfrac12\Delta t^2 \\ \Delta t\end{bmatrix}.$$
     """)
-    return
 
 
 @app.cell
@@ -178,7 +177,6 @@ def make_cart_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch14_cart.svg", metadata={"Date": None})
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -186,7 +184,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch14_cart.svg" class="graphic" alt="Three stacked plots over 20 seconds. Position rises from 0 to 20 m along an S-shaped curve, with noisy position readings scattered about half a meter around it. Velocity ramps from 0 to 2 m/s between 2 and 6 s, stays at 2 m/s, and ramps back to 0 between 12 and 16 s. The true acceleration is a pair of rectangular pulses of plus and minus 0.5 m/s squared, and the accelerometer readings jitter around it." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -197,7 +194,6 @@ def _(mo):
 
     Several sections below run the same filter on many independent simulated data sets. Because the Kalman gain and the covariances do not depend on the measurements (Chapter 13), all runs share one $\mathbf P_k$, and only the estimates differ. The implementation therefore stores the estimates of $N$ runs as the *rows* of an $N\times n$ array, so that `x @ F.T` applies $\mathbf F$ to every run at once. For a single run, $N = 1$. A missing position reading is marked by `NaN`. The update returns each run's normalized innovation squared $\tilde{\mathbf y}_k^\top\mathbf S_k^{-1}\tilde{\mathbf y}_k$, which the sections on gating and consistency use.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -256,7 +252,6 @@ def _(mo):
         return xs, Ps, np.array(nis_accepted), gated
     ```
     """)
-    return
 
 
 @app.cell
@@ -354,7 +349,6 @@ def _(mo):
 
     The table runs the Kalman filter on the cart's first two position readings (10 Hz, $R = 0.25\ \text{m}^2$, $\mathbf Q = \mathbf 0$, $\hat{\mathbf x}_0 = \mathbf 0$) with $\mathbf P_0 = \lambda\mathbf I$ for growing $\lambda$. Its estimate after the second reading approaches the two-point initialization.
     """)
-    return
 
 
 @app.cell
@@ -389,7 +383,6 @@ def _(init_rows, init_z, mo):
     for _name, _p, _v, _p11, _p12, _p22 in init_rows:
         _lines.append(f"| {_name} | {_p:.4f} | {_v:.4f} | {_p11:.4f} | {_p12:.4f} | {_p22:.3f} |")
     mo.md("\n".join(_lines))
-    return
 
 
 @app.cell(hide_code=True)
@@ -403,7 +396,6 @@ def _(mo):
     - **Unobservable states are not initialized by data.** Their initial uncertainty persists (Chapter 13, Observability), so $\mathbf P_0$ for them must be honest.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -458,7 +450,6 @@ def _(mo):
     $$\mathbf Q = q\int_0^{\Delta t}e^{\mathbf A\tau}\mathbf G\mathbf G^\top e^{\mathbf A^\top\tau}\,d\tau,$$
     which can be evaluated with a single matrix exponential of a block matrix [@vanloan1978]. For the constant-velocity model, $\mathbf A = \begin{bmatrix}0 & 1 \\ 0 & 0\end{bmatrix}$ satisfies $\mathbf A^2 = \mathbf 0$, so the exponential series stops after two terms, $e^{\mathbf A\tau} = \mathbf I + \mathbf A\tau = \begin{bmatrix}1 & \tau \\ 0 & 1\end{bmatrix}$, and the general formula reduces to the theorem.
     """)
-    return
 
 
 @app.cell
@@ -491,7 +482,6 @@ def _(mo, q_mc_err, q_vanloan_err):
     mo.md(rf"""
     A numerical check with $\Delta t = 0.37$ s and $q = 2.3\ \text{{m}}^2/\text{{s}}^3$: Van Loan's block-exponential method reproduces $\mathbf Q_{{\text{{cw}}}}$ to a relative error of ${q_vanloan_err:.0e}$, and a Monte Carlo simulation that approximates the white noise by 50 independent sub-steps per sample (100,000 runs) gives a sample covariance within ${100 * q_mc_err:.1f}\%$ of it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -514,7 +504,6 @@ def _(mo):
     $$\mathbf x_k = \mathbf F\mathbf x_{k-1} + \mathbf B u_k - \mathbf B n_k,$$
     so the process noise is $\mathbf w_k = -\mathbf B n_k$ and $\mathbf Q = \sigma_{\text{acc}}^2\mathbf B\mathbf B^\top$: the piecewise-constant form, with the accelerometer's noise in the role of the unknown acceleration. The accelerometer's noise *is* the process noise. (If the true acceleration also varied within a 10 ms step, a small continuous white-noise term would be added.)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -574,7 +563,6 @@ def _(mo):
     $\operatorname{Cov}(\mathbf L^{-1}\mathbf v) = \mathbf L^{-1}\mathbf L\mathbf L^\top\mathbf L^{-\top} = \mathbf I$. The transformed update has $(\mathbf L^{-1}\mathbf H)^\top(\mathbf L^{-1}\mathbf H) = \mathbf H^\top(\mathbf L\mathbf L^\top)^{-1}\mathbf H = \mathbf H^\top\mathbf R^{-1}\mathbf H$ and $(\mathbf L^{-1}\mathbf H)^\top\mathbf z' = \mathbf H^\top\mathbf R^{-1}\mathbf z$, so by the [Information Form of the Update lemma](#ch14-lem-information-form-of-the-update) it produces the same $\mathbf P^{-1}$ and $\mathbf P^{-1}\hat{\mathbf x}$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell
@@ -614,7 +602,6 @@ def _(mo, seq_decor_diff, seq_diff, seq_naive_diff):
     mo.md(rf"""
     A numerical check with three states and two measurements: with diagonal $\mathbf R$, the sequential and batch results differ by at most ${seq_diff:.0e}$; with a correlated $\mathbf R$ and the Cholesky decorrelation, by ${seq_decor_diff:.0e}$. Processing the correlated components one at a time *without* decorrelating them, as if $\mathbf R$ were diagonal, changes the estimate by ${seq_naive_diff:.2f}$: the theorem's hypothesis is not decoration.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -635,7 +622,6 @@ def _(mo):
     - **Timestamps must be right.** Multi-rate filtering assumes each reading is applied at the step when it was *taken*. A reading that arrives late must either be applied at its true time (by re-running the {term}`filter` from that time) or have its delay modeled.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -654,7 +640,6 @@ def _(mo):
 
     The sliders change what the *filter* believes, as multiples of the true noise levels, and how many position readings are lost (at random, the same readings for every setting). The data stay the same. The upper plot shows the estimation error in position, the error of each raw reading, and the error of dead reckoning from the accelerometer alone; the lower plot shows the velocity error. In both, a consistent filter's error should stay inside its $\pm 2\sigma$ band about 95% of the time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -678,7 +663,15 @@ def _(mo):
 
 
 @app.cell
-def fusion_setup(cart_B, cart_dt, cart_sigma_acc, cart_sigma_pos, cart_steps, cart_ratio, np):
+def fusion_setup(
+    cart_B,
+    cart_dt,
+    cart_ratio,
+    cart_sigma_acc,
+    cart_sigma_pos,
+    cart_steps,
+    np,
+):
     # jb: include=false
     fusion_x0 = np.zeros(2)
     fusion_P0 = np.diag([1.0, 0.25])
@@ -767,7 +760,6 @@ def _(fusion_dr_err, fusion_err, fusion_meas_err, fusion_sd, mo, np):
     mo.md(rf"""
     Root-mean-square position error: raw readings {_rms_meas:.2f} m, fused estimate {np.sqrt(np.mean(fusion_err[:, 0] ** 2)):.3f} m. Dead reckoning ends {abs(fusion_dr_err[-1]):.2f} m off after 20 s. The fused error lies inside the filter's $\pm 2\sigma$ band {100 * _inside[0]:.0f}% of the time for position and {100 * _inside[1]:.0f}% for velocity.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -779,7 +771,6 @@ def _(mo):
     - **The band breathes.** Between position readings the filter dead-reckons and its uncertainty grows; each reading pulls it back down. With readings lost, the gaps are longer, the band widens during them, and the error still stays inside it: missing data costs accuracy, not honesty.
     - **Wrong beliefs show up as a wrong band, not (at first) as a visibly wrong estimate.** Telling the filter the position sensor is 4 times better than it is (slider at 0.25) makes the band far too narrow for the actual errors; telling it the sensor is worse makes the band too wide. One run makes this hard to judge by eye. The consistency tests below make it a number.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -795,7 +786,6 @@ def _(mo):
     \end{aligned}$$
     Is the bias observable from position readings alone? The rank test answers it. For the model with $\mathbf F$ over one 0.1 s interval between position readings (the 100 Hz matrix raised to the 10th power), the observability matrix $[\mathbf H; \mathbf H\mathbf F; \mathbf H\mathbf F^2]$ has rank 3, so yes, but its smallest singular value is small compared with its largest (computed below). The bias is observable, but only weakly, and learning it takes time. The figure compares the two-state filter with the three-state filter on data with a $0.05\ \text{m/s}^2$ bias. The three-state filter starts with $\hat b_0 = 0$ and a standard deviation of $0.1\ \text{m/s}^2$.
     """)
-    return
 
 
 @app.cell
@@ -881,7 +871,6 @@ def bias_demo(
         bias_rms2,
         bias_rms3,
         bias_sv,
-        bias_true,
     )
 
 
@@ -890,7 +879,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch14_bias.svg" class="graphic" alt="Left: position errors of two filters over 20 seconds. The two-state filter's error wanders up to about a meter, far outside its narrow uncertainty band; the three-state filter's error stays within a few tenths of a meter and inside its band. Right: the three-state filter's bias estimate starts at zero with a wide band and settles onto the true value of 0.05 within several seconds, with a band that narrows steadily." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -908,7 +896,6 @@ def _(
     mo.md(rf"""
     The observability matrix has rank {bias_rank} with singular values {", ".join(f"{_s:.3g}" for _s in bias_sv)}. Over 100 simulated runs, the two-state filter's root-mean-square position error is {bias_rms2:.2f} m, worse than the raw readings, and its error lies inside its own $\pm 2\sigma$ band only {100 * bias_inside2:.0f}% of the time instead of about 95%: it is badly overconfident. The three-state filter's error is {bias_rms3:.2f} m and inside its band {100 * bias_inside3:.0f}% of the time. Its bias estimate (averaged over runs) is ${bias_est_5s[0]:.3f} \pm {2 * bias_est_5s[1]:.3f}$ after 5 s and ${bias_est_final[0]:.4f} \pm {2 * bias_est_final[1]:.4f}\ \text{{m/s}}^2$ after 20 s.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -948,7 +935,6 @@ def _(mo):
 
     The demonstration corrupts 10% of the cart's position readings with a glitch of $\pm 10$ m and runs the fused filter with and without a 99% gate.
     """)
-    return
 
 
 @app.cell
@@ -1018,7 +1004,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch14_gating.svg" class="graphic" alt="Position error of two filters over 20 seconds, with dotted red lines at the times of glitched readings. The ungated filter's error jumps at every glitch and decays afterward; the gated filter's error stays small and inside its band." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1026,7 +1011,6 @@ def _(gate_counts, gate_gamma, gate_rms, gate_rms_clean, mo):
     mo.md(rf"""
     With $\gamma = {gate_gamma:.2f}$, the gate rejected {gate_counts[1]} of the {gate_counts[0]} glitched readings and {gate_counts[2]} of the {gate_counts[3]} valid ones. The root-mean-square position error is {gate_rms[0]:.3f} m without the gate and {gate_rms[1]:.3f} m with it; the same filter on the same readings *without* the glitches achieves {gate_rms_clean:.3f} m. The gate recovers almost all of the clean-data accuracy.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1039,7 +1023,6 @@ def _(mo):
     - **The thresholds assume Gaussian {term}`innovations <innovation>`**, assumption (A6). Heavy-tailed noise produces more large innovations than $\chi^2$ predicts, and a 99% gate then rejects more than 1% of valid readings.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1087,7 +1070,6 @@ def _(mo):
 
     The figure runs 50 independent simulations of the cart, each with its own initial-estimate error drawn from $\mathcal N(\mathbf 0, \mathbf P_0)$, its own accelerometer noise, and its own position noise. The sliders are the ones from the sensor-fusion section.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1160,7 +1142,6 @@ def _(cons_nees, cons_nees_band, cons_nis, cons_nis_band, mo, np):
     mo.md(rf"""
     Average NEES over all steps: {cons_nees.mean():.2f} (consistent: 2), inside the band at {100 * _in_nees:.0f}% of the steps. Average NIS over all updates: {cons_nis.mean():.2f} (consistent: 1), inside the band at {100 * _in_nis:.0f}% of the updates.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1178,7 +1159,6 @@ def _(mo):
     - **Averages hide structure.** A filter can be consistent on average and badly inconsistent during maneuvers. Look at the time series, not only the average.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1195,7 +1175,6 @@ def _(mo):
 
     The demonstration is a worst case that occurs in practice: a precise laser rangefinder ($\sigma = 1$ mm, $R = 10^{-6}\ \text{m}^2$) tracking a slowly moving object with the constant-velocity model ($\Delta t = 0.1$ s, $\sigma_a = 10^{-4}\ \text{m/s}^2$), started from a vague $\mathbf P_0 = 100\,\mathbf I$, and computed in single precision (`float32`, about 7 significant digits), as on a small microcontroller. Only the covariance recursion matters, so no data are needed. The reference is the Joseph form in double precision.
     """)
-    return
 
 
 @app.cell
@@ -1269,7 +1248,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch14_stability.svg" class="graphic" alt="Relative error of the position variance over 300 steps on a logarithmic axis. The single-precision simplified update starts with errors from about ten percent up to fifty times the true value, with a red-shaded stretch of about 80 steps where its matrix is not a valid covariance, before slowly recovering. The single-precision Joseph update stays below about one part in a thousand throughout." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1289,7 +1267,6 @@ def _(mo, stab_first, stab_rows):
         "term restores the measurement's own variance.",
     ]
     mo.md("\n".join(_lines))
-    return
 
 
 @app.cell(hide_code=True)
@@ -1297,7 +1274,6 @@ def _(mo):
     mo.md(r"""
     In double precision this example is harmless, which is why desktop experiments rarely show the problem. On embedded hardware, or with larger and more poorly scaled state vectors (Part VI has 15 states mixing meters, radians, and sensor biases), it is real. The most robust remedy is a **square-root filter**, which never forms $\mathbf P$ at all: it propagates a factor $\mathbf L$ with $\mathbf P = \mathbf L\mathbf L^\top$, such as its Cholesky factor, so that $\mathbf P$ is positive semidefinite by construction, and it effectively doubles the available precision. Several variants (square-root covariance, square-root information, and $\mathbf U\mathbf D\mathbf U^\top$ factorizations) are described in [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) and in @barshalom2002.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1316,7 +1292,6 @@ def _(mo):
 
     The demonstration removes the cart's accelerometer. A constant-velocity filter must now track the cart from the 10 Hz position readings alone, with the piecewise-constant acceleration $\mathbf Q$ and a chosen $\sigma_a$. The two maneuvers (gray bands) are what the constant-velocity model leaves out. The slider sets $\sigma_a$; the default is deliberately too small.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1331,7 +1306,14 @@ def _(mo):
 
 
 @app.cell
-def position_only_setup(cart_H, cart_p_at_readings, cart_sensors, cart_x, cart_ratio, np, run_filter):
+def position_only_setup(
+    cart_H,
+    cart_ratio,
+    cart_sensors,
+    cart_x,
+    np,
+    run_filter,
+):
     # jb: include=false
     po_T = 0.1
     po_F = np.array([[1.0, po_T], [0.0, 1.0]])
@@ -1346,7 +1328,7 @@ def position_only_setup(cart_H, cart_p_at_readings, cart_sensors, cart_x, cart_r
         _u = np.zeros((1, po_z.shape[1]))
         return run_filter(_u, po_z, po_F, None, cart_H, _Q, _R, np.zeros(2), np.diag([1.0, 0.25]), 1)
 
-    return po_F, po_G, po_T, po_truth, po_z, position_only_filter
+    return po_F, po_G, po_truth, position_only_filter
 
 
 @app.cell(hide_code=True)
@@ -1388,7 +1370,7 @@ def divergence_interactive(
         _ax.grid(visible=True, alpha=0.9, linewidth=0.4)
     _fig.tight_layout()
     mo.vstack([div_sigma_a_slider, graphic(_fig)])
-    return div_band, div_err, div_nees, div_sd
+    return div_err, div_nees, div_sd
 
 
 @app.cell(hide_code=True)
@@ -1397,7 +1379,6 @@ def _(div_err, div_nees, div_sd, mo, np):
     mo.md(rf"""
     Largest position error: {np.abs(div_err[:, 0]).max():.2f} m, while the filter's final standard deviation is {div_sd[-1]:.2f} m. The error is outside the $\pm 2\sigma$ band {100 * _out:.0f}% of the time, and the average NEES is {div_nees.mean():.3g} (consistent: 2).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1418,7 +1399,6 @@ def _(mo):
     - **Other causes.** Besides a small $\mathbf Q$: unmodeled biases (as in the two-state cart filter above), wrong $\mathbf F$ or $\mathbf H$, a $\mathbf P_0$ that is too small, and numerical loss of positive definiteness.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1435,7 +1415,6 @@ def _(mo):
     \end{aligned}$$
     Under (A1)–(A6), $\hat{\mathbf x}_k^s = \mathbb E[\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_K]$ and $\mathbf P_k^s = \operatorname{Cov}(\mathbf x_k \mid \mathbf z_1, \ldots, \mathbf z_K)$. The proof is not given here; see @rauch1965. The hidden cell below checks the claim numerically against direct Gaussian conditioning on all measurements of a short record, and then applies the smoother to the position-only cart filter with $\sigma_a = 1\ \text{m/s}^2$.
     """)
-    return
 
 
 @app.cell
@@ -1538,7 +1517,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch14_rts.svg" class="graphic" alt="Velocity over 20 seconds. The true velocity is a trapezoid rising from 0 to 2 m/s and back. The filter's estimate is noisy and lags behind each ramp; the smoother's estimate is much smoother, rounds the corners slightly, and follows the ramps without lag." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1546,7 +1524,6 @@ def _(mo, rts_check, rts_rms):
     mo.md(rf"""
     The smoother agrees with direct conditioning on all measurements to within ${rts_check[0]:.0e}$ (means) and ${rts_check[1]:.0e}$ (covariances). On the cart, it reduces the root-mean-square position error from {rts_rms[0][0]:.3f} m to {rts_rms[1][0]:.3f} m and the velocity error from {rts_rms[0][1]:.3f} m/s to {rts_rms[1][1]:.3f} m/s, and it removes the filter's lag at the maneuvers.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1571,7 +1548,6 @@ def _(mo):
 
     Every model in Parts II and III was linear: $\mathbf F\mathbf x$, $\mathbf H\mathbf x$. A pendulum's acceleration depends on the *sine* of its angle, a range sensor measures a square root, and an orientation is not a vector at all. [Chapter 15](#ch15) begins Part IV by linearizing such models around the current estimate. That gives the extended Kalman filter, and with it a new set of failure modes that the consistency tests of this chapter will help detect.
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="10. Process Models", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="10. Process Models",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch10
     -->
     """)
-    return
 
 
 @app.cell
@@ -62,7 +64,6 @@ def _(mo):
     - [Appendix C: Derivatives](#appc-sec-derivatives), [Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema), [Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem), [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm), and [Appendix C: Linear Differential Equations](#appc-sec-linear-differential-equations): only for the section on continuous-time models.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -78,7 +79,6 @@ def _(mo):
 
     We start by making the words *system*, *state*, and *input* precise, because a model can only be as good as the choice of what goes into the state. Then we generalize the scalar Kalman filter from the random walk to every linear model, build an energy-balance model for the bulking example, compare it with the random walk, convert continuous-time physics into discrete-time models, and finally learn to test a model using nothing but its innovations.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -97,7 +97,6 @@ def _(mo):
 
     For the bulking example the system is your body. Your weight, fat mass, muscle mass, glycogen, and body water are inside; the food on your plate, the weather, and your gym's opening hours are outside. The boundary is a choice, not a fact of nature: we could have drawn it around your fat mass alone, or around you and your kitchen. Different boundaries lead to different models.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -113,7 +112,6 @@ def _(mo):
 
     The energy you eat on day $k$, written $u_k$ (in kcal) and read from a food log, is a control input to your body. The temperature of your apartment also changes how much energy you burn, but you don't record it; in our model its effect will be part of the process noise. The test is *knowledge*, not *influence*: an outside influence whose value we don't know is not an input, it is noise. The word "control" is historical. It comes from control engineering, where the input is the command an engineer chooses; in filtering the input only has to be known, and nobody has to choose it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -136,7 +134,6 @@ def _(mo):
 
     A state is a property of a *model*, not of the body itself: the same body has a one-number state under one model and a two-number state under another. Since every extra number is something more to estimate, we normally choose the shortest list that works, and "the state" means the list chosen in the model at hand. A state usually contains numbers we cannot measure directly. Estimating them is the filter's job.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -162,7 +159,6 @@ def _(mo):
 
     Being deterministic is a property of a model, not of the world. In practice we write a deterministic model of how the state *would* move if there were no unknown influences, and then add process noise to account for everything else.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -185,7 +181,6 @@ def _(mo):
 
     The name comes from the following property, which is what makes linear systems easy to analyze: responses to different causes simply add up.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -225,7 +220,6 @@ def _(mo):
 
     The factor $a^{k-j}$ says how much an input or a disturbance from step $j$ still matters at step $k$. If $|a| < 1$ the system gradually forgets its past; if $a = 1$ (the random walk) every disturbance persists forever; if $|a| > 1$ old disturbances grow.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -271,7 +265,6 @@ def _(mo):
     with mean $(\theta_1 - a)\,\mathbb E[x_{k-1}] + (\theta_2 - b)\,u_k + \theta_3$. If this is $0$ for every value of $\mathbb E[x_{k-1}]$ and $u_k$, then taking both equal to $0$ gives $\theta_3 = 0$; then taking $\mathbb E[x_{k-1}] = 1$, $u_k = 0$ gives $\theta_1 = a$; then taking $u_k = 1$ gives $\theta_2 = b$. Conversely, $\theta_1 = a$, $\theta_2 = b$, $\theta_3 = 0$ gives mean $0$ by part 1. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -284,7 +277,6 @@ def _(mo):
     - **$Q$ is wrong.** The prediction is still unbiased, but the {term}`filter` weighs it incorrectly: too small a $Q$ makes the filter overconfident and slow to follow real changes; too large a $Q$ makes it follow the {term}`measurement noise` ([Chapter 9](#ch9-sec-the-scale-with-a-shifting-load)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -310,7 +302,6 @@ def _(mo):
 
     In Chapter 9's random walk ($a = 1$) the prediction variance grows by $Q$ every day without a weigh-in. A model with $|a| < 1$ is pulled back toward an equilibrium, so its prediction uncertainty levels off instead, *provided the model is right*.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -331,7 +322,6 @@ def _(mo):
 
     The bulking model below also has a known constant term $c$ in $x_k = a x_{k-1} + b u_k + c + w_k$. A known constant changes the prediction by $c$ and, having variance $0$, leaves $P_k^-$ unchanged (repeat the proof above with $b u_k + c$ in place of $b u_k$). The implementation therefore accepts an optional `c`. It also accepts many simulated runs at once, one per row, which we will use for Monte Carlo comparisons. Notice that $P_k$, $K_k$, and $S_k$ do not depend on the measurements at all, only on $a$, $Q$, $R$, and $P_0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -368,7 +358,6 @@ def _(mo):
         return estimates, variances, innovations, innovation_vars
     ```
     """)
-    return
 
 
 @app.cell
@@ -429,7 +418,6 @@ def _(mo):
 
     In code:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -454,7 +442,6 @@ def _(mo):
     )
     ```
     """)
-    return
 
 
 @app.cell
@@ -497,7 +484,6 @@ def _(a_bulk, b_bulk, c_bulk, delta_bulk, gamma_bulk, mo):
 
     At 70 kg, TDEE is ${_tdee70:.0f}$ kcal/day, so putting on $0.1$ kg/day (the 0.7 kg/week target) takes an intake of about ${_u_01:.0f}$ kcal/day.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -517,7 +503,6 @@ def _(mo):
     $$Q = q_{\text{m}} + b^2\sigma_u^2.$$
     A logging error of $\sigma_u = 300$ kcal/day contributes $b\,\sigma_u = 300/7700 \approx 0.039$ kg of daily uncertainty. This is the general recipe: anything the model needs but does not know exactly becomes process noise, and its variance follows from Chapter 6.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -531,7 +516,6 @@ def _(mo):
     - **Day-to-day water and food-content swings** (about $\pm 0.5$ kg) are not in the model. They make the *reading* differ from the tissue weight we model, so they belong in the {term}`measurement noise` $R$, not in $Q$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -550,7 +534,6 @@ def _(mo):
 
     Both filters start from $\hat x_0 = 70$ with $P_0 = 0.25$. The plot shows one simulated month; the error figures below it are root-mean-square errors over 2000 simulated months.
     """)
-    return
 
 
 @app.cell
@@ -579,9 +562,8 @@ def _(a_bulk, b_bulk, c_bulk, np):
     _v[0] = np.random.default_rng(2).normal(0, 0.5, N_DAYS)  # displayed run: the book's bulking noise
     z_mc = np.round(x_true_mc + _v, 1)
     return (
-        N_DAYS,
-        R_BULK,
         RW_RATE,
+        R_BULK,
         SIGMA_DAY,
         SIGMA_MODEL,
         days,
@@ -595,8 +577,8 @@ def _(a_bulk, b_bulk, c_bulk, np):
 
 @app.cell
 def _(
-    R_BULK,
     RW_RATE,
+    R_BULK,
     SIGMA_MODEL,
     a_bulk,
     b_bulk,
@@ -632,15 +614,7 @@ def _(
     ])
     _worse = sigma_u_grid[rmse_energy_grid > rmse_rw]
     sigma_u_crossover = float(_worse[0]) if _worse.size else float("nan")
-    return (
-        Q_rw,
-        energy_filter_mc,
-        est_rw_mc,
-        rmse_energy_grid,
-        rmse_rw,
-        sigma_u_crossover,
-        sigma_u_grid,
-    )
+    return Q_rw, energy_filter_mc, est_rw_mc, rmse_rw, sigma_u_crossover
 
 
 @app.cell(hide_code=True)
@@ -708,7 +682,6 @@ def _(
         f"(Shaded: the energy-balance filter's $\\pm 2\\sqrt{{P_k}}$ band.)"
     )
     mo.vstack([mo.hstack([model_choice, sigma_u_slider], justify="start", wrap=True, gap=2), graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -720,7 +693,6 @@ def _(Q_rw, mo, sigma_u_crossover):
     - **The energy-balance model knows about the change the day it happens,** because the change is in the input. A known input can do the work of a quantity we would otherwise have to estimate.
     - **A model is only as good as its inputs.** As $\sigma_u$ grows, so does the energy-balance model's $Q = q_{{\text{{m}}}} + b^2\sigma_u^2$. Beyond a logging error of about ${sigma_u_crossover:.0f}$ kcal/day, the simple random walk wins in these simulations, even though the energy model is the "true" one, because a very noisy input carries less information than a well-tuned constant drift.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -768,7 +740,6 @@ def _(mo):
 
     How far apart are the two? By Taylor's theorem with the Lagrange remainder ([Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem)), $e^{\lambda\Delta t} = 1 + \lambda\Delta t + \tfrac12 e^{\xi}(\lambda\Delta t)^2$ for some $\xi$ between $0$ and $\lambda\Delta t$. So Euler's coefficient differs from the exact one by a term proportional to $\Delta t^2$ in each step (the same holds for $b$). Over a fixed time span of $T/\Delta t$ steps these errors accumulate to an error proportional to $\Delta t$ ([Wikipedia: Euler method](https://en.wikipedia.org/wiki/Euler_method)). What makes $\Delta t$ "small" is its size relative to the system's own time scale. For $\lambda < 0$ that time scale is the **time constant** $\tau := -1/\lambda$, the time it takes $e^{\lambda t}$ to shrink by a factor of $e$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -796,7 +767,6 @@ def _(mo):
 
     Try it below on the system $\dot x = (1 - x)/\tau$, which starts at $x(0) = 0$ and rises toward $1$. The exact samples always lie on the true curve; Euler's are close only when $\Delta t \ll \tau$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -831,7 +801,6 @@ def _(dt_ratio, graphic, mo, np, plt):
     _ax.legend(loc="lower right", fontsize=9)
     _fig.tight_layout()
     mo.vstack([dt_ratio, graphic(_fig)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -847,7 +816,6 @@ def _(a_bulk, b_bulk, c_bulk, delta_bulk, gamma_bulk, mo, np):
     mo.md(rf"""
     For the bulking model, $\tau = \rho/\gamma \approx {-1/_lam:.0f}$ days, so one day is tiny compared with $\tau$. The exact coefficients are $a = e^{{\lambda}} = {_a_exact:.7f}$ and $b = {_b_exact*1e4:.4f}\times 10^{{-4}}$, against Euler's $a = {a_bulk:.7f}$ and $b = {b_bulk*1e4:.4f}\times 10^{{-4}}$. After 28 days at a constant ${_u:.0f}$ kcal/day the two predictions differ by ${abs(_x_eu - _x_ex):.4f}$ kg, far below the 0.5 kg scatter of the scale. Euler's method is perfectly adequate here. It would not be adequate for a system whose time constant is comparable to the sample period, such as a fast process sampled slowly.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -860,7 +828,6 @@ def _(mo):
     - **Nonlinear models** generally have no closed-form solution, so they are discretized numerically, for example with the Runge–Kutta method used for the pendulum in [Chapter 15](#ch15-sec-the-model).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -886,7 +853,6 @@ def _(mo):
 
     That is what Part III provides. [Chapter 12](#ch12-sec-covariance-matrices) packages variances and covariances into a covariance matrix, and [Chapter 13](#ch13) derives the Kalman filter for state vectors and shows that its steady state is an alpha-beta filter with optimal gains. Notice also what the energy-balance model bought us: with a food log, the rate is computed from the input instead of estimated, and the state stays one number.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -928,7 +894,6 @@ def _(mo):
 
     The denominator of $r(\ell)$ is close to $N\sigma^2$ for large $N$, by the weak law of large numbers ([Chapter 6](#ch6-thm-weak-law-of-large-numbers)). So $r(\ell)$ has mean close to $0$ and standard deviation close to $\sqrt{N - \ell}/N \le 1/\sqrt N$. More precisely, for independent, identically distributed $\nu_k$ with finite variance, $\sqrt N\,r(\ell)$ converges in distribution to $\mathcal N(0, 1)$ as $N \to \infty$, for each fixed $\ell$; this is a classical result of Bartlett (see [Wikipedia: Correlogram](https://en.wikipedia.org/wiki/Correlogram)). For a correct model with normal noise the normalized innovations are not only uncorrelated but independent: they are linear combinations of the normal initial state and noises, hence jointly normal, and uncorrelated jointly normal random variables are independent ([Chapter 12](#ch12-cor-uncorrelated-jointly-normal-vectors-are-independent)). This gives a practical test.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -943,7 +908,6 @@ def _(mo):
 
     The test needs data. With $N = 28$ the band is $\pm 1.96/\sqrt{28} \approx \pm 0.37$, so a month of weigh-ins can only reveal gross errors. Below we simulate 26 weeks instead, with the planned intake changing every week. The truth uses the activity multiplier $1.5$; the slider sets the multiplier used by the *filter's* model, so anything other than $1.5$ is a model error of the kind Mifflin–St Jeor makes for individuals.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -959,7 +923,6 @@ def _(mo):
                          for l in range(1, max_lag + 1)])
     ```
     """)
-    return
 
 
 @app.cell
@@ -1009,8 +972,8 @@ def _(mo):
 def _(
     N_LONG,
     Q_rw,
-    R_BULK,
     RW_RATE,
+    R_BULK,
     SIGMA_MODEL,
     SIGMA_U_LONG,
     activity_model,
@@ -1069,7 +1032,6 @@ def _(
         f"RMSE against the truth: energy-balance **{_rmse:.2f} kg**, random walk **{_rmse_rw:.2f} kg**."
     )
     mo.vstack([activity_model, graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1079,7 +1041,6 @@ def _(mo):
 
     The test never looked at the true weight. It needs only quantities that a real filter computes anyway, which is what makes it useful.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1092,7 +1053,6 @@ def _(mo):
     - **Early innovations** depend on the initial guess $\hat x_0$ and $P_0$. If those are badly wrong, discard the first few innovations before testing.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1111,7 +1071,6 @@ def _(mo):
 
     The Kalman filter makes a model's weaknesses visible: every mismatch leaves a structure in the innovations. Using that feedback to revise a model is a large part of filter design in practice.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1133,7 +1092,6 @@ def _(mo):
 
     So far every measurement has been the state plus noise, $z_k = x_k + v_k$. But a scale does not output kilograms: its load cell and analog-to-digital converter output a raw number of *counts*, related to your weight through a sensitivity and an offset that must themselves be measured. [Chapter 11](#ch11) adds a **measurement function** to the filter, calibrates it by least squares, and finds that a drifting offset is a second unknown that a single reading cannot separate from the weight. That is the second reason, after this chapter's rate model, to move to state vectors.
     """)
-    return
 
 
 if __name__ == "__main__":

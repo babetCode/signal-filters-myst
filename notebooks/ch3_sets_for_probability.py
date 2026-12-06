@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="3. Sets for Probability", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="3. Sets for Probability",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch3
     -->
     """)
-    return
 
 
 @app.cell
@@ -61,7 +63,6 @@ def latex_macros(dedent, mo):
         \newcommand{\forallsubseteq}[2]{\forall #1 \!\!\subseteq\!\! #2\,}"""
     ))
     mo.output.clear()
-    return
 
 
 @app.cell(hide_code=True)
@@ -75,7 +76,6 @@ def _(mo):
     - **Before [Chapter 4](#ch4):** read [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Series](#appc-sec-series). They are built on the real numbers of this chapter, and Chapter 4 uses their limits.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -90,7 +90,6 @@ def _(mo):
 
     [^informal-probability]: "Probability", "outcome", and "event" are used informally in this chapter. They are defined precisely in [Chapter 4](#ch4).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -100,7 +99,6 @@ def _(mo):
     Every question about a noisy measurement is a set of {term}`outcomes <outcome>`. Set {term}`operations <operation>` are the logic of those questions, and whether a set can be listed (is {term}`countable`) decides how probabilities can be added up.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -122,7 +120,6 @@ def _(mo):
 
     [^no-absolute-complement]: If $C = \{x : x \notin A\}$ were a set, then $C \cup A$ would contain every set, contradicting the No Set of All Sets theorem of [Chapter 2](#ch2-thm-no-set-of-all-sets).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -150,7 +147,6 @@ def _(mo):
     5. $x \in A \setminus B \iff (x \in A \land x \notin B) \iff (x \in A \land x \in B^c)$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -174,7 +170,6 @@ def _(mo):
 
     In words: "not ($A$ or $B$)" means "not $A$ and not $B$", and "not both $A$ and $B$" means "not $A$ or not $B$". The same laws hold for infinitely many sets, once we have a way to index them.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -205,7 +200,6 @@ def _(mo):
 
     The measurements $z_1, \ldots, z_k$ form a finite sequence, and a filter that runs forever produces a sequence of estimates $(\hat x_k)_{k=1}^\infty$. Chapter 2's Recursion Theorem is a machine for defining sequences: the filter recursion $\hat x_k = g(k, \hat x_{k-1})$ defines one. Re-indexing by $y_n := x_{n+1}$ turns a sequence indexed by $\mathbb N^+$ into one indexed by $\mathbb N$ and back, so a result proven for one convention holds for the other.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -221,7 +215,6 @@ def _(mo):
     - **Well-ordering:** every nonempty {term}`subset` of $\mathbb N$ has a least element.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -240,7 +233,6 @@ def _(mo):
     $$\bigcap_{n=1}^\infty A_n = \emptyset,$$
     because each $m \in \mathbb N$ fails to be in $A_{m+1}$. Each condition "$m \ge n$" leaves plenty of numbers, but all of them together leave none. Chapter 4 meets this phenomenon again as *continuity of probability*.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -280,7 +272,6 @@ def _(mo):
     $x \in B \land \existsin{i}{I} (x \in A_i)$ is equivalent to $\existsin{i}{I} (x \in B \land x \in A_i)$, because the condition $x \in B$ does not involve $i$. Similarly, $x \in B \lor \forallin{i}{I} (x \in A_i)$ is equivalent to $\forallin{i}{I} (x \in B \lor x \in A_i)$: if $x \notin B$, both say that $x \in A_i$ for every $i$, and if $x \in B$, both are true. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -307,7 +298,6 @@ def _(mo):
 
     Equivalently, a set $\mathcal P$ of nonempty subsets of $\Omega$ is a partition if and only if every element of $\Omega$ lies in exactly one member of $\mathcal P$: "at least one" is $\bigcup \mathcal P = \Omega$, and "at most one" is pairwise disjointness. For example, $\{\{1, 3, 5\}, \{2, 4, 6\}\}$ partitions $\{1, \ldots, 6\}$ by parity. In Chapter 4 a partition describes partial information: being told which member contains the outcome, but nothing more.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -340,7 +330,6 @@ def _(mo):
 
     In words, $D_n$ is the part of $A_n$ that is *new*: not already covered by $A_1, \ldots, A_{n-1}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -385,7 +374,6 @@ def _(mo):
 
     **Example (triangular numbers).** Let $T(n) := \sum_{k=1}^n k$ in $\mathbb N$, so $T(0) = 0$ and $T(n + 1) = T(n) + n + 1$. The first values are $0, 1, 3, 6, 10, 15$. By induction, $2\,T(n) = n(n + 1)$: the step is $2\,T(n+1) = n(n+1) + 2(n+1) = (n+1)(n+2)$. We use $T$ below to list the pairs of natural numbers.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -416,7 +404,6 @@ def _(mo):
     $$s^{-1}[\{7\}] = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$$
     is the set of results that produce a sum of $7$, and $s[\{(1, 1), (2, 2)\}] = \{2, 4\}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -458,7 +445,6 @@ def _(mo):
 
     The inclusion can be strict. In the dice example take $A = \{(1, 2)\}$ and $A' = \{(2, 1)\}$. Then $s[A] \cap s[A'] = \{3\}$, but $s[A \cap A'] = s[\emptyset] = \emptyset$. Complements fail too: $s[\Omega \setminus A]$ still contains $3 = s(2, 1)$, so it is not $\{2, \ldots, 12\} \setminus s[A]$. In both cases the culprit is two different inputs with the same output.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -472,7 +458,6 @@ def _(mo):
 
     The explorer below shows preimages under the dice sum $s$. Choose two sets of sums $B_1$ and $B_2$ and an operation. The right panel shows $s^{-1}[B_1 \cup B_2]$ (or $\cap$, or $\setminus$), and by the [Preimages Preserve Set Operations lemma](#ch3-lem-preimages-preserve-set-operations) it always coincides with the same operation applied to the two left panels.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -546,7 +531,6 @@ def _(graphic, mo, np, plt, preimage_b1, preimage_b2, preimage_op):
         )
     )
     mo.vstack([mo.hstack([preimage_b1, preimage_b2, preimage_op], justify="start", wrap=True), graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -579,7 +563,6 @@ def _(mo):
 
     The counterexample for images used two inputs with one output, and injectivity rules that out: if $f$ is injective, then $f[A \cap A'] = f[A] \cap f[A']$. Indeed, if $y = f(a) = f(a')$ with $a \in A$ and $a' \in A'$, then $a = a' \in A \cap A'$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -627,7 +610,6 @@ def _(mo):
 
     The last statement means the notation $f^{-1}[B]$ is unambiguous: for a bijection, the preimage and the image under the inverse function are the same set. **Example:** $\operatorname{succ}: \mathbb N \to \mathbb N^+$ is a bijection, because it is injective and every $n \neq 0$ is a successor. Its inverse is $n \mapsto n - 1$. This is the re-indexing between sequences on $\mathbb N$ and on $\mathbb N^+$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -669,7 +651,6 @@ def _(mo):
     - Otherwise $f(j) = n + 1$ for some $j \le n + 1$, and $f(n + 2) \neq n + 1$ by injectivity. Define $g$ on $\{1, \ldots, n + 1\}$ by $g(j) := f(n + 2)$ and $g(k) := f(k)$ for $k \neq j$. The values of $g$ are the values $f(k)$ for $k \neq j$, which are distinct and different from $f(j) = n + 1$. So $g$ is an injection $\{1, \ldots, n + 1\} \to \{1, \ldots, n\}$, again a contradiction. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -716,7 +697,6 @@ def _(mo):
     $$\sum_{i \in F} a_i := \sum_{k=1}^n a_{e(k)}$$
     for any bijection $e : \{1, \ldots, n\} \to F$. The value does not depend on $e$: if $e'$ is another such bijection, then $\sigma := e^{-1} \circ e'$ is a bijection of $\{1, \ldots, n\}$ and $a_{e'(k)} = a_{e(\sigma(k))}$, so part 2 applies. In particular $\sum_{i \in \emptyset} a_i = 0$. If $F$ and $G$ are disjoint finite sets, listing $F$ first and then $G$ is a bijection $\{1, \ldots, |F| + |G|\} \to F \cup G$, so part 1 gives $\sum_{i \in F \cup G} a_i = \sum_{i \in F} a_i + \sum_{i \in G} a_i$. Products $\prod_{i \in F} a_i$ are defined in the same way.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -780,7 +760,6 @@ def _(mo):
     *Case 2: $Y$ is unbounded,* that is, every $m \in \mathbb N$ has some $y \in Y$ with $y > m$. Let $\nu(m) := \min\{y \in Y : y > m\}$, which exists by well-ordering. By the [Recursion Theorem](#ch2-thm-recursion) of Chapter 2 there is a {term}`sequence` $e : \mathbb N \to \mathbb N$ with $e(0) = \min Y$ and $e(k + 1) = \nu(e(k))$. Every $e(k)$ is in $Y$ and $e(k) < e(k + 1)$. By induction, $k < l$ implies $e(k) < e(l)$, so $e$ is injective, and $e(k) \ge k$ for every $k$. For surjectivity let $y \in Y$. The set $\{k : e(k) \ge y\}$ contains $y$, so it has a least element $k$. If $k = 0$, then $\min Y \le y \le e(0) = \min Y$. If $k = j + 1$, then $e(j) < y$, so $y$ belongs to $\{y' \in Y : y' > e(j)\}$, whose least element is $e(k)$; hence $e(k) \le y \le e(k)$. Either way $y = e(k)$. So $e : \mathbb N \to Y$ is a bijection. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -835,7 +814,6 @@ def _(mo):
 
     The diagram below lists the positive rationals using the proof. The $k$-th term is $q_k := (m + 1)/(n + 1)$ where $(m, n) = \pi^{-1}(k)$, so the list runs along the diagonals of the grid of numerators and denominators. Every positive rational $a/b$ appears, at position $\pi(a - 1, b - 1)$. Fractions not in lowest terms, such as $2/2$, repeat an earlier value, which a listing is allowed to do.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -891,7 +869,6 @@ def _(graphic, mo, np, plt, zigzag_slider):
     _terms = _sep.join(_frac(int(_a), int(_b)) for _a, _b in zip(_num, _den))
     _listing = mo.md(rf"$q_0, \ldots, q_{{{_N - 1}}} = {_terms}$ (repeated values in gray)")
     mo.vstack([zigzag_slider, graphic(_fig), _listing])
-    return
 
 
 @app.cell(hide_code=True)
@@ -929,7 +906,6 @@ def _(mo):
     - **"Countably many" is essential.** An {term}`uncountable` union of countable sets can be uncountable: $\mathbb R = \bigcup_{x \in \mathbb R} \{x\}$, and $\mathbb R$ is uncountable, as we prove below.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -962,7 +938,6 @@ def _(mo):
 
     Since $x \mapsto \{x\}$ is an injection $X \to \mathcal P(X)$ but there is no surjection back, $\mathcal P(X)$ is in this sense strictly larger than $X$, and the sequence $X$, $\mathcal P(X)$, $\mathcal P(\mathcal P(X))$, … never stops growing. The set of real numbers, which we define next, is also uncountable, by a second diagonal argument.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1001,7 +976,6 @@ def _(mo):
 
     We write $a \le b$ for "$a < b$ or $a = b$" and $a > b$ for $b < a$, and call $a$ *positive* if $a > 0$ and *negative* if $a < 0$. The rational numbers form an ordered field ([Appendix B: The Rational Numbers](#appb-sec-the-rational-numbers)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1031,7 +1005,6 @@ def _(mo):
 
     Every other familiar rule for equations and inequalities follows from the axioms in the same way. When this book needs one that is not listed here, it says so.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1090,7 +1063,6 @@ def _(mo):
     By [Rules of Algebra](#ch3-lem-rules-of-algebra) part 2, $l$ is a lower bound of $S$ if and only if $-l$ is an {term}`upper bound` of $-S$. So $-S$ is nonempty and bounded above, and $u := \sup(-S)$ exists. Then $-u$ is a lower bound of $S$. If $v$ is any lower bound of $S$, then $-v$ is an upper bound of $-S$, so $u \le -v$, that is, $v \le -u$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1162,7 +1134,6 @@ def _(mo):
 
     Here $\infty$ and $-\infty$ are only notation; they become elements of the extended real numbers at the end of this chapter. The definition allows degenerate cases: $[x, x] = \{x\}$ and $(a, a) = \emptyset$ are intervals.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1207,7 +1178,6 @@ def _(mo):
     The {term}`union` of two {term}`countable` sets $A$ and $B$ is countable: with injections $f : A \to \mathbb N$ and $g : B \to \mathbb N$, the {term}`function` sending $x \in A$ to $\pi(0, f(x))$ and $x \in B \setminus A$ to $\pi(1, g(x))$ is {term}`injective`, because $\pi$ is. Now $[a, b] = ([a, b] \cap \mathbb Q) \cup ([a, b] \setminus \mathbb Q)$, and $[a, b] \cap \mathbb Q \subseteq \mathbb Q$ is countable. If $[a, b] \setminus \mathbb Q$ were countable too, $[a, b]$ would be countable. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1221,7 +1191,6 @@ def _(mo):
 
     What to look for: each interval avoids one more listed number than the one before. By the [Nested Intervals lemma](#ch3-lem-nested-intervals), there is a point $c$ that lies in every interval of the infinite construction, so $c$ differs from every number in the list. Since every rational number in $[0, 1]$ is in the list, $c$ is irrational.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1308,7 +1277,6 @@ def _(Fraction, graphic, mo, nested_slider, plt):
         _rows.append(f"| {_k} | $[{_tex(_lo)}, {_tex(_hi)}]$ | ${_tex(_x)}$ | {_inside} | {_side} |")
     _table = mo.md("\n".join(_rows))
     mo.vstack([nested_slider, graphic(_fig), _table])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1319,7 +1287,6 @@ def _(mo):
     - **Countable does not mean sparse.** $\mathbb Q$ is countable, yet it meets every interval $(a, b)$ with $a < b$ ([Density of the Rationals](#ch3-thm-density-of-the-rationals)). Countable sets are small only in the sense of listing. [Chapter 4](#ch4-sec-lebesgue-measure) shows that they are also small in the sense of length: a countable set has length $0$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1366,7 +1333,6 @@ def _(mo):
     - **$0 \cdot \infty = 0$ is a convention.** It is convenient for lengths and probabilities, but it makes multiplication jump: $\tfrac1n \cdot \infty = \infty$ for every $n \in \mathbb N^+$, while $0 \cdot \infty = 0$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1393,7 +1359,6 @@ def _(mo):
     - $\sum_{n=1}^\infty 0 = 0$, because every partial sum is $0$;
     - $\sum_{n=1}^\infty c = \infty$ for every $c \in (0, \infty]$. If $c = \infty$, the first partial sum is already $\infty$. If $c$ is real, the $N$-th partial sum is $Nc$ (induction and distributivity), and for every real $u$ the Archimedean property gives $N > u/c$, so $Nc > u$; hence no real number is an upper bound.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1416,7 +1381,6 @@ def _(mo):
 
     [Chapter 4](#ch4) uses all of this to define probability. Events are subsets of a sample space $\Omega$, and the collection of events is closed under complements and countable unions, where De Morgan's laws and indexed unions do the work. A probability measure adds up over sequences of disjoint events, with values in $[0, 1] \subseteq [0, \infty]$. Countability returns in two impossibility results: no probability treats all natural numbers equally, and, using the [Axiom of Choice](#ch2-ax-choice) and the countability of $\mathbb Q$, no probability treats all subsets of $[0, 1)$ "uniformly". Before Chapter 4, read [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) and [Appendix C: Series](#appc-sec-series).
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(app_title="9. Noise Levels", css_file="notebook-styles.css")
 
 
@@ -21,7 +21,6 @@ def frontmatter(mo):
     label: ch9
     -->
     """)
-    return
 
 
 @app.cell
@@ -71,7 +70,7 @@ def helpers(np):
         _c = np.random.default_rng(rng_seed).chisquare(N, 200_000) / N
         return tuple(np.percentile(_c, [50 * (1 - level), 50 * (1 + level)]))
 
-    return chi2_1_pdf, nis_interval, normal_pdf, steady_state
+    return chi2_1_pdf, nis_interval, steady_state
 
 
 @app.cell
@@ -121,7 +120,6 @@ def _(mo):
     - [Appendix C: Sequences and Limits](#appc-sec-sequences-and-limits) ([geometric convergence](#appc-thm-geometric-series) and [limit laws](#appc-thm-limit-laws-for-sequences)), [Derivatives](#appc-sec-derivatives) and [The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus) (for the $\chi^2$ density, including [integration by parts](#appc-thm-integration-by-parts)), and [Improper Integrals](#appc-sec-improper-integrals).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -131,7 +129,6 @@ def _(mo):
 
     $R$ is the easier one: we measure it. $P_k^-$ takes more work, because it depends on how much the true value can change between measurements in ways our prediction does not foresee. Modeling that change as *process noise* with variance $Q$ gives a one-line rule for $P_k^-$, and together with Chapter 7's update it forms the scalar **Kalman filter**. We then prove that in the long run the Kalman filter becomes an exponential moving average, which finally tells us how to choose the EMA's $\alpha$, and we learn to check from the measurements alone whether a filter's noise levels are right.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -141,7 +138,6 @@ def _(mo):
     $R$ is measured; $Q$ is modeled. The predict step adds $Q$ to the {term}`error variance`, $P_k^- = P_{k-1} + Q$, and the update step shrinks it, $P_k = (1 - K_k)P_k^-$. With constant $Q > 0$ and $R > 0$ the {term}`gain` settles to a constant $K_\infty$, and the {term}`Kalman filter <kalman filter>` becomes an EMA with $\alpha = K_\infty$. The {term}`innovations <innovation>`, which the {term}`filter` computes anyway, reveal whether $Q$ and $R$ are right.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -180,7 +176,6 @@ def _(mo):
 
     The deviations from $\bar y$ are systematically smaller than the deviations from the true mean $\mu$, because $\bar y$ is computed from the same data and sits in their middle; dividing by $n - 1$ exactly compensates. For example, the Introduction's 30 readings of a constant 70 kg, whose noise has variance $R = 0.25\ \text{kg}^2$, give
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -188,7 +183,6 @@ def _(mo, np, scale_z):
     mo.md(rf"""
     $$\bar y = {scale_z.mean():.3f}\ \text{{kg}}, \qquad s^2 = {np.var(scale_z, ddof=1):.4f}\ \text{{kg}}^2.$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -196,7 +190,6 @@ def _(mo):
     mo.md(r"""
     That is about $30\%$ below the true value, which is not a mistake: unbiased only means *right on average*. For normal noise one can show that $\operatorname{Var}(s^2) = 2\sigma^4/(n-1)$ ([Wikipedia: Variance, distribution of the sample variance](https://en.wikipedia.org/wiki/Variance#Distribution_of_the_sample_variance)), so with $n = 30$ the estimate's standard deviation is about $26\%$ of $\sigma^2$. Estimating a variance takes many more readings than estimating a mean. The simulation below draws $20{,}000$ recordings of $n$ readings each from noise with $\sigma^2 = 1$ and shows both versions of the estimator.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -241,7 +234,6 @@ def _(bessel_draws, bessel_n, graphic, mo, np, plt):
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -254,7 +246,6 @@ def _(mo):
     - **Few readings give an uncertain $R$.** As shown above, $30$ readings can easily be off by $25\%$ or more.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -292,7 +283,6 @@ def _(mo):
 
     When the quantity being rounded already carries noise with a standard deviation of about $\Delta$ or more, Chapter 5's theorem says the error is nearly uniform, and the rounding adds approximately independent noise: the total measurement noise variance is approximately $R + \Delta^2/12$. A scale that displays to $0.1$ kg adds only $0.01/12 \approx 0.0008\ \text{kg}^2$, negligible next to $R = 0.25\ \text{kg}^2$; the HX711's 24-bit steps are far smaller still. When the noise is much smaller than $\Delta$, the uniform model fails: every reading rounds to the same grid point, the error is essentially a constant, and a constant error is a bias, not noise, which no amount of averaging removes. The table repeats Chapter 5's experiment (a true value of $70.03$ kg, normal noise with standard deviation $\sigma$, step $\Delta = 0.1$ kg, $100{,}000$ simulated readings) and reports the mean and variance of the quantization error. (For more on when the uniform model holds, see [Wikipedia: Quantization (signal processing)](https://en.wikipedia.org/wiki/Quantization_(signal_processing)).)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -308,7 +298,6 @@ def _(mo, np):
         _u = _D * np.floor(_y / _D + 0.5) - _y
         _rows.append(f"| ${_s}$ | ${_u.mean():+.4f}$ | ${_u.var():.6f}$ | ${_u.var() / (_D**2 / 12):.2f}$ |")
     mo.md("\n".join(_rows))
-    return
 
 
 @app.cell(hide_code=True)
@@ -321,7 +310,6 @@ def _(mo):
 
     The sample variance assumes the noise in different readings is uncorrelated. Some sensors, gyroscopes in particular, also have slowly wandering errors, and then the sample variance depends on how long we record. The standard tool for separating noise types by time scale is the *Allan variance* ([Wikipedia: Allan variance](https://en.wikipedia.org/wiki/Allan_variance)), which we will meet again with inertial sensors in Parts V and VI.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -385,7 +373,6 @@ def _(mo):
     - **$Q$ is a modeling choice.** Unlike $R$, it usually cannot be measured directly, because the true values are never observed. It is tuned, and then checked with the {term}`innovation` tests at the end of this chapter.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -416,7 +403,6 @@ def _(mo):
 
     The filter is named after Rudolf Kálmán, who published it for vector-valued states in @kalman1960. [Chapter 10](#ch10) generalizes the process model, [Chapter 11](#ch11) the measurement model, and [Chapter 13](#ch13) handles vectors. Here is a complete implementation. It accepts a single sequence of measurements or many sequences at once (one per row), which we use for simulations; note that `P_pred`, `S`, `K`, and `P` do not depend on the measurements at all.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -453,7 +439,6 @@ def _(mo):
                     x=x_est, P=P_est)
     ```
     """)
-    return
 
 
 @app.cell
@@ -533,7 +518,6 @@ def _(mo):
 
     The initial estimate counts as $n_0 = R/P_0$ "virtual measurements". A vague start (large $P_0$) makes $n_0$ tiny and the gains nearly $1, \tfrac12, \tfrac13, \ldots$: the Kalman filter with $Q = 0$ is Chapter 7's cumulative average, and first-measurement initialization ($K_1 = 1$, $P_1 = R$) is the limiting case of knowing nothing beforehand.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -551,7 +535,6 @@ def _(mo):
 
     To see process noise at work, simulate a person whose load on the platform wanders as they shift their weight: a random walk starting at $70$ kg with $Q = 0.0025\ \text{kg}^2$ per step (a standard deviation of $0.05$ kg per tenth of a second), measured with $R = 0.25\ \text{kg}^2$ at 10 SPS for 15 seconds. The filter starts from the vague guess $\hat x_0 = 67.5$ kg, $P_0 = 25\ \text{kg}^2$. Adjust the filter's $Q$ and $R$ (the simulation's true values are $0.0025$ and $0.25$), and tick the box to pick up the Introduction's 5 kg cat halfway through. The right panel shows the gain $K_k$, which by item 3 of the Optimal Gain theorem also equals $P_k/R$: it settles to a constant, which is the subject of the next section.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -628,7 +611,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -667,7 +649,6 @@ def _(mo):
 
     The bound in item 2 is conservative. Near the limit, $\varphi(s) - \varphi(p) \approx (1 - K_\infty)^2(s - p)$, so the remaining distance shrinks by about the factor $(1 - K_\infty)^2$ per step. Either way the starting value $P_0$ is forgotten geometrically fast: in the long run, every Kalman filter with the same $Q$ and $R$ uses the same gain.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -708,7 +689,6 @@ def _(mo):
 
     For the shifting load above, $Q/R = 0.01$ gives $\alpha \approx 0.095$. For small ratios $K_\infty \approx \sqrt{Q/R}$: halving the measurement noise's standard deviation doubles the right $\alpha$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -734,7 +714,6 @@ def _(mo):
 
     The two parts of $V(\alpha)$ are a trade-off, like Chapter 6's lag versus noise. The part $\frac{\alpha R}{2 - \alpha}$ is measurement noise passed through the filter; with $Q = 0$ it is exactly Chapter 6's EMA variance. The part $\frac{(1-\alpha)^2 Q}{\alpha(2-\alpha)}$ is the error from lagging behind a wandering true value. A small $\alpha$ suppresses noise but lags; a large $\alpha$ follows the truth but passes noise. The figure shows both parts and their sum for a chosen ratio $Q/R$ (left), and how quickly the gain $K_k$ settles from three different starting variances (right).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -798,7 +777,6 @@ def _(graphic, mo, np, plt, ss_ratio, steady_state):
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -811,7 +789,6 @@ def _(mo):
     - **A {term}`random walk` is a model.** The EMA with $\alpha = K_\infty$ is optimal for a random-walk true value. For a {term}`deterministic` ramp, such as steady bulking, the right model has a nonzero $\Delta x_k$ ([Chapter 10](#ch10-sec-linear-process-models)) or a second state for the rate ([Chapter 13](#ch13-sec-a-second-state-variable)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -863,7 +840,6 @@ def _(mo):
 
     So when the filter's model is right, its innovations are zero-mean, uncorrelated, and have the variances $S_k$ that the filter itself computes. Unlike the errors, the innovations can be computed from the measurements alone, which makes these properties *testable*. Note that item 3 relies on the gains being optimal for the true $Q$ and $R$; a mis-tuned filter produces correlated innovations, which [Chapter 10](#ch10-sec-validating-a-model-are-the-innovations-white) uses as a test of the model.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -917,7 +893,6 @@ def _(mo):
     $\tilde y_k = v_k - e_k^-$ is a linear combination of the independent normal {term}`random variables <random variable>` $e_0, w_1, \ldots, w_k, v_1, \ldots, v_k$ (dropping any with coefficient $0$ or {term}`variance` $0$), so by [Chapter 5](#ch5-cor-linear-combinations-of-independent-normals)'s corollary on linear combinations of independent normal random variables it is normal, with mean $0$ and variance $S_k$ by the [Properties of the Innovations theorem](#ch9-thm-properties-of-the-innovations). By Chapter 5's formula for $aX + b$, $\tilde y_k/\sqrt{S_k} \sim \mathcal N(0, 1)$, so $\epsilon_k \sim \chi^2_1$. The {term}`innovations <innovation>` are {term}`uncorrelated`, and uncorrelated random variables that are *jointly* normal (as these are, being linear combinations of the same independent normal variables) are independent; this fact is proven in [Chapter 12](#ch12-cor-uncorrelated-jointly-normal-vectors-are-independent). Hence the $\epsilon_k$ are independent, their sum is $\chi^2_N$ by {term}`definition`, and the mean and variance of $\bar\epsilon$ follow from the previous {term}`theorem`. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -939,11 +914,10 @@ def _(mo):
 
     Below, the left panel shows the innovations of the shifting-load filter with their $\pm 2\sqrt{S_k}$ band, using the filter settings from the sliders (shown again). The right panel shows a histogram of the NIS values from 300 simulated runs of the same experiment, compared with the $\chi^2_1$ density.
     """)
-    return
 
 
 @app.cell
-def _(np, shift_Q, shift_R, shift_t, scale_x):
+def _(np, scale_x, shift_Q, shift_R, shift_t):
     # jb: include=false
     _rng = np.random.default_rng(31)
     nis_mc_x = scale_x + np.cumsum(_rng.normal(0.0, np.sqrt(shift_Q), (300, shift_t.size)), axis=1)
@@ -1020,7 +994,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1030,7 +1003,6 @@ def _(mo):
 
     The figure below repeats the experiment for many mis-tuned filters at once. Each point is the average NIS (left) or the actual RMS error (right) over 300 runs, for a filter whose $Q$ (or $R$) is the true value multiplied by the factor on the horizontal axis, with the other variance correct. The NIS crosses $1$ at the true value, and the actual error is smallest there, which is the practical meaning of "optimal".
     """)
-    return
 
 
 @app.cell
@@ -1079,7 +1051,6 @@ def _(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch9_nis_mistuning.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1087,7 +1058,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch9_nis_mistuning.svg" class="graphic" alt="Average NIS and actual RMS error of Kalman filters whose Q or R is scaled by factors from 0.01 to 100. The average NIS crosses 1 and the error is smallest at the true values." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1108,7 +1078,6 @@ def _(mo):
     - With $\Delta x = 0$ the random-walk model must explain the steady increase as process noise. A large $Q$ lets it follow the trend but passes more noise; a small $Q$ makes it lag. By the steady-state theorem and Chapter 6's ramp-lag formula, the lag approaches $(0.1 - \Delta x)\frac{1 - K_\infty}{K_\infty}$ kg once the filter has settled (for small $Q$ that takes longer than 28 days), and the innovations stay positive on average. For small $Q$ the NIS flags the mismatch. With the default $Q = 0.025$ it does not, even though the estimate lags by about a quarter of a kilogram: passing the test is not proof of a good model.
     - With $\Delta x = 0.1$ the model is right, and a small $Q$ works best.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1178,7 +1147,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1200,7 +1168,6 @@ def _(mo):
 
     The random-walk model treats every change it does not expect as noise. When the change is partly predictable, as a weight increase driven by a known calorie surplus is, a better prediction $\hat x_k^-$ means a smaller $P_k^-$ and a better estimate. [Chapter 10](#ch10) builds such process models, including the bulking energy balance, and shows how to evaluate them with the innovations introduced here.
     """)
-    return
 
 
 if __name__ == "__main__":

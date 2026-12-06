@@ -6,7 +6,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(
     app_title="1. Language of Logic",
     css_file="notebook-styles.css",
@@ -22,7 +22,6 @@ def frontmatter(mo):
     label: ch1
     -->
     """)
-    return
 
 
 @app.cell
@@ -44,7 +43,6 @@ def display_settings(dedent, mo):
         \newcommand{\forallsubseteq}[2]{\forall #1 \!\!\subseteq\!\! #2\,}"""
     ))
     mo.output.clear()
-    return
 
 
 @app.cell(hide_code=True)
@@ -55,7 +53,6 @@ def _(mo):
     - [Appendix A: Formal Logic](#appa) (optional; the formal grammar, semantics, and deductive system behind this chapter).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -69,7 +66,6 @@ def _(mo):
 
     We discuss mathematics in English, which plays the role of a *metalanguage*: the informal language we use to talk *about* mathematical statements. This chapter treats logic as a working tool: what the logical symbols mean, and how proofs are built. The fully formal version (a precise grammar of {term}`formulas <formula>`, a precise definition of truth, and a mechanical notion of proof) is in [Appendix A](#appa). Nothing on the main path depends on it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -97,7 +93,6 @@ def _(mo):
 
     [^informal-numbers]: Numbers, arithmetic, and inequalities are used informally in this chapter's examples. [Chapter 2](#ch2-sec-natural-numbers) builds the natural numbers from sets, [Appendix B](#appb) builds the integers, rationals, and reals, and [Chapter 3](#ch3-sec-the-real-numbers) lists the properties of the real numbers that we rely on.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -133,7 +128,6 @@ def _(mo):
 
     To save parentheses, $\lnot$ applies to the smallest statement after it, and the binary connectives bind in the order $\land$, $\lor$, $\rightarrow$, $\leftrightarrow$ (tightest first). So $\lnot P \land Q$ means $(\lnot P) \land Q$, and $P \land Q \rightarrow R$ means $(P \land Q) \rightarrow R$. When in doubt, we write the parentheses.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -148,7 +142,6 @@ def _(mo):
 
     The conditional also asserts no cause and effect. "If $2 + 2 = 5$, then the Moon is made of cheese" is true, because its hypothesis is false. In mathematics, $P \rightarrow Q$ is a claim about truth values only.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -177,7 +170,6 @@ def _(mo):
 
     This is exactly the standard the book's guiding principles set for a {term}`definition`: a list of requirements that are necessary and sufficient for belonging to the category a word names. "A square is a four-sided figure whose sides are all equal and whose angles are all right angles." Each requirement is necessary: a figure missing any one of them is not a square. Together they are sufficient: a figure meeting all of them is a square. A test that is only necessary ("a square has four sides") lets in non-squares; a test that is only sufficient ("a four-sided figure with all sides of length 1 and all angles right angles") shuts out squares of other sizes. That is why a definition is a biconditional, a form we give its own notation in Definitions below.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -207,7 +199,6 @@ def _(mo):
     - The truth value of a compound statement depends only on the truth values of its parts, so **replacing any part of a statement by a logically equivalent statement form never changes its truth value.**
     - A law below holds under every assignment of truth values to $P, Q, R$, so it continues to hold when $P, Q, R$ are replaced by any statement forms.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -304,7 +295,6 @@ def _(mo):
     &\equiv (P \lor Q) \land (P \lor R).
     \end{aligned}$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -319,7 +309,6 @@ def _(mo):
     A conditional and its contrapositive always have the same truth value. A conditional and its converse need not.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -338,7 +327,6 @@ def _(mo):
 
     Parentheses group as usual, and the precedence rules from Connectives and Truth Tables apply; a chain $P \rightarrow Q \rightarrow R$ is read $P \rightarrow (Q \rightarrow R)$. The input is read by a small parser that only understands these symbols; it never runs your text as code.
     """)
-    return
 
 
 @app.cell
@@ -559,7 +547,6 @@ def _(mo, tt_preset):
 @app.cell(hide_code=True)
 def _(mo, truth_table_markdown, tt_formula, tt_preset):
     mo.vstack([tt_preset, tt_formula, mo.md(truth_table_markdown(tt_formula.value))])
-    return
 
 
 @app.cell(hide_code=True)
@@ -582,7 +569,6 @@ def _(mo):
 
     Connectives combine predicates just as they combine statements: $P(z) \land L(z, 160)$ is the predicate "$z > 150$ and $z \le 160$". In [Chapter 2](#ch2-sec-sets-and-membership), {term}`set theory <theory>` starts from a single undefined predicate, $x \in y$ ("$x$ is an element of $y$"). Every other predicate in this book is defined from it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -606,7 +592,6 @@ def _(mo):
 
     In $\forall x\, P(x)$, the variable $x$ is *bound* by the quantifier: the statement is about the whole domain of discourse, not about some particular $x$. Renaming a bound variable to a letter not already in use does not change the meaning, so $\forall x\, P(x)$ and $\forall y\, P(y)$ say the same thing. A variable that is not bound is *free*, and a predicate's free variables are the ones still waiting for values. Precise definitions of {term}`free <free variable>` and {term}`bound variables <bound variable>` are in [Appendix A: Formal Syntax](#appa-sec-formal-syntax).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -637,7 +622,6 @@ def _(mo):
 
     The last step uses a fact about the order of numbers, not logic: $\lnot(m > n)$ iff $m \le n$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -665,7 +649,6 @@ def _(mo):
 
     [^informal-sets]: Used informally here: a set is a collection of objects, and $x \in A$ means $x$ is an element of $A$. [Chapter 2](#ch2-sec-sets-and-membership) takes "set" and "$\in$" as undefined notions governed by axioms.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -688,7 +671,6 @@ def _(mo):
 
     some tolerance is violated at arbitrarily late steps.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -703,7 +685,6 @@ def _(mo):
 
     where $y$ is a variable that does not occur in $P(x)$, and $y = x$ means $y$ and $x$ are the same object. It combines *existence* (some $x$ has the property) and *uniqueness* (any $y$ with the property is that $x$), and a proof of $\exists!$ must establish both. Over the natural numbers, $\exists! n\,(n + 2 = 5)$ is true, while $\exists! n\,(n \cdot n = n)$ is false because both $0$ and $1$ satisfy it. [Chapter 2](#ch2-lem-uniqueness) uses unique existence to justify giving sets names such as $\emptyset$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -721,7 +702,6 @@ def _(mo):
 
     Naming an object with $:=$ requires that the right side names exactly one object. When an object is *described* by a property ("the set with no elements"), the $\exists!$ statement must be proved before the name may be used; [Chapter 2](#ch2-sec-2-empty-set) does exactly this. Because every defined symbol can be replaced by its definition, definitions add convenience but no new assumptions. [Appendix A: Extension by Definitions](#appa-sec-extension-by-definitions) proves this.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -742,7 +722,6 @@ def _(mo):
 
     [^axioms-are-sentences]: A {term}`sentence` is a {term}`formula` with no {term}`free variables <free variable>` ([Appendix A: Sentences](#appa-sec-sentences)): every variable in it is bound by a quantifier. So an expression with a free variable, such as "$x \in y$", is a {term}`predicate` and cannot be an axiom. Once the objects a sentence is about are fixed, it is a {term}`statement`: true or false, but not both.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -769,7 +748,6 @@ def _(mo):
 
     Proofs in this book are *rigorous informal arguments*: written in English and standard notation, with each step justified by a rule above, a definition, an axiom, or an earlier result, and with routine steps combined when the justification is clear. Each could be expanded into a fully {term}`formal proof`, a sequence of {term}`formulas <formula>` that a computer could check, in the deductive system of [Appendix A: Formal Proofs](#appa-sec-formal-proofs). The Soundness and Completeness Theorem stated there shows that formal proofs establish exactly the statements that are true in every situation where the axioms are true.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -810,7 +788,6 @@ def _(mo):
 
     When a proof is not given, the proof box says so and links to one.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -851,7 +828,6 @@ def _(mo):
     Let $x$ and $y$ be arbitrary real numbers. We prove the contrapositive. By De Morgan's law, the negation of "$x \ge 1$ or $y \ge 1$" is "$x < 1$ and $y < 1$". Assume this. Adding the two inequalities gives $x + y < 2$, which is the negation of $x + y \ge 2$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -894,7 +870,6 @@ def _(mo):
     In both cases $x^2 \ge 0$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -958,7 +933,6 @@ def _(mo):
     - $(\Leftarrow)$ If $n + 1$ is odd, then $n + 1 = 2m + 1$ for some integer $m$, so $n = 2m$ is even. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -999,7 +973,6 @@ def _(mo):
     Apply the {term}`theorem` with $a = \hat x_k^-$ and $z = z_k$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1029,7 +1002,6 @@ def _(mo):
     - **"Between" is not "accurate".** The {term}`theorems <theorem>` say nothing about the true value $x_k$. If $z_k$ is an outlier, $\hat x_k$ is pulled a fraction $\alpha$ of the way toward it. How close estimates are to the truth is a question about {term}`noise`, answered with probability in [Chapter 6](#ch6) and [Chapter 7](#ch7).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1051,7 +1023,6 @@ def _(mo):
 
     We can now read and write precise statements, but we have nothing to make statements *about*. [Chapter 2](#ch2) supplies the objects: it states the axioms of ZFC {term}`set theory <theory>`, uses unique existence to define the basic set {term}`operations <operation>`, and builds the natural numbers, where proof by induction and definition by recursion (the logic behind every recursive filter) live.
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(app_title="17. Rotations", css_file="notebook-styles.css")
 
 
@@ -21,7 +21,6 @@ def frontmatter(mo):
     label: ch17
     -->
     """)
-    return
 
 
 @app.cell
@@ -67,7 +66,6 @@ def _(mo):
     - [Appendix C: Derivatives](#appc-sec-derivatives) ([the product rule](#appc-thm-differentiation-rules), applied entrywise to matrices) and [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm) (the power {term}`series` and remainder bounds of $\sin$ and $\cos$).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -79,7 +77,6 @@ def _(mo):
     The orientation of a body is a {term}`rotation matrix` $\mathbf R^n_b$ that converts body coordinates into navigation coordinates. It evolves according to $\dot{\mathbf R}^n_b = \mathbf R^n_b[\boldsymbol\omega^b]_\times$, where $\boldsymbol\omega^b$ is what a {term}`gyroscope` measures. Every description of orientation by only three numbers, such as yaw, pitch, and roll, is singular somewhere.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -105,7 +102,6 @@ def _(mo):
 
     At *zero attitude* the two frames' axes coincide: the body faces East, level.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -113,7 +109,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch17_frames.svg" class="graphic" alt="Two 3-D sketches. Left: the body frame x, y, z axes coincide with the dashed East, North, Up navigation axes. Right: the body is yawed 35 degrees, pitched nose-up 20 degrees, and rolled 10 degrees, so its axes point away from East, North, Up." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -125,7 +120,6 @@ def _(mo):
     - **Conventions differ between texts.** Aerospace texts often use north-east-down (NED) and forward-right-down axes. Mixing conventions silently flips signs, so every formula in Chapters 17–21 uses exactly the conventions above.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -161,7 +155,6 @@ def _(mo):
 
     [^group]: A *group* is a set with an associative operation that has an identity element and an inverse for every element. Rotation matrices are associative because matrix multiplication is.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -195,7 +188,6 @@ def _(mo):
 
     Item 3 says rotations preserve lengths and angles; item 4 says they preserve handedness. Item 5 is the identity we use most: rotating a cross-product matrix is the same as rotating its vector.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -219,7 +211,6 @@ def _(mo):
     Other common names for $\mathbf R^n_b$ are the *direction cosine {term}`matrix`* $\mathbf C^n_b$ and $\mathbf R_{nb}$. Some texts write $\mathbf R$ for our $\mathbf R^b_n$. Always check which way a matrix converts before using a formula from another source.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -248,7 +239,6 @@ def _(mo):
 
     Other texts use other axis sequences (ZXZ, XYZ, ...). In this book "Euler angles" always means ZYX with $\mathbf R = \mathbf R^n_b$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -285,7 +275,6 @@ def _(mo):
     In the NED/forward-right-down convention common in aerospace, positive pitch is nose *up* and positive yaw is a turn to the *right*.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -293,7 +282,6 @@ def _(R_order_1, R_order_2, mo):
     mo.md(rf"""
     The order of the three factors matters. For example, $\mathbf R_z(90^\circ)\mathbf R_x(90^\circ)\mathbf e_x = {R_order_1}$ (rolling a forward-pointing vector does nothing, then yawing turns it north), whereas $\mathbf R_x(90^\circ)\mathbf R_z(90^\circ)\mathbf e_x = {R_order_2}$ (yawing turns it north, then rolling about East turns north into up).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -338,7 +326,6 @@ def _(mo):
     - $\phi$ and $\psi$ jump by $360^\circ$ when they cross $\pm 180^\circ$. Never difference or average angles without wrapping the result back into $(-\pi, \pi]$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -405,7 +392,6 @@ def _(mo):
         return angle / (2.0 * np.sin(angle)) * vee
     ```
     """)
-    return
 
 
 @app.cell
@@ -520,7 +506,15 @@ def plot_helpers(Poly3DCollection, np):
 
 
 @app.cell
-def make_frames_fig(IMAGES_DIR, draw_axes, draw_body, euler_to_R, np, plt, setup_3d):
+def make_frames_fig(
+    IMAGES_DIR,
+    draw_axes,
+    draw_body,
+    euler_to_R,
+    np,
+    plt,
+    setup_3d,
+):
     # jb: include=false
     _fig = plt.figure(figsize=(9, 4.2))
     _cases = [((0.0, 0.0, 0.0), "Zero attitude: body axes = ENU"),
@@ -537,7 +531,6 @@ def make_frames_fig(IMAGES_DIR, draw_axes, draw_body, euler_to_R, np, plt, setup
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch17_frames.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -584,7 +577,6 @@ def _(mo):
 
     So a body that only yaws has $\boldsymbol\omega^b = [0, 0, \dot\psi]^\top$, as expected.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -628,7 +620,6 @@ def _(mo):
     2. **Near gimbal lock the rates blow up.** The entries of $\mathbf E$ grow like $1/\cos\theta$, so a gentle, constant body rotation that passes near $\theta = 90^\circ$ produces huge roll and yaw rates (figure below). Integrating $\dot{\boldsymbol\Theta} = \mathbf E\boldsymbol\omega^b$ numerically fails there.
     3. **The angles stop being determined.** By the Euler-angle theorem (item 3), at $\theta = 90^\circ$ every pair $(\phi, \psi)$ with the same $\psi - \phi$ gives the same matrix.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -640,7 +631,6 @@ def _(lock_example, mo):
 
     The attitude is the same; only its description differs.
     """)
-    return
 
 
 @app.cell
@@ -670,7 +660,6 @@ def _(mo):
 
     In this simulation the body starts with $3^\circ$ of roll and turns at a constant $0.5$ rad/s about its own $y$ axis, so the nose sweeps a circle that passes $3^\circ$ from straight down. Nothing physical happens at $t \approx 3.1$ s; the body keeps turning at the same rate. Yet roll and yaw each swing through about $180^\circ$ in under a second, and their rates spike to almost twenty times the actual rotation rate. A filter that integrated Euler angles would need a tiny time step here, and with a path passing exactly through $\theta = 90^\circ$ no time step is small enough.
     """)
-    return
 
 
 @app.cell
@@ -704,7 +693,6 @@ def make_euler_rates_fig(Exp, IMAGES_DIR, R_to_euler, euler_to_R, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch17_euler_rates.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -715,7 +703,6 @@ def _(mo):
 
     Set the yaw, pitch, and roll below. The shaded wedge is the body (its point is "forward"), the dashed gray axes are East, North, Up, and the dotted lines are the three gimbal axes. The panel on the right shows $\det\mathbf W = \cos\theta$ and the Euler-angle rates $\dot{\boldsymbol\Theta} = \mathbf E\boldsymbol\omega^b$ needed to produce a steady body rotation of $\boldsymbol\omega^b = [0, 0, 1]^\top$ rad/s about the body's own $z$ axis. Drag the pitch toward $\pm 90^\circ$ and watch the roll axis swing onto the yaw axis and the required rates explode.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -787,7 +774,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -828,7 +814,6 @@ def _(mo):
     for every $\mathbf v$, which is the claim. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell
@@ -872,7 +857,6 @@ def make_rodrigues_fig(IMAGES_DIR, np, plt, setup_3d):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch17_rodrigues.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -906,7 +890,6 @@ def _(mo):
     $\operatorname{tr}\mathbf I = 3$, $\operatorname{tr}[\mathbf u]_\times = 0$, and $\operatorname{tr}[\mathbf u]_\times^2 = \operatorname{tr}(\mathbf u\mathbf u^\top) - 3 = 1 - 3 = -2$, so Rodrigues' formula gives $\operatorname{tr}\mathbf R = 3 - 2(1 - \cos\vartheta)$. Since $[\mathbf u]_\times^\top = -[\mathbf u]_\times$ while $\mathbf I$ and $[\mathbf u]_\times^2$ are symmetric, $\mathbf R - \mathbf R^\top = 2\sin\vartheta\,[\mathbf u]_\times$. On $[0, \pi]$, $\cos$ is one-to-one, which gives $\vartheta$; for $0 < \vartheta < \pi$, $\sin\vartheta > 0$ gives $\mathbf u$. At $\vartheta = \pi$, Rodrigues' formula reads $\mathbf R = \mathbf I + 2(\mathbf u\mathbf u^\top - \mathbf I)$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -952,7 +935,6 @@ def _(mo):
 
     The inverse direction uses the corollary above: $\operatorname{Log}(\mathbf R) := \vartheta\mathbf u$ with $\vartheta = \arccos\tfrac{\operatorname{tr}\mathbf R - 1}{2} \in [0, \pi]$ and $\mathbf u$ as given there (choosing either sign at $\vartheta = \pi$), so that $\operatorname{Exp}(\operatorname{Log}\mathbf R) = \mathbf R$. The `Exp` and `Log` functions in the code above implement exactly these formulas.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -960,7 +942,6 @@ def _(exp_example, mo):
     mo.md(rf"""
     {exp_example}
     """)
-    return
 
 
 @app.cell
@@ -1012,7 +993,6 @@ def _(mo):
     - **Tiny angles.** Evaluating $\sin\vartheta/\vartheta$ and $(1 - \cos\vartheta)/\vartheta^2$ naively loses precision for very small $\vartheta$; use their Taylor {term}`series` there.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1043,7 +1023,6 @@ def _(mo):
     $$\mathbf R = \hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta) \approx \hat{\mathbf R}\big(\mathbf I + [\delta\boldsymbol\theta]_\times\big).$$
     Because $\operatorname{Exp}(\delta\boldsymbol\theta)$ multiplies on the right, $\delta\boldsymbol\theta$ is expressed in body coordinates (a *right* or *body-frame* perturbation). By the conjugation property of $\operatorname{Exp}$, the same error in navigation coordinates is $\hat{\mathbf R}\,\delta\boldsymbol\theta$, since $\hat{\mathbf R}\operatorname{Exp}(\delta\boldsymbol\theta) = \operatorname{Exp}(\hat{\mathbf R}\,\delta\boldsymbol\theta)\hat{\mathbf R}$. [Chapter 19](#ch19) and [Chapter 21](#ch21) use exactly this convention.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1055,7 +1034,6 @@ def _(mo, small_angle_table):
 
     At $1^\circ$ the linearization is accurate to about $10^{{-4}}$; at $30^\circ$ it is off by more than $10\%$.
     """)
-    return
 
 
 @app.cell
@@ -1078,7 +1056,6 @@ def _(mo):
     The first-order formulas are only as good as the angle is small. A {term}`filter` whose {term}`attitude` error grows to tens of degrees (for example after a bad initialization) linearizes about the wrong point, and its {term}`Jacobians <jacobian>`, built from $\mathbf I + [\delta\boldsymbol\theta]_\times$, can point the correction in the wrong direction. This is the rotational version of the {term}`extended Kalman filter <extended kalman filter>`'s failure modes in [Chapter 15](#ch15-sec-failure-modes).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1110,7 +1087,6 @@ def _(mo):
 
     [^compact]: A subset of $\mathbb R^m$ is *open* if every point has a small ball around it inside the set, *closed* if its complement is open, and *compact* if it is closed and bounded (equivalent to the general definition by the [Heine–Borel theorem](https://en.wikipedia.org/wiki/Heine%E2%80%93Borel_theorem)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1133,7 +1109,6 @@ def _(mo):
 
     [Chapter 18](#ch18) introduces quaternions: four numbers on a unit sphere whose product composes rotations, whose kinematic equation $\dot q = \tfrac12 q\otimes[0, \boldsymbol\omega^b]$ is linear and never singular, and whose only quirk is that $q$ and $-q$ describe the same rotation. They are the attitude representation used in every filter for the rest of the book.
     """)
-    return
 
 
 if __name__ == "__main__":

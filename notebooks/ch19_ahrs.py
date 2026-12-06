@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="19. Attitude and Heading Reference Systems", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="19. Attitude and Heading Reference Systems",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -22,7 +25,6 @@ def frontmatter(mo):
     label: ch19
     -->
     """)
-    return
 
 
 @app.cell
@@ -127,7 +129,19 @@ def rotation_helpers(np):
                                 pw * qy - px * qz + py * qw + pz * qx,
                                 pw * qz + px * qy - py * qx + pz * qw])
 
-    return Exp, Log, euler_to_R, euler_to_q, q_exp, q_to_R, qmul, qmul_arr, rot_x, rot_y, skew
+    return (
+        Exp,
+        Log,
+        euler_to_R,
+        euler_to_q,
+        q_exp,
+        q_to_R,
+        qmul,
+        qmul_arr,
+        rot_x,
+        rot_y,
+        skew,
+    )
 
 
 @app.cell(hide_code=True)
@@ -143,7 +157,6 @@ def _(mo):
     - [Chapter 18](#ch18): {term}`unit quaternions <unit quaternion>`, [the exact update](#ch18-thm-exact-quaternion-update) $q_k = q_{k-1}\otimes\operatorname{Exp}_q(\boldsymbol\omega_k\Delta t)$, and $\operatorname{Exp}_q(\delta\boldsymbol\theta) \approx [1, \tfrac12\delta\boldsymbol\theta]$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -155,7 +168,6 @@ def _(mo):
     {term}`Gyroscopes <gyroscope>` are accurate over short times but drift; gravity and the magnetic field are accurate over long times but noisy and easily disturbed. Fusing them means trusting the gyroscope for fast changes and the reference directions for slow ones.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -205,7 +217,6 @@ def _(mo):
 
     Many products sold as "9-axis IMUs" add a three-axis magnetometer, though a magnetometer is not an inertial sensor.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -238,7 +249,6 @@ def _(mo):
     - **Saturation.** Consumer gyroscopes typically saturate at 2000$^\circ$/s and {term}`accelerometers <accelerometer>` at a few $g$; a foot strike can exceed the latter.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -255,7 +265,6 @@ def _(mo):
     SIGMA_M = 0.5                           # uT
     ```
     """)
-    return
 
 
 @app.cell
@@ -292,7 +301,6 @@ def _(mo):
 
     The horizontal projection of the forward axis is the first column of $\mathbf R^n_b$ with its third entry dropped, $\cos\theta\,[\cos\psi, \sin\psi]$ ([Chapter 17](#ch17-thm-euler-angles-from-a-rotation-matrix), Euler-angle theorem), so for $|\theta| < 90^\circ$ its direction is exactly $\psi$. A compass bearing (clockwise from North) is $90^\circ - \psi$, modulo $360^\circ$. Roll and pitch together are called *tilt*: they say which way is down in body coordinates.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -323,7 +331,6 @@ def _(mo):
     - **bias** of $0.05$ m/s$^2$ gives a constant tilt error of about $0.29^\circ$, and nothing in a static accelerometer reading can tell this apart from a real tilt;
     - **linear acceleration** is the big one: a horizontal acceleration $a$ tips the apparent vertical by $\arctan(a/g)$, so $1$ m/s$^2$ already gives $5.8^\circ$. A walking foot reaches tens of m/s$^2$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -357,7 +364,6 @@ def _(mo):
 
     Together, the two theorems give a complete **snapshot attitude** from a single accelerometer-and-magnetometer sample: roll and pitch from gravity, then heading from the leveled field. It is the standard way to initialize an attitude filter, but used on its own it inherits every accelerometer and magnetometer error at full strength.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -379,7 +385,6 @@ def _(mo):
         return np.arctan2(m_h[0], m_h[1])
     ```
     """)
-    return
 
 
 @app.cell
@@ -426,7 +431,6 @@ def _(mo):
 
     [^drift]: Used informally here; defined precisely in [Chapter 20](#ch20-sec-how-errors-grow).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -434,7 +438,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch19_drift_vs_noise.svg" class="graphic" alt="Pitch angle over 60 seconds. The true pitch oscillates between about plus and minus 30 degrees. The accelerometer pitch follows it with several degrees of noise and wobble. The gyroscope-only pitch follows the shape exactly but drifts steadily upward, about 34 degrees off after one minute." />
     """)
-    return
 
 
 @app.cell
@@ -479,7 +482,6 @@ def make_drift_fig(DT, IMAGES_DIR, np, plt, simulate_pitch):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch19_drift_vs_noise.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -501,7 +503,6 @@ def _(mo):
     This is *exactly* the Introduction's alpha filter, $\hat x_k = \hat x_k^- + \alpha(z_k - \hat x_k^-)$ with $\hat x_k^- = \hat x_{k-1} + \Delta x_k$, with the predicted change supplied by the {term}`gyroscope`, $\Delta x_k = \omega_{m,k}\Delta t$, and the measurement supplied by the {term}`accelerometer`. Nothing about the recursion is new; only the source of $\Delta x_k$ is.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -523,7 +524,6 @@ def _(mo):
         return est
     ```
     """)
-    return
 
 
 @app.cell
@@ -579,7 +579,6 @@ def _(mo):
     A complementary filter is a {term}`filter` that estimates a {term}`signal` from two measured versions of it, $z^{(1)}$ and $z^{(2)}$, as $\mathcal L[z^{(1)}] + \big(z^{(2)} - \mathcal L[z^{(2)}]\big)$, where $\mathcal L$ is a linear low-pass filter that passes constant signals unchanged. Equivalently, it low-passes one measurement and high-passes the other with filters that sum to the identity.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -619,7 +618,6 @@ def _(mo):
 
     **Choosing $\alpha$.** A large $\tau$ (small $\alpha$) suppresses accelerometer noise and linear acceleration better but lets gyroscope bias cause a larger error $b\tau$ and makes recovery slower; a small $\tau$ does the opposite. If the only errors were white noise, [Chapter 9](#ch9-thm-steady-state-gain)'s steady-state Kalman gain would give the optimal $\alpha$ (the known increments $\Delta x_k$ shift the estimates but not their variances, so they do not change the gains): with process noise $Q = \sigma_g^2\Delta t^2$ (the gyroscope increment) and measurement noise $R = (\sigma_a/g)^2$ (the accelerometer pitch), $K_\infty \approx 0.019$, i.e. $\tau \approx 0.5$ s. But bias and linear acceleration are not white, and they pull $\tau$ in opposite directions. The way out is to *estimate* the bias, which the Kalman filter below does.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -630,7 +628,6 @@ def _(mo):
 
     A body pitches back and forth for 30 s while being pushed east and west (linear acceleration at 0.4 Hz). The top panel shows the truth (black), the accelerometer pitch (blue), the gyroscope-only pitch (red dotted), and the complementary filter (orange). The bottom panel shows the filter's error, with the predicted bias error $b\tau$ dashed. Try a large gyroscope bias with a small $\alpha$, then strong linear acceleration with a large $\alpha$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -696,7 +693,6 @@ def _(
     _out = mo.vstack([mo.hstack([cf_alpha, cf_bias, cf_acc], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -709,7 +705,6 @@ def _(mo):
     - **Angles wrap.** For {term}`heading`, the {term}`innovation` $z_k - \hat\theta_k^-$ must be wrapped into $(-\pi, \pi]$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -746,7 +741,6 @@ def _(mo):
     The nominal state is propagated with the bias-corrected rate $\hat{\boldsymbol\omega}_k := \boldsymbol\omega_{m,k} - \hat{\mathbf b}_g$ and Chapter 18's exact update:
     $$\hat q_k = \hat q_{k-1}\otimes\operatorname{Exp}_q(\hat{\boldsymbol\omega}_k\Delta t),\qquad \hat{\mathbf b}_{g,k} = \hat{\mathbf b}_{g,k-1}.$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -790,7 +784,6 @@ def _(mo):
     $$\boldsymbol\Phi_k = \begin{bmatrix}\operatorname{Exp}(\hat{\boldsymbol\omega}_k\Delta t)^\top & -\Delta t\,\mathbf I\\ \mathbf 0 & \mathbf I\end{bmatrix},\qquad \mathbf Q = \begin{bmatrix}\sigma_g^2\Delta t^2\,\mathbf I & \mathbf 0\\ \mathbf 0 & \sigma_{bg}^2\Delta t\,\mathbf I\end{bmatrix}.$$
     The covariance $\sigma_g^2\Delta t^2\mathbf I$ is that of $-\Delta t\,\mathbf n_{g,k}$ for per-sample noise of standard deviation $\sigma_g$; the bias random walk adds variance $\sigma_{bg}^2\Delta t$ per period ([Chapter 9](#ch9-lem-a-random-walk-spreads-out)). $\boldsymbol\Phi_k$ agrees with $\mathbf I + \mathbf F\Delta t$ to first order in $\Delta t$ (Chapter 21 uses that simpler form for its larger state). The covariance prediction is Chapter 13's $\mathbf P_k^- = \boldsymbol\Phi_k\mathbf P_{k-1}\boldsymbol\Phi_k^\top + \mathbf Q$. The error *mean* needs no prediction: it is zero after every reset, and $\boldsymbol\Phi_k\mathbf 0 = \mathbf 0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -837,7 +830,6 @@ def _(mo):
 
     **Initialization.** Start from the snapshot attitude of the first accelerometer and magnetometer sample, $\hat{\mathbf b}_g = \mathbf 0$, and a covariance that reflects how wrong these can be, here $\mathbf P_0 = \operatorname{diag}\big((5^\circ)^2\mathbf I,\ (0.02\text{ rad/s})^2\mathbf I\big)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -849,7 +841,6 @@ def _(jacobian_check, mo):
 
     The differences are at the level of the finite-difference error for $\mathbf H_{{\text{{acc}}}}$, $\mathbf H_{{\text{{mag}}}}$, and $\mathbf G_r$. For $\boldsymbol\Phi_k$ the remaining difference comes from the second-order terms the theorem neglects; it shrinks in proportion to the size of the errors.
     """)
-    return
 
 
 @app.cell
@@ -902,7 +893,6 @@ def _(mo):
 
     The whole filter fits in one function. Each step predicts with the gyroscope, then (optionally) updates with the accelerometer and the magnetometer. The `gate` option skips an accelerometer update when $\big|\|\mathbf f_m\| - g\big| > 0.5$ m/s$^2$ and a magnetometer update when $\big|\|\mathbf m_m\| - \|\mathbf m^n\|\big| > 2\ \mu$T; we discuss it under failure modes.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -956,7 +946,6 @@ def _(mo):
         return q_hist, b_hist, P_hist
     ```
     """)
-    return
 
 
 @app.cell
@@ -1021,7 +1010,6 @@ def _(mo):
 
     The plots show the filter's attitude error expressed in navigation coordinates, $\hat{\mathbf R}\,\delta\boldsymbol\theta$ with $\delta\boldsymbol\theta = \operatorname{Log}(\hat{\mathbf R}^\top\mathbf R)$ (Chapter 17's small-angle consequence 3), because its components have direct meanings: rotation errors about East and North are tilt errors, and the error about Up is the heading error. The shaded bands are $\pm 2\sigma$ from the filter's own covariance, transformed the same way ($\hat{\mathbf R}\mathbf P_{\theta\theta}\hat{\mathbf R}^\top$). The last panel compares the bias estimates (colored) with the true biases (dashed).
     """)
-    return
 
 
 @app.cell
@@ -1132,7 +1120,6 @@ def _(mo):
 
     The default settings are a realistic, well-behaved case. Then try the failure modes discussed below: switch off the magnetometer, add the magnetic disturbance (with and without gating), turn up the linear acceleration with a small $\sigma_{\text{acc}}$ and gating off, or remove the accelerometer bias to see the filter become consistent.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1149,7 +1136,17 @@ def _(mo):
 
 
 @app.cell
-def _(ek_abias, ek_acc, ek_bias, ek_dist, ek_gate, ek_mag, ek_sig, run_ahrs, simulate_imu):
+def _(
+    ek_abias,
+    ek_acc,
+    ek_bias,
+    ek_dist,
+    ek_gate,
+    ek_mag,
+    ek_sig,
+    run_ahrs,
+    simulate_imu,
+):
     # jb: include=false
     ek_result = run_ahrs(
         simulate_imu(lin_acc=ek_acc.value, gyro_bias=ek_bias.value, accel_bias=ek_abias.value,
@@ -1224,7 +1221,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1234,7 +1230,6 @@ def _(mo):
 
     The tilt error about East stays inside its $\pm 2\sigma$ band, but the errors about North and Up sit at a constant offset, outside it, about half the time. The filter is *inconsistent* ({term}`filter consistency`, [Chapter 9](#ch9-sec-checking-the-noise-levels)). The cause is the accelerometer bias, which the six-state model does not contain: uncheck "accelerometer bias" and all three components stay inside their bands about 95–99% of the time. The next section explains why the filter cannot simply learn this bias.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1270,7 +1265,6 @@ def _(mo):
     When the second or third assumption fails, the filter's {term}`covariance` no longer describes its errors: it becomes overconfident, and {term}`gating` or adaptive {term}`noise` is needed to keep it honest. When a sensor is missing, the corresponding attitude component becomes unobservable and its uncertainty grows without bound.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1289,7 +1283,6 @@ def _(mo):
 
     Both need only a handful of operations per sample, have one or two gains instead of covariance matrices, and are robust in practice. What they do not provide is an uncertainty estimate, a principled way to weight sensors of different quality, or a framework that extends to more states. That framework, the error-state Kalman filter, is exactly what Chapter 21 extends from 6 states to 15.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1310,7 +1303,6 @@ def _(mo):
 
     An AHRS answers "which way is the body pointing?" [Chapter 20](#ch20) asks "where is it?" Rotating the specific force into the navigation frame, adding gravity back, and integrating twice gives velocity and position: strapdown inertial navigation. Every error studied here returns there, amplified: a tilt error of $0.3^\circ$ leaks $g\sin(0.3^\circ) \approx 0.05$ m/s$^2$ of gravity into the horizontal acceleration, which integrates to meters of position error within seconds. Chapter 20 derives how fast that happens and builds the walking-foot simulator that [Chapter 21](#ch21) then rescues with zero-velocity updates.
     """)
-    return
 
 
 if __name__ == "__main__":

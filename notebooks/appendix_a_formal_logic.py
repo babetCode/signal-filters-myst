@@ -6,8 +6,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="Appendix A: Formal Logic", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="Appendix A: Formal Logic",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -19,7 +22,6 @@ def frontmatter(mo):
     label: appa
     -->
     """)
-    return
 
 
 @app.cell
@@ -41,7 +43,6 @@ def display_settings(dedent, mo):
         \newcommand{\forallsubseteq}[2]{\forall #1 \!\!\subseteq\!\! #2\,}"""
     ))
     mo.output.clear()
-    return
 
 
 @app.cell(hide_code=True)
@@ -52,7 +53,6 @@ def _(mo):
     - [Chapter 2](#ch2) (optional): [the ZFC axioms](#ch2-sec-the-axioms-of-zfc) used as examples here.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -66,7 +66,6 @@ def _(mo):
 
     Throughout, we reason *about* the formal language in English and informal mathematics, the **metalanguage**. Symbols such as $\varphi$, $\psi$, $\mathfrak A$, $\models$, and $\vdash$ belong to the metalanguage: they name formulas, structures, and relations between them, and are not symbols of the formal language itself. The last section, The Metatheory, discusses what this informal background assumes.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -89,7 +88,6 @@ def _(mo):
 
     The other symbols of [Chapter 1](#ch1) ($\lor$, $\rightarrow$, $\leftrightarrow$, $\forall$, and more) are introduced below as abbreviations. Using few primitive symbols keeps every definition and proof by cases in this appendix short. A general first-order language may also have constant symbols, function symbols, and other relation symbols; the language of set theory needs none of them, and Extension by Definitions shows how defined ones are added.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -129,7 +127,6 @@ def _(mo):
 
     Besides formulas, a first-order language has *terms*, expressions that name objects rather than make claims. In the language of set theory the only terms are variables. Defined terms such as $\emptyset$ and $\{x, y\}$ are added in Extension by Definitions below.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -167,7 +164,6 @@ def _(mo):
 
     We write $\varphi(p_1, \ldots, p_n)$ to indicate that the free variables of $\varphi$ are *among* $p_1, \ldots, p_n$: a variable not in the list does not occur free in $\varphi$, but a listed variable need not occur free.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -189,7 +185,6 @@ def _(mo):
 
     For a formula $\varphi$ and variables $x$, $y$, let $\varphi[x/y]$ be the result of replacing every *free* occurrence of $x$ in $\varphi$ by $y$. We say $y$ is *substitutable for* $x$ in $\varphi$ iff no free occurrence of $x$ in $\varphi$ lies inside a part of $\varphi$ of the form $\exists y\,\psi$. Then each new occurrence of $y$ is free, and $\varphi[x/y]$ says about $y$ exactly what $\varphi$ says about $x$. Otherwise the new $y$ would be *captured*: if $\varphi$ is $\exists y\,(y \in x)$ ("$x$ has an element"), then $\varphi[x/y]$ is $\exists y\,(y \in y)$ ("something is an element of itself"), a different claim. A variable that does not occur in $\varphi$ at all is always substitutable. When $\varphi$ is written $\varphi(x)$, we write $\varphi(y)$ for $\varphi[x/y]$, and only when $y$ is substitutable for $x$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -217,7 +212,6 @@ def _(mo):
 
     In each row, the variables shown are distinct, $z$ is not $u$ or $v$, $x$ is not $v$, and in the row for $\exists!$ the variable $y$ does not occur in $\varphi$ (so it is substitutable for $x$). We also drop outer parentheses and use the precedence conventions of [Chapter 1](#ch1-sec-connectives-and-truth-tables).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -243,7 +237,6 @@ def _(mo):
 
     Formulas are not objects in the domain of discourse. They are strings of symbols, described in the metalanguage. That is why the placeholders $\varphi$, $\psi$ for formulas differ in kind from variables like $x$ and $y$, which stand for objects in the domain. A quantifier $\exists x$ ranges over the domain: it makes a claim about objects, never about formulas.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -276,7 +269,6 @@ def _(mo):
 
     A sentence has no free variables, so by the [Coincidence lemma](#appa-lem-coincidence) it is satisfied by all assignments or by none. (At least one assignment exists because $A$ is nonempty.) We say a sentence $\sigma$ is *true in* $\mathfrak A$, written $\mathfrak A \models \sigma$, if it is satisfied by every assignment, and *false in* $\mathfrak A$ otherwise. For example, $\exists x\,\lnot\exists y\,(y \in x)$ is true in $(\mathbb N, <)$, because nothing is less than $0$, while $\forall x\,\exists y\,(y \in x)$ is false there.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -294,7 +286,6 @@ def _(mo):
 
     Two formulas $\varphi$ and $\psi$ are *logically equivalent* if $\mathfrak A \models \varphi[s]$ iff $\mathfrak A \models \psi[s]$ for every structure $\mathfrak A$ and every assignment $s$. This extends {term}`logical equivalence <logically equivalent>` of statement forms from Chapter 1 to formulas with quantifiers; for example, $\lnot\forall x\,\varphi$ and $\exists x\,\lnot\varphi$ are logically equivalent, by the last bullet and double negation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -311,7 +302,6 @@ def _(mo):
 
     For example, $(\mathbb N, <)$ is a model of $\{\exists x\,\lnot\exists y\,(y \in x)\}$ but not of $\{\forall x\,\exists y\,(y \in x)\}$. The checker at the end of the next section lets you build small structures and test which sentences they are models of.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -338,7 +328,6 @@ def _(mo):
 
     When $\Gamma$ is a theory and $\varphi$ a sentence, this says: $\varphi$ is true in every model of $\Gamma$. A formula with $\varnothing \models \varphi$ (written $\models \varphi$) is *logically valid*: true in every structure under every assignment. Logically valid formulas generalize the {term}`tautologies <tautology>` of Chapter 1. The symbol $\models$ is used in two ways, $\mathfrak A \models \varphi[s]$ (satisfaction) and $\Gamma \models \varphi$ (consequence); the left side always shows which is meant.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -368,7 +357,6 @@ def _(mo):
 
     This is how logicians show that an axiom does not follow from the others: they build a model of the others in which it fails. The same method shows that the [Axiom of Choice](#ch2-ax-choice) does not follow from the other ZFC axioms, though the models needed are far from finite.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -381,7 +369,6 @@ def _(mo):
 
     [^finite-pairing]: Suppose a structure has $n$ objects and satisfies Pairing. For each of the $n(n+1)/2$ ways to choose two objects or one object, Pairing requires an object whose members are exactly those chosen, and objects with different members are different objects. So $n \ge n(n+1)/2$, which forces $n = 1$. With a single object $a$, Pairing (with $x = y = a$) requires $a \mathrel{E} a$, and then Regularity fails for $x = a$, because the only member of $a$ is $a$ itself, which shares the member $a$ with $a$.
     """)
-    return
 
 
 @app.cell
@@ -528,7 +515,6 @@ def _(ck_preset, ck_relation, ck_report, ck_size, mo):
         for i in range(_n)
     ])
     mo.vstack([mo.hstack([ck_preset, ck_size], justify="start", wrap=True), _grid, mo.md(ck_report(_member, _n))])
-    return
 
 
 @app.cell(hide_code=True)
@@ -563,7 +549,6 @@ def _(mo):
 
     We write $\Gamma \vdash \varphi$, read "$\varphi$ is provable from $\Gamma$", if such a sequence exists, and $\vdash \varphi$ when $\Gamma$ is empty. Whether a given sequence is a formal proof can be checked mechanically, symbol by symbol. Note that there is no separate "generalization" rule: generalization is built into the axioms (every generalization of an axiom is an axiom) and recovered as the Generalization Lemma below.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -594,7 +579,6 @@ def _(mo):
 
     Step 4 substitutes $z$ for $y$ in a formula that already contains $z$; this is allowed because substitutability only forbids capture by a quantifier, which is why Formal Syntax defined substitutability rather than requiring a fresh variable. Since $z$ is not free in the member of $\Gamma$, the Generalization Lemma below upgrades this to $\Gamma \vdash \forall z\,(z \notin z)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -637,7 +621,6 @@ def _(mo):
 
     The Deduction Lemma is Chapter 1's *conditional proof* ("assume $\gamma$ ... therefore $\gamma \rightarrow \varphi$"), and the Generalization Lemma is *universal generalization* ("let $x$ be arbitrary"): the requirement that $x$ not be free in $\Gamma$ is the formal meaning of "nothing is assumed about $x$". Axiom group 2 is universal instantiation, and modus ponens is itself. Existential generalization and existential instantiation are also derived rules; see @enderton2001 [§2.4].
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -680,7 +663,6 @@ def _(mo):
     - **All {term}`models <model>`, not one.** Completeness concerns truth in *every* model of $\Gamma$. A {term}`sentence` that is true in the intended {term}`structure` but false in some other model of $\Gamma$ is not provable from $\Gamma$. The Metatheory below returns to this.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -730,7 +712,6 @@ def _(mo):
 
     For example, $\{\emptyset, \{\emptyset\}\}$ is a term built from the constant $\emptyset$ and the pairing operation (with $\{t\} := \{t, t\}$). In any model of $T$, under any assignment, every term names exactly one object: a variable names its assigned value, and $F(t_1, \ldots, t_n)$ names the unique $y$ satisfying $\delta$ at the objects named by $t_1, \ldots, t_n$ (by induction on terms). This is what justifies introducing names with $:=$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -770,7 +751,6 @@ def _(mo):
 
     Then $T \vdash \forall x_1 \cdots \forall x_n\, \exists! y\, \delta'$: where $D$ holds, $\delta'$ is equivalent to $\delta$; where it fails, $\delta'$ is equivalent to $y = \emptyset$. So $F$ is an operation, and everything in this section applies to it. The default value is never used, because we follow the convention of writing $F(x_1, \ldots, x_n)$ only where $D(x_1, \ldots, x_n)$ is known to hold. Accordingly, for terms containing such notation, the guarantee that a term names the intended object holds only at values where all of its provisos hold.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -801,7 +781,6 @@ def _(mo):
 
     Part 2 says every statement written with defined notation means a statement in $\in$ and $=$ alone; part 1 says the notation lets us prove nothing new about $\in$ and $=$. Together they justify [Chapter 1](#ch1-sec-definitions-and-longleftrightarrow)'s remark that definitions add convenience but no new assumptions. See also [Extension by definitions (Wikipedia)](https://en.wikipedia.org/wiki/Extension_by_definitions) and [Conservative extension (Wikipedia)](https://en.wikipedia.org/wiki/Conservative_extension).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -857,7 +836,6 @@ def _(mo):
     - **The metatheory is informal.** The theorems of this appendix are proved in ordinary mathematics; formalizing that mathematics leads back to a {term}`theory` like ZFC, whose consistency is again assumed.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -878,7 +856,6 @@ def _(mo):
 
     Return to the main path at [Chapter 2](#ch2-sec-the-axioms-of-zfc), where the axioms of ZFC are stated in the language of this appendix and the defined notation it justifies is put to work.
     """)
-    return
 
 
 if __name__ == "__main__":

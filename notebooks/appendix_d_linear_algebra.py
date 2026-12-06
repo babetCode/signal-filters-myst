@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="Appendix D: Linear Algebra", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="Appendix D: Linear Algebra",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: appd
     -->
     """)
-    return
 
 
 @app.cell
@@ -61,7 +63,6 @@ def _(mo):
     - Only for Derivatives with Respect to Matrices: [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables) ({term}`partial derivatives <partial derivative>`) and [Appendix C: The Mean Value Theorem and Extrema](#appc-sec-the-mean-value-theorem-and-extrema) ([interior extrema](#appc-lem-interior-extremum)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -82,7 +83,6 @@ def _(mo):
     A {term}`matrix` is a {term}`linear map` written as a table of numbers, and multiplying matrices composes the maps. Most of what the {term}`Kalman filter <kalman filter>` needs follows from this and from one {term}`theorem` about {term}`symmetric matrices <symmetric matrix>`: each one is a set of perpendicular axes with a stretch factor along each axis (the spectral theorem).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -106,7 +106,6 @@ def _(mo):
 
     **Notation.** Scalars are plain ($a$, $\lambda$, $x_i$), vectors are bold lowercase ($\mathbf x$), and matrices are bold uppercase ($\mathbf A$). Unless a proof says otherwise, it uses only the field and order axioms of $\mathbb R$ and finite sums.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -137,7 +136,6 @@ def _(mo):
 
     because the $i$-th entry of the right side is $\sum_j x_j(\mathbf e_j)_i = x_i$ (only the term $j = i$ is nonzero).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -180,7 +178,6 @@ def _(mo):
 
     [^sqrt]: Every $s \ge 0$ has exactly one nonnegative square root $\sqrt s$, by the intermediate value theorem; see the Square Roots corollary in [Appendix C: Limits of Functions and Continuity](#appc-sec-limits-of-functions-and-continuity).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -219,7 +216,6 @@ def _(mo):
     The {term}`dot product` adds products of entries, so $\|\mathbf x\|$ is physically meaningful only when all entries share a unit. For the cart state (position in m, velocity in m/s), $\|\mathbf x\|^2$ would add m$^2$ to m$^2$/s$^2$, and changing the position unit from m to cm would change which of two states counts as "larger". The {term}`Kalman filter <kalman filter>` does not fall into this trap: its {term}`gain` is the same no matter how the entries are weighted (see Derivatives with Respect to Matrices below).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -286,7 +282,6 @@ def _(mo):
 
     [^rotation-informal]: This geometric argument is informal; [Chapter 17](#ch17-sec-rotation-matrices) defines rotations precisely as matrices.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -336,7 +331,6 @@ def _(mo):
 
     Sizes can also rule one order out entirely: with $\mathbf H = [1\ \ 0] \in \mathbb R^{1\times 2}$, "predict, then measure" is $\mathbf H\mathbf F \in \mathbb R^{1\times 2}$, while $\mathbf F\mathbf H$ is undefined. Read products right to left: in $\mathbf A\mathbf B\mathbf x$, $\mathbf B$ acts first.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -369,7 +363,6 @@ def _(mo):
 
     For the 3-D cart this gives $\mathbf F^2 = \begin{bmatrix} \mathbf I_3\mathbf I_3 + \Delta t\,\mathbf I_3\mathbf 0 & \mathbf I_3\,\Delta t\,\mathbf I_3 + \Delta t\,\mathbf I_3\mathbf I_3 \\ \mathbf 0 & \mathbf I_3\mathbf I_3\end{bmatrix} = \begin{bmatrix} \mathbf I_3 & 2\Delta t\,\mathbf I_3 \\ \mathbf 0 & \mathbf I_3\end{bmatrix}$, using $\mathbf I_3\mathbf M = \mathbf M\mathbf I_3 = \mathbf M$ (proved in the next section). The 15-state error model of [Chapter 21](#ch21-thm-linearized-ins-error-model) is written entirely in such blocks.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -420,7 +413,6 @@ def _(mo):
 
     Its columns are $\mathbf e_1, \ldots, \mathbf e_n$. For $\mathbf A \in \mathbb R^{m\times n}$, $[\mathbf I_m\mathbf A]_{ik} = \sum_j \delta_{ij}a_{jk} = a_{ik}$, so $\mathbf I_m\mathbf A = \mathbf A$, and likewise $\mathbf A\mathbf I_n = \mathbf A$. More generally, a **diagonal matrix** $\operatorname{diag}(d_1, \ldots, d_n)$ has $d_i$ in position $(i, i)$ and zeros elsewhere; comparing entries shows $\operatorname{diag}(c_1, \ldots, c_n)\operatorname{diag}(d_1, \ldots, d_n) = \operatorname{diag}(c_1d_1, \ldots, c_nd_n)$. For square $\mathbf A$, **powers** are defined by recursion ([Chapter 2](#ch2-thm-recursion)): $\mathbf A^0 := \mathbf I$ and $\mathbf A^{k+1} := \mathbf A^k\mathbf A$. By induction on $l$ and associativity, $\mathbf A^k\mathbf A^l = \mathbf A^{k+l}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -474,7 +466,6 @@ def _(mo):
     In code, compute $\mathbf A^{-1}\mathbf b$ with `np.linalg.solve(A, b)` rather than `np.linalg.inv(A) @ b`. It is faster and more accurate, and the same applies to the factor $\mathbf S^{-1}$ in the {term}`Kalman gain <kalman gain>`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -569,7 +560,6 @@ def _(mo):
     These implications connect all seven {term}`statements <statement>`. Finally, if $\mathbf B\mathbf A = \mathbf I$, then $\mathbf A$ is invertible by (6) and $\mathbf B = \mathbf B\mathbf A\mathbf A^{-1} = \mathbf A^{-1}$; if $\mathbf A\mathbf B = \mathbf I$, then $\mathbf B = \mathbf A^{-1}\mathbf A\mathbf B = \mathbf A^{-1}$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -604,7 +594,6 @@ def _(mo):
 
     [^area]: This area formula is an interpretation and is not used in any proof below; see [Wikipedia: Determinant](https://en.wikipedia.org/wiki/Determinant). You can check it in the interactive figure under Eigenvalues and Eigenvectors.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -678,7 +667,6 @@ def _(mo):
     $\det(0.1\,\mathbf I_{20}) = 10^{-20}$, yet $0.1\,\mathbf I_{20}$ is perfectly easy to invert. The {term}`determinant` scales with the units of every row, so it is a poor numerical test of near-singularity. Use the {term}`eigenvalues <eigenvalue>` of a {term}`symmetric matrix` (below) or `np.linalg.cond` instead.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -743,7 +731,6 @@ def _(mo):
     Let $\mathbf r_i := (a_{i1}, \ldots, a_{in})$ be the $i$-th row of $\mathbf A$ and $\mathbf b_k$ the $k$-th column of $\mathbf B$. Then $[\mathbf A\mathbf B]_{ik} = \mathbf r_i\cdot\mathbf b_k$, so by Cauchy–Schwarz $[\mathbf A\mathbf B]_{ik}^2 \le \|\mathbf r_i\|^2\|\mathbf b_k\|^2$. Summing over $i$ and $k$ gives $\|\mathbf A\mathbf B\|_F^2 \le \big(\sum_i\|\mathbf r_i\|^2\big)\big(\sum_k\|\mathbf b_k\|^2\big) = \|\mathbf A\|_F^2\|\mathbf B\|_F^2$; take square roots. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -798,7 +785,6 @@ def _(mo):
     In floating-point arithmetic, a product of many {term}`orthogonal matrices <orthogonal matrix>` (for example, an {term}`attitude` updated 100 times per second) slowly stops being orthogonal: rounding makes $\mathbf Q^\top\mathbf Q$ drift away from $\mathbf I$, so lengths are no longer preserved. Attitude code therefore re-orthonormalizes periodically; [Chapter 18](#ch18-sec-why-not-just-use-eulers-method) shows the {term}`quaternion` version of this fix.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -882,7 +868,6 @@ def _(mo):
     By the {term}`theorem`, $p_{\mathbf A}(\lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$. A product in a {term}`field` is $0$ exactly when a factor is, so the roots of $p_{\mathbf A}$, which are the {term}`eigenvalues <eigenvalue>` by the [Characteristic Equation lemma](#appd-lem-characteristic-equation), are exactly $\lambda_1, \ldots, \lambda_n$. Multiplying out gives $\lambda^n - (\lambda_1 + \cdots + \lambda_n)\lambda^{n-1} + \cdots + (-1)^n\lambda_1\cdots\lambda_n$; compare coefficients with part 1 of the theorem. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -911,7 +896,6 @@ def _(mo):
 
     Eigenvalues also describe rotations: [Chapter 17](#ch17-thm-eulers-rotation-theorem) shows that every 3-D rotation matrix has the eigenvalue $1$, and an eigenvector for it is the rotation axis.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -928,7 +912,6 @@ def _(mo):
     - Make $\det\mathbf A < 0$. The parallelogram is flipped: the dot marking the image of the corner $(1, 1)$ is now on the other side of $\mathbf A\mathbf e_1$.
     - Set all four entries to $1$. Then $\det\mathbf A = 0$ and the plane collapses onto a line.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -992,7 +975,6 @@ def _(eig_a, eig_b, eig_c, eig_d, graphic, mo, np, plt):
         rf"$\operatorname{{tr}}\mathbf A = {_tr:.3f}$, eigenvalues {_eig_text}."
     )
     mo.vstack([mo.hstack([eig_a, eig_b, eig_c, eig_d], wrap=True), _plot, _info])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1068,7 +1050,6 @@ def _(mo):
     Then $\mathbf A\mathbf Q = \mathbf Q\boldsymbol\Lambda$, whose $i$-th column reads $\mathbf A\mathbf q_i = \lambda_i\mathbf q_i$. Finally, $p_{\mathbf A}(\lambda) = \det\big(\mathbf Q(\lambda\mathbf I - \boldsymbol\Lambda)\mathbf Q^\top\big) = \det(\lambda\mathbf I - \boldsymbol\Lambda) = (\lambda - \lambda_1)\cdots(\lambda - \lambda_n)$, because $\det\mathbf Q\det\mathbf Q^\top = \det(\mathbf Q\mathbf Q^\top) = 1$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1119,7 +1100,6 @@ def _(mo):
 
     In this book, positive (semi)definite matrices are symmetric by definition; some texts drop that requirement.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1183,7 +1163,6 @@ def _(mo):
     - **Rounding.** A {term}`covariance matrix` computed in floating point can become slightly non-symmetric or even acquire a tiny negative eigenvalue. {term}`Filters <filter>` guard against this by symmetrizing, $\mathbf P \leftarrow \tfrac12(\mathbf P + \mathbf P^\top)$, and by update formulas that preserve definiteness ([Chapter 13](#ch13-thm-update-with-an-arbitrary-gain), [Chapter 14](#ch14-sec-numerical-stability)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1242,7 +1221,6 @@ def _(mo):
 
     Each right-hand side uses only entries already computed. If $\mathbf A$ is positive definite, its Cholesky factor exists and satisfies these equations, so the algorithm reproduces it, and each radicand equals $l_{jj}^2 > 0$. Conversely, if some radicand is $\le 0$, no Cholesky factor exists and $\mathbf A$ is not positive definite. This makes the algorithm the cheapest practical test of positive definiteness; it takes about $n^3/6$ multiplications and additions each. It reads only the lower triangle of $\mathbf A$, so apply it only to symmetric matrices.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1267,7 +1245,6 @@ def _(mo):
         return L
     ```
     """)
-    return
 
 
 @app.cell
@@ -1298,7 +1275,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -1323,7 +1299,6 @@ def _(cholesky, mo, np):
         f"det A = (l11 l22 l33)^2:     {np.prod(np.diag(L_chol)) ** 2:.1f}\n"
         f"[[1, 2], [2, 1]] is {indefinite_result}"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1357,7 +1332,6 @@ def _(mo):
 
     [^normal-informal]: Standard normal random variables are defined in [Chapter 5](#ch5-sec-the-uniform-and-normal-distributions); here they only produce a cloud whose covariance is $\mathbf A$ ([Chapter 12](#ch12-thm-affine-transformation-of-mean-and-covariance)).
     """)
-    return
 
 
 @app.cell
@@ -1376,7 +1350,17 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(chol_rho, chol_samples_w, chol_sx, chol_sy, cholesky, graphic, mo, np, plt):
+def _(
+    chol_rho,
+    chol_samples_w,
+    chol_sx,
+    chol_sy,
+    cholesky,
+    graphic,
+    mo,
+    np,
+    plt,
+):
     _sx, _sy, _rho = chol_sx.value, chol_sy.value, chol_rho.value
     _A = np.array([[_sx**2, _rho * _sx * _sy], [_rho * _sx * _sy, _sy**2]])
     _L = cholesky(_A)
@@ -1417,7 +1401,6 @@ def _(chol_rho, chol_samples_w, chol_sx, chol_sy, cholesky, graphic, mo, np, plt
         rf"{np.allclose(_L @ _L.T, _A) and np.allclose(_root @ _root, _A)}."
     )
     mo.vstack([mo.hstack([chol_sx, chol_sy, chol_rho], wrap=True), _plot, _info])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1428,7 +1411,6 @@ def _(mo):
     - **Rounding can break it.** A {term}`covariance matrix` that should be {term}`positive definite` but has a tiny negative {term}`eigenvalue` after rounding makes the algorithm fail. This is a common way for an {term}`unscented Kalman filter <unscented kalman filter>` to crash ([Chapter 16](#ch16-sec-the-unscented-kalman-filter)), and a reason to symmetrize and to use numerically careful updates ([Chapter 14](#ch14-sec-numerical-stability)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1497,7 +1479,6 @@ def _(mo):
     The bottom-right block of $\mathbf M^{-1}$ is $(\mathbf M/\mathbf A)^{-1}$ and the top-left block is $(\mathbf M/\mathbf D)^{-1}$. Taking a {term}`Schur complement <schur complement>` is what "eliminating" a block of variables does to a {term}`matrix`; in [Chapter 12](#ch12-sec-marginals-and-conditioning), conditioning a Gaussian on some of its entries leaves a Schur complement as the new {term}`covariance`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1548,7 +1529,6 @@ def _(mo):
     - **The [matrix inversion lemma](#appd-thm-matrix-inversion-lemma) needs $\mathbf W$ invertible.** In the Kalman example this is guaranteed by $\mathbf R$ being {term}`positive definite`. With a perfect sensor ($\mathbf R$ singular) the information form breaks down, although the {term}`covariance` form $(\mathbf I - \mathbf K\mathbf H)\mathbf P^-$ may still make sense.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1592,7 +1572,6 @@ def _(mo):
     The first claim is visible in the {term}`matrix`. If $\mathbf W$ is skew-symmetric, its diagonal is zero and $w_{23} = -w_{32}$, $w_{31} = -w_{13}$, $w_{12} = -w_{21}$, so $\mathbf W = [(w_{32}, w_{13}, w_{21})]_\times$ entry by entry. If $[\mathbf w]_\times = [\mathbf w']_\times$, then comparing entries $(3,2)$, $(1,3)$, $(2,1)$ gives $\mathbf w = \mathbf w'$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1646,7 +1625,6 @@ def _(mo):
 
     The code below implements $[\mathbf a]_\times$ and checks the identities numerically for one random pair of vectors.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1660,7 +1638,6 @@ def _(mo):
                          [-a[1], a[0], 0.0]])
     ```
     """)
-    return
 
 
 @app.cell
@@ -1680,7 +1657,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -1700,7 +1676,6 @@ def _(mo, np, skew):
         f"a . (a x b) == 0:            "
         f"{np.isclose(a_vec @ np.cross(a_vec, b_vec), 0.0)}"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1769,7 +1744,6 @@ def _(mo):
 
     **Commuting matters.** For $\mathbf A = \begin{bmatrix} 0 & 1 \\ 0 & 0\end{bmatrix}$ and $\mathbf B = \begin{bmatrix} 0 & 0 \\ 1 & 0\end{bmatrix}$ (which do not commute), $\exp(\mathbf A)\exp(\mathbf B) = \begin{bmatrix} 1 & 1 \\ 0 & 1\end{bmatrix}\begin{bmatrix} 1 & 0 \\ 1 & 1\end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 1\end{bmatrix}$. But $\mathbf J := \mathbf A + \mathbf B = \begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$ has $\mathbf J^2 = \mathbf I$, so grouping even and odd powers gives $\exp(\mathbf J) = \big(\sum_m\tfrac{1}{(2m)!}\big)\mathbf I + \big(\sum_m\tfrac{1}{(2m+1)!}\big)\mathbf J \approx \begin{bmatrix} 1.543 & 1.175 \\ 1.175 & 1.543\end{bmatrix}$, a different matrix.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1816,7 +1790,6 @@ def _(mo):
 
     The code below sums the series directly and checks these facts.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1838,7 +1811,6 @@ def _(mo):
         return total
     ```
     """)
-    return
 
 
 @app.cell
@@ -1866,7 +1838,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -1891,7 +1862,6 @@ def _(expm_series, mo, np, skew):
         f"{np.allclose(expm_series(A_cart + B_other), _exp_product)}"
         f"   (A and B do not commute)"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1902,7 +1872,6 @@ def _(mo):
     - **Truncation.** Keeping only $\mathbf I + \mathbf K$ for a skew-symmetric $\mathbf K$ (a first-order, or Euler, step) gives $(\mathbf I + \mathbf K)^\top(\mathbf I + \mathbf K) = \mathbf I - \mathbf K^2$. For $\mathbf K = [\mathbf a]_\times$, $-\mathbf K^2 = \|\mathbf a\|^2\mathbf I - \mathbf a\mathbf a^\top$ is {term}`positive semidefinite`, so every step slightly *stretches* {term}`vectors <vector>` perpendicular to $\mathbf a$. Repeated over many steps, the attitude matrix drifts away from orthogonality ([Chapter 18](#ch18)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1990,7 +1959,6 @@ def _(mo):
 
     The code below checks the trace derivatives against finite differences.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1998,7 +1966,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -2028,7 +1995,6 @@ def _(mo, np):
         f"d tr(X B X^T)/dX == X (B + B^T):  "
         f"{np.allclose(grad_quadratic, X_grad @ (B_grad + B_grad.T))}"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -2054,7 +2020,6 @@ def _(mo):
 
     This appendix has no successor of its own: return to the chapter that sent you here. If you are reading in order, continue with [Chapter 12](#ch12), which turns these facts about matrices into facts about uncertainty: random vectors, covariance matrices, the multivariate normal distribution, and the Schur-complement formula for conditioning that is the Kalman update in disguise.
     """)
-    return
 
 
 if __name__ == "__main__":

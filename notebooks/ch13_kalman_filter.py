@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="13. The Kalman Filter", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="13. The Kalman Filter",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch13
     -->
     """)
-    return
 
 
 @app.cell
@@ -33,7 +35,7 @@ def imports():
     from textwrap import dedent
     from pathlib import Path
 
-    return Path, dedent, mo, np, plt
+    return dedent, mo, np, plt
 
 
 @app.cell
@@ -67,7 +69,6 @@ def _(mo):
     - Appendix D: [Matrix Multiplication](#appd-sec-matrix-multiplication); [Transpose, Identity, and Inverse](#appd-sec-transpose-identity-and-inverse); [Linear Independence, Basis, and Rank](#appd-sec-linear-independence-basis-and-rank); [Trace](#appd-sec-trace); [Symmetric and Positive Definite Matrices](#appd-sec-symmetric-and-positive-definite-matrices); [Derivatives with Respect to Matrices](#appd-sec-derivatives-with-respect-to-matrices).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -79,7 +80,6 @@ def _(mo):
     The multivariate {term}`Kalman filter <kalman filter>` predicts with $\hat{\mathbf x}_k^- = \mathbf F\hat{\mathbf x}_{k-1} + \mathbf B\mathbf u_k$ and $\mathbf P_k^- = \mathbf F\mathbf P_{k-1}\mathbf F^\top + \mathbf Q$, then corrects the {term}`prediction` with the {term}`gain` $\mathbf K_k = \mathbf P_k^-\mathbf H^\top\mathbf S_k^{-1}$, the unique gain that minimizes the {term}`error variance` of every component of the state at once. Each step is the {term}`matrix` version of a scalar step we already know.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -100,7 +100,6 @@ def _(mo):
 
     Two questions remain, and they are the same two questions as in the scalar case: by how much should a *vector* prediction be corrected by a (here scalar) measurement, and how uncertain is the result? The rest of this chapter answers them for every linear model at once.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -154,7 +153,6 @@ def _(mo):
 
     To keep the formulas readable we drop the subscript $k$ from $\mathbf F, \mathbf B, \mathbf H, \mathbf Q, \mathbf R$. Every result below still holds with the subscripts restored, because each proof uses one time step at a time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -184,7 +182,6 @@ def _(mo):
     - **Nonlinear models** are not covered at all; they are the subject of Part IV.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -217,7 +214,6 @@ def _(mo):
     which is part 1. For part 2, transposing $(\mathbf b - \bar{\mathbf b})(\mathbf a - \bar{\mathbf a})^\top$ gives $(\mathbf a - \bar{\mathbf a})(\mathbf b - \bar{\mathbf b})^\top$, and transposition commutes with taking expectations entrywise; the formula for $\operatorname{Cov}(\mathbf a + \mathbf b)$ is part 1 with both arguments equal to $\mathbf a + \mathbf b$. The final {term}`statement` is part 1 with the two cross terms equal to $\mathbf 0$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -266,7 +262,6 @@ def _(mo):
 
     For $n = 1$ and $\mathbf F = a$ this is [Chapter 10](#ch10-thm-linear-prediction)'s $P_k^- = a^2P_{k-1} + Q$. The control input shifts the prediction but adds no uncertainty, because it is known exactly. A control input that is itself *measured* with noise, such as an accelerometer reading, contributes that noise to $\mathbf w_k$; Chapter 14 works this out for a cart.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -321,7 +316,6 @@ def _(mo):
 
     The name honors Peter Joseph, whose book with Richard Bucy popularized it [@bucy1968]. Two consequences matter already. Every gain gives an **unbiased** estimate; the gain only decides how large the error covariance is. And the update never needs the measurement to compute $\mathbf P_k$: the whole covariance sequence can be computed before any data arrive.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -393,7 +387,6 @@ def _(mo):
 
     This is why the Joseph form exists. The table below checks both claims on the bulking model of the next sections (steady-state $\mathbf P^-$, $\sigma_a = 0.025\ \text{kg/day}^2$, $R = 0.25\ \text{kg}^2$), with the two entries of the gain perturbed in opposite directions, $\mathbf K = [(1 + \varepsilon)K^*_1,\ (1 - \varepsilon)K^*_2]^\top$, as rounding might. Each column reports the largest absolute entry of a matrix difference, relative to the largest entry of $\mathbf P(\mathbf K^*)$.
     """)
-    return
 
 
 @app.cell
@@ -458,7 +451,6 @@ def _(gain_mc_rel_err, gain_perturbation_rows, mo):
         rf"relative error of ${gain_mc_rel_err:.1e}$.",
     ]
     mo.md("\n".join(_lines))
-    return
 
 
 @app.cell(hide_code=True)
@@ -471,7 +463,6 @@ def _(mo):
     - **$\mathbf R$ only {term}`positive semidefinite`** (a perfect measurement of some combination of states): $\mathbf S$ can be singular when $\mathbf P^-$ is too. Then the inverse must be replaced, or the perfectly measured combination removed from the state.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -505,7 +496,6 @@ def _(mo):
 
     Two independent derivations, one minimizing a trace and one conditioning a Gaussian, give the same formulas. The cell below repeats the comparison numerically for a random example with four states and two measurements.
     """)
-    return
 
 
 @app.cell
@@ -542,7 +532,6 @@ def _(conditioning_cov_diff, conditioning_mean_diff, mo):
     mo.md(rf"""
     The largest difference between the two means is ${conditioning_mean_diff:.1e}$, and between the two covariances ${conditioning_cov_diff:.1e}$: equal up to floating-point rounding.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -569,7 +558,6 @@ def _(mo):
 
     The implementation below follows the box line by line. Two choices deserve a comment. It never forms $\mathbf S_k^{-1}$: since $\mathbf S_k$ and $\mathbf P_k^-$ are symmetric, $\mathbf K_k^\top = \mathbf S_k^{-1}\mathbf H\mathbf P_k^-$, which is the solution $\mathbf X$ of the linear system $\mathbf S_k\mathbf X = \mathbf H\mathbf P_k^-$, and solving a system is cheaper and more accurate than inverting a matrix. And it uses the Joseph form, for the reasons given above.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -611,7 +599,6 @@ def _(mo):
         return {key: np.array(value) for key, value in out.items()}
     ```
     """)
-    return
 
 
 @app.cell
@@ -672,7 +659,6 @@ def _(mo):
 
     The diet change is a single jump of the rate by $-0.2$ kg/day, not a stream of small zero-mean accelerations, so the model is deliberately imperfect, as every real model is. The sliders set the filter's $\sigma_a$ and $R$; the data always have $\sigma_v = 0.5$ kg.
     """)
-    return
 
 
 @app.cell
@@ -780,7 +766,6 @@ def _(bulk_rate_true, bulk_result, mo, np):
     mo.md(rf"""
     With these settings the filter estimates a rate of ${_x[13, 1]:+.3f} \pm {2 * _sd_r[13]:.3f}$ kg/day on day 14 (truth $+0.1$) and ${_x[-1, 1]:+.3f} \pm {2 * _sd_r[-1]:.3f}$ kg/day on day 28 (truth $-0.1$), where $\pm$ is two standard deviations. The true rate lies inside the $\pm 2\sigma$ band on {100 * _inside:.0f}% of the days. The gains went from $\mathbf K_1 = [{_K[0, 0]:.3f},\ {_K[0, 1]:.4f}]^\top$ on day 1 to $\mathbf K_{{28}} = [{_K[-1, 0]:.3f},\ {_K[-1, 1]:.4f}]^\top$ on day 28.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -793,7 +778,6 @@ def _(mo):
     - **Small $R$** makes the filter trust each reading; **large $R$** makes it trust its own predictions. The data, with true $\sigma_v = 0.5$ kg, do not change.
     - In every setting, the gains settle to constants within a few weeks. The section Alpha-Beta Revisited shows what those constants are.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -851,7 +835,6 @@ def _(mo):
 
     The filter below sees 30 readings at 10 Hz. The first $n_e$ are taken with the platform empty; then you (70 kg) step on. Its prior is deliberately vague: $\hat{\mathbf x}_0 = [67.5\ \text{kg},\ 80{,}000\ \text{counts}]^\top$ with standard deviations of 10 kg and 50,000 counts.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -936,7 +919,6 @@ def _(mo, n_empty_slider, tare_est, tare_sd):
     mo.md(rf"""
     After 3 s with $n_e = {n_empty_slider.value}$, the filter reports a weight of ${tare_est[-1, 0]:.2f} \pm {2 * tare_sd[-1, 0]:.2f}$ kg ($\pm 2\sigma$). With $n_e = 0$, the weight's standard deviation stalls near 1.2 kg no matter how long you stand there. The readings pin down $hx + c$ ever more precisely, but they say nothing about the split between $x$ and $c$, so that split stays as uncertain as the prior made it. A single empty reading breaks the tie, and more empty readings tighten it further.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -948,7 +930,6 @@ def _(mo):
     - **The rank test assumes the model is right.** A state that is observable in the model but not in reality, for example because $\mathbf H$ is wrong, is "observed" incorrectly.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1041,7 +1022,6 @@ def _(mo):
     $$\alpha = -\frac{\Lambda^2 + 8\Lambda - (\Lambda + 4)\sqrt{\Lambda^2 + 8\Lambda}}{8}, \qquad \beta = \frac{\Lambda^2 + 4\Lambda - \Lambda\sqrt{\Lambda^2 + 8\Lambda}}{4}.$$
     Substituting them confirms that these satisfy relations 1 and 2. The table compares them with the gains reached by iterating the Riccati recursion 3,000 times from $\mathbf P_0 = 10^3\,\mathbf I$.
     """)
-    return
 
 
 @app.cell
@@ -1076,7 +1056,7 @@ def kalata_check(np):
         (_lam, _g[_i, 0], _g[_i, 1], *kalata_gains(_lam))
         for _i, _lam in enumerate(kalata_lams)
     ]
-    return kalata_gains, kalata_lams, kalata_table, riccati_gains
+    return kalata_gains, kalata_table, riccati_gains
 
 
 @app.cell(hide_code=True)
@@ -1096,7 +1076,6 @@ def _(kalata_table, mo):
         "The two columns agree to all printed digits, and the last two columns check relations 1 and 2 directly.",
     ]
     mo.md("\n".join(_lines))
-    return
 
 
 @app.cell(hide_code=True)
@@ -1104,7 +1083,6 @@ def _(mo):
     mo.md(r"""
     The sliders from the bulking example also drive the figure below. On the left, the Kalman gains of the bulking filter, expressed as $\alpha_k := K_{k,1}$ and $\beta_k := K_{k,2}\,\Delta t$, settle onto Kalata's steady-state values (dashed). On the right, Kalata's formulas are drawn as curves over five decades of $\Lambda$, the Riccati results from the table as dots, and your current setting as a star.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1113,7 +1091,6 @@ def alpha_beta_interactive(
     bulk_dt,
     graphic,
     kalata_gains,
-    kalata_lams,
     kalata_table,
     mo,
     np,
@@ -1175,7 +1152,6 @@ def _(
     mo.md(rf"""
     With $\sigma_a = {sigma_a_slider.value:g}$ kg/day$^2$ and $R = {r_slider.value:g}$ kg$^2$, the tracking index is $\Lambda = {ab_lambda:.4g}$. Kalata's formulas give $\alpha = {ab_alpha_k:.4f}$ and $\beta = {ab_beta_k:.4f}$; after 100 days the Kalman filter's own gains are $\alpha_{{100}} = {ab_alpha_riccati:.4f}$ and $\beta_{{100}} = {ab_beta_riccati:.4f}$. (For very small $\Lambda$ the gains are still falling after 100 days; the theorem only promises convergence in the limit.) By Part 3 of the theorem, the steady-state filter knows your weight to within one standard deviation of $\sigma_v\sqrt\alpha = {(r_slider.value * ab_alpha_k) ** 0.5:.2f}$ kg, compared with $\sigma_v = {r_slider.value ** 0.5:.2f}$ kg for a single reading. In the Introduction you picked $\alpha$ and $\beta$ with sliders; now they follow from the noise levels alone.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1188,7 +1164,6 @@ def _(mo):
     - **Model violations still hurt.** The diet change in the example is not a small white acceleration. Neither the Kalman filter nor its frozen version handles a sudden jump optimally; Chapter 14 shows what happens when $\mathbf Q$ is too small for such a maneuver.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1210,7 +1185,6 @@ def _(mo):
 
     The derivation assumed that $\mathbf Q$, $\mathbf R$, $\hat{\mathbf x}_0$, and $\mathbf P_0$ are known, that a measurement arrives at every step, and that the arithmetic is exact. [Chapter 14](#ch14) drops these assumptions one by one: how to initialize the filter and choose $\mathbf Q$, how to handle measurements that are missing, late, or arrive at different rates, how to fuse a 10 Hz position sensor with a 100 Hz accelerometer, how to reject outliers, how to *test* whether a filter's covariance tells the truth, and how to keep it numerically healthy.
     """)
-    return
 
 
 if __name__ == "__main__":

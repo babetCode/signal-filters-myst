@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="12. Vectors, Matrices, and Covariance", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="12. Vectors, Matrices, and Covariance",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch12
     -->
     """)
-    return
 
 
 @app.cell
@@ -67,7 +69,6 @@ def _(mo):
     - [Appendix D: Linear Algebra](#appd): the sections listed in [the toolkit below](#ch12-sec-notation-and-linear-algebra-toolkit).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -81,7 +82,6 @@ def _(mo):
     A {term}`covariance matrix` records the {term}`variance` of every component of a {term}`random vector` and the {term}`covariance` of every pair. When jointly normal quantities are partly observed, the mean of the rest moves by (cross-covariance) $\times$ (covariance of the observed part)$^{-1}$ $\times$ (surprise), and their covariance shrinks by a {term}`Schur complement <schur complement>`. That is the Kalman update.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -118,7 +118,6 @@ def _(mo):
     3. With the Cholesky factor, $\det\boldsymbol\Sigma = \det\mathbf L\,\det\mathbf L^\top = (\det\mathbf L)^2$, and $\det\mathbf L \neq 0$ because $\mathbf L$ is invertible (if $\mathbf L$ were not, neither would $\mathbf L\mathbf L^\top = \boldsymbol\Sigma$ be). $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -158,7 +157,6 @@ def _(mo):
     Entry $(i, j)$ of $\mathbf A\mathbf X\mathbf B + \mathbf C$ is $\sum_{k=1}^m\sum_{l=1}^n A_{ik}X_{kl}B_{lj} + C_{ij}$, a linear combination of entries of $\mathbf X$ plus a constant. By linearity of expectation ([Chapter 6](#ch6-thm-linearity-and-positivity-of-expectation)) its {term}`expected value` is $\sum_{k,l} A_{ik}\,\mathbb E[X_{kl}]\,B_{lj} + C_{ij}$, which is entry $(i, j)$ of $\mathbf A\,\mathbb E[\mathbf X]\,\mathbf B + \mathbf C$. Transposition only relabels entries. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -235,7 +233,6 @@ def _(mo):
     If $|\rho| \le 1$ both terms are $\ge 0$. If $|\rho| < 1$ the sum is $0$ only if $a_2 = 0$ and then $\sigma_x a_1 = 0$, that is, only if $\mathbf a = \mathbf 0$. For $\mathbf a = [-\rho\sigma_y, \sigma_x]^\top \neq \mathbf 0$ the first term is $0$ and the second is $(1 - \rho^2)\sigma_y^2\sigma_x^2$, which is $< 0$ if $|\rho| > 1$ and $= 0$ if $|\rho| = 1$. The last claim follows because every {term}`covariance matrix` is {term}`positive semidefinite`. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -294,7 +291,6 @@ def _(mo):
     5. Compare entries block by block with the definitions. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -306,7 +302,6 @@ def _(mo):
     - **Numerically computed {term}`covariances <covariance>`** can lose symmetry or positive semidefiniteness through rounding. A covariance estimated from fewer samples than its dimension is always singular. Chapter 13 and [Chapter 14](#ch14-sec-numerical-stability) discuss remedies.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -345,7 +340,6 @@ def _(mo):
     Not proven here. For every Borel set $B \subseteq \mathbb R^n$, $\mathbb P(\mathbf x \in B) = \mathbb P\big(\mathbf y \in \mathbf A^{-1}(B - \mathbf b)\big) = \int_{\mathbf A^{-1}(B - \mathbf b)} f_{\mathbf y}(\mathbf y)\,d\mathbf y$. Appendix C's [change-of-variables theorem](#appc-thm-change-of-variables) for multiple integrals, applied to the invertible map $\mathbf y = \mathbf A^{-1}(\mathbf x - \mathbf b)$ whose {term}`Jacobian <jacobian>` {term}`determinant` is the constant $\det\mathbf A^{-1} = 1/\det\mathbf A$, turns this into $\int_B f_{\mathbf y}\big(\mathbf A^{-1}(\mathbf x - \mathbf b)\big)\,|\det\mathbf A|^{-1}\,d\mathbf x$. See [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) and [Wikipedia: Integration by substitution (substitution for multiple variables)](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables). $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -415,7 +409,6 @@ def _(mo):
     with $\mathbf d$ the stacked deviation from the stacked mean. Apply the [normalization lemma](#ch12-lem-normalization). $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -501,7 +494,6 @@ def _(mo):
 
     In code, part 1 gives the boundary directly: points $\boldsymbol\mu + \mathbf Q\,[r_p\sqrt{\lambda_1}\cos\theta,\ r_p\sqrt{\lambda_2}\sin\theta]^\top$ for $\theta \in [0, 2\pi]$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -517,7 +509,6 @@ def _(mo):
         return np.asarray(mu, dtype=float)[:, None] + Q @ u
     ```
     """)
-    return
 
 
 @app.cell
@@ -539,7 +530,6 @@ def _(mo):
     mo.md(r"""
     Explore the ellipse below. The cloud shows 1000 samples drawn as $\mathbf L\mathbf y + \boldsymbol\mu$; the black segments are the semi-axes $r_p\sqrt{\lambda_i}\,\mathbf q_i$. With $\rho = 0$ the axes are horizontal and vertical with lengths $r_p\sigma_x$ and $r_p\sigma_y$. With $\sigma_x = \sigma_y$ and $\rho \ne 0$ they lie along the diagonals. As $|\rho| \to 1$ the ellipse collapses toward a line segment, the covariance matrix approaches a singular one, and one combination of the two components becomes almost constant.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -610,7 +600,6 @@ def _(
         f"semi-axes $r_p\\sqrt{{\\lambda_i}} = {np.sqrt(_r2 * _lam[0]):.2f}$ and {np.sqrt(_r2 * _lam[1]):.2f}."
     )
     mo.vstack([mo.hstack([ell_sx, ell_sy, ell_rho, ell_p], justify="start", wrap=True, gap=1.5), graphic(_fig), _text])
-    return
 
 
 @app.cell(hide_code=True)
@@ -622,7 +611,6 @@ def _(mo):
     - **Estimated covariances.** An ellipse drawn from a {term}`covariance matrix` that was itself estimated, or computed by a mis-tuned {term}`filter`, inherits those errors. Checking whether true errors actually fall inside the filter's ellipses at the advertised rate is the consistency test of [Chapter 14](#ch14-sec-consistency-tests).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -660,7 +648,6 @@ def _(mo):
 
     For scalars ($n = m = 1$) the identity is the familiar completion of the square of a quadratic in two variables; for matrices, the Schur complement plays the role of "what is left over".
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -699,7 +686,6 @@ def _(mo):
 
     Chapter 6 showed that uncorrelated random variables need not be independent. For *jointly* normal ones they must be.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -728,7 +714,6 @@ def _(mo):
 
     Geometrically, conditioning is slicing: fix $z$, cut the joint density along that line, and rescale the slice to integrate to $1$. The figure shows this for a weight $x \sim \mathcal N(70, 1)$ and a reading $z = x + v$ with independent $v \sim \mathcal N(0, 0.25)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -736,7 +721,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch12_conditioning_slice.svg" class="graphic" alt="Left: confidence ellipses of the joint distribution of a weight x and a reading z, with the horizontal line z = 71 and the line of conditional means. Right: the prior density of x, centered at 70, and the much narrower conditional density given z = 71, centered at 70.8." />
     """)
-    return
 
 
 @app.cell
@@ -780,7 +764,6 @@ def _(IMAGES_DIR, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch12_conditioning_slice.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -813,7 +796,6 @@ def _(mo):
 
     This is Chapter 7's "optimal among linear combinations", now for vectors: the conditioning formula is the best linear update whatever the distributions, and for jointly normal vectors it is the best update, linear or not.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -826,7 +808,6 @@ def _(mo):
     - **Numerics.** Computing $\boldsymbol\Sigma_{xx} - \boldsymbol\Sigma_{xz}\boldsymbol\Sigma_{zz}^{-1}\boldsymbol\Sigma_{zx}$ by subtraction can lose symmetry or positive definiteness through rounding when the result is much smaller than $\boldsymbol\Sigma_{xx}$. Chapter 13's {term}`Joseph form <joseph form>` is the standard remedy.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -856,7 +837,6 @@ def _(mo):
 
     **Example: weight and offset.** Return to Chapter 11's scale, with the offset converted to kilograms using the calibrated sensitivity (so $c = 85{,}000/40{,}000 = 2.125$ kg nominally). The state is $\mathbf x = [x, c]^\top$ (weight, offset). Before anyone steps on, the filter believes $x \sim \mathcal N(67.5, 2.5^2)$ and, from the last tare, $c \sim \mathcal N(2.125, \sigma_c^2)$, independently, so $\mathbf P^- = \operatorname{diag}(6.25, \sigma_c^2)$. Actually, the person weighs 70 kg and the offset has drifted to $2.625$ kg. A 3-second standing measurement averages 30 readings, $z_1 = x + c + v_1$ with $\operatorname{Var}(v_1) = 0.25/30 = 1/120$ kg$^2$, so $\mathbf H = [1\ \ 1]$. An empty-platform measurement, also an average of 30 readings, is $z_0 = c + v_0$, with row $[0\ \ 1]$. Conditioning on both measurements at once uses the stacked $\mathbf H = \begin{bmatrix}1 & 1\\ 0 & 1\end{bmatrix}$ and $\mathbf R = \operatorname{diag}(1/120, 1/120)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -875,7 +855,6 @@ def _(mo):
         return x_post, P_post
     ```
     """)
-    return
 
 
 @app.cell
@@ -952,7 +931,6 @@ def _(
     if use_empty.value:
         _lines.append(f"Given both measurements: {_describe(_x2, _P2)}.")
     mo.vstack([mo.hstack([offset_sd, use_empty], justify="start", wrap=True, gap=2), graphic(_fig), mo.md("  \n".join(_lines))])
-    return
 
 
 @app.cell(hide_code=True)
@@ -962,7 +940,6 @@ def _(mo):
 
     Conditioning on the two measurements one after the other, using the first result as the prior for the second, gives exactly the same answer as conditioning on both at once (try it with `condition_on_measurement`). [Chapter 14](#ch14-sec-sequential-updates) uses this to process measurements one at a time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -984,7 +961,6 @@ def _(mo):
 
     We now have every ingredient of the Kalman filter for state vectors: a process model to predict (Chapter 10), a measurement model to compare with (Chapter 11), and the covariance algebra and conditioning formula to combine them (this chapter). [Chapter 13](#ch13) assembles them into the multivariate Kalman filter, proves its prediction and update steps without assuming normality, runs it on the two-state bulking model, and makes "can the measurements separate the unknowns?" precise as observability.
     """)
-    return
 
 
 if __name__ == "__main__":

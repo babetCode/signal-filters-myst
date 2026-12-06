@@ -9,8 +9,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="15. The Extended Kalman Filter", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="15. The Extended Kalman Filter",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -22,7 +25,6 @@ def frontmatter(mo):
     label: ch15
     -->
     """)
-    return
 
 
 @app.cell
@@ -75,7 +77,6 @@ def _(mo):
     - [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables): {term}`partial derivatives <partial derivative>`, the {term}`Jacobian`, [the chain rule](#appc-thm-chain-rule-in-several-variables), and [first-order Taylor approximation](#appc-thm-first-order-taylor-approximation).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -89,7 +90,6 @@ def _(mo):
     The EKF moves the {term}`estimate` through the true nonlinear {term}`functions <function>`, but moves the {term}`covariance` through their {term}`Jacobians <jacobian>` evaluated at the current estimate. It works well when the state's uncertainty is small compared with the region over which those functions look linear.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -119,7 +119,6 @@ def _(mo):
 
     Chapter 13's linear state-space model is the case $f(\mathbf x, \mathbf u) = \mathbf F\mathbf x + \mathbf B\mathbf u$ and $h(\mathbf x) = \mathbf H\mathbf x$. A known constant $\mathbf c$ changes nothing essential: it can be treated as part of a known control input.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -131,7 +130,6 @@ def _(mo):
     A {term}`system` modeled, in a chosen state $\mathbf x_k$, by a {term}`state-space model` $\mathbf x_k = f(\mathbf x_{k-1}, \mathbf u_k) + \mathbf w_k$ and $\mathbf z_k = h(\mathbf x_k) + \mathbf v_k$, in which the process {term}`function` $f$ is not affine in $(\mathbf x_{k-1}, \mathbf u_k)$ or the {term}`measurement function` $h$ is not affine in $\mathbf x_k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -145,7 +143,6 @@ def _(mo):
 
     None of these holds for a general nonlinear $\phi$. For example, if $x$ equals $-1$ or $1$ with probability $\tfrac12$ each, then $\mathbb E[x^2] = 1$ but $(\mathbb E x)^2 = 0$, so the mean does not pass through $\phi(x) = x^2$. And if $x$ is normal, $x^2$ is never negative, so it cannot be normal. Without these facts the exact {term}`Bayes filter` of [Chapter 8](#ch8-sec-the-bayes-filter) generally has no closed form, and we must approximate. The rest of this chapter builds the most common approximation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -165,7 +162,6 @@ def _(mo):
 
     How far off is the tangent line's mean $\phi(\mu)$? Taylor's theorem answers this exactly.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -195,7 +191,6 @@ def _(mo):
 
     The bound cannot be improved: for $\phi(x) = x^2$ we have $M = 2$ and $\mathbb E[x^2] - \mu^2 = \operatorname{Var}(x) = \sigma^2 = M\sigma^2/2$ exactly. The lemma does not assume $x$ is normal. It says that the tangent line's mean error grows with the *spread* $\sigma^2$ and with the *curvature* bound $M$. The variance is harder to bound in general, but the same rule of thumb applies, as the explorer below shows.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -284,7 +279,6 @@ def _(
     """)
 
     mo.vstack([mo.hstack([phi_dropdown, mu_slider, sigma_slider], justify="start", wrap=True, gap=2), graphic(_fig), _table])
-    return
 
 
 @app.cell(hide_code=True)
@@ -296,7 +290,6 @@ def _(mo):
     Pushing a Gaussian through a nonlinear {term}`function` shifts its mean (by about $\tfrac12\phi''(\mu)\sigma^2$), changes its spread, and bends its shape. The tangent line keeps the Gaussian shape and misses the shift. Its error is small when $\sigma$ is small compared with the distance over which $\phi'$ changes appreciably.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -350,7 +343,6 @@ def _(mo):
 
     For example, the pendulum's measurement function $h(\theta, \omega) = L\sin\theta$ has $\mathbf J_h = [\,L\cos\theta,\ 0\,]$. At $\theta = \pi/2$ (rod horizontal) this is the zero matrix: there, a small change in angle does not change the measurement to first order. We will meet this point again.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -406,7 +398,6 @@ def _(mo):
 
     If both remainders $\mathbf r_k$ and $\mathbf s_k$ were zero and the noise were Gaussian, Chapter 13's Gaussian-conditioning theorem would make $\hat{\mathbf x}_k$ and $\mathbf P_k$ the exact conditional mean and covariance. The remainders are not zero, so the EKF's $\hat{\mathbf x}_k$ and $\mathbf P_k$ are approximations and the EKF has no optimality guarantee. In particular, $\mathbf P_k$ is the covariance the filter *believes*; whether its actual errors have that covariance is what Chapter 14's NEES test checks.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -453,7 +444,6 @@ def _(mo):
     - **Wrong Jacobians.** A coding or derivation error in $\mathbf F_k$ or $\mathbf H_k$ does not stop the filter from running; it silently makes the {term}`covariance` wrong. Always check Jacobians numerically, as below.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -489,7 +479,6 @@ def _(mo):
 
     For smooth $a$, the error of RK4 after a fixed time is at most a constant times $\Delta t^4$, compared with $\Delta t$ for Euler's method $\mathbf x + \Delta t\,a(\mathbf x)$ ([Wikipedia: Runge–Kutta methods](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods)). We use $\Delta t = 0.01$ s.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -497,7 +486,6 @@ def _(mo, rk4_accuracy, sci):
     mo.md(rf"""
     At this step size, a 10 s RK4 trajectory starting from $\mathbf x = [1, 0]^\top$ differs from one computed with $\Delta t = 0.001$ s by at most ${sci(rk4_accuracy['rk4_diff'])}$ rad, so we treat the RK4 step as exact. Euler's method is not good enough here: after 10 s its swing amplitude is {rk4_accuracy['amp_euler']:.2f} rad instead of {rk4_accuracy['amp_rk4']:.2f} rad, because at this step size it adds energy at nearly the rate the damping removes it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -556,7 +544,6 @@ def _(mo):
 
     The model functions accept either one state of shape `(2,)` or a batch of states of shape `(2, N)`, which the next chapter uses to move many points through $f$ at once.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -613,7 +600,6 @@ def _(mo):
         return np.array([[PEND_L * np.cos(x[0]), 0.0]])
     ```
     """)
-    return
 
 
 @app.cell
@@ -685,7 +671,6 @@ def _(mo):
     mo.md(r"""
     The EKF itself is two short functions that take the model as arguments, plus a loop that runs them. Following Chapter 13, the gain is computed by solving a linear system rather than inverting $\mathbf S_k$, and $\mathbf P_k$ uses the Joseph form. A missing measurement is marked by `NaN`, and on those steps the loop only predicts.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -726,7 +711,6 @@ def _(mo):
         return np.array(xs_hat), np.array(Ps)
     ```
     """)
-    return
 
 
 @app.cell
@@ -833,8 +817,6 @@ def simulation(DT, PEND_L, f_pendulum, np, pendulum_rhs):
         "amp_euler": np.abs(_th_euler[-250:]).max(),
     }
     return (
-        MEAS_EVERY,
-        N_STEPS,
         Q_PEND,
         R_PEND,
         SIGMA_Z,
@@ -862,7 +844,6 @@ def _(mo):
 
     where $\mathbf e_j$ is the $j$-th standard basis vector, approximates column $j$ of $\mathbf J_\phi(\mathbf a)$. For smooth $\phi$, Taylor's theorem shows its error is proportional to $\varepsilon^2$. Floating-point arithmetic adds a rounding error of roughly $u\,\|\phi(\mathbf a)\|/\varepsilon$, where $u \approx 1.1 \times 10^{-16}$ is the unit roundoff of double precision ([Wikipedia: Machine epsilon](https://en.wikipedia.org/wiki/Machine_epsilon)). With $\varepsilon = 10^{-6}$ both are below about $10^{-9}$ for the pendulum, so a correct Jacobian agrees to about nine decimal places and a wrong one stands out.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -897,7 +878,6 @@ def _(mo):
     }
     ```
     """)
-    return
 
 
 @app.cell
@@ -937,7 +917,6 @@ def _(jacobian_errors, mo, sci):
     mo.md(rf"""
     Over 200 random states with $\theta \in [-\pi, \pi]$ and $\omega \in [-6, 6]$ rad/s, the largest entrywise difference is ${sci(jacobian_errors['F'])}$ for $\mathbf J_f$ and ${sci(jacobian_errors['H'])}$ for $\mathbf J_h$: rounding error, so both derivations are correct.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -948,7 +927,6 @@ def _(mo):
 
     We start the filter at $\hat{\mathbf x}_0 = [0.5, 0.5]^\top$, an error of $0.5$ in each component, with $\mathbf P_0 = \operatorname{diag}(0.5^2, 0.5^2)$, so the initial error is one standard deviation in each component.
     """)
-    return
 
 
 @app.cell
@@ -993,7 +971,6 @@ def make_results_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch15_ekf_pendulum.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1001,7 +978,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch15_ekf_pendulum.svg" class="graphic" alt="Three stacked plots over 10 seconds: noisy horizontal-position measurements around the true sinusoid-like curve; the EKF's angle estimate converging onto the true angle within half a second with a narrow two-sigma band; and the angular-velocity estimate doing the same." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1014,7 +990,6 @@ def _(Ps_main, TIMES, mo, np, truth, xs_hat_main):
     mo.md(rf"""
     The angle estimate locks on within about half a second. After the first second, its root-mean-square error is {_rmse[0]:.3f} rad for $\theta$ and {_rmse[1]:.3f} rad/s for $\omega$, and the truth lies inside the $\pm 2\sigma$ band at {100 * _inside[0]:.0f}% of the steps for $\theta$ and {100 * _inside[1]:.0f}% for $\omega$, close to the 95% a consistent filter should give. The angular velocity is never measured: the filter infers it from how the measured position changes, through the dynamics.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1029,7 +1004,6 @@ def _(mo):
 
     At $t = 0$ the two ellipses coincide. As time passes the cloud bends into a crescent, because the pendulum's period grows with its amplitude, so states with larger swings fall behind. The linearized prediction stays an ellipse, and its center is the image of the mean, $f(\cdots f(\boldsymbol\mu))$, rather than the mean of the image. Measurements usually keep the uncertainty small enough that this does not matter. When they do not, the next section shows what happens.
     """)
-    return
 
 
 @app.cell
@@ -1070,7 +1044,6 @@ def make_cloud_fig(F_pendulum, IMAGES_DIR, f_pendulum, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch15_linearized_cloud.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1088,7 +1061,6 @@ def _(mo):
 
     Use the sliders to change the initial angle error $\hat\theta_0 - \theta_0$ (with $\hat\omega_0 = \omega_0$ and $\mathbf P_0 = \operatorname{diag}(0.5^2, 0.5^2)$) and the measurement noise $\sigma_z$, which sets both the simulated noise and the filter's $\mathbf R$. The truth and the underlying random draws stay fixed.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1148,7 +1120,6 @@ def _(
         graphic(_fig),
         mo.md(rf"Initial estimate $\hat\theta_0 = {_x0_hat[0]:.2f}$ rad. Root-mean-square angle error (wrapped) over the last 5 s: {_rmse:.3f} rad. {_verdict}"),
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1166,7 +1137,6 @@ def _(mo):
 
     Panel (b) repeats the experiment with $\sigma_0 = 0.1$ for two filters: the correct one, and one that reuses the Jacobians of the small-angle (linear) pendulum, replacing $\cos\theta$ by $1$ in both $\mathbf A$ and $\mathbf H$. That is a natural mistake when an existing linear model is "upgraded" to an EKF.
     """)
-    return
 
 
 @app.cell
@@ -1224,8 +1194,6 @@ def nees_experiments(
         F_small_angle,
         H_small_angle,
         conv_bad_jac,
-        conv_good_jac,
-        conv_narrow,
         conv_wide,
         nees_bad_jac,
         nees_good_jac,
@@ -1275,7 +1243,6 @@ def make_nees_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch15_nees_failure_modes.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1283,19 +1250,17 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch15_nees_failure_modes.svg" class="graphic" alt="Two plots of average NEES over time with a shaded 95% band near 2. Left: with a narrow prior the curve stays in the band; with a wide prior it spikes to about 4.5 in the first half second. Right: with correct Jacobians the curve stays near the band; with small-angle Jacobians it stays well above it." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
 def _(
     DT,
-    conv_bad_jac,
-    conv_wide,
-    max_jacobian_error,
     F_small_angle,
     H_small_angle,
+    conv_wide,
     f_pendulum,
     h_pendulum,
+    max_jacobian_error,
     mo,
     nees_bad_jac,
     nees_good_jac,
@@ -1312,7 +1277,6 @@ def _(
 
     **Panel (b).** The small-angle filter runs without complaint and its estimates look reasonable, but its average NEES over 5 s is {np.mean(nees_bad_jac):.1f} instead of {np.mean(nees_good_jac):.1f}, highest when the pendulum swings far from vertical. The numerical check catches the mistake at once: on the same 200 test states the small-angle Jacobians differ from the finite-difference ones by up to {_bad_F:.2f} (for $\mathbf J_f$) and {_bad_H:.2f} (for $\mathbf J_h$), compared with about $10^{{-10}}$ for the correct ones.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1342,7 +1306,6 @@ def _(mo):
     - when the uncertainty must stay large, inflating $\mathbf Q$, iterating the update, or switching to the filters of the next chapter.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1362,7 +1325,6 @@ def _(mo):
 
     The EKF approximates the *function*. [Chapter 16](#ch16) approximates the *distribution* instead: it pushes a few carefully chosen points through the exact nonlinear functions and rebuilds the mean and covariance from them. That **unscented Kalman filter** needs no Jacobians, captures the mean shift that the tangent line misses, and, on the same pendulum, tolerates larger initial uncertainty. The chapter closes with particle filters, which can represent the two-sided ambiguity of the fold that defeats every Gaussian filter.
     """)
-    return
 
 
 if __name__ == "__main__":

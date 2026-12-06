@@ -8,7 +8,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(
     app_title="4. Probability Spaces",
     css_file="notebook-styles.css",
@@ -24,7 +24,6 @@ def frontmatter(mo):
     label: ch4
     -->
     """)
-    return
 
 
 @app.cell
@@ -63,7 +62,6 @@ def _(mo):
     - [Appendix C: Series](#appc-sec-series): [series of nonnegative terms](#appc-sec-series-with-nonnegative-terms), their value in $[0, \infty]$, and the theorem that such sums may be reordered and regrouped ([Nonnegative Sums in Any Order](#appc-thm-nonnegative-sums-in-any-order)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -77,7 +75,6 @@ def _(mo):
     Probabilities are assigned to *sets* of {term}`outcomes <outcome>`, called {term}`events <event>`, not to individual outcomes. For a continuous quantity such as scale {term}`noise`, every single outcome has probability $0$, and only sets such as {term}`intervals <interval>` carry probability.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -97,7 +94,6 @@ def _(mo):
 
     [^noise-informal]: For now $\omega$ is just an unknown real number. [Chapter 5](#ch5-sec-the-measurement-noise-model) makes noise precise as a random variable.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -146,7 +142,6 @@ def _(mo):
 
     Which subsets of $\Omega$ should be given probabilities? For a die, all of them. For the scale noise, this chapter shows that we *cannot* sensibly give a probability to every subset of $\mathbb R$. So a model must specify its collection of events, and that collection must be closed under the operations in the table.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -201,7 +196,6 @@ def _(mo):
 
     The third example describes **partial information**. If we are told only whether the die shows an even number, we can decide every event in $\mathcal F$ (did "odd" happen?) but not, say, $\{6\}$. In filtering, the information available at a given time is described in exactly this way.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -268,7 +262,6 @@ def _(mo):
 
     Distinct sets of atoms have distinct unions, because atoms are nonempty and disjoint. So if there are $k$ atoms, $\sigma(\mathcal G)$ has as many events as a $k$-element set has subsets, namely $2^k$ (see [Power set](https://en.wikipedia.org/wiki/Power_set)). The explorer below computes the atoms for a die and the events you choose to generate from. The atoms are exactly the pieces of information the generating events can reveal.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -331,7 +324,6 @@ def _(graphic, mo, plt, sigma_generators, sigma_select):
         _event_text = f"There are {2 ** _k} events, too many to list."
     _summary = mo.md("Atoms: $" + _atom_text + "$. " + _event_text)
     mo.vstack([sigma_select, graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -372,7 +364,6 @@ def _(mo):
 
     Not every subset of $\mathbb R$ is a {term}`Borel set`: the Vitali sets constructed later in this chapter are not ([Vitali Sets Are Not Borel Sets](#ch4-cor-vitali-sets-are-not-borel-sets)). But every set we are likely to write down is, so restricting events to Borel sets costs nothing in practice.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -403,7 +394,6 @@ def _(mo):
 
     The axioms say how probabilities combine, not what they mean. Whether $\mathbb P(A)$ is read as a long-run frequency or as a degree of belief, the same rules apply. The [experiment at the end of this chapter](#ch4-sec-experiment-relative-frequencies) compares probabilities with relative frequencies, and the [Weak Law of Large Numbers](#ch6-thm-weak-law-of-large-numbers) in Chapter 6 proves how they are related: as the number of independent repetitions grows, the probability that an event's relative frequency differs from its probability by more than any fixed amount tends to $0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -437,7 +427,6 @@ def _(mo):
 
     The converse of the [Discrete Probability Measures theorem](#ch4-thm-discrete-probability-measures) also holds: every probability measure on $(\Omega, \mathcal P(\Omega))$ with $\Omega$ countable arises this way. By the [Countable Sets Are Finite or Countably Infinite theorem](#ch3-thm-countable-sets-are-finite-or-countably-infinite) of Chapter 3, $\Omega$ is finite or countably infinite, so it can be listed without repetition as $\omega_1, \omega_2, \ldots$ (for a finite $\Omega$, pad the list with $p_n := 0$). Set $p_n := \mathbb P(\{\omega_n\})$. For $A \subseteq \Omega$, the sets $\{\omega_n\} \cap A$ (and $\emptyset$ beyond the end of a finite list) are pairwise disjoint with union $A$, so countable additivity gives $\mathbb P(A) = \sum_n p_n \mathbf 1_A(\omega_n)$. A probability space of this kind, with $\Omega$ countable and $\mathcal F = \mathcal P(\Omega)$, is called *discrete*.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -466,7 +455,6 @@ def _(mo):
     $$q_1 = 0,\ q_2 = 1,\ q_3 = \tfrac12,\ q_4 = \tfrac13,\ q_5 = \tfrac23,\ q_6 = \tfrac14,\ q_7 = \tfrac34,\ \ldots$$
     This lists every element of $\Omega$ exactly once. With $p_n := 2^{-n}$ and $\sum_{n=1}^\infty 2^{-n} = 1$ (geometric series, [Appendix C: Series](#appc-sec-series)), the [Discrete Probability Measures theorem](#ch4-thm-discrete-probability-measures) gives a probability measure with $\mathbb P(\{0\}) = \tfrac12$, $\mathbb P(\{1\}) = \tfrac14$, $\mathbb P(\{\tfrac12\}) = \tfrac18$, and so on. The model depends entirely on the chosen listing, so there is no canonical "random rational".
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -529,7 +517,6 @@ def _(mo):
 
     In words, adding $\mathbb P(A)$ and $\mathbb P(B)$ counts the overlap twice, so we subtract it once.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -588,7 +575,6 @@ def _(mo):
     - **Finite additivity is not enough.** The *natural density* of $A \subseteq \mathbb N^+$, $d(A) := \lim_{n \to \infty} |A \cap \{1, \ldots, n\}| / n$ when the limit exists ([Natural density](https://en.wikipedia.org/wiki/Natural_density)), treats all {term}`natural numbers` alike: $d(\mathbb N^+) = 1$, the even numbers have density $\tfrac12$, and every finite set has density $0$. It is additive for two {term}`disjoint` sets whose densities exist. But the finite sets $\{1, \ldots, n\}$ increase to $\mathbb N^+$ while their densities stay $0$, so it is not continuous from below and is not a {term}`probability measure`. This is the closest one can get to a "uniformly random natural number".
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -650,7 +636,6 @@ def _(mo):
     We cannot have all three of: every {term}`subset` of $[0, 1)$ is an {term}`event`, {term}`countable` additivity, and rotation invariance. Probability theory keeps countable additivity and rotation invariance and gives up the first: the events form a {term}`sigma-algebra` smaller than $\mathcal P(\Omega)$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -716,7 +701,6 @@ def _(mo):
     \end{aligned}$$
     Real scale noise is closer to normal than to uniform. [Chapter 5](#ch5-sec-continuous-random-variables) builds such models from densities, and also shows that the rounding error of a display is well modeled as uniform.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -750,7 +734,6 @@ def _(mo):
 
     The lemma fails for uncountably many statements: for a uniformly random $\omega$, each statement "$\omega \neq x$" ($x \in [0, 1]$) holds almost surely, but together they say that $\omega$ is no number at all. Convergence results about random quantities, including some about filters, are usually stated "almost surely": they may fail on a null event of outcomes.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -811,7 +794,6 @@ def _(mo):
 
     In filtering, the $A_n$ are hypotheses about the true state and $B$ is a measurement. Bayes' theorem turns "how likely is this measurement if hypothesis $A_k$ is true" into "how likely is hypothesis $A_k$ given this measurement". [Chapter 8](#ch8-sec-the-bayes-filter) names the ingredients and develops this into the Bayes filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -843,7 +825,6 @@ def _(mo):
     - **The answer depends on the model of the observation**, not only on the fact observed, as the two card scenarios show.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -884,7 +865,6 @@ def _(mo):
 
     **Many independent trials.** For $n$ tosses of a coin with probability $p$ of heads, take $\Omega := \{H, T\}^{\{1, \ldots, n\}}$, the set of sequences of $n$ results, with $\mathcal F := \mathcal P(\Omega)$, and give each outcome $\omega$ the weight $\prod_{i=1}^n q(\omega_i)$, where $q(H) := p$ and $q(T) := 1 - p$. Expanding $\prod_{i=1}^n \big(q(H) + q(T)\big) = 1$ shows that the weights add up to $1$, and the same factorization shows that the events "toss $i$ is heads" ($i = 1, \ldots, n$) are mutually independent, each with probability $p$ ([Product measure](https://en.wikipedia.org/wiki/Product_measure)). For infinitely many tosses, a probability space with the same property exists too, but its construction needs more measure theory ([Kolmogorov extension theorem](https://en.wikipedia.org/wiki/Kolmogorov_extension_theorem)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -897,7 +877,6 @@ def _(mo):
 
     This is an **experiment, not a proof.** The plot suggests that the relative frequency settles near $\mathbb P(A)$ as $n$ grows. [Chapter 6](#ch6-thm-weak-law-of-large-numbers) proves the weak law of large numbers, which states precisely in what sense this happens, using only the axioms of this chapter and independence. Things to try: with few trials the runs disagree wildly; with many they bunch around $\mathbb P(A)$. The spread shrinks roughly like $1/\sqrt n$, which Chapter 6 explains through the variance $\sigma^2/n$ of an average. The convergence relies on independent trials under identical conditions; if the coin's bias drifted, or each toss depended on the previous ones, the frequencies need not settle at $\mathbb P(A)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -956,7 +935,6 @@ def _(freq_event, freq_n, graphic, mo, np, plt):
         + f"The largest deviation is {_dev:.3f}."
     )
     mo.vstack([mo.hstack([freq_event, freq_n], justify="start", wrap=True), graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -979,7 +957,6 @@ def _(mo):
 
     So far, events are sets of outcomes. Filters, however, work with *numbers*: readings, noise values, and estimates. [Chapter 5](#ch5) introduces **random variables**, functions from $\Omega$ to $\mathbb R$ whose preimages of Borel sets are events. Chapter 3's lemma that preimages preserve set {term}`operations <operation>` makes every question about a random variable's value an event, and the probabilities of those events form its **distribution**. That is the language in which we finally write the measurement model $z_k = x_k + v_k$ precisely.
     """)
-    return
 
 
 if __name__ == "__main__":

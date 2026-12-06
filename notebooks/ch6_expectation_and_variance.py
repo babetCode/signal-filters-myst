@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="6. Expectation and Variance", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="6. Expectation and Variance",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch6
     -->
     """)
-    return
 
 
 @app.cell
@@ -73,7 +75,6 @@ def _(mo):
     - [Appendix C: The Fundamental Theorem of Calculus](#appc-sec-the-fundamental-theorem-of-calculus) ([substitution](#appc-thm-integration-by-substitution), [integration by parts](#appc-thm-integration-by-parts)), [Appendix C: Exponential and Logarithm](#appc-sec-exponential-and-logarithm), [Appendix C: Improper Integrals](#appc-sec-improper-integrals), and [Appendix C: Multiple Integrals](#appc-sec-multiple-integrals) ([Fubini's theorem](#appc-thm-tonelli-and-fubini)).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -91,7 +92,6 @@ def _(mo):
     The general {term}`definition` of the {term}`expected value` is a Lebesgue integral, and every {term}`theorem` in this chapter holds for all {term}`random variables <random variable>` for which the expectations involved exist. We prove each theorem completely for random variables that are discrete or have a (joint) density, which covers every example in this book, and we link to a {term}`proof` of the general case.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -128,7 +128,6 @@ def _(mo):
     - The two crude scales: $\mathbb E[V] = 0$ and $\mathbb E[W] = \tfrac14$ kg.
     - *Indicators.* For an event $A$, $\mathbf 1_A$ takes the value $1$ with probability $\mathbb P(A)$ and $0$ otherwise, so $\mathbb E[\mathbf 1_A] = 1 \cdot \mathbb P(A) + 0 \cdot (1 - \mathbb P(A)) = \mathbb P(A)$. Every probability is an expected value.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -158,7 +157,6 @@ def _(mo):
     $$\int_1^M \frac{x}{(1+x)^2}\,dx \ge \frac14 \ln M \to \infty.$$
     So $\int |x|\, h(x)\,dx = \infty$ and $X$ has **no** expected value, even though $h$ is symmetric about $0$ and every truncated integral $\int_{-M}^{M} x\,h(x)\,dx$ equals $0$. The trouble is the tails: $h$ decays only like $1/x^2$, so values far from $0$ are rare but not rare enough. Densities like this one are called *heavy-tailed*, and they model sensors with occasional wild readings. We will see that averaging fails for them.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -192,7 +190,6 @@ def _(mo):
 
     For example, for the crude scale, $\mathbb E[V^2] = (-1)^2 \cdot \tfrac14 + 0 + 1^2 \cdot \tfrac14 = \tfrac12$; and for $U \sim \mathcal U(0, 1)$, $\mathbb E[U^2] = \int_0^1 u^2\,du = \tfrac13$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -249,7 +246,6 @@ def _(mo):
 
     The converse is false: $\mathbb E[XY] = \mathbb E[X]\,\mathbb E[Y]$ does not imply independence. We give a counterexample once we have the right vocabulary, in the section on covariance.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -322,7 +318,6 @@ def _(mo):
 
     So the parameters of $\mathcal N(\mu, \sigma^2)$ are its mean and variance, which justifies the notation. In the standard measurement-noise model, each $V_k$ has mean $0$ and variance $\sigma^2$; Chapter 7 will call this variance $R$. The crude scale's noise $V$ has $\operatorname{Var}(V) = \mathbb E[V^2] - 0^2 = \tfrac12$ kg$^2$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -399,7 +394,6 @@ def _(mo):
     $$\mathbb P(X = 0, Y = 0) = \mathbb P(X = 0) = \tfrac13 \ne \tfrac19 = \mathbb P(X = 0)\,\mathbb P(Y = 0).$$
     Covariance only detects linear relationships, and the relationship $Y = X^2$ is symmetric, so it has no linear trend. This distinction matters in Chapter 7, whose optimal-gain theorem needs only that the prediction error and the measurement noise are *uncorrelated*, a weaker and more easily checked assumption than independence.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -484,7 +478,6 @@ def _(mo):
     The {term}`mean squared error` of an {term}`estimator` is its squared bias plus its {term}`variance`. Every {term}`filter` design is a way of keeping both small, and usually reducing one increases the other.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -531,7 +524,6 @@ def _(mo):
     Averaging $k$ readings whose {term}`noise` is {term}`uncorrelated` with mean $0$ and {term}`variance` $\sigma^2$ gives an {term}`unbiased` {term}`estimate` with variance $\sigma^2/k$. Only three assumptions are used: zero mean (for unbiasedness), equal variances, and zero {term}`covariances <covariance>` (for the variance). Neither independence nor normality is needed.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -611,7 +603,6 @@ def _(mo):
 
     The widget below runs 2,000 independent simulated experiments. In each, the scale takes up to 400 readings of a true weight, and we track the sample mean of the noise, $\bar V_k = \bar Z_k - x$. The normal and uniform noise options have mean $0$ and variance $1$ kg$^2$; the heavy-tailed option has the density $h$ from the start of the chapter, and no mean at all. The left panel shows how the 2,000 sample means after $k$ readings are spread; the right panel shows, for every $k$, the fraction of experiments whose sample mean missed by $\varepsilon$ or more, together with Chebyshev's bound $\sigma^2/(k\varepsilon^2)$. Try all three noise options.
     """)
-    return
 
 
 @app.cell
@@ -703,7 +694,6 @@ def _(
         _txt = (f"After k = {_k} readings, {100 * _miss[_k - 1]:.1f}% of experiments miss by at least "
                 f"{_eps:.2f} kg; Chebyshev guarantees at most {100 * min(1, 1 / (_k * _eps**2)):.1f}%.")
     mo.vstack([avg_dist_dropdown, avg_k_slider, avg_eps_slider, _plot, mo.md(_txt)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -722,7 +712,6 @@ def _(mo):
     - **Constant truth.** If the true value $x_k$ changes, the sample mean estimates the average $\frac1k\sum_{i \le k} x_i$, not the current value $x_k$. For a person whose weight is rising, the cumulative average lags further and further behind. This is the reason to use an EMA, which is the subject of the rest of the chapter.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -795,7 +784,6 @@ def _(mo):
 
     Chapter 7 proves a stronger statement: when combining a running estimate with each new reading, the gains $1/k$ of the cumulative average are the best possible for a constant value about which nothing is known before the first reading. So why did the Introduction use an EMA at all? Because real true values move.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -803,7 +791,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch6_ema_variance.svg" class="graphic" alt="Variance of the EMA divided by the noise variance, plotted against the number of readings on a logarithmic scale, for alpha equal to 0.05, 0.2, and 0.5. Each curve starts at 1 and levels off at alpha over (2 minus alpha), while the sample mean's curve 1 over k keeps falling below all of them." />
     """)
-    return
 
 
 @app.cell
@@ -826,7 +813,6 @@ def _(IMAGES_DIR, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch6_ema_variance.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -892,7 +878,6 @@ def _(mo):
 
     The widget below puts the whole analysis together. The left panel plots the exact bias$^2$, variance, and MSE of $\hat X_k$ against $\alpha$ for your choice of slope, noise, and step $k$, with the steady-state MSE dotted. The right panel shows one sample path. With the default settings it is the book's 28-day bulking data set (seed 2, readings rounded to 0.1 kg). Below the plots, a Monte Carlo simulation of 4,000 independent runs checks the formulas. The code for the EMA and for the formulas is:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -918,7 +903,6 @@ def _(mo):
         return bias, var, bias**2 + var
     ```
     """)
-    return
 
 
 @app.cell
@@ -1034,7 +1018,6 @@ def _(
         f"| Monte Carlo | {np.mean(_err):+.3f} | {np.var(_err):.3f} | {np.mean(_err**2):.3f} |",
     ]
     mo.vstack([ema_alpha_slider, ema_c_slider, ema_sigma_slider, ema_k_slider, _plot, mo.md("\n".join(_lines))])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1057,7 +1040,6 @@ def _(mo):
     - **MSE as the criterion.** Minimizing MSE weighs a squared lag and a squared noise equally. An application that cares more about responsiveness, or about the worst case, would choose a different $\alpha$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1079,7 +1061,6 @@ def _(mo):
 
     The EMA blends the previous estimate and the new reading with a *fixed* gain. Both inputs are noisy, and their noise levels change from step to step: early on, the previous estimate is based on few readings, later on many. [Chapter 7](#ch7) asks for the gain that minimizes the mean squared error of the blend, given the variance of each input. The answer is the previous estimate's share of the total variance: the variance of its error divided by the sum of that variance and the variance of the reading's noise. For a constant value about which nothing is known before the first reading, this answer reproduces the $1/k$ gains of the cumulative average, and it is the heart of the Kalman filter.
     """)
-    return
 
 
 if __name__ == "__main__":

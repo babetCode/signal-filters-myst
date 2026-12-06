@@ -9,8 +9,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="16. The Unscented Kalman Filter", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="16. The Unscented Kalman Filter",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -22,7 +25,6 @@ def frontmatter(mo):
     label: ch16
     -->
     """)
-    return
 
 
 @app.cell
@@ -80,7 +82,6 @@ def _(mo):
     - [Appendix D: Trace](#appd-sec-trace), [Appendix D: Symmetric and Positive Definite Matrices](#appd-sec-symmetric-and-positive-definite-matrices), and [Appendix D: Cholesky Decomposition](#appd-sec-cholesky-decomposition).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -94,7 +95,6 @@ def _(mo):
     It is easier to approximate a probability {term}`distribution` than an arbitrary nonlinear {term}`function`. A handful of deterministically chosen points that share the distribution's mean and {term}`covariance`, pushed through the exact function, capture the mean and covariance of the result more accurately than a {term}`linearization` does.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -148,7 +148,6 @@ def _(mo):
 
     For a symmetric {term}`positive definite` $\boldsymbol\Sigma$, the {term}`Cholesky decomposition` ([Appendix D: Cholesky Decomposition](#appd-sec-cholesky-decomposition)) provides one: the unique lower-triangular $\mathbf L$ with positive diagonal and $\mathbf L\mathbf L^\top = \boldsymbol\Sigma$. It costs about $n^3/3$ multiplications, and `np.linalg.cholesky` computes it. We use $\mathbf A = \mathbf L$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -208,7 +207,6 @@ def _(mo):
 
     Two choices are common. @wan2000 suggest a small $\alpha_{\text{UT}}$ (such as $10^{-3}$), $\kappa = 0$, and $\beta_{\text{UT}} = 2$. The original unscented transform of @julier2004 corresponds to $\alpha_{\text{UT}} = 1$, $\beta_{\text{UT}} = 0$, $\kappa = 3 - n$. This chapter uses the second for the two-state pendulum: $\lambda = 1$, $W_0 = 1/3$, and $W_i = 1/6$, all positive.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -236,7 +234,6 @@ def _(mo):
         return chi, Wm, Wc
     ```
     """)
-    return
 
 
 @app.cell
@@ -285,7 +282,6 @@ def _(mo):
 
     The cost is $2n + 1$ evaluations of $\phi$ and one Cholesky factorization, with no derivatives. In code, `phi` receives all the points at once as the columns of an array.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -307,27 +303,23 @@ def _(mo):
         return y_bar, P_yy, P_xy
     ```
     """)
-    return
 
 
-@app.cell
-def unscented_transform_impl(np):
-    # jb: include=false
-    def unscented_transform(chi, Wm, Wc, phi):
-        """Unscented transform of the sigma points chi (columns) through phi.
+@app.function
+# jb: include=false
+def unscented_transform(chi, Wm, Wc, phi):
+    """Unscented transform of the sigma points chi (columns) through phi.
 
-        phi maps an (n, N) array of points to an (m, N) array.
-        Returns the mean y_bar, the covariance P_yy, and the cross-covariance P_xy.
-        """
-        Y = phi(chi)
-        y_bar = Y @ Wm
-        dY = Y - y_bar[:, None]
-        dX = chi - (chi @ Wm)[:, None]       # chi @ Wm is the mean mu
-        P_yy = (Wc * dY) @ dY.T
-        P_xy = (Wc * dX) @ dY.T
-        return y_bar, P_yy, P_xy
-
-    return (unscented_transform,)
+    phi maps an (n, N) array of points to an (m, N) array.
+    Returns the mean y_bar, the covariance P_yy, and the cross-covariance P_xy.
+    """
+    Y = phi(chi)
+    y_bar = Y @ Wm
+    dY = Y - y_bar[:, None]
+    dX = chi - (chi @ Wm)[:, None]       # chi @ Wm is the mean mu
+    P_yy = (Wc * dY) @ dY.T
+    P_xy = (Wc * dX) @ dY.T
+    return y_bar, P_yy, P_xy
 
 
 @app.cell(hide_code=True)
@@ -401,7 +393,6 @@ def _(mo):
 
     Both common parameter choices satisfy the condition: $\kappa = 0$ with $\beta_{\text{UT}} = 2$ (for any $\alpha_{\text{UT}}$), which is the source of the often-quoted rule that "$\beta_{\text{UT}} = 2$ is optimal for Gaussians", and $\alpha_{\text{UT}} = 1$, $\kappa = 3 - 1 = 2$, $\beta_{\text{UT}} = 0$. Linearization gives variance $4\mu^2\sigma^2$, missing the $2\sigma^4$ term for every $\mu$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -411,11 +402,10 @@ def _(mo):
 
     <img src="public/ch16_ut_accuracy.svg" class="graphic" alt="Two log-log plots of absolute error against sigma for the mean and the variance of sin(x). For the mean, linearization's error has slope 2, the small-alpha unscented transform slope 4, and the alpha equals 1, kappa equals 2 unscented transform slope 6. For the variance, linearization and the small-alpha unscented transform both have slope 4, and the alpha equals 1 unscented transform has slope 6." />
     """)
-    return
 
 
 @app.cell
-def make_accuracy_fig(IMAGES_DIR, merwe_sigma_points, np, plt, unscented_transform):
+def make_accuracy_fig(IMAGES_DIR, merwe_sigma_points, np, plt):
     # jb: include=false
     _mu = 0.8
     _sigmas = np.logspace(np.log10(0.02), 0, 30)
@@ -460,7 +450,6 @@ def make_accuracy_fig(IMAGES_DIR, merwe_sigma_points, np, plt, unscented_transfo
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch16_ut_accuracy.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -468,7 +457,6 @@ def _(mo):
     mo.md(r"""
     For the mean, linearization's error falls like $\sigma^2$ and both unscented transforms fall like $\sigma^4$ or faster, as the corollary guarantees; with $\alpha_{\text{UT}} = 1$ and $\kappa = 2$ it falls like $\sigma^6$, because these points also match the normal distribution's fourth moment. For the variance, linearization and the small-$\alpha_{\text{UT}}$ transform both fall like $\sigma^4$, and at this $\mu$ the small-$\alpha_{\text{UT}}$ transform's constant is about twice linearization's. The reason is visible in the expansion $\operatorname{Var}(\phi(x)) = \phi'(\mu)^2\sigma^2 + \big(\tfrac12\phi''(\mu)^2 + \phi'(\mu)\phi'''(\mu)\big)\sigma^4 + O(\sigma^6)$ for normal $x$, which follows from the normal moments. Linearization keeps only the first term. The small-$\alpha_{\text{UT}}$ transform also reproduces the second-order part $\tfrac12\phi''^2\sigma^4$, but not the third-order part $\phi'\phi'''\sigma^4$; for $\sin$ at $\mu = 0.8$ the two parts have opposite signs and partly cancel, so dropping both, as linearization does, happens to be closer. "Correct to second order" is a statement about which Taylor terms are reproduced; it does not promise that every neglected term is smaller. The parameter choice matters, and the explorer below lets you see by how much.
     """)
-    return
 
 
 @app.cell
@@ -627,7 +615,6 @@ def _(mo):
 
     The *spread* multiplies both standard deviations. The default parameters are this chapter's choice, $\alpha_{\text{UT}} = 1$, $\beta_{\text{UT}} = 0$, $\kappa = 3 - n = 1$. The table below the plot compares each approximation with Monte Carlo: its mean error is measured in Monte Carlo standard deviations, and its covariance size is given relative to the Monte Carlo covariance, as two ratios that are both 1 when the covariance is exact.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -694,7 +681,6 @@ def _(
     np,
     numerical_jacobian_batch,
     plt,
-    unscented_transform,
     ut_alpha_slider,
     ut_beta_slider,
     ut_function_dropdown,
@@ -771,7 +757,6 @@ def _(
         graphic(_fig),
         _table,
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -797,7 +782,6 @@ def _(mo):
     - **The guarantees are local.** Exactness holds for polynomials of degree at most 3 (mean) and for affine {term}`functions <function>` (covariance). Far from those, as with a spread of 2 in the explorer, the {term}`unscented transform` can also be badly wrong; it is usually just less wrong than {term}`linearization`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -851,7 +835,6 @@ def _(mo):
 
     The implementation mirrors the definition. Following Chapter 13, the gain comes from a linear solve: $\mathbf S_k$ is symmetric, so $\mathbf K_k^\top = \mathbf S_k^{-1}\mathbf P_{xz,k}^\top$. The last line symmetrizes $\mathbf P_k$, which rounding would otherwise make slightly asymmetric, and the next Cholesky factorization would notice.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -893,11 +876,10 @@ def _(mo):
         return np.array(xs_hat), np.array(Ps)
     ```
     """)
-    return
 
 
 @app.cell
-def ukf_impl(f_pendulum, h_pendulum, merwe_sigma_points, np, unscented_transform):
+def ukf_impl(f_pendulum, h_pendulum, merwe_sigma_points, np):
     # jb: include=false
     def ukf_predict(x, P, f, Q, alpha=1.0, beta=0.0, kappa=None):
         """Predict: unscented transform of f, plus Q."""
@@ -951,7 +933,6 @@ def _(mo):
 
     Here is the same pendulum as in Chapter 15, with the same truth, noise, and measurements, and with $\alpha_{\text{UT}} = 1$, $\beta_{\text{UT}} = 0$, $\kappa = 1$. Start with one run on the wrong side of the fold, but with an honest, wide covariance: $\hat{\mathbf x}_0 = [2, 0]^\top$ and $\mathbf P_0 = \mathbf I$, so the truth $[1, 0]^\top$ is one standard deviation away.
     """)
-    return
 
 
 @app.cell
@@ -972,7 +953,6 @@ def single_run(
     run_ukf,
     simulate_truth,
     ukf_predict,
-    unscented_transform,
 ):
     # jb: include=false
     _rng = np.random.default_rng(3)          # same seed as Chapter 15
@@ -1047,7 +1027,6 @@ def make_single_run_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch16_ekf_vs_ukf_single.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1055,7 +1034,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch16_ekf_vs_ukf_single.svg" class="graphic" alt="Two stacked plots over 4 seconds. The UKF angle estimate moves from 2 radians down onto the true angle within half a second and then tracks it. The EKF angle estimate climbs past pi and keeps wrapping around, as if the pendulum were spinning." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1069,7 +1047,6 @@ def _(first_update, mo):
 
     One run is an anecdote, so the next experiment repeats it many times.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1080,7 +1057,6 @@ def _(mo):
 
     As in Chapter 15, each run draws its initial estimate from $\mathcal N(\mathbf x_0, \mathbf P_0)$ with $\mathbf P_0 = \sigma_0^2\mathbf I$, so the initial covariance is honest, and runs both filters on the same measurements for 3 s. A run counts as converged if its RMS angle error over the last 0.5 s is below 0.2 rad. Panel (a) shows the average {term}`normalized estimation error squared` over the runs where both filters converged, with Chapter 14's 95% band for a consistent filter; panel (b) shows the RMS angle error over the same runs. Use the slider to change $\sigma_0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1159,7 +1135,6 @@ def _(
         )
     )
     mo.vstack([sigma0_slider, graphic(_fig), _summary])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1169,7 +1144,6 @@ def _(mo):
 
     Neither filter converges every time at large $\sigma_0$. When the initial estimate lands far on the wrong side of the fold, the measurements are equally consistent with two different states, and any filter that summarizes its belief by one mean and one covariance must eventually pick one.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1199,7 +1173,6 @@ def _(mo):
 
     The implementation below follows the four steps. It works with the logarithms of the weights, because likelihoods of particles far from the measurement underflow to zero in floating point, and it uses *systematic* resampling, which draws one uniform number and places $N$ evenly spaced pointers into the cumulative weights.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1243,7 +1216,6 @@ def _(mo):
         return np.array(means), clouds
     ```
     """)
-    return
 
 
 @app.cell
@@ -1361,7 +1333,6 @@ def make_pf_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch16_particle_filter.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1369,7 +1340,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch16_particle_filter.svg" class="graphic" alt="Left: angle versus time over 3 seconds. The particle cloud starts wide, splits into two groups after the first measurement, and within about half a second collapses onto the true angle, which the particle filter's mean then follows. The EKF and UKF estimates climb past pi and wrap around repeatedly. Right: histograms of the particle angles at four times, with triangles marking the true angle at each time, showing a wide initial distribution, two peaks after the first measurement, and a single narrow peak at the true angle by one second." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1384,7 +1354,6 @@ def _(PF_N, mo, np, pf_clouds, pf_means, pf_truth):
     mo.md(rf"""
     Both Gaussian filters lock onto the mirror image and then spin, as the EKF did in Chapter 15. The particle filter, with $N = {PF_N}$ particles drawn from the same initial distribution, does not have to choose. Right after the first measurement ($t = 0.05$ s), {100 * _wrong:.0f}% of its weight sits on the wrong side of the fold, $\theta > \pi/2$. The two groups of particles then follow different dynamics: the mirror-image states would swing quite differently from the true one, so later measurements give them almost no weight. By $t = 0.5$ s the weight above $\pi/2$ is {_wrong50_text}, and from $t = 1$ s on the weighted mean's RMS angle error is {_rmse:.3f} rad.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1400,7 +1369,6 @@ def _(mo):
     - **Summaries.** For a multimodal posterior, the weighted mean can lie between the peaks, where the state is unlikely to be. Report the peaks, or the whole cloud, when that matters.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1429,7 +1397,6 @@ def _(mo):
     Linear model: {term}`Kalman filter <kalman filter>`. Mild nonlinearity with small uncertainty: EKF. Strong nonlinearity or large uncertainty with a single-peaked {term}`posterior`: UKF. Multiple peaks: {term}`particle filter`. Whichever {term}`filter` we choose, we verify its consistency with Monte Carlo tests.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1448,7 +1415,6 @@ def _(mo):
 
     Part V turns to the nonlinearity that matters most in navigation: orientation. [Chapter 17](#ch17) develops rotation matrices, Euler angles, and the angular velocity, and shows why every three-number description of orientation has singularities. Those singularities, and the fact that orientations cannot be averaged like vectors, are the reason Parts V and VI use quaternions and error-state Kalman filters.
     """)
-    return
 
 
 if __name__ == "__main__":

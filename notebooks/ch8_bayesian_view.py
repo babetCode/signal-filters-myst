@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="8. The Bayesian View", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="8. The Bayesian View",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch8
     -->
     """)
-    return
 
 
 @app.cell
@@ -89,7 +91,6 @@ def _(mo):
     - [Appendix C: The Riemann Integral](#appc-sec-the-riemann-integral), [Improper Integrals](#appc-sec-improper-integrals), and [Multiple Integrals](#appc-sec-multiple-integrals) ([Fubini's theorem](#appc-thm-tonelli-and-fubini) and substitution).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -104,7 +105,6 @@ def _(mo):
     3. A recipe for what to do when the noise is *not* normal, for instance when a reading occasionally goes wild.
     4. The **Bayes filter**, a general recursion for estimating a changing quantity, of which the Kalman filter is the normal special case.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -114,7 +114,6 @@ def _(mo):
     The {term}`posterior` is proportional to the {term}`likelihood` times the {term}`prior`. With a normal prior and normal {term}`measurement noise`, the posterior is normal, its mean is exactly Chapter 7's optimal update, and that mean is the best {term}`estimator` of all in the mean-squared-error sense.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -135,7 +134,6 @@ def _(mo):
 
     **Notation.** Following Chapter 7, the random variables are lowercase: $x$ is the unknown and $z$ the measurement. To keep random variables and their possible values apart, we write $\xi$ ("xi") for a possible value of $x$ and $\zeta$ ("zeta") for a possible value of $z$. So $f_x(\xi)$ is the density of $x$ at $\xi$, and $f_{x,z}(\xi, \zeta)$ is the joint density of $x$ and $z$ at $(\xi, \zeta)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -174,7 +172,6 @@ def _(mo):
 
     The assumption $f_x > 0$ only avoids dividing by zero. Without it the theorem still holds once we agree that $f_{z\mid x}(\zeta\mid\xi)\,f_x(\xi) := 0$ where $f_x(\xi) = 0$, except possibly for a set of values $\zeta$ of probability zero; see [Wikipedia: Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem) for the general statement.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -199,7 +196,6 @@ def _(mo):
     where the inner integral was rewritten with the shift $\eta = \zeta - \xi$. This expresses the joint CDF of $(x, z)$ as a double integral of $f_x(\xi)\,f_v(\zeta - \xi)$, so that {term}`function` is a joint density of $(x, z)$ (Chapter 5). Dividing by $f_x(\xi)$ gives the {term}`conditional density`. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -243,7 +239,6 @@ def _(mo):
     - **The likelihood is not a density in $\xi$.** It is a density in $\zeta$ for each fixed $\xi$, but as a function of $\xi$ it need not integrate to $1$.
     - **The prior is not the prediction.** The Introduction deliberately called $\hat x_k^-$ the {term}`prediction` and not the prior. In this book a prediction is an {term}`estimate`: a single value (or, in Chapter 7, a random variable). A prior is a whole density. They are related: when the prior is the normal density $\mathcal N(\hat x_k^-, P_k^-)$, the prediction is its mean and $P_k^-$ is its variance. Many texts use "prior" for both.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -255,7 +250,6 @@ def _(mo):
     - **Division by zero.** The posterior is defined only for observations with $f_z(\zeta) > 0$. An observation that the model considers impossible (for instance an outlier far beyond what normal noise can produce) yields an {term}`evidence` of essentially zero and a posterior dominated by numerical round-off; this is a symptom of a wrong model.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -299,7 +293,6 @@ def _(mo):
     2. Dividing the joint density by $f_z(\zeta)$ leaves $\frac{1}{\sqrt{2\pi P}}\exp\!\big(-\frac{(\xi - \mu)^2}{2P}\big) = \mathcal N(\xi;\, \mu, P)$. Finally, $P/P^- = R/(P^- + R) = 1 - K$ and $P/R = K$, so $\mu = (1-K)\,m + K\zeta = m + K(\zeta - m)$ and $P = (1 - K)P^-$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -318,7 +311,6 @@ def _(mo):
 
     Item 1 of the theorem is Chapter 5's theorem on sums of independent normals once more, and its proof completes the same square. What is new is item 2: the same computation also produces the posterior.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -329,7 +321,6 @@ def _(mo):
 
     Back to the road. The odometer gives the prior $x \sim \mathcal N(100, 20^2)$ (in meters), and the GPS reading has noise $v \sim \mathcal N(0, 10^2)$. With the reading $\zeta = 130$ m, the theorem gives $K = 400/(400 + 100) = 0.8$, posterior mean $100 + 0.8 \cdot 30 = 124$ m, and posterior standard deviation $\sqrt{0.2 \cdot 400} \approx 8.9$ m, tighter than either source. Use the sliders to change the three inputs. The likelihood, regarded as a function of $\xi$, is $f_v(\zeta - \xi) = \mathcal N(\xi;\, \zeta, R)$, a bell centered at the reading.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -341,7 +332,16 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(gps_noise_sd, gps_prior_sd, gps_reading, graphic, mo, normal_pdf, np, plt):
+def _(
+    gps_noise_sd,
+    gps_prior_sd,
+    gps_reading,
+    graphic,
+    mo,
+    normal_pdf,
+    np,
+    plt,
+):
     _m, _Pm, _R, _zeta = 100.0, gps_prior_sd.value**2, gps_noise_sd.value**2, float(gps_reading.value)
     _K = _Pm / (_Pm + _R)
     _mu = _m + _K * (_zeta - _m)
@@ -376,7 +376,6 @@ def _(gps_noise_sd, gps_prior_sd, gps_reading, graphic, mo, normal_pdf, np, plt)
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -390,7 +389,6 @@ def _(mo):
     - **Known {term}`variances <variance>`.** As in Chapter 7, the formulas use $P^-$ and $R$; if they are wrong, the posterior mean is a non-optimal update and the posterior variance is wrong.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -444,7 +442,6 @@ def _(mo):
 
     So when the prior and the noise are normal, nothing beats Chapter 7's update: not a cleverer gain, not a nonlinear rule, nothing. [Chapter 12](#ch12-thm-conditioning-a-joint-normal-distribution) extends this to vectors, where the conditional mean of a jointly normal pair is again linear.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -456,7 +453,6 @@ def _(mo):
     - **Linearity is special to the normal case.** In general $\mathbb E[x \mid z]$ is a nonlinear {term}`function` of $z$ and may be hard to compute. The best *{term}`gain`* from Chapter 7 is then only the best *linear* estimator, and it can be beaten, as the next section shows.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -477,7 +473,6 @@ def _(mo):
 
     If the prior is nearly constant over the range where the likelihood is large, then the posterior is nearly proportional to the likelihood, and the MAP estimate is approximately the value of $\xi$ that maximizes the likelihood, the *maximum likelihood estimate* ([Wikipedia: Maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -507,7 +502,6 @@ def _(mo):
 
     a *nonlinear* function of $\zeta$. For a reading near $m$, $w_1 \approx 1$ and it uses the gain $K_1 = 0.5$; for a reading far from $m$, $w_2 \approx 1$ and it uses the gain $K_2 \approx 0.01$, essentially ignoring the outlier. By the theorem of the previous section it can only beat the best gain. Explore it below: the left panel shows the posterior for one reading $\zeta$; the right panel shows each estimator as a function of $\zeta$, and the text reports Monte Carlo mean squared errors from 100,000 simulated readings. With $\varepsilon = 0$ (or $\sigma_2 = \sigma_1$) the noise is normal, and the curves coincide.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -532,7 +526,18 @@ def _(np):
 
 
 @app.cell(hide_code=True)
-def _(graphic, mixture_pdf, mo, normal_pdf, np, out_eps, out_mc, out_sd, out_zeta, plt):
+def _(
+    graphic,
+    mixture_pdf,
+    mo,
+    normal_pdf,
+    np,
+    out_eps,
+    out_mc,
+    out_sd,
+    out_zeta,
+    plt,
+):
     _m, _Pm, _s1 = 70.0, 0.25, 0.5
     _eps, _s2, _zeta = out_eps.value, out_sd.value, out_zeta.value
     _R = (1 - _eps) * _s1**2 + _eps * _s2**2
@@ -607,7 +612,6 @@ def _(graphic, mixture_pdf, mo, normal_pdf, np, out_eps, out_mc, out_sd, out_zet
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -621,7 +625,6 @@ def _(mo):
     - **In practice**, outliers are often handled by *{term}`gating`*, which rejects readings whose {term}`innovation` is implausibly large ([Chapter 14](#ch14-sec-outlier-gating)); it is a crude version of the posterior-mean curve above.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -647,7 +650,6 @@ def _(mo):
 
     The demonstration below adds up $n$ independent copies of a chosen distribution, standardizes the sum to $s_n$, and compares a histogram of $20{,}000$ simulated values of $s_n$ with the standard normal density. Even a fair coin ($\pm 1$) becomes bell-shaped, although its sums can only take a lattice of values. The outlier mixture of the previous section converges too, but more slowly, and its tails stay too heavy for a long time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -705,7 +707,6 @@ def _(clt_dist, clt_n, clt_samples, graphic, math, mo, normal_pdf, np, plt):
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -718,7 +719,6 @@ def _(mo):
     - **A limit, not an equality.** For any finite $n$, normality is an approximation. Whether it is good enough is an empirical question about the sensor, which [Chapter 9](#ch9-sec-checking-the-noise-levels) tests with the measurements themselves.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -740,7 +740,6 @@ def _(mo):
 
     [^w-forward]: Defined precisely in [Chapter 9](#ch9-sec-process-noise) as process noise.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -782,7 +781,6 @@ def _(mo):
     A {term}`filter` that, at each step $k$, computes the {term}`posterior` density of the current value $x_k$ given the measurements $z_1, \ldots, z_k$ from the posterior at step $k - 1$ by two steps: a predict step, which propagates the density through the model of how $x$ changes, and an update step, which multiplies the resulting {term}`prior` by the {term}`likelihood` of $z_k$ and normalizes. Its {term}`estimates <estimate>` are single-number summaries of the posteriors, such as their means.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -813,7 +811,6 @@ def _(mo):
     - **Computation.** Outside the normal case, the integrals rarely have a closed form. A grid works in one dimension (next section), but the number of grid points grows exponentially with the number of unknowns. This is why the normal case, the {term}`Kalman filter <kalman filter>`, matters so much, and why approximations such as {term}`particle filters <particle filter>` ([Chapter 16](#ch16-sec-particle-filters)) exist.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -824,7 +821,6 @@ def _(mo):
 
     A computer cannot store a whole density, but it can store its values on a fine, evenly spaced grid $\xi_1 < \xi_2 < \cdots < \xi_N$ with spacing $h$. Integrals become Riemann sums ([Appendix C: The Riemann Integral](#appc-sec-the-riemann-integral)), $\int g(\xi)\,d\xi \approx h\sum_i g(\xi_i)$: the predict step becomes a discrete convolution, and the update a pointwise multiplication followed by normalization. This is a *grid* (or *histogram*) Bayes filter. It works for any noise densities, normal or not.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -864,7 +860,6 @@ def _(mo):
         return np.array(posteriors)
     ```
     """)
-    return
 
 
 @app.cell
@@ -914,7 +909,6 @@ def _(mo):
     - Switch the data to include **three outliers** (at $0.6$ s, $1.4$ s, and $2.2$ s). The normal filter is yanked toward each one. Switch the grid filter's likelihood to the **outlier mixture** ($\varepsilon = 0.1$, $\sigma_2 = 5$ kg) and it barely notices them.
     - Add a **random change per step** to see the predict step at work: the posterior can no longer become arbitrarily narrow, because each step adds uncertainty. The normal Bayes filter then uses the matching $Q$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -934,12 +928,12 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(
+    graphic,
     grid_bayes_filter,
     grid_data,
     grid_k,
     grid_lik,
     grid_sw,
-    graphic,
     mixture_pdf,
     mo,
     normal_pdf,
@@ -1016,7 +1010,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1039,7 +1032,6 @@ def _(mo):
 
     Part I answered the Introduction's question: given the noise levels $P_k^-$ and $R$, the best gain is $K_k = P_k^-/(P_k^- + R)$. But where do these numbers come from? [Chapter 9](#ch9) opens Part II by estimating $R$ from data, deriving $P_k^-$ from a model of how the true value changes, and assembling the result into the scalar Kalman filter. It then answers the Introduction's original question about the EMA: in the long run the Kalman filter *becomes* an EMA, with a gain determined by the two noise levels.
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(
     app_title="Appendix B: Constructing the Number Systems",
     css_file="notebook-styles.css",
@@ -24,7 +24,6 @@ def frontmatter(mo):
     label: appb
     -->
     """)
-    return
 
 
 @app.cell
@@ -57,7 +56,6 @@ def display_settings(dedent, mo, plt):
         \newcommand{\forallsubseteq}[2]{\forall #1 \!\!\subseteq\!\! #2\,}"""
     ))
     mo.output.clear()
-
     return (graphic,)
 
 
@@ -69,7 +67,6 @@ def _(mo):
     - [Chapter 3](#ch3) (optional): the {term}`definitions <definition>` of a {term}`field`, an {term}`ordered field`, an {term}`upper bound`, a {term}`supremum`, a {term}`complete ordered field`, and a {term}`bijective` {term}`function`. Each is restated here where it is first needed, so this appendix can be read directly after Chapter 2.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -83,7 +80,6 @@ def _(mo):
     Each number system is built from the previous one by a set-theoretic construction that repairs one defect. {term}`Integers <integers>` are classes of pairs of {term}`natural numbers` (adding subtraction), {term}`rational numbers` are classes of pairs of integers (adding division), and real numbers are sets of rational numbers called {term}`Dedekind cuts <dedekind cut>` (adding least {term}`upper bounds <upper bound>`).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -143,7 +139,6 @@ def _(mo):
     5. Induction on $c$. For $c = 0$ both sides are $0$. If the claim holds for $c$, then $(ab)(c + 1) = (ab)c + ab = a(bc) + ab = a(bc + b) = a\big(b(c + 1)\big)$, using part 4. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -177,7 +172,6 @@ def _(mo):
 
     These three theorems together prove every item of Chapter 2's Theorem (Arithmetic and Order on $\mathbb N$). Part 4 also justifies subtraction where it makes sense: for $m \le n$ we write $n - m$ for the unique $k \in \mathbb N$ with $m + k = n$. For $m > n$ no such $k$ exists in $\mathbb N$; repairing that is the job of the integers.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -236,7 +230,6 @@ def _(mo):
 
     [^display-informal]: This example uses real numbers informally; it is for intuition only.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -266,7 +259,6 @@ def _(mo):
     Compatibility is essential. On pairs of {term}`natural numbers` with nonzero second entry, read informally as fractions, let $(a, b) \approx (c, d) :\Longleftrightarrow ad = bc$. This is an {term}`equivalence relation`: reflexivity and symmetry follow from commutativity, and if $ad = bc$ and $cf = de$, then $(af)d = (ad)f = (bc)f = b(cf) = b(de) = (be)d$, so $af = be$ by cancellation ($d \neq 0$; Order on $\mathbb N$, part 6). The rule "numerator plus denominator", $(a, b) \mapsto a + b$, is not compatible: $(1, 2) \approx (2, 4)$, but $1 + 2 = 3$ while $2 + 4 = 6$. So "the numerator plus the denominator of a fraction" is not a {term}`function` of the fraction; the set built in the {term}`proof` above would be a {term}`relation` in which one class has two partners.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -362,7 +354,6 @@ def _(mo):
 
     With $x - y := x + (-y)$ we get $[(a, b)] = \iota(a) - \iota(b)$, because $[(a, 0)] + [(0, b)] = [(a, b)]$; so the class of $(a, b)$ really is "$a - b$".
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -372,7 +363,6 @@ def _(mo):
     Strictly speaking, $\mathbb N$ is not a {term}`subset` of $\mathbb Z$: the {term}`integer <integers>` $\iota(n) = [(n, 0)]$ is a set of {term}`ordered pairs <ordered pair>`, not the von Neumann numeral $n$. But $\iota$ is {term}`injective` and preserves $+$, $\cdot$, and $<$, so every {term}`statement` about {term}`natural numbers` translates into the same statement about their images. We therefore *identify* each $n \in \mathbb N$ with $\iota(n)$ and write $\mathbb N \subseteq \mathbb Z$. (If one insists on a literal inclusion, one can replace $\mathbb Z$ by an isomorphic copy that contains $\mathbb N$ itself; nothing in the theory changes.) The same remark applies to the embeddings $\mathbb Z \to \mathbb Q$ and $\mathbb Q \to \mathbb R$ below. With these identifications, $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, every integer is $m - n$ for some $m, n \in \mathbb N$, and the positive integers are the elements of $\mathbb N \setminus \{0\}$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -417,7 +407,6 @@ def _(mo):
     5. If $0 \le x < y$, then $0 < y$, so $x \cdot x \le x \cdot y$ (by part 2 if $0 < x$; if $x = 0$, both sides are $0$) and $x \cdot y < y \cdot y$ (part 2); hence $x^2 < y^2$. For the second claim: if $y \le x$, then $y^2 \le x^2$ by the first claim (or equality), contradicting $x^2 < y^2$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -479,7 +468,6 @@ def _(mo):
 
     As with $\mathbb Z$, we identify $a \in \mathbb Z$ with $a/1$, so $\mathbb Z \subseteq \mathbb Q$. Then $a/b = a \cdot b^{-1}$, every rational number equals $a/b$ for some $a \in \mathbb Z$ and some positive integer $b$, and a rational $a/b$ with $b > 0$ is positive iff $a > 0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -543,7 +531,6 @@ def _(mo):
 
     The explorer below lists every rational between 1 and 2 whose denominator (in lowest terms) is at most $N$, split by membership in $S$. As $N$ grows, the largest element of $S$ shown and the smallest upper bound shown close in on $\sqrt 2 \approx 1.41421$, yet $\varphi$ always produces a larger element of $S$ and a smaller upper bound: $S$ has no largest element, and there is no least rational upper bound.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -606,7 +593,6 @@ def _(Fraction, denominator_slider, graphic, mo, plt):
         _plot,
         mo.md(_table + f"\n\nGap between the smallest upper bound and the largest element shown: {_gap:.6f}."),
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -665,7 +651,6 @@ def _(mo):
 
     [^cauchy]: The other standard construction takes equivalence classes of Cauchy sequences of rationals ([Appendix C](#appc-sec-subsequences-and-cauchy-sequences)) under the relation "the difference tends to 0". It uses the quotient construction again and generalizes to completing other spaces. Dedekind cuts need no sequences and make order and suprema immediate. See [Construction of the real numbers](https://en.wikipedia.org/wiki/Construction_of_the_real_numbers).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -743,7 +728,6 @@ def _(mo):
 
     Following the identification remark, we identify each $r \in \mathbb Q$ with $r^*$, so that $\mathbb N \subseteq \mathbb Z \subseteq \mathbb Q \subseteq \mathbb R$, and the cut $S$ is the real number $\sqrt 2$, which is not rational.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -783,7 +767,6 @@ def _(mo):
 
     [Chapter 3](#ch3-sec-the-real-numbers) takes it from here, working with $\mathbb R$ through the complete-ordered-field axioms: the Archimedean property, density of $\mathbb Q$ in $\mathbb R$, and the uncountability of $\mathbb R$ all follow from the least-upper-bound property proved in this appendix.
     """)
-    return
 
 
 if __name__ == "__main__":

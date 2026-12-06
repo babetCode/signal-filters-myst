@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="22. Wavelet Transforms", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="22. Wavelet Transforms",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch22
     -->
     """)
-    return
 
 
 @app.cell
@@ -57,7 +59,16 @@ def imports():
 
 
 @app.cell
-def display_settings(Path, dedent, is_color_like, mo, np, plt, to_hex, to_rgba):
+def display_settings(
+    Path,
+    dedent,
+    is_color_like,
+    mo,
+    np,
+    plt,
+    to_hex,
+    to_rgba,
+):
     # jb: include=false
     plt.style.use("default")
     IMAGES_DIR = Path(__file__).parent.parent / "notebooks" / "public"
@@ -123,7 +134,7 @@ def plot_helpers(np):
     def fmt_p(p):
         return f"{p:.2g}"
 
-    return SEX_COLOR, SIGNAL_NAME, UNIT, finish, fmt_p, shade_dark
+    return SEX_COLOR, UNIT, finish, fmt_p, shade_dark
 
 
 @app.cell(hide_code=True)
@@ -138,7 +149,6 @@ def _(mo):
     - [Chapter 19](#ch19-sec-the-complementary-filter) (optional; only for the comparison with low-pass and high-pass filters).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -150,7 +160,6 @@ def _(mo):
     A wavelet coefficient at period $P$ is the output of a band-pass filter centered on period $P$. Its modulus is the amplitude, at that moment, of the part of the {term}`signal` whose period is near $P$, in the signal's own units.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -171,7 +180,6 @@ def _(mo):
 
     The code below reads the four files into arrays with one row per animal and one column per minute. It reads the repository's copy of each file. In the browser, where the repository is not available, it downloads the same file from the book's GitHub repository.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -213,7 +221,6 @@ def _(mo):
     records = {key: load_records(name) for key, name in FILES.items()}
     ```
     """)
-    return
 
 
 @app.cell
@@ -275,7 +282,6 @@ def _(mo):
     mo.md(r"""
     The figure shows a typical female, female 2, and the first male in the file, male 1, over the eight days, with activity drawn as 10-minute means for legibility. Dark phases are shaded gray. Both temperature and activity are high in every dark phase. Female 2's daily mean temperature is highest on days 1 and 5, her estrus days. Within each phase, both signals rise and fall again every few hours.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -283,7 +289,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch22_raw_records.svg" class="graphic" alt="Four panels over eight days, with the dark phase of each day shaded. Top row: core body temperature of female 2 and male 1, rising to about 38 to 39 degrees Celsius in every dark phase and falling to about 36 degrees in every light phase, with smaller rises and falls every few hours. Bottom row: their locomotor activity as 10-minute means, in bursts of tens of counts per minute during the dark phases and mostly near zero in the light phases." />
     """)
-    return
 
 
 @app.cell
@@ -318,7 +323,6 @@ def make_raw_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch22_raw_records.svg", dpi=150)
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -329,7 +333,6 @@ def _(mo):
 
     @smarr2017 began with two summaries that need no filtering. The first is the *mean four-day window*: average each animal's four-day cycles minute by minute (here two cycles; in the paper three), then average these windows over the animals of each sex. The second is the *daily range*: the maximum minus the minimum of a record within one day, for each animal and each day. The figure shows the mean four-day windows. The females' temperature stays high longest on day 1, the estrus day, and their daily mean temperature and activity are highest on that day. The males, which have no estrous cycle, repeat nearly the same day four times. The males are also cooler in the light phase than the females.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -337,7 +340,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch22_four_day_means.svg" class="graphic" alt="Two panels over four days, with dark phases shaded. Top: mean core body temperature of the females and of the males. Both rise in every dark phase; the females' curve is highest on day 1, and the males' curve dips lower than the females' in every light phase. Bottom: mean locomotor activity, high in every dark phase for both sexes, with the females most active on the night of day 1." />
     """)
-    return
 
 
 @app.cell
@@ -371,7 +373,6 @@ def make_four_day_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch22_four_day_means.svg", dpi=150)
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -396,7 +397,6 @@ def _(mo):
 
     The code lists the labelings once for each pair $(n, n_b)$ and computes the p-value. It also computes the p-value of the sign test, used in [Circadian and Ultradian Bands](#ch22-sec-circadian-and-ultradian-bands).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -429,11 +429,10 @@ def _(mo):
         return sum(comb(n, j) for j in extreme) / 2**n
     ```
     """)
-    return
 
 
 @app.cell
-def rank_tests(combinations, comb, lru_cache, np):
+def rank_tests(comb, combinations, lru_cache, np):
     # jb: include=false
     @lru_cache
     def labelings(n, n_b):
@@ -468,7 +467,6 @@ def _(mo):
     mo.md(r"""
     The table compares the daily ranges. For each animal we average its eight daily ranges, which gives one number per animal, and we compare the 14 female numbers with the 6 male numbers. (Comparing all animal-days instead would treat the eight days of one animal as eight independent animals.) The *inter-animal range* is the largest of these per-animal numbers minus the smallest, within each sex.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -489,7 +487,6 @@ def _(MINUTES_PER_DAY, N_DAYS, UNIT, fmt_p, mo, np, rank_sum_p, records):
         "| inter-animal range, females | inter-animal range, males |\n"
         "|:---|:---:|:---:|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -499,7 +496,6 @@ def _(mo):
 
     Daily range and four-day means are blunt tools. The daily range cannot tell a large daily rhythm from a single burst of activity, and the four-day mean hides how each animal's rhythms change from moment to moment. A question such as "how strong is the 1–3 h rhythm during the dark phase on the estrus day?" needs a filter that keeps only the part of the signal that oscillates with a period between 1 h and 3 h, and that reports how large that part is at each moment. The rest of the chapter builds that filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -552,7 +548,6 @@ def _(mo):
     $$A\cos(\omega k + \varphi) = \tfrac{A}{2}e^{i\varphi}e^{i\omega k} + \tfrac{A}{2}e^{-i\varphi}e^{-i\omega k}.$$
     Complex exponentials are convenient because, by part 2, shifting time by $j$ samples multiplies $e^{i\omega k}$ by the constant $e^{-i\omega j}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -646,7 +641,6 @@ def _(mo):
 
     Computing all $N$ coefficients from the definition takes about $N^2$ multiplications. The *fast Fourier transform* (FFT) computes the same numbers with about $N\log_2 N$ [@cooley1965], and `np.fft.fft` and `np.fft.ifft` implement the DFT and the inverse DFT with exactly the conventions above. For $N = 11{,}520$, the FFT takes a fraction of a millisecond.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -657,7 +651,6 @@ def _(mo):
 
     The amplitude spectrum says how strong each period is in the record as a whole. It does not say when. The test record below is eight days of a synthetic temperature: $37\ ^\circ\text{C}$ plus a daily cosine of amplitude $0.8\ ^\circ\text{C}$ that peaks 3 h after lights-off, a 2 h rhythm of amplitude $0.3\ ^\circ\text{C}$, and white noise with standard deviation $0.05\ ^\circ\text{C}$ (from a generator seeded with 22). The buttons choose when the 2 h rhythm is switched on. The top panel shows the record, with dark phases shaded; the bottom panel shows its amplitude spectrum $A_m$ against the period $N/m$. Compare "every dark phase" with "every light phase" and with "days 1 to 4 only".
     """)
-    return
 
 
 @app.cell
@@ -732,7 +725,6 @@ def _(
     _out = mo.vstack([spectrum_case, graphic(_fig), _txt])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -740,7 +732,6 @@ def _(mo):
     mo.md(r"""
     When the 2 h rhythm is on for half of the record, its component has amplitude $0.15\ ^\circ$C, half of $0.3\ ^\circ$C, whichever half that is. The spectrum reports the rhythm's strength averaged over the whole record. Switching the rhythm on and off adds small side peaks near 2 h, whose pattern differs between the cases, but reading *when* the rhythm was on from them would mean undoing the transform. To see when, we need filters that look at only a short stretch of the record at a time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -796,7 +787,6 @@ def _(mo):
 
     A filter with a real, symmetric frequency response therefore scales each DFT component of a real record by its gain without shifting it in time. A low-pass filter in the sense of [Chapter 19](#ch19-sec-the-complementary-filter) has gain near $1$ at long periods and near $0$ at short ones. We call a filter *band-pass* for a band of periods when its gain is near $1$ for the components whose periods lie in the band and near $0$ for the others. "Near" is not made precise; for every filter below we compute the frequency response itself. Filtering through the DFT costs two FFTs and one multiplication: transform the record, multiply by $H$, and invert.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -836,7 +826,6 @@ def _(mo):
     $$\Psi\Big(\omega_p\frac{P}{2\pi}\cdot\frac{2\pi m}{N}\Big) = \Psi\Big(\omega_p\frac{Pm}{N}\Big) = \Psi\Big(\omega_p\frac{P}{P_m}\Big).$$
     By the [Peak lemma](#ch22-lem-peak-of-the-morse-wavelet), this response is $2$ when $P_m = P$ and falls off as $P_m$ moves away from $P$ in either direction. It depends only on the ratio $P/P_m$, so the responses for different $P$ are shifted copies of one another on a logarithmic period axis: the response for 24 h is as wide, in ratio terms, as the response for 2 h. With the papers' $\beta = 5$ and $\gamma = 3$, half of the peak response is reached at periods $0.77P$ and $1.43P$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -847,7 +836,6 @@ def _(mo):
 
     The left panel shows the wavelet in time: the kernel produced by the response $\Psi(\omega_p P/P_m)$ for a record of eight days, scaled so that its modulus peaks at $1$. Its real part (solid), imaginary part (dashed), and modulus (gray envelope) are drawn against time from the kernel's center, in hours. The right panel shows the gain $\frac12\Psi(\omega_p P/P')$ against the period $P'$ of an input component; the factor $\frac12$ is explained by the [Band-Pass Filter Outputs theorem](#ch22-thm-wavelet-coefficients-are-band-pass-filter-outputs) below. The sliders set $\beta$, $\gamma$, and the period $P$. Raise $\beta$ or $\gamma$ and watch the time-bandwidth trade-off: more oscillations fit under the envelope and the gain curve narrows, so the filter tells periods apart better but tells moments apart worse. Changing $P$ only stretches both panels.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -912,7 +900,6 @@ def _(
     _out = mo.vstack([mo.hstack([shape_beta, shape_gamma, shape_period], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -920,7 +907,6 @@ def _(mo):
     mo.md(r"""
     With $\beta = 5$ and $\gamma = 3$ there are about two and a half oscillations under the envelope, and the envelope lasts about $1.25P$ on either side of its center. @smarr2017 report that other choices with $\beta$ from 3 to 8 and $\gamma$ from 2 to 5 did not change their findings.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -985,7 +971,6 @@ def _(mo):
 
     The code computes the transform exactly as defined. It uses the grid of periods introduced in [The Scalogram](#ch22-sec-the-scalogram-and-the-cone-of-influence) below: $P_j = 2^{j/16}$ h for $j = 0, \ldots, 84$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1022,7 +1007,6 @@ def _(mo):
         return np.stack(W, axis=-2)
     ```
     """)
-    return
 
 
 @app.cell
@@ -1061,7 +1045,15 @@ def wavelets(np):
 
 
 @app.cell
-def kernels(BETA, GAMMA, MINUTES_PER_DAY, N_DAYS, PERIODS_H, morse_response, np):
+def kernels(
+    BETA,
+    GAMMA,
+    MINUTES_PER_DAY,
+    N_DAYS,
+    PERIODS_H,
+    morse_response,
+    np,
+):
     # jb: include=false
     def kernel_of(P, N, beta=BETA, gamma=GAMMA):
         """Return the complex kernel of W_P (P in samples) for records of length N, centered at index 0."""
@@ -1085,7 +1077,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -1101,7 +1092,6 @@ def _(mo, np, wavelet_transform):
     W = wavelet_transform(z, [N / m])[0]    # the matching period P = N/m
     mo.md(f"min |W| = {np.abs(W).min():.6f}, "
           f"max |W| = {np.abs(W).max():.6f}, A = {A}")
-    return
 
 
 @app.cell(hide_code=True)
@@ -1115,7 +1105,6 @@ def _(mo):
     - **The record repeats.** The DFT treats the record as one period of a {term}`signal` that repeats forever, so near the start and the end the coefficients mix the two ends of the record. The {term}`cone of influence` below marks where.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1144,7 +1133,6 @@ def _(mo):
 
     The figure shows the scalograms of two of the test records from [What a Spectrum Cannot Tell](#ch22-sec-interactive-what-a-spectrum-cannot-tell). Their spectra had the same peak at 2 h. Their scalograms differ: the 2 h band lights up in every dark phase in the first and on the first four days in the second. The daily rhythm appears as the band at 24 h, and the cone of influence is shaded white at both ends. The color scale is shared and stops at $0.4\ ^\circ$C, so the daily band, whose amplitude is $0.8\ ^\circ$C, is saturated.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1153,7 +1141,6 @@ def _(mo):
     <img src="public/ch22_test_scalograms.svg" class="light-only" alt="Two scalograms over eight days, period on a logarithmic axis from 1 to 38 hours. Left, for the test record whose 2-hour rhythm is on in every dark phase: a band at 2 hours appears in each dark phase and vanishes in each light phase. Right, for the record whose 2-hour rhythm is on during days 1 to 4 only: the band at 2 hours is present for the first four days and absent afterwards. Both show a strong band at 24 hours, and white shading near both ends that widens with the period." />
     <img src="public/ch22_test_scalograms_dark.svg" class="dark-only" alt="Two scalograms over eight days, period on a logarithmic axis from 1 to 38 hours. Left, for the test record whose 2-hour rhythm is on in every dark phase: a band at 2 hours appears in each dark phase and vanishes in each light phase. Right, for the record whose 2-hour rhythm is on during days 1 to 4 only: the band at 2 hours is present for the first four days and absent afterwards. Both show a strong band at 24 hours, and white shading near both ends that widens with the period." />
     """)
-    return
 
 
 @app.cell
@@ -1201,7 +1188,6 @@ def make_test_scalogram_fig(
         return _fig
 
     save_themed(_draw, "ch22_test_scalograms")
-    return
 
 
 @app.cell(hide_code=True)
@@ -1212,7 +1198,6 @@ def _(mo):
 
     Choose an animal and a signal. The top panel shows the record, with dark phases shaded; the bottom panel shows its scalogram on the grid above, with the cone of influence shaded white and the ultradian (1–3 h) and circadian (23–25 h) bands marked by dashed lines. The colors are scaled to the 99th percentile of the scalogram, which is printed below. Look for three things: the band at 24 h, the 1–3 h band switching on and off within each day, and, in females, a quieter 1–3 h band on days 1 and 5. Then compare a female with a male.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1264,7 +1249,6 @@ def _(
 
     _txt = mo.md(f"Color scale: 0 to {_vmax:.3g} {_unit} (the 99th percentile of this scalogram).")
     mo.vstack([mo.hstack([scal_animal, scal_signal], justify="start", wrap=True), themed_graphic(_draw), _txt])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1309,7 +1293,6 @@ def _(mo):
 
     By the Riemann-sum argument, $G^{\mathcal J}_m$ is close to $1$ for components whose period lies well inside the band of periods $\{P_j : j \in \mathcal J\}$, and close to $0$ for components far outside it. With every grid period included, $G_m$ is above $0.96$ for all periods from 2 h to 24 h, so $y$ is the record without its mean and without its components slower than about 38 h or faster than about 1 h: an approximate *reconstruction* of the record from its wavelet transform. A band narrower than the response of a single wavelet cannot be isolated this way. The circadian band from 23 h to 25 h contains only two grid periods, and its band filter has a gain of at most 0.13, because the response of a single wavelet (half gain from $0.77P$ to $1.43P$) is far wider than the band. The code computes $C_\Psi$ and applies the band filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1338,11 +1321,18 @@ def _(mo):
         return 2 * delta / scale_integral() * W.real.sum(axis=-2)
     ```
     """)
-    return
 
 
 @app.cell
-def band_filters(BETA, GAMMA, PERIODS_H, VOICES, morse_response, np, wavelet_transform):
+def band_filters(
+    BETA,
+    GAMMA,
+    PERIODS_H,
+    VOICES,
+    morse_response,
+    np,
+    wavelet_transform,
+):
     # jb: include=false
     def in_band(band_h):
         """Return the indices j of the grid periods P_j inside band_h (hours)."""
@@ -1376,7 +1366,6 @@ def _(mo):
 
     Choose an animal, a signal, and a band of periods. The top panel shows the band filter's gain $G^{\mathcal J}$ against the period of an input component, computed from the formula in the [Wavelet Band Filter theorem](#ch22-thm-wavelet-band-filter), with the chosen band shaded. The bottom panel shows the record minus its mean (gray) and the filter's output $y$ (orange), over the eight days with dark phases shaded. Start with the ultradian band, 1–3 h, and watch the output's amplitude change with the time of day. Then try 16–38 h, which leaves the daily rhythm, and 1–38 h, which reconstructs nearly the whole record. Finally try 23–25 h, the papers' circadian band, and see its gain stay far below $1$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1455,7 +1444,6 @@ def _(
     _out = mo.vstack([mo.hstack([filt_animal, filt_signal], justify="start", wrap=True), filt_band, graphic(_fig), _txt])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1478,7 +1466,6 @@ def _(mo):
 
     The code computes, for each sex and signal, everything the following sections use: the mean scalogram over the animals, each animal's scalogram averaged over time, and each animal's two band amplitudes. It transforms one period at a time to keep the memory small.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1516,7 +1503,6 @@ def _(mo):
     summaries = {key: summarize(z) for key, z in records.items()}
     ```
     """)
-    return
 
 
 @app.cell
@@ -1562,7 +1548,6 @@ def _(mo):
 
     The figure shows the mean scalogram of each sex and signal: at every period and minute, the mean of $|W_P[k]|$ over the animals. The two panels of each row share a color scale. Every panel has its strongest band at 24 h, the daily rhythm. Below it, amplitude near 12 h and the 1–3 h band come and go with the time of day. The males' 1–3 h band is brighter than the females', and in the females' temperature it fades on days 1 and 5, the estrus days. These are the paper's main observations about its median scalograms.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1571,11 +1556,17 @@ def _(mo):
     <img src="public/ch22_mean_scalograms.svg" class="light-only" alt="Four scalograms over eight days, period from 1 to 38 hours on a logarithmic axis: female and male core body temperature in the top row, female and male locomotor activity in the bottom row. Each has a bright band at 24 hours. A fainter band between 1 and 3 hours appears in every day, brighter for the males than for the females; in the female temperature panel it fades on days 1 and 5. The cone of influence is shaded white at both ends." />
     <img src="public/ch22_mean_scalograms_dark.svg" class="dark-only" alt="Four scalograms over eight days, period from 1 to 38 hours on a logarithmic axis: female and male core body temperature in the top row, female and male locomotor activity in the bottom row. Each has a bright band at 24 hours. A fainter band between 1 and 3 hours appears in every day, brighter for the males than for the females; in the female temperature panel it fades on days 1 and 5. The cone of influence is shaded white at both ends." />
     """)
-    return
 
 
 @app.cell
-def make_mean_scalogram_fig(UNIT, draw_scalogram, np, plt, save_themed, summaries):
+def make_mean_scalogram_fig(
+    UNIT,
+    draw_scalogram,
+    np,
+    plt,
+    save_themed,
+    summaries,
+):
     # jb: include=false
     def _draw():
         _fig, _axes = plt.subplots(2, 2, figsize=(10, 6.6), sharex=True, sharey=True)
@@ -1594,7 +1585,6 @@ def make_mean_scalogram_fig(UNIT, draw_scalogram, np, plt, save_themed, summarie
         return _fig
 
     save_themed(_draw, "ch22_mean_scalograms")
-    return
 
 
 @app.cell(hide_code=True)
@@ -1605,7 +1595,6 @@ def _(mo):
 
     Averaging each animal's scalogram over time gives one curve per animal: the mean of $|W_P[k]|$ over $k$, as a function of $P$. The figure shows these curves (thin) and their medians over the animals of each sex (thick), with the two bands shaded; it corresponds to the "median rhythmic power" of @smarr2017. In both sexes the curves peak at 24 h, with a shoulder near 12 h (the first harmonic of a daily rhythm that is not a cosine) and a low, broad maximum near 2 h, clearest in the males. The males' median lies above the females' at every period below 30 h.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1613,7 +1602,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch22_amplitude_by_period.svg" class="graphic" alt="Two panels with period from 1 to 38 hours on a logarithmic axis. Left: time-averaged wavelet amplitude of core body temperature; right: of locomotor activity. Thin curves for each animal and thick median curves for each sex. All curves rise to a peak at 24 hours, with a shoulder near 12 hours and a low, broad maximum near 2 hours. The male median lies above the female median at every period below 30 hours. The ultradian band from 1 to 3 hours and the circadian band from 23 to 25 hours are shaded." />
     """)
-    return
 
 
 @app.cell
@@ -1647,7 +1635,6 @@ def make_amplitude_by_period_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch22_amplitude_by_period.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1658,7 +1645,6 @@ def _(mo):
 
     To compare the sexes we reduce each band amplitude to one number per animal, its median over the eight days, and apply the [rank-sum test](#ch22-sec-comparing-two-groups) to the 14 female and 6 male numbers.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1674,7 +1660,6 @@ def _(UNIT, fmt_p, mo, np, rank_sum_p, summaries):
         "| band | signal | median band amplitude, females | median band amplitude, males | rank-sum p-value |\n"
         "|:---|:---|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1684,7 +1669,6 @@ def _(mo):
 
     @smarr2017 also found that the females' ultradian power is reduced on the estrus day and that the males show no effect of day. The figure shows the ultradian band amplitude over time (left, the median over the animals of each sex at each minute, averaged over each hour for display) and its mean over each day for each animal (right, dots; the lines join the daily medians). Estrus days 1 and 5 are shaded in the right panels.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1692,7 +1676,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch22_ultradian_by_day.svg" class="graphic" alt="Four panels. Left column: median ultradian band amplitude over eight days for females and males, core body temperature on top and locomotor activity below, rising and falling within each day; the male curve is above the female curve. Right column: each animal's mean ultradian amplitude on each of the eight days, as dots, with lines through the daily medians. The female temperature line dips on days 1 and 5, which are shaded; the male line stays roughly level." />
     """)
-    return
 
 
 @app.cell
@@ -1739,7 +1722,6 @@ def make_ultradian_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch22_ultradian_by_day.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1747,7 +1729,6 @@ def _(mo):
     mo.md(r"""
     The paper tested for an effect of day with a Kruskal–Wallis test over all days. With only two estrus days per female, we ask a sharper question with the *sign test*. For each female, compare her mean ultradian amplitude on the estrus days (1 and 5) with her mean on the other six days. Suppose estrus made no difference, in the sense that each female were equally likely to come out lower or higher on the estrus days, independently of the others. Then each of the $2^{14}$ patterns of "lower" and "higher" would have probability $2^{-14}$ (the uniform measure of [Chapter 4](#ch4-thm-discrete-probability-measures)). The p-value is the probability, under that hypothesis, that the number of females lower on estrus days is at least as far from $7$ as observed: the sum of $\binom{14}{j}/2^{14}$ over those $j$. The table applies the same comparison to the males' days 1 and 5, which mean nothing special for them, as a control.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1766,7 +1747,6 @@ def _(MINUTES_PER_DAY, N_DAYS, fmt_p, mo, np, sign_test_p, summaries):
         "| signal | animals | lower on days 1 and 5 | median ratio, days 1 and 5 to other days | sign-test p-value |\n"
         "|:---|:---|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1776,7 +1756,6 @@ def _(mo):
 
     Finally, @smarr2017 found that the ultradian CBT power changes between the dark and the light phase about twice as much in males as in females. The table gives each sex's median, over animals, of the mean ultradian amplitude in the dark phases and in the light phases, and the median of each animal's change.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1793,7 +1772,6 @@ def _(MINUTES_PER_DAY, N_DAYS, UNIT, mo, np, summaries):
         "| signal | animals | dark phases | light phases | change, light minus dark |\n"
         "|:---|:---|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1809,7 +1787,6 @@ def _(mo):
     - **Not the papers' data.** Our 6 males and 8 days are fewer than the papers' 13 males and 12 days, the records have no buffer days, and the papers' exact "power" normalization is not stated. Agreement in direction, not in numbers, is the most we can expect.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1858,7 +1835,6 @@ def _(mo):
 
     We call $\operatorname{var}(q)/\operatorname{var}(z)$ the *daily-structured fraction* of a record's variance. The figure shows it for female 2's CBT: her record with its mean-day profile, the residual $z - q$, and the amplitude spectrum with the daily harmonics, the comb's teeth, marked. The tall gray component at 96 h is her four-day estrous cycle, which repeats every four days, not every day, so the comb leaves it in the residual: the residual is warm on days 1 and 5.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1866,7 +1842,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch22_comb_filter.svg" class="graphic" alt="Three panels for female 2's core body temperature. Top: the eight-day record with its mean-day profile repeated every day overlaid. Middle: the residual, record minus mean-day profile, fluctuating around zero with larger swings on days 1 and 5. Bottom: the amplitude spectrum against period on a logarithmic axis, with the daily harmonics at 24, 12, 8, 6 hours and so on marked as orange dots, which include the tallest components; the other components are gray." />
     """)
-    return
 
 
 @app.cell
@@ -1926,7 +1901,6 @@ def make_comb_fig(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch22_comb_filter.svg", dpi=150)
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1934,7 +1908,6 @@ def _(mo):
     mo.md(r"""
     The table compares, for each signal, the total variance $\operatorname{var}(z)$, the residual variance $\operatorname{var}(z - q)$ that does not repeat daily, and the daily-structured fraction, as medians over the animals of each sex with rank-sum p-values.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1954,7 +1927,6 @@ def _(fmt_p, mean_day, mo, np, rank_sum_p, records):
         "| signal | measure | median, females | median, males | rank-sum p-value |\n"
         "|:---|:---|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1969,7 +1941,6 @@ def _(mo):
     - **Whole days.** The [comb filter theorem](#ch22-thm-the-mean-day-is-a-comb-filter) requires the record to consist of exactly $D$ whole days; for other lengths the profile is no longer a {term}`circular convolution` with a periodic kernel.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1980,7 +1951,6 @@ def _(mo):
 
     The ultradian band amplitude rises and falls with the time of day (left panels of the figure in [Circadian and Ultradian Bands](#ch22-sec-circadian-and-ultradian-bands)). @smarr2022 measured how strongly by applying the wavelet transform a second time: they treated each animal's ultradian band amplitude $A_{\text{ultradian}}$ as a new record, transformed it, and took its circadian band amplitude. This is a wavelet transform of an envelope. By the [Amplitude Recovery theorem](#ch22-thm-amplitude-recovery), if $A_{\text{ultradian}}$ were a constant plus a 24 h cosine, the result would be that cosine's amplitude: half the swing of the ultradian amplitude between its daily peak and trough. We reduce the result to one number per animal, its median over time.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1996,7 +1966,6 @@ def _(mo):
         return np.median(np.abs(W).max(axis=-2), axis=-1)
     ```
     """)
-    return
 
 
 @app.cell
@@ -2025,7 +1994,6 @@ def _(UNIT, circadian_modulation, fmt_p, mo, np, rank_sum_p, summaries):
         "| signal | median modulation, females | median modulation, males | rank-sum p-value |\n"
         "|:---|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -2033,7 +2001,6 @@ def _(mo):
     mo.md(r"""
     The time of day modulates the males' ultradian amplitude about one and a half times as strongly as the females', in both signals. @smarr2022 report the same direction, with $p = 0.01$ for their circadian modulation of ultradian power.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2047,7 +2014,6 @@ def _(mo):
     - @torrence1998, *A Practical Guide to Wavelet Analysis*: the standard introduction to computing wavelet transforms through the FFT, with the cone of influence and significance tests.
     - @lilly2009, *Higher-Order Properties of Analytic Wavelets*, and @lilly2012, *Generalized Morse Wavelets as a Superfamily of Analytic Wavelets*: the theory of Morse wavelets, including bandpass normalization and the time-bandwidth trade-off.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2064,7 +2030,6 @@ def _(mo):
     - On our records, as in @smarr2017, males have larger daily ranges and larger ultradian (1–3 h) amplitudes, every female's ultradian CBT amplitude drops on her estrus days, and the light–dark change of ultradian CBT amplitude is about twice as large in males. As in @smarr2022, females have less total and residual variance, and a weaker circadian modulation of their ultradian amplitude.
     - The mean-day profile is an ideal **comb filter** that keeps exactly the daily harmonics, so the daily-structured fraction of the variance is a precise version of "structured variance".
     """)
-    return
 
 
 if __name__ == "__main__":

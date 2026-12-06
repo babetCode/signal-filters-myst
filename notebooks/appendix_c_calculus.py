@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="Appendix C: Calculus", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="Appendix C: Calculus",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: appc
     -->
     """)
-    return
 
 
 @app.cell
@@ -75,7 +77,6 @@ def _(mo):
 
     Throughout, $\mathbb N^+ := \mathbb N \setminus \{0\}$, and "for every $\varepsilon > 0$" means "for every real number $\varepsilon > 0$". We use two facts about absolute values from Chapter 3 constantly: the triangle inequality $|x + y| \le |x| + |y|$, and its consequence $\big||x| - |y|\big| \le |x - y|$ (the *reverse triangle inequality*).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -94,7 +95,6 @@ def _(mo):
     A limit is the exact value that a family of approximations approaches: every tolerance, however small, is eventually met. Every concept in this appendix (the sum of a {term}`series`, the {term}`derivative`, the integral, the {term}`exponential function`) is a limit.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -139,7 +139,6 @@ def _(mo):
 
     A sequence $(a_n)$ **diverges to $\infty$**, written $a_n \to \infty$, if for every $M \in \mathbb R$ there is $N$ with $a_n > M$ for all $n \ge N$; divergence to $-\infty$ is defined symmetrically. Such a sequence is divergent, because $\infty$ is not a real number. The notation $\lim a_n = \infty$ is still useful, and it matches the extended real numbers of Chapter 3.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -165,7 +164,6 @@ def _(mo):
 
     The interactive figure below plays the $\varepsilon$–$N$ game. Pick a sequence and a tolerance; the shaded band is $(L - \varepsilon, L + \varepsilon)$, and the dotted line marks the smallest $N$ that wins. The first sequence is the EMA's remaining error fraction $(1-\alpha)^n$ with $\alpha = 0.2$, and the second is the gain $1/n$ of the cumulative average.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -234,7 +232,6 @@ def _(eps_seq, eps_slider, graphic, mo, np, plt):
             f"$|a_n - 0| < {_eps:.2f}$ for every $n \\ge {_N}$."
         )
     mo.vstack([mo.hstack([eps_seq, eps_slider], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -277,7 +274,6 @@ def _(mo):
 
     Part 4 says that limits preserve non-strict inequalities. In particular, if every $a_n$ lies in a closed interval $[p, q]$, so does the limit. Strict inequalities are *not* preserved: $1/n > 0$ for every $n$, but the limit is $0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -308,7 +304,6 @@ def _(mo):
 
     Because an increasing sequence always converges either to a real number or to $\infty$, we can assign it a limit in the extended real numbers in every case: $\lim a_n = \sup\{a_n\} \in (-\infty, \infty]$. The same convention applies to increasing sequences with values in $[0, \infty]$, which may contain the term $\infty$ itself.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -373,7 +368,6 @@ def _(mo):
     ($\Leftarrow$) Let $(a_n)$ be Cauchy. It is bounded: with $\varepsilon = 1$ there is $N$ with $|a_n| < |a_N| + 1$ for $n \ge N$, and only finitely many terms come before $N$. By Bolzano–Weierstrass, some subsequence $a_{n_k} \to L$. Let $\varepsilon > 0$. Choose $N$ with $|a_m - a_n| < \varepsilon/2$ for $m, n \ge N$, and then $k$ with $k \ge N$ and $|a_{n_k} - L| < \varepsilon/2$. Since $n_k \ge k \ge N$, every $n \ge N$ satisfies $|a_n - L| \le |a_n - a_{n_k}| + |a_{n_k} - L| < \varepsilon$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -390,7 +384,6 @@ def _(mo):
     $a_n \to L$ means that every tolerance $\varepsilon > 0$ is eventually met forever. The limit laws combine limits; the completeness of $\mathbb R$ guarantees limits for bounded monotone {term}`sequences <sequence>` and for {term}`Cauchy sequences <cauchy sequence>`, even when we cannot name the limit in advance.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -462,7 +455,6 @@ def _(mo):
     For each $j \ge 1$ there are $2^{j-1}$ {term}`integers` $n$ with $2^{j-1} < n \le 2^j$, and each has $\frac1n \ge \frac{1}{2^j}$, so their terms add up to at least $\frac12$. Hence the partial sum up to $n = 2^m$ is at least $1 + \frac m2$. The partial sums are increasing and unbounded, so they diverge to $\infty$ by [Monotone Convergence](#appc-thm-monotone-convergence). $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -516,7 +508,6 @@ def _(mo):
 
     **Example (the exponential series).** Let $n! := 1 \cdot 2 \cdots n$, defined by the recursion $0! := 1$, $(n+1)! := (n+1)\,n!$. For every real $x$, the series $\sum_{n=0}^\infty \frac{x^n}{n!}$ converges absolutely. This is trivial for $x = 0$; otherwise the ratio of consecutive terms is $\frac{|x|^{n+1}/(n+1)!}{|x|^n/n!} = \frac{|x|}{n+1} \le \frac12$ for every $n \ge 2|x|$, so the ratio test applies with $q = \frac12$. This series will define the exponential function.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -578,7 +569,6 @@ def _(mo):
     2. By part 1 applied to $|a_n|$ and $|b_n|$, the family $(a_k b_m)$ is absolutely summable. By the previous {term}`corollary`, grouping by rows gives $\sum_{(k,m)} a_k b_m = \sum_k a_k \sum_m b_m$ (using linearity for each row), while grouping by the {term}`finite` diagonals $\{(k, m) : k + m = n\}$ gives $\sum_n c_n$, which converges absolutely. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -595,7 +585,6 @@ def _(mo):
     A {term}`series` is the {term}`sequence` of its partial sums, and its sum is their limit. The geometric series $\sum q^n = \frac{1}{1-q}$ for $|q| < 1$ explains why the EMA's weights add up to $1$. Sums of nonnegative terms, and absolutely {term}`convergent` sums, do not depend on order or grouping, which is exactly what {term}`countable` additivity in probability needs.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -651,7 +640,6 @@ def _(mo):
 
     [^countable-choice]: Choosing one $x_n$ for every $n$ at once uses the axiom of countable choice, as in [Chapter 3](#ch3-lem-countable-choice). The same remark applies to the proofs of uniform continuity and the extreme value theorem below.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -686,7 +674,6 @@ def _(mo):
 
     **The display is discontinuous at half-steps.** Let $c := (m + \frac12)\Delta$ for an integer $m$. Then $c/\Delta + \frac12 = m + 1$, so $Q(c) = (m+1)\Delta$, while every $x \in [c - \Delta, c)$ has $x/\Delta + \frac12 \in [m, m+1)$ and hence $Q(x) = m\Delta$. Take $\varepsilon := \Delta/2$. For every $\delta > 0$, the point $x := c - \min(\delta, \Delta)/2$ satisfies $|x - c| < \delta$ but $|Q(x) - Q(c)| = \Delta > \varepsilon$. So $Q$ is not continuous at $c$. At every other point $x_0$, the number $x_0/\Delta + \frac12$ lies strictly between two consecutive integers, so $Q$ is constant on an interval around $x_0$ and therefore continuous at $x_0$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -736,7 +723,6 @@ def _(mo):
 
     Since $x \mapsto x^2$ is a strictly increasing bijection from $[0,\infty)$ onto $[0, \infty)$ (by the Square Roots corollary), its inverse $\sqrt{\phantom{y}}$ is continuous on $[0, \infty)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -768,7 +754,6 @@ def _(mo):
     $\lim_{x\to a} f(x) = L$ means $f(x)$ is eventually within any tolerance of $L$ once $x \ne a$ is close enough to $a$; continuity at $a$ means the limit is the value $f(a)$. On a closed bounded {term}`interval`, a {term}`continuous` {term}`function` takes every intermediate value and is uniformly continuous; both facts rest on the completeness of $\mathbb R$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -835,7 +820,6 @@ def _(mo):
 
     So near $a$, the *tangent line* $h \mapsto f(a) + f'(a)h$ approximates $f(a+h)$ with an error that is small even compared with $h$. This **first-order approximation** is the idea behind the extended Kalman filter ([Chapter 15](#ch15-sec-the-extended-kalman-filter)); Taylor's Theorem below bounds the error $r(h)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -906,7 +890,6 @@ def _(mo):
 
     [^typical-size]: Used informally here; [Chapter 6](#ch6-sec-variance-and-standard-deviation) makes "typical size" precise as the standard deviation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1001,7 +984,6 @@ def _(mo):
 
     [^variance-informal]: Variance is defined in [Chapter 6](#ch6-sec-variance-and-standard-deviation). Here $P^-$ and $R$ are simply positive numbers, and nothing in this section depends on what they mean.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1091,7 +1073,6 @@ def _(mo):
     The {term}`Taylor polynomial <taylor polynomial>` $T_{n,a}f$ is the polynomial of degree $n$ that matches $f$ and its first $n$ {term}`derivatives <derivative>` at $a$. Its error is $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$ for some $\xi$ between $a$ and $x$, so a bound on the next derivative turns "approximately" into a guaranteed error bar.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1130,7 +1111,6 @@ def _(mo):
 
     The interactive figure shows Riemann sums of $x^2$ for different tag choices. However the tags are chosen, the error shrinks as the mesh does; midpoint tags happen to be especially accurate. The second integrand reappears in The Fundamental Theorem of Calculus as the variance of quantization noise.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1192,7 +1172,6 @@ def _(graphic, mo, np, plt, riemann_fn, riemann_n, riemann_tag):
         f"error $R - \\int = {_R - _exact:+.5f}$."
     )
     mo.vstack([mo.hstack([riemann_fn, riemann_tag, riemann_n], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1244,7 +1223,6 @@ def _(mo):
     3. Apply part 2 to $-|f| \le f \le |f|$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1323,7 +1301,6 @@ def _(mo):
 
     [^irrationals]: Chapter 3 shows every interval $(p, q)$ contains a rational. It also contains an irrational: pick a rational $r \in (p - \sqrt2, q - \sqrt2)$; then $r + \sqrt 2 \in (p, q)$, and it is irrational because $\sqrt2$ is ([Appendix B: Incompleteness of the Rationals](#appb-sec-incompleteness-of-the-rationals)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1390,7 +1367,6 @@ def _(mo):
     $$\frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2} x^2\,dx = \frac{1}{\Delta}\Big[\frac{x^3}{3}\Big]_{-\Delta/2}^{\Delta/2} = \frac{1}{\Delta}\Big(\frac{\Delta^3}{24} + \frac{\Delta^3}{24}\Big) = \frac{\Delta^2}{12}.$$
     For $\Delta = 0.1$ kg this is about $0.00083$ kg$^2$, whose square root is about $0.029$ kg. [Chapter 9](#ch9-sec-quantization) identifies this number as the {term}`variance` of quantization noise. (With $\Delta = 1$ it is the $\frac{1}{12}$ of the Riemann-sum figure.)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1437,7 +1413,6 @@ def _(mo):
     Accumulating a {term}`continuous` $f$ produces an {term}`antiderivative` ($\frac{d}{dx}\int_c^x f = f$), and integrating a {term}`derivative` recovers the net change ($\int_a^b F' = F(b) - F(a)$). Integrals are therefore computed by finding antiderivatives, and the product and chain rules become integration by parts and substitution.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1481,7 +1456,6 @@ def _(mo):
     which converges absolutely for every real $x$ (Series: the exponential series example).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1537,7 +1511,6 @@ def _(mo):
 
     **Why the EMA is "exponential".** For $0 < \alpha < 1$ let $\lambda := -\ln(1 - \alpha) > 0$. Then the weight of a measurement $n$ steps old is $\alpha(1 - \alpha)^n = \alpha\,e^{-\lambda n}$: it decays exponentially with age, halving every $\ln 2/\lambda$ steps. Taylor's Theorem with degree $1$ for $\ln(1 - \alpha)$ at $0$ (whose derivatives are $-\frac{1}{1-\alpha}$ and $-\frac{1}{(1-\alpha)^2}$) gives $\lambda = \alpha + \frac{\alpha^2}{2(1-\xi)^2}$ for some $\xi \in (0, \alpha)$, so $\lambda \approx \alpha$ for small $\alpha$ and the half-life is about $0.69/\alpha$ steps. With $\alpha = 0.05$ at 10 samples per second, a measurement's weight halves about every 13.5 samples, or 1.35 s.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1578,7 +1551,6 @@ def _(mo):
 
     For $\exp$, $\sin$, and $\cos$, the Taylor polynomials at $0$ are exactly the partial sums of the defining series, so they converge to the function at every $x$. The error bound confirms it: every derivative of $\sin$ and $\cos$ is bounded by $1$, and every derivative of $\exp$ on $[-r, r]$ by $e^r$, so the error at $|x| \le r$ is at most $e^r\frac{r^{n+1}}{(n+1)!}$, which tends to $0$ by the term test applied to the exponential series. For $\ln(1 + x)$, the derivatives $\frac{(-1)^{k-1}(k-1)!}{(1+x)^k}$ give $T_{n,0}(x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \pm \frac{x^n}{n}$, which converge only for $-1 < x \le 1$. Move the slider to watch the polynomials hug each function near $0$ and peel away far from it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1648,7 +1620,6 @@ def _(factorial, graphic, mo, np, plt, taylor_deg, taylor_fn):
         f"Largest error over the plotted range: ${_err_all:.2e}$."
     )
     mo.vstack([mo.hstack([taylor_fn, taylor_deg], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1665,7 +1636,6 @@ def _(mo):
     The {term}`exponential function` $e^x = \sum_n \frac{x^n}{n!}$ is the unique solution of $y' = y$ with $y(0) = 1$. It turns sums into products ($e^{a+b} = e^a e^b$), it is a bijection from $\mathbb R$ onto $(0, \infty)$, and its inverse is the {term}`natural logarithm`, with $\frac{d}{dy}\ln y = \frac1y$. Every solution of $\dot y = ay$ is $y(t) = y(t_0)\,e^{a(t - t_0)}$, and the EMA's weights $\alpha(1-\alpha)^n = \alpha e^{-\lambda n}$ decay exponentially.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1750,7 +1720,6 @@ def _(mo):
     An {term}`improper integral` is a limit of ordinary integrals over growing bounded {term}`intervals <interval>`, taken separately at each problematic endpoint. For nonnegative integrands it always exists in $[0, \infty]$, and comparison with a known {term}`convergent` integral, such as $\int_0^\infty e^{-x}\,dx$, proves convergence. In particular, all the integrals $\int |x|^n e^{-x^2/2}\,dx$ needed for the {term}`normal distribution` converge.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1765,7 +1734,6 @@ def _(mo):
 
     How good is this? By the Taylor Error Bound with degree $1$ and $|\sin''| = |\sin| \le 1$, the error is at most $L\,\frac{(\theta - \theta_0)^2}{2}$, whatever $\theta_0$ is. The figure shows the tangent line and the actual error over a window $|\theta - \theta_0| \le w$. For comparison, the pendulum's position sensor has noise of typical size $0.05$ m (its {term}`standard deviation`, defined in [Chapter 6](#ch6-sec-variance-and-standard-deviation)): when the filter's uncertainty in $\theta$ is small, the approximation error is far below the sensor noise, and when it is large, it is not.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1814,7 +1782,6 @@ def _(graphic, lin_theta0, lin_width, mo, np, plt):
         f"Taylor bound $w^2/2 = {_w**2 / 2:.4f}$ m."
     )
     mo.vstack([mo.hstack([lin_theta0, lin_width], justify="start", wrap=True), graphic(_fig), mo.md(_text)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1833,7 +1800,6 @@ def _(mo):
 
     The *open ball* of radius $r > 0$ around $\mathbf a$ is $B(\mathbf a, r) := \{\mathbf x \in \mathbb R^n : \|\mathbf x - \mathbf a\| < r\}$, and a set $U \subseteq \mathbb R^n$ is **open** if every $\mathbf a \in U$ has some ball $B(\mathbf a, r) \subseteq U$. Limits and continuity carry over verbatim with $\|\cdot\|$ in place of $|\cdot|$. For $D \subseteq \mathbb R^n$, $f: D \to \mathbb R^m$, and $\mathbf a \in D$, the function $f$ is continuous at $\mathbf a$ if for every $\varepsilon > 0$ there is $\delta > 0$ with $\|f(\mathbf x) - f(\mathbf a)\| < \varepsilon$ for every $\mathbf x \in D$ with $\|\mathbf x - \mathbf a\| < \delta$; and $\lim_{\mathbf x \to \mathbf a} f(\mathbf x) = \mathbf L$ means the same with $0 < \|\mathbf x - \mathbf a\| < \delta$ and $\mathbf L$ in place of $f(\mathbf a)$. For $n = m = 1$ these are exactly the definitions of {term}`continuous` and of the {term}`limit of a function`, so the words keep their meaning. By the bounds above, $f = (f_1, \ldots, f_m)$ is continuous at $\mathbf a$ if and only if every coordinate function $f_i$ is, and the one-variable lemmas about sums, products, compositions, and sequences carry over word for word, using the triangle inequality for $\|\cdot\|$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1889,7 +1855,6 @@ def _(mo):
 
     Since a partial derivative is a limit of difference quotients, a Jacobian can be checked numerically. The code below compares the analytic Jacobian of the pendulum step with central differences $\frac{f(\mathbf x + h\mathbf e_j) - f(\mathbf x - h\mathbf e_j)}{2h}$, using the constants of Chapter 15 ($\Delta t = 0.01$ s, $g = 9.81$ m/s$^2$, $L = 1$ m, $c = 0.1$ s$^{-1}$). This is a standard guard against the "bad Jacobian" failure mode of the extended Kalman filter.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1897,7 +1862,6 @@ def _(mo):
     mo.md(r"""
     **Editable code:** the output below is produced by the code in the editor that follows it. Edit the code and re-run the cell to see how the output changes.
     """)
-    return
 
 
 @app.cell
@@ -1950,7 +1914,6 @@ def _(mo, np):
         + "\n".join(_rows)
         + f"\n\nLargest difference: {np.max(np.abs(_J_exact - _J_numeric)):.1e}"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1983,7 +1946,6 @@ def _(mo):
 
     A function whose partial derivatives exist and are continuous on all of $U$ is called **continuously differentiable** on $U$. The pendulum's $f$ and $h$ are continuously differentiable, because their partial derivatives are built from $\sin$, $\cos$, and constants.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2018,7 +1980,6 @@ def _(mo):
     A {term}`partial derivative` is an ordinary {term}`derivative` in one coordinate with the others frozen. Arranging all of them in the {term}`Jacobian <jacobian>` $\mathbf J_f(\mathbf a)$ gives the first-order Taylor approximation $f(\mathbf a + \mathbf h) \approx f(\mathbf a) + \mathbf J_f(\mathbf a)\mathbf h$, valid when the partial derivatives are {term}`continuous`, and the Jacobian of a {term}`composition` is the product of Jacobians.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2118,7 +2079,6 @@ def _(mo):
     The removed ray has zero area (it can be covered by rectangles of arbitrarily small total area), so $\int_V f = \int_{D_\rho} f$. Apply [Change of Variables](#appc-thm-change-of-variables), then Tonelli on $U$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2178,7 +2138,6 @@ def _(mo):
     Integrals over boxes are limits of {term}`Riemann sums <riemann sum>` over grids, and for {term}`continuous` {term}`functions <function>` they can be computed one coordinate at a time (Fubini). Changing variables multiplies the integrand by $|\det\mathbf J_T|$; in polar coordinates that factor is $r$, which turns the squared Gaussian integral into an elementary one and proves $\int_{-\infty}^\infty e^{-x^2/2}\,dx = \sqrt{2\pi}$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2224,7 +2183,6 @@ def _(mo):
 
     The two terms have clear meanings. The first is the memory of the initial condition: for $a < 0$ it decays by a factor $e$ every $\tau := -1/a$ seconds (the *time constant*), and for $a > 0$ it grows. The second is a weighted sum of past inputs, where an input from $t - s$ seconds ago has weight $e^{a(t-s)}b$. For the low-pass filter that weight is $\frac1\tau e^{-(t-s)/\tau}$: the exponential weights of Improper Integrals, a continuous-time version of the EMA's weights.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2257,7 +2215,6 @@ def _(mo):
 
     **Euler's method.** Replacing $\dot x$ on $(t_{k-1}, t_k]$ by the difference quotient $\frac{x_k - x_{k-1}}{\Delta t}$ evaluated with the values at $t_{k-1}$ gives the approximation $x_k \approx (1 + a\Delta t)\,x_{k-1} + b\,\Delta t\,u_k$. Its coefficients are the degree-$1$ Taylor polynomials of $a_d$ and $b_d$ in $\Delta t$, and the Taylor Error Bound gives $|e^{a\Delta t} - (1 + a\Delta t)| \le \frac{(a\Delta t)^2}{2}e^{|a|\Delta t}$ per step. Euler's method is simple and works well for small $\Delta t$. For large $\Delta t$ it can fail badly, as the figure shows for the decay $\dot x = -x/\tau$ with $x(0) = 1$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2304,7 +2261,6 @@ def _(graphic, mo, np, ode_ratio, plt):
         + _verdict
     )
     mo.vstack([ode_ratio, graphic(_fig), mo.md(_text)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -2323,7 +2279,6 @@ def _(mo):
     The integrating factor $e^{-at}$ turns $\dot x = ax + bu$ into $\frac{d}{dt}(e^{-at}x) = e^{-at}bu$, which the Fundamental Theorem solves: $x(t) = e^{a(t-t_0)}x_0 + \int_{t_0}^t e^{a(t-s)}\,b\,u(s)\,ds$. Under a zero-order hold, the samples obey the exact recursion $x_k = e^{a\Delta t}x_{k-1} + b\frac{e^{a\Delta t} - 1}{a}u_k$. For an RC low-pass filter this recursion is precisely the EMA.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -2345,7 +2300,6 @@ def _(mo):
 
     If you came here from a main-path chapter, return to it now: [Chapter 4](#ch4) uses Sequences and Limits and Series for countable additivity and the continuity of probability; [Chapter 5](#ch5) and [Chapter 6](#ch6) use the integrals and the Gaussian integral for densities and expectations; [Chapter 10](#ch10) uses Linear Differential Equations; and [Chapter 15](#ch15) uses Functions of Several Variables. The vector and matrix versions of these ideas, including the matrix exponential for $\dot{\mathbf x} = \mathbf A\mathbf x + \mathbf B\mathbf u$ and derivatives with respect to matrices for the Kalman gain, are in [Appendix D: Linear Algebra](#appd).
     """)
-    return
 
 
 if __name__ == "__main__":

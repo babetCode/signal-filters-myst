@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="11. Measurement Functions", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="11. Measurement Functions",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch11
     -->
     """)
-    return
 
 
 @app.cell
@@ -65,7 +67,6 @@ def _(mo):
     - [Appendix C: Functions of Several Variables](#appc-sec-functions-of-several-variables) (optional; only for the partial-derivative route to the normal equations) and [Appendix C: Taylor's Theorem](#appc-sec-taylors-theorem) (only for the preview of nonlinear {term}`measurement functions <measurement function>`).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -79,7 +80,6 @@ def _(mo):
     A {term}`measurement function` $h$ predicts what the sensor should read for a given state. The {term}`filter` compares the actual reading with that {term}`prediction` and converts the surprise back into state units through the {term}`gain` $K = P^-h/(h^2P^- + R)$. Errors in $h$ are not {term}`noise`: they are bias, and no amount of averaging removes them.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -117,7 +117,6 @@ def _(mo):
 
     When the noise has mean $0$, $h(x)$ is the *average* reading in state $x$. For the scale we reuse the letter $h$: the measurement function is $x \mapsto hx + c$, and the number $h$ is its slope. Chapters 7–10 used the measurement model with $h(x) = x$. Together with a process model, a measurement model completes the description a Kalman filter needs: the process model says how the state moves, and the measurement model says what the sensor reports about it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -180,7 +179,6 @@ def _(mo):
     \end{aligned}$$
     These are the **normal equations**. Vanishing derivatives are only a *necessary* condition for a minimum; the proof above shows that here they are also sufficient. The name comes from geometry: the equations say that the list of residuals $(z_i - hx_i - c)_i$ has dot product $0$ with the lists $(1, \ldots, 1)$ and $(x_1, \ldots, x_n)$, that is, it is perpendicular ("normal") to both ([Appendix D: Vectors](#appd-sec-vectors)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -202,7 +200,6 @@ def _(mo):
         return h_hat, c_hat
     ```
     """)
-    return
 
 
 @app.cell
@@ -264,7 +261,6 @@ def _(mo):
 
     The plot below simulates a calibration. The left panel shows each reading's deviation from the true line, converted to kilograms, together with the fitted line's deviation; the shaded band is $\pm 2$ standard deviations from the corollary. The right panel repeats the calibration 1000 times and plots the errors of $\hat h$ and $\hat c$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -353,7 +349,6 @@ def _(
         f"At 70 kg this calibration is off by **{_err70:+.2f} kg** (s.d. {_sd70:.2f} kg)."
     )
     mo.vstack([mo.hstack([cal_sigma, cal_m], justify="start", wrap=True, gap=2), graphic(_fig), _text])
-    return
 
 
 @app.cell(hide_code=True)
@@ -363,7 +358,6 @@ def _(mo):
 
     Under the stated assumptions, least squares is the best we can do among unbiased estimators that are linear in the readings: this is the Gauss–Markov theorem ([Wikipedia: Gauss–Markov theorem](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem)). If the noise is also normal, the least-squares line is the line that makes the observed readings most likely ([Chapter 8](#ch8-sec-prior-likelihood-posterior-and-evidence)'s {term}`likelihood`), because the normal density decreases with the squared residual.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -377,7 +371,6 @@ def _(mo):
     - **Outliers.** Squaring gives large residuals a large influence. One mistaken reading (say, someone leaning on the platform) can tilt the line.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -439,7 +432,6 @@ def _(mo):
 
     So what matters is the noise *in state units*, $R/h^2$: a more sensitive sensor with the same noise in counts is a better sensor. Why, then, bother with $h$ at all? Because "convert to the state first" only works when the measurement function can be inverted. Later in this chapter it cannot: once the offset is unknown, a reading has two unknowns behind it, and a nonlinear sensor can map many states to the same reading. The form $K = P^-h/(h^2P^- + R)$ survives in both cases, and in [Chapter 13](#ch13-thm-kalman-gain) it becomes the Kalman gain for vectors.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -467,7 +459,6 @@ def _(mo):
         return np.array(estimates), np.array(variances)
     ```
     """)
-    return
 
 
 @app.cell
@@ -529,7 +520,6 @@ def _(mo):
 
     The plot below filters 3 seconds of readings (30 samples at 10 SPS) from a 70 kg person, interpreted with the calibration from the previous plot; move the calibration sliders there and this plot changes too. The slider here shifts the true offset away from its calibrated value. The circles are the readings converted with the calibrated function, $(z_k - \hat c)/\hat h$; the right axis shows the corresponding counts. The filter starts with no information ($\hat x_0 = 0$, $P_0 = 10^6$ kg$^2$), which is equivalent to first-measurement initialization.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -585,7 +575,6 @@ def _(
         f"The bias predicted by the theorem is **{_bias:+.2f} kg**; the rest is noise."
     )
     mo.vstack([tare_drift, graphic(_fig), _text])
-    return
 
 
 @app.cell(hide_code=True)
@@ -597,7 +586,6 @@ def _(mo):
     - **The sensor stays in its linear range.** The HX711's 24-bit output tops out at $2^{23} - 1 = 8{,}388{,}607$ counts, which on our scale is about $(8{,}388{,}607 - 85{,}000)/40{,}000 \approx 208$ kg. Beyond that every reading is the same, and the model fails silently.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -612,7 +600,6 @@ def _(mo):
 
     The remedy is a reading in which the two unknowns enter differently. With the platform **empty**, $x = 0$ and the reading is $z_0 = c + v_0$, which measures the offset alone: a horizontal band in the right panel. Together, the two kinds of reading pin down both unknowns. This is exactly what a scale does when it tares itself at power-on, before you step on.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -620,7 +607,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch11_two_unknowns.svg" class="graphic" alt="Two panels in the plane of weight (horizontal) and offset in kilogram-equivalents (vertical). Left: thirty standing readings constrain the pair only to a diagonal band. Right: thirty empty-platform readings add a horizontal band, and the two bands intersect in a small region around the true pair." />
     """)
-    return
 
 
 @app.cell
@@ -647,7 +633,6 @@ def _(IMAGES_DIR, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch11_two_unknowns.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -659,7 +644,6 @@ def _(mo):
 
     The honest model has two unknowns, weight and offset, each with its own process model (the offset, say, a slow {term}`random walk`). Their uncertainties become correlated, just like $\hat h$ and $\hat c$ in the calibration and like weight and rate in [Chapter 10](#ch10-sec-rate-models-when-the-state-needs-two-numbers)'s rate model, and a single number $P_k$ can no longer describe them. That is the job of the covariance matrix in [Chapter 12](#ch12-sec-covariance-matrices). [Chapter 13](#ch13-sec-observability) then turns this chapter's question, "can the readings separate the unknowns?", into a precise test called {term}`observability`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -679,7 +663,6 @@ def _(mo):
 
     The slope also tells us how informative a reading is. The figure shows $h(\theta) = \sin\theta$ (with $L = 1$ m) and readings with noise standard deviation $0.05$ m. Near $\theta = 30^\circ$ the curve is steep, and the readings consistent with a given angle ($\pm 2$ standard deviations, shaded) correspond to a narrow range of angles. Near $\theta = 85^\circ$ the curve is nearly flat, and the same reading is consistent with every angle from about $64^\circ$ to $116^\circ$. There the linearized gain is almost $0$, and rightly so: one reading cannot tell the angles apart, the same obstacle as the drifting offset, now caused by a flat slope instead of a second unknown.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -687,7 +670,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch11_nonlinear_h.svg" class="graphic" alt="The curve sin(theta) for theta from 0 to 120 degrees, with tangent lines at 30 and 85 degrees. Horizontal bands of plus or minus two noise standard deviations around each reading map to a narrow range of angles at 30 degrees and a wide range at 85 degrees." />
     """)
-    return
 
 
 @app.cell
@@ -717,7 +699,6 @@ def _(IMAGES_DIR, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch11_nonlinear_h.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -737,7 +718,6 @@ def _(mo):
 
     Twice now one number has not been enough: Chapter 10's weight and rate, and this chapter's weight and offset. In both cases the uncertainties of the two unknowns are correlated, and the correlation is exactly what lets a filter learn about one unknown from a reading of the other. [Chapter 12](#ch12) introduces the tools for this: random vectors, covariance matrices, and the multivariate normal distribution. It ends by showing that conditioning a joint normal distribution on a measurement is the Kalman update in disguise.
     """)
-    return
 
 
 if __name__ == "__main__":

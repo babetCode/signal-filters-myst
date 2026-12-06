@@ -8,7 +8,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App(app_title="18. Quaternions", css_file="notebook-styles.css")
 
 
@@ -21,7 +21,6 @@ def frontmatter(mo):
     label: ch18
     -->
     """)
-    return
 
 
 @app.cell
@@ -64,7 +63,6 @@ def _(mo):
     - [Chapter 3](#ch3): the {term}`definition` of a {term}`field`, for one remark.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -76,7 +74,6 @@ def _(mo):
     The {term}`unit quaternion` $q = [\cos\tfrac\vartheta2,\ \sin\tfrac\vartheta2\,\mathbf u]$ represents the rotation by $\vartheta$ about $\mathbf u$. {term}`Vectors <vector>` rotate as $q\otimes[0, \mathbf v]\otimes q^*$, rotations compose by the {term}`Hamilton product <hamilton product>` $\otimes$, and {term}`attitude` evolves by the singularity-free linear equation $\dot q = \tfrac12 q\otimes[0, \boldsymbol\omega^b]$. The one price is that $q$ and $-q$ represent the same rotation.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,7 +148,6 @@ def _(mo):
     \end{aligned}$$
     (Check the bottom rows against the definition: $\mathbf p_v q_w + (p_w\mathbf I + [\mathbf p_v]_\times)\mathbf q_v$ and $\mathbf q_v p_w + (q_w\mathbf I - [\mathbf q_v]_\times)\mathbf p_v$ both equal $p_w\mathbf q_v + q_w\mathbf p_v + \mathbf p_v\times\mathbf q_v$.)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -203,7 +199,6 @@ def _(mo):
 
     For a unit quaternion, $q^{-1} = q^*$. By multiplicativity of the norm, products and conjugates of unit quaternions are again unit quaternions. Geometrically, the unit quaternions form the unit sphere in $\mathbb R^4$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -264,7 +259,6 @@ def _(mo):
 
     Composing two attitudes costs 16 multiplications with quaternions and 27 with $3\times 3$ matrices, and a quaternion needs four numbers of storage instead of nine.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -326,7 +320,6 @@ def _(mo):
     The entries of $\mathbf R(q)$ are polynomials in $q$, so the map is {term}`continuous`. It is {term}`surjective` by [Euler's rotation theorem](#ch17-thm-eulers-rotation-theorem) of Chapter 17 and the [quaternion-rotation theorem](#ch18-thm-quaternion-rotation) ($\mathbf R(\mathbf u, \vartheta) = \mathbf R([\cos\tfrac\vartheta2, \sin\tfrac\vartheta2\mathbf u])$). Each rotation has exactly the two {term}`preimages <preimage>` $\pm q$, which are distinct because $q \ne 0$. For the local condition, fix $\mathbf R_0 \in SO(3)$ and let $i$ be the index of the largest of the four expressions $1 + r_{11} + r_{22} + r_{33}$, $1 + r_{11} - r_{22} - r_{33}$, ... at $\mathbf R_0$, which is at least $1$. These expressions are continuous in the entries, so on a small enough ball $B$ around $\mathbf R_0$ the $i$-th one stays positive. On $B\cap SO(3)$ the algorithm above with index $i$ defines a continuous $g_+$ with $\mathbf R(g_+(\mathbf R)) = \mathbf R$ and $i$-th component positive; $g_- := -g_+$ is a second one. Every preimage of $\mathbf R \in B$ is $\pm g_+(\mathbf R)$, so $f^{-1}[B\cap SO(3)]$ is the {term}`union` of the {term}`images <image>` of $g_+$ and $g_-$, which are {term}`disjoint` (the sign of the $i$-th component differs), and $f$ is a bijection from each onto $B\cap SO(3)$ with continuous inverse $g_\pm$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -340,7 +333,6 @@ def _(mo):
     - **Do not flip signs inside a filter.** Integration keeps $q(t)$ continuous; arbitrarily replacing $q$ by $-q$ (for example, forcing $q_w \ge 0$ at every step) introduces jumps that break interpolation and averaging. Choose a sign only for display.
     - **Averaging and interpolating.** Before averaging or interpolating quaternions, flip them into the same hemisphere as a reference, $\langle q_i, q_{\text{ref}}\rangle \ge 0$.
     """)
-    return
 
 
 @app.cell
@@ -369,7 +361,6 @@ def make_double_cover_fig(IMAGES_DIR, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch18_double_cover.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -398,7 +389,6 @@ def _(mo):
 
     The reference implementation below follows these formulas.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -488,7 +478,6 @@ def _(mo):
         return qmul(qmul(q, np.array([0.0, *v])), qconj(q))[1:]
     ```
     """)
-    return
 
 
 @app.cell
@@ -576,7 +565,7 @@ def quaternion_library(np):
         """Rotate a 3-vector v: the vector part of the product q [0, v] q*."""
         return qmul(qmul(q, np.array([0.0, *v])), qconj(q))[1:]
 
-    return R_to_q, euler_to_q, q_exp, q_log, q_rotate, q_to_R, q_to_euler, qconj, qmul
+    return R_to_q, euler_to_q, q_exp, q_log, q_rotate, q_to_R, q_to_euler, qmul
 
 
 @app.cell
@@ -670,7 +659,6 @@ def _(check_table, mo):
 
     {check_table}
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -710,7 +698,6 @@ def _(mo):
     - Its coefficients are bounded by $\|\boldsymbol\omega^b\|$ and involve no division, so it is valid at **every** attitude. There is no gimbal lock.
     - $\boldsymbol\Omega(\boldsymbol\omega)$ is skew-symmetric ($\boldsymbol\Omega^\top = -\boldsymbol\Omega$, as $[\boldsymbol\omega]_\times^\top = -[\boldsymbol\omega]_\times$), so $\tfrac{d}{dt}\|q\|^2 = 2\,q^\top\dot q = q^\top\boldsymbol\Omega q = 0$: exact solutions stay unit quaternions.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -766,7 +753,6 @@ def _(mo):
 
     A body turns at a constant rate about a fixed oblique axis for 60 s. Three integrators process the same exact gyroscope samples: forward Euler without normalization, forward Euler with normalization after every step, and the exact exponential update. The left panel shows how far $\|q_k\|$ is from 1; the right panel shows the attitude error, the rotation angle of $q_{\text{true}}^*\otimes(q_k/\|q_k\|)$. (Normalization does not change the direction of $q_k$, so the two Euler variants have identical attitude error.)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -867,7 +853,6 @@ def _(drift_summary, mo):
     mo.md(rf"""
     After 60 s the unnormalized Euler quaternion has norm ${drift_summary['norm_sim']:.4f}$ (the theorem predicts $(1 + \tfrac14\|\boldsymbol\omega\|^2\Delta t^2)^{{N/2}} = {drift_summary['norm_pred']:.4f}$), and the normalized Euler attitude is off by ${drift_summary['ang_sim']:.3g}^\circ$ (the cubic term predicts about $N(\|\boldsymbol\omega\|\Delta t)^3/12 = {drift_summary['ang_pred']:.3g}^\circ$). The exact update stays at rounding level. Raising the sample rate shrinks the Euler errors but never removes them; the exponential update costs one extra $\sin$ and $\cos$ per step.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -879,7 +864,6 @@ def _(mo):
     - **Unit {term}`norm`.** Formulas such as the component form of $\mathbf R(q)$ and the Euler-angle extraction assume $\|q\| = 1$. Normalize before using them.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -890,7 +874,6 @@ def _(mo):
 
     Chapter 17's simulation turned a body at a steady $0.5$ rad/s about its own $y$ axis, passing close to pitch $90^\circ$, and its Euler angles misbehaved violently. Below, the same motion is integrated with the exact quaternion update. Move the time slider to animate the body; the dropdown sets how close the path comes to gimbal lock. The quaternion components (top right) trace smooth sinusoids however close the path comes, while the Euler angles extracted from them (bottom right) swing by $180^\circ$ in an instant. The singularity was never in the attitude, only in its description.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1003,7 +986,6 @@ def _(
     _out = mo.vstack([mo.hstack([gl_miss, gl_time], justify="start", wrap=True), graphic(_fig), _txt])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -1016,7 +998,6 @@ def _(mo):
     $$\operatorname{slerp}(q_0, q_1; \tau) := q_0\otimes\operatorname{Exp}_q\big(\tau\,\operatorname{Log}_q(q_0^*\otimes q_1)\big),$$
     which starts at $q_0$, ends at $\pm q_1$ (the same attitude as $q_1$), and turns about a fixed body axis at a constant rate. Because $\operatorname{Log}_q$ returns the rotation vector with $\|\boldsymbol\theta\| \le \pi$, this is the shorter of the two ways around. An equivalent closed form, $\big(\sin((1-\tau)\Phi)\,q_0 + \sin(\tau\Phi)\,q_1\big)/\sin\Phi$ with $\cos\Phi = \langle q_0, q_1\rangle$, is common in graphics code; it takes the short way only if $q_1$ is first replaced by $-q_1$ whenever $\langle q_0, q_1\rangle < 0$ ([Wikipedia: Slerp](https://en.wikipedia.org/wiki/Slerp)).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1040,7 +1021,6 @@ def _(mo):
     Before using a {term}`quaternion` formula, data file, or library from elsewhere, check four things: the product rule ($i\otimes j = \pm k$), the storage order (scalar first or last), the direction of the {term}`attitude` quaternion (body-to-navigation or the reverse), and the frame conventions (ENU/FLU here; NED/forward-right-down is common). Getting any one of them wrong typically produces attitudes that look plausible at rest and go wrong as soon as the body turns.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1062,7 +1042,6 @@ def _(mo):
 
     We can now propagate attitude exactly from *perfect* gyroscope readings. Real gyroscopes have bias and noise, so integrated attitude drifts away from the truth. [Chapter 19](#ch19) fixes this by fusing the gyroscope with two sensors that see fixed directions, gravity through an accelerometer and the Earth's magnetic field through a magnetometer: first with a complementary filter that is exactly the Introduction's alpha filter, then with an error-state Kalman filter built on the quaternion machinery of this chapter.
     """)
-    return
 
 
 if __name__ == "__main__":

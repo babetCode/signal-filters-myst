@@ -9,7 +9,7 @@ EVAL_FLAG = $(if $(NO_EVAL),--no-eval)
 export MARIMO_NO_CACHE = $(NO_CACHE)
 
 .PHONY: sync build-html start preview clean \
-        book-build book-start book-dev check check-examples
+        bview book-build book-start book-write check check-examples
 
 # Export marimo notebooks from notebooks/ to .md files in content/nb/
 sync:

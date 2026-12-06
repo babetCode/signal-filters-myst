@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="20. Strapdown Inertial Navigation", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="20. Strapdown Inertial Navigation",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch20
     -->
     """)
-    return
 
 
 @app.cell
@@ -66,7 +68,6 @@ def _(mo):
     - [Appendix D: Cross Products and Skew-Symmetric Matrices](#appd-sec-cross-products-and-skew-symmetric-matrices) and [Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -80,7 +81,6 @@ def _(mo):
     Inertial navigation integrates, and integration turns small constant sensor errors into position errors that grow like $t^2$ and $t^3$. A walking foot is stationary once per {term}`stride`, which provides a perfect velocity measurement roughly every second, provided we can detect when it happens.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -110,7 +110,6 @@ def _(mo):
 
     These are typical of an inexpensive MEMS IMU. Where no confusion is possible we write $\mathbf R := \mathbf R^n_b$, $q := q^n_b$, $\boldsymbol\omega := \boldsymbol\omega^b$, and $\mathbf f := \mathbf f^b$. A hat marks a computed quantity, as in [Chapter 7](#ch7): $\hat{\mathbf p}$ is the computed position and $\mathbf p$ the true one.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -135,7 +134,6 @@ def _(mo):
     {term}`Dead reckoning <dead reckoning>` in which the {term}`attitude`, velocity, and position of a body are computed by numerically integrating the angular rate and {term}`specific force` measured by an {term}`inertial measurement unit` that is rigidly attached to the body.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -154,7 +152,6 @@ def _(mo):
 
     A strapdown INS integrates these equations with the measured $\boldsymbol\omega_m$ and $\mathbf f_m$ in place of the unknown true $\boldsymbol\omega$ and $\mathbf f$. Integrating them in that order (attitude, then velocity, then position) is called **mechanization**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -175,7 +172,6 @@ def _(mo):
 
     [^coning]: When the rotation axis changes during a sample period, averaging $\boldsymbol\omega$ ignores the fact that rotations about different axes do not commute. Integrating the rotation vector to second order adds the correction $\tfrac{\Delta t^2}{12}\,\boldsymbol\omega_{k-1}\times\boldsymbol\omega_k$, the two-sample *coning* correction; see @savage1998. For the walking motions in this chapter it changes the computed positions by 1–2 cm over a 20 s walk, so we omit it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -242,7 +238,6 @@ def _(mo):
         return roll, pitch, yaw
     ```
     """)
-    return
 
 
 @app.cell
@@ -307,17 +302,7 @@ def helpers(np):
         yaw = np.arctan2(R[..., 1, 0], R[..., 0, 0])
         return roll, pitch, yaw
 
-    return (
-        G,
-        G_N,
-        quat_conj,
-        quat_exp,
-        quat_log,
-        quat_mult,
-        quat_to_rotmat,
-        rotmat_to_euler,
-        skew,
-    )
+    return G, G_N, quat_exp, quat_mult, quat_to_rotmat
 
 
 @app.cell(hide_code=True)
@@ -325,7 +310,6 @@ def _(mo):
     mo.md(r"""
     The mechanization itself is a short loop. We also need an initial attitude. While the IMU is at rest, $\mathbf f = \mathbf R^\top[0, 0, g]^\top = g\,[-\sin\theta,\ \cos\theta\sin\phi,\ \cos\theta\cos\phi]^\top$, so roll and pitch follow from the mean accelerometer reading exactly as in [Chapter 19](#ch19-thm-tilt-from-gravity): $\phi = \operatorname{atan2}(f_y, f_z)$ and $\theta = \operatorname{atan2}\big(-f_x, \sqrt{f_y^2 + f_z^2}\big)$. Gravity says nothing about yaw, so we set $\psi = 0$. This choice is called **leveling**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -358,7 +342,6 @@ def _(mo):
         return quat_mult(q_pitch, q_roll)
     ```
     """)
-    return
 
 
 @app.cell
@@ -404,7 +387,6 @@ def _(mo):
     4. **Sensors within range.** A {term}`gyroscope` or accelerometer that saturates reports a clipped value, and the integral of a clipped signal is wrong from then on.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -425,7 +407,6 @@ def _(mo):
 
     The cleanest setting isolates one error source at a time: an IMU lying motionless and level, so that the true attitude is $\mathbf R = \mathbf I$, the true rates are $\boldsymbol\omega = \mathbf 0$ and $\mathbf f = [0, 0, g]^\top$, and the true position and velocity stay zero.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -453,7 +434,6 @@ def _(mo):
 
     The three laws share one mechanism with different numbers of integrations. A bias in $\mathbf f$ is integrated twice. A tilt error rotates the $g$ that the accelerometer senses partly into the horizontal, creating a false horizontal acceleration $g\varepsilon$ that is integrated twice. A gyroscope bias makes the tilt itself grow linearly ($\delta\theta_y = -bt$), adding a third integration. [Chapter 21](#ch21-thm-linearized-ins-error-model) derives the general linearized error equations, of which these are special cases.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -468,7 +448,6 @@ def _(mo):
 
     [^iwp]: Both results use $\operatorname{Var}\big(\sum_i \mathbf n_i\big) = \sum_i\operatorname{Var}(\mathbf n_i)$ for independent samples ([Chapter 6](#ch6-thm-variance-of-a-linear-combination)), approximated by integrals for small $\Delta t$; for example, the position is a sum of $t/\Delta t$ noise samples weighted by the remaining time, and $\sigma_a^2\Delta t\int_0^t (t-s)^2\,ds = \sigma_a^2\Delta t\,t^3/3$. We checked both formulas by Monte Carlo simulation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -489,7 +468,6 @@ def _(G, mo, np):
         "| Error source | Horizontal position error | after 1 s | after 10 s | after 30 s |\n"
         "|:---|:---:|:---:|:---:|:---:|\n" + _rows
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -506,7 +484,6 @@ def _(mo):
 
     The sliders set the three error sources for the motionless, level IMU of the theorem. Each solid curve is the horizontal position error $\lVert\delta\mathbf p_h\rVert$ produced by the actual 100 Hz mechanization with one source switched on; the dashed curves are the drift laws. The black curve has all three sources on at once. The axes are logarithmic, so each power law is a straight line whose slope is its exponent: 2, 2, and 3.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -570,7 +547,6 @@ def _(
     _ax.legend(fontsize=7.5, loc="upper left")
     _fig.tight_layout()
     mo.vstack([drift_ba, drift_tilt, drift_bg, drift_T, graphic(_fig)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -589,7 +565,6 @@ def _(G, drift_ba, drift_bg, drift_tilt, mo, np):
         f"accelerometer-bias and tilt terms have opposite signs, so the black curve can lie below "
         f"the individual curves: errors add as vectors, not as magnitudes."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -604,7 +579,6 @@ def _(mo):
     4. **One source at a time.** Errors add as {term}`vectors <vector>` and can partially cancel, as the leveling example showed. The laws give the size of each contribution, not the total.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -647,7 +621,6 @@ def _(mo):
 
     The interval from a heel strike of one foot to the next heel strike of the *other* foot is called a *step*, so every stride contains two steps. At a comfortable walking speed, stance takes about $60\%$ of the gait cycle and swing about $40\%$. Within stance, foot flat lasts from roughly $10$–$15\%$ to $40$–$50\%$ of the cycle, and during that time the foot, and an IMU strapped to it, is **stationary**: its velocity and angular velocity are both zero. That happens once per stride, about once a second.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -655,7 +628,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch20_gait_cycle.svg" class="graphic" alt="A timeline of one gait cycle from 0 to 100 percent. Stance phase occupies 0 to 60 percent and swing phase 60 to 100 percent. Events are marked at heel strike (0 percent), foot flat (15 percent), heel off (45 percent), toe off (60 percent), and the next heel strike (100 percent). The interval from foot flat to heel off is shaded and labeled as the stationary period." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -682,7 +654,6 @@ def _(IMAGES_DIR, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch20_gait_cycle.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -719,7 +690,6 @@ def _(mo):
 
     [^bump]: The simpler bump $64\tau^3(1-\tau)^3$ looks almost the same, but its jerk is $+384$ at $\tau = 0$ and $-384$ at $\tau = 1$. The error of the trapezoidal rule over a smooth stretch is proportional to the difference of the integrand's derivative at its two ends, so the integrated vertical velocity would end every stride a few millimeters per second off, a drift caused by the simulator rather than the sensors. The jerk of $256\tau^4(1-\tau)^4$ vanishes at both ends, and that of $s$ is the same ($60$) at both ends, so these error terms cancel.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -738,7 +708,6 @@ def _(mo):
 
     The simulator returns a dictionary with the time stamps, the true trajectory and attitude, the true and measured IMU signals, the biases, the true stationary samples, the event times, and per-stride ground truth for [Chapter 21](#ch21-sec-gait-parameters)'s gait parameters.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -851,7 +820,6 @@ def _(mo):
         )
     ```
     """)
-    return
 
 
 @app.cell
@@ -970,7 +938,6 @@ def _(mo):
     mo.md(r"""
     Our running example is a U-turn: ten straight strides East, four strides that each turn $45^\circ$ to the left, and ten straight strides back, with two seconds of standing before and one after. That is 24 strides in about 29 seconds.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -981,7 +948,6 @@ def _(mo):
     sim = simulate_gait(n_strides=24, turn_angles=walk_turns, seed=0)
     ```
     """)
-    return
 
 
 @app.cell
@@ -997,7 +963,6 @@ def _(mo):
     mo.md(r"""
     The figure shows three strides of the simulated foot. During each shaded foot-flat interval, every true signal is constant: zero velocity, zero angular rate, and specific force $[0, 0, g]$. The measured signals (blue) carry the biases and noise. Notice that the large specific forces come from the foot's own acceleration, up to about $2g$, and that the pitch rate peaks at about $6.5$ rad/s ($370^\circ$/s) in mid-swing, as the foot rotates from toe-down to toe-up.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1005,7 +970,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch20_simulated_imu.svg" class="graphic" alt="Five stacked time plots over three simulated strides: forward position rising in steps, foot height with a 12 cm bump per stride, pitch angle going toe-down then toe-up, the y-axis gyroscope signal, and the x and z accelerometer signals. Foot-flat intervals are shaded; measured signals are noisy blue dots around black true curves." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1047,7 +1011,6 @@ def _(IMAGES_DIR, np, plt, sim):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch20_simulated_imu.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1058,7 +1021,6 @@ def _(mo):
 
     A simulator whose IMU signals were inconsistent with its trajectory (a sign error in $\omega_x$, say) would silently corrupt every later experiment. The test is to integrate its **noise-free, bias-free** IMU output with the strapdown mechanization, starting from the true initial state, and compare with the true trajectory. Agreement cannot be perfect, because the trapezoidal rule has an error proportional to $\Delta t^2$. So the test is that the discrepancy **shrinks by a factor of about four each time the sample rate doubles**. An inconsistent signal would leave an error that does not shrink.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1093,7 +1055,6 @@ def _(mo, validation):
         f"see, produce hundreds of meters, and Chapter 21 removes the velocity error at every stance, "
         f"so integration error is not what limits us."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1101,7 +1062,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch20_strapdown_validation.svg" class="graphic" alt="Top view of the simulated U-turn walk. The true path (black) goes 14 m East, turns left in a half circle, and returns West about 3.7 m further North. The noise-free strapdown solution at 100 Hz (orange, dashed) lies on top of it." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1121,7 +1081,6 @@ def _(IMAGES_DIR, plt, validation):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch20_strapdown_validation.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1147,7 +1106,6 @@ def _(mo):
 
     The detector of @skog2010, called SHOE (stance hypothesis optimal detector), combines both conditions, and it is not an ad hoc combination: it is the generalized likelihood ratio test (GLRT) for "stationary" against "moving".
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1180,7 +1138,6 @@ def _(mo):
 
     How small is small? Under $H_0$, $W\,T_{\text{SHOE}}$ is a sum of squared standardized noise components: $3W$ from the gyroscope and $3W$ from the accelerometer, of which two are absorbed in fitting the direction $\mathbf u$. It is therefore approximately {term}`chi-squared <chi-squared distribution>` with $6W - 2$ degrees of freedom (exactly so in the limit of small noise; we confirmed it by simulation), so $T_{\text{SHOE}}$ averages $6 - 2/W = 5.6$ at rest. Biases, which the theorem ignores, add about $\lVert\mathbf b_g\rVert^2/\sigma_g^2 + (\mathbf b_a\cdot\mathbf u)^2/\sigma_a^2 \approx 4$ with our defaults. Real shoes also vibrate and creep, so practical thresholds sit far above these values and are tuned on recorded walks.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1217,7 +1174,6 @@ def _(mo):
         return (accel_term + gyro_term).mean(axis=1)
     ```
     """)
-    return
 
 
 @app.cell
@@ -1263,7 +1219,6 @@ def _(mo):
 
     Because the simulator knows exactly when the foot is still, we can score each detector on the U-turn walk (with sensor errors). For each detector and threshold, the table lists the percentage of truly stationary samples it detects, the percentage of moving samples it falsely declares stationary, and the fastest true foot speed among the samples it declares stationary. Detection never reaches $100\%$ at small $\gamma$, because windows at the edges of each foot-flat interval contain some motion.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1304,7 +1259,6 @@ def _(detector_stats, mo, np, score_detector, sim):
         f"stationary at moderate thresholds, with the foot moving at over 3 m/s. We use SHOE with "
         f"threshold 1000 from here on."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1315,7 +1269,6 @@ def _(mo):
 
     Choose a detector and move the threshold. The top panel shows the statistic (log scale) over five strides, the threshold $\gamma$ (dashed), the true foot-flat intervals (gray), and the samples declared stationary (orange band). The bottom panel shows the true foot speed; red crosses mark false detections, moving samples declared stationary.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1365,7 +1318,6 @@ def _(
     _a1.legend(fontsize=7.5, loc="upper right")
     _fig.tight_layout()
     mo.vstack([mo.hstack([det_choice, det_log_gamma], justify="start", wrap=True), graphic(_fig)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1376,7 +1328,6 @@ def _(det_choice, det_log_gamma, detector_stats, mo, score_detector):
         f"declares {_false:.2f}% of the moving samples stationary; the fastest of those was moving at "
         f"{_vmax:.2f} m/s."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1391,7 +1342,6 @@ def _(mo):
     4. **A stationary ground.** In an elevator or a moving train, a foot can be still relative to the floor while moving relative to the Earth. All three detectors will declare it stationary, and a zero-velocity measurement will then be false.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1402,7 +1352,6 @@ def _(mo):
 
     We now have everything needed to try pure dead reckoning on the U-turn walk with realistic sensor errors: level with the first second of standing, set $\psi = 0$, $\hat{\mathbf v} = \hat{\mathbf p} = \mathbf 0$, and run the mechanization. As a first attempt to use the stationary moments, we also try the crudest possible fix: whenever SHOE declares a sample stationary, overwrite the computed velocity with zero.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1427,7 +1376,6 @@ def _(mo):
         return positions
     ```
     """)
-    return
 
 
 @app.cell
@@ -1469,20 +1417,10 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch20_dead_reckoning.svg" class="graphic" alt="Left: top view of the U-turn walk. The true path (black) and the velocity-reset solution (orange) stay within a few meters of each other, while the free strapdown solution (red) leaves the plot within seconds. Right: position error versus time on a logarithmic scale; the free solution's error grows past 100 meters while the reset solution's error stays at meters." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
-def _(
-    IMAGES_DIR,
-    dr_err_free,
-    dr_err_reset,
-    dr_free,
-    dr_reset,
-    np,
-    plt,
-    sim,
-):
+def _(IMAGES_DIR, dr_err_free, dr_err_reset, dr_free, dr_reset, np, plt, sim):
     # jb: include=false
     _t = sim["t"]
     _fig, (_a0, _a1) = plt.subplots(1, 2, figsize=(10, 4))
@@ -1513,7 +1451,6 @@ def _(
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch20_dead_reckoning.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1529,7 +1466,6 @@ def _(dr_err_free, dr_err_reset, mo, np, sim):
         f"stance reduces the final error to {dr_err_reset[-1]:.1f} m: a huge improvement, but still "
         f"far from useful for measuring strides of 1.4 m."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1547,7 +1483,6 @@ def _(mo):
     The stationary moments carry information about every error that produced the velocity error, not just the velocity error itself. Extracting that information requires a model of how errors propagate, which is exactly what a {term}`Kalman filter <kalman filter>` provides.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1563,7 +1498,6 @@ def _(mo):
     - **Zero-velocity detectors** find the stationary moments. The acceleration-magnitude and angular-rate tests each check half of the stationary condition; SHOE, the GLRT, checks both and separates stance from swing by orders of magnitude on our data.
     - Free dead reckoning diverges to hundreds of meters in half a minute, and simply resetting the velocity at each stance still leaves meters of error.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1574,7 +1508,6 @@ def _(mo):
 
     [Chapter 21](#ch21) treats "the foot is stationary" as a measurement of the velocity, $\mathbf v = \mathbf 0$, and feeds it to an error-state extended Kalman filter with fifteen states: errors in position, velocity, attitude, and both sensor biases. We derive how those errors propagate, see which ones the zero-velocity measurements can and cannot correct, and finally turn the corrected trajectory into the numbers a clinician wants: stride length, stride time, cadence, gait speed, foot clearance, and turning angle.
     """)
-    return
 
 
 if __name__ == "__main__":

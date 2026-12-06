@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="7. The Optimal Alpha", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="7. The Optimal Alpha",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch7
     -->
     """)
-    return
 
 
 @app.cell
@@ -98,7 +100,6 @@ def _(mo):
     - [Appendix C: Derivatives](#appc-sec-derivatives) (optional; only for the alternative derivation in one tip).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -116,7 +117,6 @@ def _(mo):
 
     [^kf-forward]: Used informally here; defined precisely in [Chapter 9](#ch9-sec-the-scalar-kalman-filter).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -126,7 +126,6 @@ def _(mo):
     To combine two {term}`unbiased`, {term}`uncorrelated` sources of information about the same quantity, weight each source in proportion to the *other* source's {term}`variance`. The {term}`optimal gain` $\alpha^* = P^-/(P^- + R)$ does exactly this, and the combined {term}`error variance` $P^-R/(P^- + R)$ is smaller than both $P^-$ and $R$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -137,7 +136,6 @@ def _(mo):
 
     Return to the bathroom scale from the Introduction: the true weight is $x = 70$ kg, the scale delivers 10 readings per second, and each reading has measurement noise with standard deviation $0.5$ kg, so variance $R = 0.25\ \text{kg}^2$. The first five readings are
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,7 +149,6 @@ def _(mo, scale_z):
 
     $$\hat x_5 = \hat x_5^- + \tfrac15\,(z_5 - \hat x_5^-) = {_avg4:.2f} + \tfrac15\,({_z5:.2f} - {_avg4:.2f}) = {_avg4 + (_z5 - _avg4) / 5:.2f}\ \text{{kg}}.$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -163,7 +160,6 @@ def _(mo):
 
     the prediction's variance divided by the total. In this chapter we turn this intuition into a theorem, make precise what "right" means, and find out when it fails.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -178,7 +174,6 @@ def _(mo):
     - Uppercase letters such as $P_k$, $P_k^-$, and $R$ (and later $Q$ and $S_k$) are *not* random: they are numbers, namely variances. The gain $\alpha$ is also a number. This is the reason for the switch: Kalman filter texts reserve uppercase letters for variances (which become matrices in Part III), so random quantities must be written in lowercase.
     - A number $c$ can be regarded as the constant random variable $\omega \mapsto c$, with $\mathbb E c = c$ and $\operatorname{Var} c = 0$, so all of Chapter 6's rules apply to it. A true weight $x$ that does not change is such a constant.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -189,7 +184,6 @@ def _(mo):
 
     We have two sources of information about the same unknown quantity $x$ (a constant or a random variable): a prediction $\hat x^-$, such as the previous estimate, and a measurement $z$. Each is the truth plus an error. To talk about these errors we name them.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -202,7 +196,6 @@ def _(mo):
     $$e := \hat x - x.$$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -212,7 +205,6 @@ def _(mo):
 
     $$\hat x^- = x + e^-, \qquad z = x + v.$$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -226,7 +218,6 @@ def _(mo):
     defined whenever this variance is finite.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -246,7 +237,6 @@ def _(mo):
 
     for some number $\alpha$. The difference $z - \hat x^-$ is the {term}`innovation`, and $\alpha$, the number that multiplies it, is the update's {term}`gain`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -266,7 +256,6 @@ def _(mo):
     If $a + b = 1$, this equals $x$ for every $x$. Conversely, if it equals $x$ for every $x$, then taking $x = 1$ gives $a + b = 1$. Finally, $a = 1 - b$ gives $a\hat x^- + bz = \hat x^- + b\,(z - \hat x^-)$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -317,7 +306,6 @@ def _(mo):
 
     The two terms pull in opposite directions. The prediction's share $(1 - \alpha)^2 P^-$ shrinks as $\alpha$ moves toward $1$ (trusting the measurement), while the measurement's share $\alpha^2 R$ shrinks as $\alpha$ moves toward $0$ (trusting the prediction). The best gain balances them.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -359,7 +347,6 @@ def _(mo):
     4. $\dfrac{1}{P^-} + \dfrac{1}{R} = \dfrac{R + P^-}{P^- R} = \dfrac{1}{P^*}$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -394,7 +381,6 @@ def _(mo):
 
     The bounds in the last two rows follow from $\alpha^* = P^-/(P^- + R) < P^-/R$, $1 - \alpha^* = R/(P^- + R) < R/P^-$, and item 3: $P^- - P^* = \alpha^* P^-$ and $R - P^* = (1 - \alpha^*)R$. The last row explains first-measurement initialization: when we know essentially nothing before the first reading, the optimal estimate is essentially the reading itself.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -404,7 +390,6 @@ def _(mo):
     With {term}`derivatives <derivative>` ([Appendix C: Derivatives](#appc-sec-derivatives)), we can also set $P'(\alpha) = -2(1 - \alpha)P^- + 2\alpha R$ to zero, which gives $\alpha = \alpha^*$, and note $P''(\alpha) = 2(P^- + R) > 0$. Completing the square gives more: item 1 is an exact formula for the penalty of every other {term}`gain`, not just the location of the minimum.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -418,7 +403,6 @@ def _(mo):
     - **No distributional assumption.** The theorem holds for any error {term}`distributions <distribution>` with the stated means, variances, and {term}`covariance`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -431,7 +415,6 @@ def _(mo):
 
     [^normal-for-drawing]: Drawing a density requires choosing a distribution, so the figure takes $e^-$ and $v$ to be independent and normal. Then $\hat x$ is normal too, by [Chapter 5](#ch5-cor-linear-combinations-of-independent-normals)'s corollary on linear combinations of independent normal random variables. The theorem itself does not use normality.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -505,7 +488,6 @@ def _(combo_draw, graphic, mo, normal_pdf, np, plt, pm_slider, r_slider):
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -520,7 +502,6 @@ def _(mo):
     - Move the **correlation** slider away from $0$ to preview *Correlated Errors* below: the simulated variances then follow a different curve, and the minimum moves away from $P^-/(P^- + R)$.
     - The **comparison gain** adds a second histogram, so you can see how much wider the error distribution of a non-optimal gain is.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -611,7 +592,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -632,7 +612,6 @@ def _(mo):
     $$\operatorname{Cov}\Big(\sum_{i=1}^n a_i X_i,\; W\Big) = \sum_{i=1}^n a_i \operatorname{Cov}(X_i, W),$$
     and likewise in the second argument.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -676,7 +655,6 @@ def _(mo):
     - The gains $1/k$ do not depend on $R$ at all: a noisier scale needs the same gains, and only the reported variance $P_k$ changes.
     - With first-measurement initialization, the first step is also of the update form: $\hat x_1 = z_1 = \hat x_1^- + 1\cdot(z_1 - \hat x_1^-)$ for any prediction $\hat x_1^-$, so $\alpha_1 = 1 = 1/1$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -698,7 +676,6 @@ def _(mo):
 
     Chapter 6 used the same computation to show that, for a constant value, the EMA's weights do worse than equal weights. In the long run the gap is large: $R/k$ tends to $0$, while the EMA's error variance tends to $\frac{\alpha}{2-\alpha}R > 0$. For a truly constant weight, the EMA throws information away.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -713,7 +690,6 @@ def _(mo):
     - **First-measurement initialization.** If the filter starts from a guess $\hat x_0$ with known error variance instead, the gains change slightly; [Chapter 9](#ch9-thm-no-process-noise) shows that the guess then acts like a number of extra "virtual" readings.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -724,7 +700,6 @@ def _(mo):
 
     The figure runs both filters on the Introduction's 30 scale readings. The bands show $\pm 2$ standard deviations of each estimate's error, from $P_k = R/k$ for the cumulative average and from Chapter 6's exact formula for the EMA. The right panel compares the two error variances with a Monte Carlo estimate from 2,000 simulated runs. Whatever $\alpha$ we choose, the EMA's error variance eventually stops shrinking, while the cumulative average's keeps falling like $1/k$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -804,7 +779,6 @@ def _(
     ])
     plt.close(_fig)
     _out
-    return
 
 
 @app.cell(hide_code=True)
@@ -867,7 +841,6 @@ def _(mo):
 
     For example, with $P^- = R = 1\ \text{kg}^2$ and $c = 0.5\ \text{kg}^2$, the filter uses $\alpha^* = 0.5$ and reports $P^* = 0.5\ \text{kg}^2$, but the actual error variance is $0.5 + 2(0.5)(0.5)(0.5) = 0.75\ \text{kg}^2$. Here the gain happens to be optimal anyway ($\alpha_c = 0.5/1 = 0.5$), but the reported variance is wrong: the two sources contain less independent information than the filter believes. Try it in the simulation above with $P^- = R = 1$ and correlation $0.5$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -914,7 +887,6 @@ def _(mo):
 
     The Optimal Gain theorem compares only estimates of the form $\hat x^- + \alpha(z - \hat x^-)$. It says nothing about nonlinear rules such as "if the reading is more than 2 kg from the prediction, ignore it." When the errors are normal, [Chapter 8](#ch8-cor-the-optimal-gain-is-optimal-among-all-estimators) proves that no rule of any kind beats the optimal gain. When the noise has occasional large outliers, Chapter 8 shows a nonlinear rule that does.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -937,7 +909,6 @@ def _(mo):
     The {term}`optimal gain` is the fraction of the total {term}`variance` that belongs to the {term}`prediction`: $K_k = P_k^-/(P_k^- + R)$. It is close to $1$ when the prediction is much less certain than the measurement, close to $0$ when it is much more certain, and after the update the {term}`error variance` shrinks by the factor $1 - K_k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -958,7 +929,6 @@ def _(mo):
 
     This chapter described the prediction and the measurement only through means, variances, and a covariance, and it optimized only over gains. [Chapter 8](#ch8) takes a different view: it treats the unknown weight itself as a random variable, describes what we know about it by a probability density, and updates that density with Bayes' theorem. The same gain reappears, and we learn when it is the best of *all* possible estimators, not just the best gain.
     """)
-    return
 
 
 if __name__ == "__main__":

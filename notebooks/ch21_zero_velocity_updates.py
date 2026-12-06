@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="21. Zero-Velocity Updates", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="21. Zero-Velocity Updates",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch21
     -->
     """)
-    return
 
 
 @app.cell
@@ -66,7 +68,6 @@ def _(mo):
     - [Appendix D: Cross Products and Skew-Symmetric Matrices](#appd-sec-cross-products-and-skew-symmetric-matrices), [Appendix D: The Matrix Exponential](#appd-sec-the-matrix-exponential), and [Appendix D: Block Matrices and the Schur Complement](#appd-sec-block-matrices-and-the-schur-complement).
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -80,7 +81,6 @@ def _(mo):
     "The foot is not moving" is a measurement. Fed to an {term}`error-state Kalman filter <error-state kalman filter>` once per {term}`stride`, it bounds the velocity error and, through the {term}`filter`'s cross-covariances, corrects position, tilt, and {term}`sensor biases <sensor bias>` too. {term}`Heading <heading>` is the exception: it is unobservable from zero-velocity information.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -91,7 +91,6 @@ def _(mo):
 
     We use Chapter 20's conventions (ENU navigation frame, FLU body frame, $\mathbf R := \mathbf R^n_b$, specific force $\mathbf f = \mathbf R^\top(\mathbf a^n - \mathbf g^n)$, IMU model $\boldsymbol\omega_m = \boldsymbol\omega + \mathbf b_g + \mathbf n_g$, $\mathbf f_m = \mathbf f + \mathbf b_a + \mathbf n_a$ at 100 Hz) and its code. Notebooks are self-contained, so the quaternion helpers, the mechanization with leveling, the gait simulator, and the detectors are copied verbatim into hidden cells of this notebook; see [Chapter 20](#ch20) for the code and its derivations. Our running example is again the U-turn walk with the default sensor errors, and SHOE with threshold $\gamma = 10^3$ decides which samples are stationary.
     """)
-    return
 
 
 @app.cell
@@ -199,7 +198,7 @@ def strapdown_cell(G_N, np, quat_exp, quat_mult, quat_to_rotmat):
         q_roll = quat_exp(np.array([roll, 0.0, 0.0]))
         return quat_mult(q_pitch, q_roll)
 
-    return align_level, strapdown
+    return (align_level,)
 
 
 @app.cell
@@ -347,7 +346,7 @@ def detectors(G, np):
         gyro_term = (ww**2).sum(axis=2) / sigma_g**2
         return (accel_term + gyro_term).mean(axis=1)
 
-    return stat_are, stat_mag, stat_shoe
+    return (stat_shoe,)
 
 
 @app.cell(hide_code=True)
@@ -360,7 +359,6 @@ def _(mo):
     stationary = stat_shoe(sim["f_m"], sim["omega_m"]) < GAMMA
     ```
     """)
-    return
 
 
 @app.cell
@@ -399,7 +397,6 @@ def _(mo):
 
     This measurement model is linear in the state, but the process model is not: the attitude enters the velocity equation through $\mathbf R(q)\mathbf f$. So we use an extended Kalman filter ([Chapter 15](#ch15-sec-the-extended-kalman-filter)) in the error-state form of [Chapter 19](#ch19-sec-an-error-state-kalman-filter).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -429,7 +426,6 @@ def _(mo):
     \end{aligned}$$
     obtained by solving the IMU model for the true $\mathbf f$ and $\boldsymbol\omega$, while the nominal state obeys the same equations with all noise set to zero and the biases replaced by their (constant) estimates.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -473,7 +469,6 @@ def _(mo):
 
     Each term has a physical reading. A tilt error rotates the sensed specific force, producing a false acceleration $-\hat{\mathbf R}[\hat{\mathbf f}]_\times\delta\boldsymbol\theta = \hat{\mathbf R}(\delta\boldsymbol\theta\times\hat{\mathbf f})$; at rest, $\hat{\mathbf f} = [0, 0, g]^\top$ and this is Chapter 20's $g\varepsilon$. An accelerometer bias error appears directly as an acceleration error. A gyroscope bias error makes the attitude error grow linearly, and the term $-[\hat{\boldsymbol\omega}]_\times\delta\boldsymbol\theta$ says that a body-frame error vector is carried along as the body rotates. These are exactly the three mechanisms of Chapter 20's drift laws.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -498,7 +493,6 @@ def _(mo):
 
     Signs in this matrix are easy to get wrong, and a wrong sign produces a filter that runs without complaint and gives poor results. So before using it we check it numerically, in the spirit of [Chapter 15](#ch15-sec-checking-the-jacobians-numerically)'s Jacobian check: perturb a nominal state by $\pm\varepsilon$ along each error coordinate, propagate both the perturbed state (as "truth") and the nominal state through one step of the *nonlinear* mechanization, measure the resulting error state, and difference. For a step of $\Delta t = 10^{-6}$ s this gives $(\boldsymbol\Phi - \mathbf I)/\Delta t \approx \mathbf F$ column by column.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -547,11 +541,19 @@ def _(mo):
                                x[3] - x_hat[3], x[4] - x_hat[4]])
     ```
     """)
-    return
 
 
 @app.cell
-def ekf_model(G_N, np, quat_conj, quat_exp, quat_log, quat_mult, quat_to_rotmat, skew):
+def ekf_model(
+    G_N,
+    np,
+    quat_conj,
+    quat_exp,
+    quat_log,
+    quat_mult,
+    quat_to_rotmat,
+    skew,
+):
     # jb: include=false
     I3 = np.eye(3)
 
@@ -636,7 +638,6 @@ def _(mo):
     F_check_scale = np.abs(_F).max()
     ```
     """)
-    return
 
 
 @app.cell
@@ -688,7 +689,6 @@ def _(F_check_error, F_check_scale, Phi_check_error, mo):
         f"nonlinear mechanization differs from $\\mathbf I + \\mathbf F\\Delta t$ by at most "
         f"{Phi_check_error:.1e}, which motivates the discretization below."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -715,7 +715,6 @@ def _(mo):
     5. **The navigation equations of Chapter 20,** including a non-rotating Earth.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -743,7 +742,6 @@ def _(mo):
     4. If the detector declares sample $k$ stationary: update, inject, and reset.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -753,7 +751,6 @@ def _(mo):
 
     **Initialization.** The first second of standing levels the attitude as in [Chapter 20](#ch20-sec-noise-and-leveling). Without a heading reference the filter cannot know which way it faces, so we *define* the navigation frame's $x$ axis by the initial heading, $\hat\psi_0 := 0$; in the simulator this is East, so estimates and truth are directly comparable. Position starts at the origin by the same kind of definition. The initial standard deviations are therefore essentially zero for position and yaw, $0.01$ m/s for velocity, $0.01$ rad for roll and pitch, and the bias magnitudes (doubled for the gyroscope) for the biases.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -820,11 +817,18 @@ def _(mo):
         return out
     ```
     """)
-    return
 
 
 @app.cell
-def ekf_cell(I3, error_state_F, inject, nominal_step, np, quat_to_rotmat, skew):
+def ekf_cell(
+    I3,
+    error_state_F,
+    inject,
+    nominal_step,
+    np,
+    quat_to_rotmat,
+    skew,
+):
     # jb: include=false
     def zupt_ekf(omega_m, f_m, dt, stationary, q0, zaru=False, sigma_a=0.05,
                  sigma_g=0.01, sigma_ba=1e-4, sigma_bg=1e-5, sigma_z=0.01):
@@ -896,7 +900,6 @@ def _(mo):
 
     We run the filter twice on the same U-turn walk, once with no updates at all (the nominal state is then exactly Chapter 20's free strapdown solution) and once with zero-velocity updates at every sample that SHOE declares stationary.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -921,11 +924,18 @@ def _(mo):
         return np.sqrt(np.diagonal(cov, axis1=1, axis2=2))
     ```
     """)
-    return
 
 
 @app.cell
-def _(align_level, np, quat_to_rotmat, rotmat_to_euler, sim, stationary, zupt_ekf):
+def _(
+    align_level,
+    np,
+    quat_to_rotmat,
+    rotmat_to_euler,
+    sim,
+    stationary,
+    zupt_ekf,
+):
     # jb: include=false
     q0 = align_level(sim["f_m"][:100])
     _no_updates = np.zeros(len(sim["t"]), bool)
@@ -952,7 +962,6 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch21_zupt_results.svg" class="graphic" alt="Three panels. Left: top view of the U-turn walk; the zero-velocity-update estimate (orange) follows the true path (black) closely, with a small sideways offset on the return leg. Middle: position error on a logarithmic scale; without updates it grows to hundreds of meters, with updates it stays below about half a meter, inside the filter's two-sigma bound. Right: forward velocity over three strides; the estimate tracks the true bell-shaped velocity and is held at zero during each stance." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -997,7 +1006,6 @@ def _(IMAGES_DIR, np, plt, run_free, run_zupt, sim, stationary):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch21_zupt_results.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1016,7 +1024,6 @@ def _(mo, np, run_free, run_zupt, sim):
         f"integrated freely, and at each stance the updates pull it, and everything correlated with "
         f"it, back into line."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1055,7 +1062,6 @@ def _(mo):
 
     The code confirms this with [Chapter 13](#ch13-thm-rank-test-for-observability)'s rank test on $\boldsymbol\Phi = \mathbf I + \mathbf F\Delta t$ (whose powers span the same rows as those of $\mathbf F$, so the null space is the same).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1085,7 +1091,6 @@ def _(mo):
     hidden_residual = np.abs(_O @ _hidden).max()
     ```
     """)
-    return
 
 
 @app.cell
@@ -1123,7 +1128,6 @@ def _(hidden_residual, mo, rank_zupt, rank_zupt_zaru):
         f"null space. With the zero angular rate update introduced below, the rank becomes "
         f"{rank_zupt_zaru}."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1146,7 +1150,6 @@ def _(mo):
 
     [^zaru-noise]: Strictly, the same gyroscope sample is used both to propagate the attitude and to update the bias, which correlates process and measurement noise. With dozens of stationary samples per stance, ignoring this correlation is a standard and harmless simplification.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1157,7 +1160,6 @@ def _(mo):
                         zaru=True)
     ```
     """)
-    return
 
 
 @app.cell
@@ -1173,11 +1175,19 @@ def _(mo):
     mo.md(r"""
     <img src="public/ch21_observability.svg" class="graphic" alt="Three panels over the 29-second walk. Left: heading error with two-sigma bands; with zero-velocity updates only it grows to several degrees, with zero angular rate updates added it stays below one degree. Middle: the estimated vertical gyroscope bias; with zero-velocity updates only it creeps slowly toward the true value, with zero angular rate updates it reaches the true value during the first second. Right: filter standard deviations of the three attitude errors with zero-velocity updates only; roll and pitch stay near one milliradian while yaw grows steadily." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
-def _(IMAGES_DIR, estimated_yaw, nav_attitude_std, np, plt, run_zaru, run_zupt, sim):
+def _(
+    IMAGES_DIR,
+    estimated_yaw,
+    nav_attitude_std,
+    np,
+    plt,
+    run_zaru,
+    run_zupt,
+    sim,
+):
     # jb: include=false
     _t = sim["t"]
     _fig, _axs = plt.subplots(1, 3, figsize=(13, 3.8))
@@ -1205,7 +1215,6 @@ def _(IMAGES_DIR, estimated_yaw, nav_attitude_std, np, plt, run_zaru, run_zupt, 
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch21_observability.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1226,7 +1235,6 @@ def _(estimated_yaw, mo, np, run_zaru, run_zupt, sim):
         f"{np.linalg.norm(run_zaru['p'][-1] - sim['p'][-1]):.2f} m. Over a long walk, though, both "
         f"bands keep growing: no stationary measurement can stop it."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1245,7 +1253,6 @@ def _(mo):
 
     For gait analysis, heading drift matters less than it does for navigation: stride length, stride time, and clearance are computed within a stride, and a slowly rotating heading affects only the turning angle, by the drift accumulated during one stride.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1288,7 +1295,6 @@ def _(mo):
 
     Our specified point is the IMU on the top of the foot. Clinicians are often interested in a different quantity, the *minimum toe clearance* in mid-swing, which needs the position of the toe and therefore a model of the foot's geometry relative to the sensor. Finally, the **turning angle** of stride $i$ is the change of heading between its two stances, $\hat\psi_i - \hat\psi_{i-1}$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1323,7 +1329,6 @@ def _(mo):
                     turning_angle=np.degrees(np.diff(psi)), n_stances=len(s))
     ```
     """)
-    return
 
 
 @app.cell
@@ -1371,7 +1376,7 @@ def _(estimated_yaw, gait_parameters, np, run_zaru, run_zupt, sim, stationary):
     gait_truth = true_gait_parameters(sim)
     gait_zupt = gait_parameters(sim["t"], run_zupt["p"], estimated_yaw(run_zupt), stationary)
     gait_zaru = gait_parameters(sim["t"], run_zaru["p"], estimated_yaw(run_zaru), stationary)
-    return gait_truth, gait_zaru, gait_zupt, true_gait_parameters
+    return gait_truth, gait_zaru, gait_zupt
 
 
 @app.cell(hide_code=True)
@@ -1398,7 +1403,6 @@ def _(gait_truth, gait_zaru, gait_zupt, mo, np):
         "Mean abs. error, ZUPT + ZARU | Max abs. error, ZUPT + ZARU |\n"
         "|:---|:---:|:---:|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1408,7 +1412,6 @@ def _(mo):
 
     <img src="public/ch21_gait_parameters.svg" class="graphic" alt="Two panels plotting per-stride values for the 24 strides. Left: stride length, true value 1.4 m, with estimates from both filters within about a centimeter. Right: turning angle, true value 0 degrees except 45 degrees on strides 11 to 14, with both estimates on top of the truth." />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1430,7 +1433,6 @@ def _(IMAGES_DIR, gait_truth, gait_zaru, gait_zupt, np, plt):
     _fig.tight_layout()
     _fig.savefig(IMAGES_DIR / "ch21_gait_parameters.svg")
     plt.close(_fig)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1441,7 +1443,6 @@ def _(mo):
 
     The whole pipeline (simulate, detect, filter, segment) runs again for each setting. The noise slider scales both IMU noise levels; the detector and the filter are told the true noise level, so the SHOE statistic and $\mathbf Q$ scale with it. Try a threshold of $10^{1.5}$ or $10^{4.5}$, and then raise the noise to see that a threshold that worked for one sensor fails for another.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1519,7 +1520,6 @@ def _(interactive_result, mo):
         f"The detector found {_r['n_stances']} stances where there are {_r['n_true']}; {_seg}. "
         f"The final position error is {_r['final_error']:.2f} m."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1541,7 +1541,6 @@ def _(mo):
 
     The table runs the same filter (ZUPT and ZARU) on scenarios that break the first four assumptions. Running is simulated with a stride time of 0.75 s, a stride length of 2.6 m (3.5 m/s), stance at $35\%$ and foot flat at $6\%$ of the cycle; stairs with strides of 0.6 m that climb 0.34 m (two 17 cm steps per stride) and a 10 cm clearance bump; saturation by clipping the gyroscope at $\pm250^\circ/\text{s}$ ($4.36$ rad/s), a common factory default range, below the $6.5$ rad/s peak of our walk.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1595,7 +1594,6 @@ def _(failure_results, mo):
         "| Scenario | Stances found (true) | Mean stride length, m (true) | Mean foot clearance, m (true) "
         "| Final position error, m |\n|:---|:---:|:---:|:---:|:---:|\n" + "\n".join(_rows)
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -1609,7 +1607,6 @@ def _(mo):
     - **Stairs.** The foot is flat on each step, so detection and navigation work, but the clearance definition fails: measured from the preceding stance, the maximum height during a climbing stride is the 0.34 m rise, not the 10 cm by which the foot clears the step edge. Clearance on stairs needs the geometry of the steps. Real stair descent adds a further problem: the forefoot often lands first and the foot rotates during stance, which a detector tuned on level walking can miss.
     - **Saturation.** The clipped gyroscope under-reports the swing rotation, so the computed attitude is wrong during the swing, and with it the gravity compensation. The resulting velocity error is attributed to tilt and bias errors that do not exist. Choose ranges with margin: $\pm2000^\circ/\text{s}$ and $\pm16\,g$ are common for foot-mounted IMUs. Our simulator has no heel-strike impacts, whose acceleration spikes of several $g$ make accelerometer saturation a real risk too.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1625,7 +1622,6 @@ def _(mo):
     - @sola2017, *Quaternion Kinematics for the Error-State Kalman Filter*: a thorough derivation of error-state filters, including the reset step.
     - @borenstein2009, *Heuristic Reduction of Gyro Drift for Personnel Tracking Systems*: heuristic drift elimination.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1641,7 +1637,6 @@ def _(mo):
     - Per stride we estimate **stride length**, stride time, **cadence**, **gait speed**, **foot clearance**, and turning angle, with errors of millimeters, milliseconds, and fractions of a degree on simulated walking.
     - The method fails when its assumptions fail: thresholds that do not match the gait or sensor, running, stairs (for clearance), and sensor saturation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1652,7 +1647,6 @@ def _(mo):
 
     This chapter ends the main path. We started in the [Introduction](#intro) with a bathroom scale and the question of how much to trust a new measurement, and we end with a fifteen-state filter that tracks a walking foot. It runs on the same predict-and-update structure, and its gain answers the same question. Natural next steps go beyond this book. An offline gait analysis can smooth each stride with the Rauch–Tung–Striebel smoother mentioned in [Chapter 14](#ch14-sec-smoothing), using measurements on both sides of every swing. Real recordings bring the effects our simulator leaves out: impacts, soft tissue, and walkers who shuffle, stop, and turn on the spot. If any foundation along the way felt thin, the [appendices](#appc) build it from the ground up. Beyond the main path, the special-topics [Chapter 22](#ch22) turns to a different kind of filter, one that separates a signal by timescale instead of estimating its value: it builds the wavelet transform and uses it to recreate two studies of rhythms in mouse body temperature and activity.
     """)
-    return
 
 
 if __name__ == "__main__":

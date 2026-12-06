@@ -8,8 +8,11 @@
 
 import marimo
 
-__generated_with = "0.25.1"
-app = marimo.App(app_title="2. Axioms of Set Theory", css_file="notebook-styles.css")
+__generated_with = "0.26.1"
+app = marimo.App(
+    app_title="2. Axioms of Set Theory",
+    css_file="notebook-styles.css",
+)
 
 
 @app.cell
@@ -21,7 +24,6 @@ def frontmatter(mo):
     label: ch2
     -->
     """)
-    return
 
 
 @app.cell
@@ -54,7 +56,6 @@ def display_settings(dedent, mo, plt):
         \newcommand{\forallsubseteq}[2]{\forall #1 \!\!\subseteq\!\! #2\,}"""
     ))
     mo.output.clear()
-
     return (graphic,)
 
 
@@ -66,7 +67,6 @@ def _(mo):
     - [Appendix A](#appa) (optional): the formal language behind the notation of this chapter.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -80,7 +80,6 @@ def _(mo):
 
     [^sequence-informal]: Used informally here; *sequence* is defined precisely in [Chapter 3](#ch3-sec-indexed-families-and-sequences).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -90,7 +89,6 @@ def _(mo):
     Every object in this book (numbers, pairs, {term}`functions <function>`, {term}`signals <signal>`, probabilities) is a set, built by a small number of {term}`axioms <axiom>`. The payoff comes at the end of the chapter: the [Recursion Theorem](#ch2-thm-recursion) proves that an update rule $\hat x_k = G(k, \hat x_{k-1})$ and an initial value $\hat x_0$ define exactly one {term}`estimate` for every step $k$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -116,7 +114,6 @@ def _(mo):
 
     For example, $A \subseteq A$ for every set $A$; and if $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$ (if $x \in A$, then $x \in B$, so $x \in C$). Being a subset ($\subseteq$) and being an element ($\in$) are different relations; examples follow once we can build sets.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -144,7 +141,6 @@ def _(mo):
 
     [^zfc-consistency]: By Gödel's second incompleteness theorem, ZFC cannot prove its own consistency unless it is inconsistent, so this is an assumption, shared by nearly all of mathematics. See [Appendix A: The Metatheory](#appa-sec-the-metatheory).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -192,7 +188,6 @@ def _(mo):
 
     To prove that two sets are equal, then, we show either that they have the same elements or that each is a subset of the other.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -221,7 +216,6 @@ def _(mo):
 
     The empty set is a subset of every set: $\emptyset \subseteq A$ says $\forallin{x}{\emptyset}\,(x \in A)$, which is vacuously true because there is no $x \in \emptyset$ (recall the conditional in [Chapter 1](#ch1-sec-vacuous-truth)). A set $A$ is *nonempty* iff $A \neq \emptyset$. By [Extensionality](#ch2-ax-extensionality), this holds iff $A$ has at least one element: a set with no elements has the same elements as $\emptyset$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -252,7 +246,6 @@ def _(mo):
 
     Starting from $\emptyset$ alone, Pairing already produces new sets. For example, $\emptyset \neq \{\emptyset\}$, because $\emptyset \in \{\emptyset\}$ but $\emptyset \notin \emptyset$. These sets also show that $\in$ and $\subseteq$ differ: $\{\emptyset\} \in \{\{\emptyset\}\}$, but $\{\emptyset\} \not\subseteq \{\{\emptyset\}\}$, because the element $\emptyset$ of $\{\emptyset\}$ is not an element of $\{\{\emptyset\}\}$ (its only element is $\{\emptyset\} \neq \emptyset$).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -294,7 +287,6 @@ def _(mo):
 
     **Roster notation.** [Pairing](#ch2-ax-pairing) and [Union](#ch2-ax-union) together let us list sets explicitly: $\{a, b, c\} := \{a, b\} \cup \{c\}$, then $\{a, b, c, d\} := \{a, b, c\} \cup \{d\}$, and so on for any list written out in full. By the [Binary Union lemma](#ch2-lem-binary-union), $x \in \{a, b, c\} \leftrightarrow (x = a \lor x = b \lor x = c)$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -338,7 +330,6 @@ def _(mo):
 
     [^proper-class]: Collections such as "all sets" can still be discussed in the metalanguage, where they are called *proper classes*; they are just not sets. See [Appendix A: The Metatheory](#appa-sec-the-metatheory).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -379,7 +370,6 @@ def _(mo):
 
     For example, if $a$, $b$, $c$ are distinct sets, then $\{a, b\} \cap \{b, c\} = \{b\}$ and $\{a, b, c\} \setminus \{b\} = \{a, c\}$. Unlike $\cup$ and $\cap$, set difference is not symmetric: $\{a, b\} \setminus \{b\} = \{a\}$, but $\{b\} \setminus \{a, b\} = \emptyset$. The complement of a set relative to an ambient set, $A^c := \Omega \setminus A$, is introduced in [Chapter 3](#ch3-sec-complements-and-de-morgans-laws).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -410,7 +400,6 @@ def _(mo):
 
     [Separation](#ch2-ax-separation) only shrinks sets, and [Pairing](#ch2-ax-pairing) and [Union](#ch2-ax-union) enlarge them modestly; [Power Set](#ch2-ax-power-set) is the axiom that produces genuinely larger sets ([Chapter 3](#ch3-thm-cantor) proves Cantor's theorem, which makes "larger" precise). Below, it supplies the room needed for Cartesian products and sets of functions. In [Chapter 4](#ch4-sec-sigma-algebras), the events of a probability space are elements of $\mathcal P(\Omega)$, where $\Omega$ is the set of possible outcomes.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -459,7 +448,6 @@ def _(mo):
 
     [^replacement-strength]: Replacement is nevertheless strictly stronger than Separation: without it one cannot prove that $\{\mathbb N, \mathcal P(\mathbb N), \mathcal P(\mathcal P(\mathbb N)), \ldots\}$ is a set, where $\mathbb N$ is the set of natural numbers defined below. See [Zermelo set theory](https://en.wikipedia.org/wiki/Zermelo_set_theory).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -511,7 +499,6 @@ def _(mo):
 
     [^hereditarily-finite]: The [hereditarily finite sets](https://en.wikipedia.org/wiki/Hereditarily_finite_set) satisfy all the other axioms but contain no inductive set, so Infinity cannot be derived from the others (provided they are consistent).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -541,7 +528,6 @@ def _(mo):
     Suppose, for contradiction, that $x \in x$. The {term}`singleton` $\{x\}$ is nonempty, so by [Regularity](#ch2-ax-regularity) it has an element $y$ with $y \cap \{x\} = \emptyset$. The only element of $\{x\}$ is $x$, so $y = x$ and $x \cap \{x\} = \emptyset$. But $x \in x$ and $x \in \{x\}$, so $x \in x \cap \{x\}$, a contradiction. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -566,7 +552,6 @@ def _(mo):
 
     **Why it is needed.** Finitely many choices need no axiom: from "$A_1$ is nonempty" a proof may say "let $x_1 \in A_1$," and a proof can contain finitely many such steps. For infinitely many sets with no rule for picking an element, the other axioms are not enough: Choice can be neither proved nor disproved from them [@godel1938; @cohen1963]; see [Axiom of choice](https://en.wikipedia.org/wiki/Axiom_of_choice). Most of mathematics, including this book, accepts it. [Chapter 3](#ch3-thm-countable-unions-of-countable-sets) uses it to show that a countable union of countable sets is countable, and [Chapter 4](#ch4-thm-vitali) uses it to construct the Vitali set, a set of numbers in $[0, 1)$ to which no probability can be assigned consistently. That example is why probabilities are assigned only to a chosen collection of *events* rather than to every subset of the outcomes. An equivalent form of Choice that uses functions appears under Functions below.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -614,7 +599,6 @@ def _(mo):
 
     [^other-pairs]: Any definition with the characteristic property would serve equally well. Kuratowski's is standard because it needs only Pairing.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -690,7 +674,6 @@ def _(mo):
     so that, by the [Coordinates Lemma](#ch2-lem-coordinates), $b \in \operatorname{ran} R \leftrightarrow \exists a\,\big((a, b) \in R\big)$.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -767,7 +750,6 @@ def _(mo):
 
     Such a $c$ is called a *choice function* for $F$. Conversely, if no two members of $F$ share an element and $c$ is a choice function for $F$, then $\operatorname{ran} c$ is a choice set for $F$: it contains $c(A) \in A$, and any $x \in A \cap \operatorname{ran} c$ equals $c(B)$ for some $B \in F$ with $x \in A \cap B$, which forces $B = A$ and $x = c(A)$. So the theorem is equivalent to the Axiom of Choice.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -818,7 +800,6 @@ def _(mo):
 
     Explore the numerals below: the slider picks $n$, and the panel writes $n$ using only braces and $\emptyset$, lists its elements, and checks two facts: $n$ is transitive (proved under Induction below) and $n \notin n$ (proved under [Regularity](#ch2-ax-regularity)).
     """)
-    return
 
 
 @app.cell
@@ -875,7 +856,6 @@ def _(braces, mo, numeral_slider, von_neumann):
     ]
     _table = "| | |\n|:---|:---:|\n" + "\n".join(f"| {a} | {b} |" for a, b in _rows)
     mo.vstack([numeral_slider, mo.md(_table)])
-    return
 
 
 @app.cell(hide_code=True)
@@ -940,7 +920,6 @@ def _(mo):
     - **The inductive step must hold for every $n$, including the smallest ones.** The famous false proof that [all horses are the same color](https://en.wikipedia.org/wiki/All_horses_are_the_same_color) has a valid base case and an inductive step that works for every $n$ except the step from one horse to two.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -971,7 +950,6 @@ def _(mo):
 
     [^injective-informal]: Used informally here; injective functions are defined in [Chapter 3](#ch3-sec-injections-surjections-and-bijections).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1027,7 +1005,6 @@ def _(mo):
     *Uniqueness.* If $h'$ also satisfies both equations, let $E := \{n \in \mathbb N : h(n) = h'(n)\}$. Then $0 \in E$, and if $n \in E$, then $h(\operatorname{succ}(n)) = g(n, h(n)) = g(n, h'(n)) = h'(\operatorname{succ}(n))$. By Induction and [Equality of Functions](#ch2-lem-equality-of-functions), $h = h'$. $\blacksquare$
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1045,7 +1022,6 @@ def _(mo):
 
     [^measurements-fixed]: Treating the measurements as given makes $G$ a fixed function. In [Chapter 5](#ch5-sec-the-measurement-noise-model) the measurements become random variables, and the recursion is applied to each possible sequence of measurements.
     """)
-    return
 
 
 @app.cell
@@ -1108,7 +1084,6 @@ def _(gain_choice, graphic, mo, np, plt, scale_z, steps_slider):
         rf" = {_xhat[_K - 1]:.2f} + {_a:.3f}\,({scale_z[_K - 1]:.2f} - {_xhat[_K - 1]:.2f}) = {_xhat[_K]:.2f}$ kg."
     )
     mo.vstack([mo.hstack([steps_slider, gain_choice], justify="start", wrap=True, gap=2), _plot, _step_text])
-    return
 
 
 @app.cell(hide_code=True)
@@ -1120,7 +1095,6 @@ def _(mo):
     - **The theorem is about exact values.** A computer evaluates $h(1), h(2), \ldots$ in finite-precision arithmetic, so the computed values can drift from the exact ones over many steps. [Chapter 14](#ch14-sec-numerical-stability) discusses this for the {term}`Kalman filter <kalman filter>`.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1173,7 +1147,6 @@ def _(mo):
     Each {term}`statement` is proved by induction from the recursive equations above; the full {term}`proofs <proof>` are in [Appendix B: Arithmetic on the Natural Numbers](#appb-sec-arithmetic-on-the-natural-numbers). To see the pattern, here is $0 + n = n$, by induction on $n$: $0 + 0 = 0$ by the first equation for addition, and if $0 + n = n$, then $0 + (n + 1) = (0 + n) + 1 = n + 1$ by the second.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1196,7 +1169,6 @@ def _(mo):
 
     [Chapter 3](#ch3) develops the set theory that probability needs: complements and De Morgan's laws, images and preimages (the tools behind the definition of a random variable), sizes of infinite sets, and the real numbers as a complete ordered field. To see the integers, rationals, and real numbers constructed from $\mathbb N$, read [Appendix B](#appb) before or alongside Chapter 3.
     """)
-    return
 
 
 if __name__ == "__main__":
