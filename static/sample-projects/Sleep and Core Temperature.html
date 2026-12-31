@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep and Core Temperature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a research write-up whose figures are live instruments; calm and exact
+   IDEA    a journal article with a polysomnography figure plate: every trace on one overnight clock
+   PICTURE the night as stacked tracks (stage, slow waves, core temperature, wavelet power) across the full width
+   COLOUR  white ground, near-black ink, ultramarine for links and controls; data in validated series hues
+   TYPE    Spectral 600 for headings + Inter for text and figures
+   LAYOUT  modest title and controls, then the wide figure; results beside small figures; one reading column with a margin of facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#575b68,#a5a8b8);--rule:light-dark(#e1e1e8,#2a2e3c);--grid:light-dark(#efeff4,#1c202d);--axis:light-dark(#c2c2cb,#4b5061);--accent:light-dark(#1d2bd8,#a6afff);--panel:light-dark(#f5f5f9,#161a26);--wash:light-dark(#eef0fd,#1a1f3a);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--heat0:light-dark(#f8fbff,#0f1117);--heat1:light-dark(#cce3fd,#0e3d7e);--heat2:light-dark(#84b9f3,#1b64be);--heat3:light-dark(#338ced,#338ced);--heat4:light-dark(#1b64be,#84b9f3);--heat5:light-dark(#0e3d7e,#cce3fd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding-block:clamp(22px,3.4vw,46px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(31px,4.4vw,50px);max-width:24ch}
+h2{font-size:clamp(25px,2.6vw,31px);margin:1.9em 0 .45em}
+h3{font-size:20px;margin:1.5em 0 .35em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:2px}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:68ch;margin-top:14px}
+.top{padding-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{font:500 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;position:relative}
+.btn:hover{background:var(--panel)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.plot:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:16px}
+.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink)}
+label.field{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.status b{color:var(--ink);font-weight:600}
+.status.err{color:light-dark(#b42318,#ff9b8f)}
+.progress{height:3px;background:var(--rule);border-radius:2px;overflow:hidden;margin-top:8px;max-width:520px;visibility:hidden}
+.progress.on{visibility:visible}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.tag{display:inline-block;font:600 13px/1.5 Inter,system-ui,sans-serif;padding:1px 9px;border-radius:999px;background:var(--wash);color:var(--accent);white-space:nowrap}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:86ch}
+figcaption b{color:var(--ink);font-weight:600}
+.plot{position:relative;width:100%;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.plot>canvas{position:absolute;inset:0;width:100%;height:100%}
+.plot>canvas.overlay{pointer-events:none}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 2px 12px rgb(0 0 0/.14);min-width:120px;max-width:270px}
+.tip-head{font-weight:600;margin-bottom:3px}
+.tip-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip-row i{width:12px;height:2px;border-radius:1px;flex:none}
+.tip-row b{font-weight:600}
+.tip-row span{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:16px;height:2px;border-radius:1px;display:inline-block}
+.legend i.dot{width:8px;height:8px;border-radius:50%}
+.legend i.box{width:12px;height:12px;border-radius:2px}
+.fighead{font:600 16px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+.figsub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:4px 0 22px}
+.key div{padding:14px 14px 14px 0}
+.key b{display:block;font:600 clamp(22px,2.3vw,28px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.key span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.v{white-space:nowrap;font-weight:600}
+td.n{color:var(--muted)}
+.grp{display:block;color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:14px}
+.bar .track{position:relative;height:14px}
+.bar .track i{position:absolute;top:0;height:14px;border-radius:3px;background:var(--s2)}
+.bar .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--axis)}
+.bar b{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.results{grid-template-columns:minmax(0,1fr)}}
+.article{display:grid;grid-template-columns:minmax(0,720px) minmax(0,320px);gap:clamp(28px,5vw,72px);align-items:start}
+.article aside{position:sticky;top:20px;font-size:15px;border-top:2px solid var(--ink);padding-top:12px}
+.article aside h3{font-size:18px;margin:.2em 0 .5em}
+.article aside dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.article aside dt{color:var(--muted)}
+.article aside dd{margin:0}
+.read>h2:first-child{margin-top:.2em}
+.read p,.read li{font-size:16.5px;max-width:70ch}
+.read ol,.read ul{padding-left:1.25em}
+.read li{margin:.45em 0}
+.eq{font:15px/1.6 "Spectral",Georgia,serif;background:var(--panel);border-radius:6px;padding:10px 14px;margin:.8em 0;overflow-x:auto;white-space:nowrap}
+.eq i{font-style:italic}
+.lab{border-left:3px solid var(--rule);padding-left:14px;margin:1em 0}
+.lab h3{margin-top:.2em}
+.refs{font-size:14.5px;padding-left:1.6em}
+.refs li{margin:.5em 0;overflow-wrap:anywhere;max-width:none}
+.refs li:target{background:var(--wash)}
+sup{line-height:0}
+sup a{text-decoration:none;font-size:.78em;padding:0 1px}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.copybox{width:100%;min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace;margin-top:8px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:980px){.article{grid-template-columns:minmax(0,1fr)}.article aside{position:static;order:-1}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}.stack td.v{white-space:normal;text-align:right}.key b{font-size:22px}.mtable thead{display:none}.mtable tr{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}.mtable td{display:block;border:0;padding:1px 0}.mtable td.v{white-space:normal;font-size:15px}.mtable .grp{display:inline;margin-left:6px}.mtable .grp::before{content:'· '}}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Separating sleep from the clock in core temperature</h1>
+    <p class="lede">A signal-processing project on the <a href="https://physionet.org/content/sleep-edfx/1.0.0/">Sleep-EDF Expanded</a> database: it measures how much of the nightly drop in rectal temperature comes from sleep itself, removes it to expose the circadian rhythm, and looks for ultradian structure tied to sleep cycles.</p>
+    <div class="controls" id="controls">
+      <button class="btn" id="btnSim" aria-pressed="true" type="button">Simulated night</button>
+      <span class="btn" id="btnLoad">Load Sleep-EDF files…<input id="file" type="file" accept=".edf,.EDF" multiple aria-label="Choose a Sleep-EDF PSG file and its hypnogram"></span>
+      <label class="field" for="wsrc">Wavelet input
+        <select id="wsrc"><option value="residual">Model residual</option><option value="detrended">Detrended temperature</option></select>
+      </label>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Analysing the simulated night…</p>
+    <div class="progress" id="prog"><i></i></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <figure>
+      <p class="fighead" id="figTitle">One night on one clock <span class="tag" id="simTag">Simulated record</span></p>
+      <div class="legend" id="legend1"></div>
+      <div id="tracks"></div>
+      <figcaption><b>Figure 1.</b> <span id="cap1">Expert sleep stages (REM drawn thick)</span>, EEG slow-wave activity per 30-second epoch (thin) with a 4.5-minute running median, rectal temperature (1-minute medians, thin grey; cleaned and smoothed, orange) with the fitted rhythm-plus-masking model and its circadian part alone (dashed), and Morlet wavelet power of the model residual. The shaded span is the main sleep period; the paler wash over the wavelet panel is the cone of influence. Move along the figure, or focus it and use the arrow keys, to read every track at one moment.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="padding-top:4px">
+  <div class="wrap">
+    <h2 style="margin-top:0">What this record shows</h2>
+    <div class="key" id="key"></div>
+    <div class="results">
+      <div>
+        <div class="tbl"><table class="mtable" id="metrics"><thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+        <p class="status" id="notes"></p>
+        <p style="margin-top:14px"><button class="btn" id="btnCopy" type="button">Copy epoch table (CSV)</button></p>
+        <div id="copyHolder"></div>
+      </div>
+      <div style="display:grid;gap:26px">
+        <figure>
+          <p class="fighead">Wavelet spectrum, asleep vs awake</p>
+          <div class="legend"><span><i style="background:var(--s1)"></i>Asleep</span><span><i style="background:var(--s2)"></i>Awake</span></div>
+          <div id="gws"></div>
+          <figcaption>Time-averaged wavelet power of the model residual outside the cone of influence. White noise would sit at 1.</figcaption>
+        </figure>
+        <figure>
+          <p class="fighead">Slow waves vs temperature, 60–150 min band</p>
+          <div id="xc"></div>
+          <figcaption>Cross-correlation within the main sleep period. The extremum is taken within ±40 min (shaded) because band-limited signals oscillate; a positive lag means temperature follows slow-wave activity.</figcaption>
+        </figure>
+        <figure>
+          <p class="fighead">Temperature slope by sleep stage</p>
+          <div class="bars" id="slopes"></div>
+          <figcaption>Mean rate of change of smoothed temperature (°C per hour) during each expert-scored stage of the main sleep period.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<article class="band" style="padding-top:8px">
+  <div class="wrap article">
+    <div class="read">
+      <h2>Temperature falls at sleep onset for two reasons, and a small dynamic model can tell them apart</h2>
+      <p>Core body temperature follows a circadian rhythm with its minimum in the early morning, but sleep itself also cools the body. In a single night those two effects overlap almost perfectly, so the raw nadir mixes clock time with sleep timing. This project treats sleep as an input to a first-order system, estimates how strongly and how quickly it cools the body, subtracts that effect, and reads the remaining circadian rhythm and ultradian fluctuations.</p>
+      <p>The framing comes most directly from Benjamin Smarr's work on temperature as a multi-timescale signal. In mice, frequency analysis of one-minute core temperature identified successful pregnancies within hours of pairing<sup><a href="#r4">4</a></sup>, and wavelet analysis showed that sex differences in variability depend on the timescale being examined<sup><a href="#r5">5</a></sup>. Smarr and collaborators later argued that endocrine ultradian rhythms behave like coupled oscillators<sup><a href="#r6">6</a></sup> and built modified wavelet methods to quantify how ultradian and circadian rhythms interact<sup><a href="#r7">7</a></sup>. In people, ring-measured temperature captured fever-like rises during COVID-19<sup><a href="#r8">8</a></sup> and contributed to an algorithm in the TemPredict study that flagged infection about 2.75 days before testing<sup><a href="#r9">9</a></sup>.</p>
+      <p>The demasking step follows two recent papers from the same group. Burks and Smarr fitted a parsimonious dynamical model that removes the heating effect of locomotor activity from mouse core temperature, leaving the endogenous signal<sup><a href="#r10">10</a></sup>, and a physics-informed model of wearable skin temperature during sleep explained more variance than an equally simple linear model and separated people with perfusion-related cardiovascular conditions<sup><a href="#r11">11</a></sup>. Here the perturbing input is sleep rather than running.</p>
+
+      <h2>The dataset is 197 overnight recordings, 153 of them with rectal temperature</h2>
+      <p>Sleep-EDF Expanded is an open PhysioNet database of whole-night polysomnography<sup><a href="#r1">1</a>,<a href="#r3">3</a></sup>. Its Sleep Cassette part comes from a 1987–1991 study of age effects on sleep in healthy adults aged 25 to 101, recorded at home for about 20 hours on each of two consecutive days<sup><a href="#r2">2</a></sup>. The EEG (Fpz-Cz, Pz-Oz) and horizontal EOG are sampled at 100 Hz; the chin EMG envelope, oro-nasal airflow and rectal temperature at 1 Hz. Technicians scored each 30-second epoch with the Rechtschaffen and Kales rules (W, 1, 2, 3, 4, R, movement time, unscored).</p>
+      <p>To run the analysis on real data, download a PSG file and its hypnogram from the <code>sleep-cassette</code> folder, for example <a href="https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf">SC4001E0-PSG.edf</a> (46 MB) and <a href="https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4001EC-Hypnogram.edf">SC4001EC-Hypnogram.edf</a>, then choose both with <b>Load Sleep-EDF files</b>. The files are read in your browser; nothing is uploaded. A PSG file on its own also works: sleep and wake are then scored automatically.</p>
+
+      <h2>The pipeline runs in eight steps, all in this page</h2>
+      <ol>
+        <li><b>Read EDF and EDF+.</b> Each header gives physical and digital ranges, so a stored integer <i>d</i> becomes <i>x</i> = (<i>d</i> − <i>d</i><sub>min</sub>)(<i>p</i><sub>max</sub> − <i>p</i><sub>min</sub>)/(<i>d</i><sub>max</sub> − <i>d</i><sub>min</sub>) + <i>p</i><sub>min</sub>. Hypnogram annotations are expanded to 30-second epochs and R&amp;K stages 3 and 4 are merged into N3.</li>
+        <li><b>EEG spectra.</b> For every epoch, a Welch power spectrum (4-second Hann windows, 50% overlap)<sup><a href="#r21">21</a></sup> is integrated into bands: slow-wave activity 0.5–4.5 Hz, theta, alpha, sigma 12–16 Hz and beta 16–30 Hz. An epoch is marked as artifact when its total power is more than ten times the median of the surrounding 20 minutes, a local rule that does not mistake deep sleep for noise.</li>
+        <li><b>Sleep and wake without a hypnogram.</b> Each epoch gets a score <i>z</i>(log δ/β) − 0.6 <i>z</i>(log EMG) from robust z-scores; an Otsu threshold splits the scores and a five-epoch median filter removes flicker. When the expert hypnogram is loaded, agreement is reported as Cohen's κ.</li>
+        <li><b>Temperature cleaning.</b> One-minute medians are rejected outside 33–41 °C, more than 0.3 °C from a 61-minute running median, or at jumps above 0.12 °C per minute, with two minutes of padding. Gaps up to 90 minutes are interpolated, and a zero-phase second-order Butterworth low-pass (30-minute cut-off) gives the smoothed curve used for the nadir.</li>
+        <li><b>Rhythm plus masking.</b> Temperature is modelled as
+          <div class="eq"><i>T</i>(<i>t</i>) = <i>M</i> + <i>a</i> cos ω<i>t</i> + <i>b</i> sin ω<i>t</i> + β <i>m</i><sub>τ</sub>(<i>t</i>) + ε,&nbsp;&nbsp; ω = 2π/24 h,&nbsp;&nbsp; <i>m</i><sub>τ</sub>[<i>k</i>] = <i>m</i><sub>τ</sub>[<i>k</i>−1] + (<i>S</i>[<i>k</i>] − <i>m</i><sub>τ</sub>[<i>k</i>−1])/τ</div>
+          where <i>S</i> is 1 when asleep. For each τ on a grid from 5 to 240 minutes the other terms are fitted by least squares, and the τ with the smallest residual wins. The model is compared with the cosinor alone<sup><a href="#r20">20</a></sup> by BIC, and the circadian part alone gives the demasked minimum.</li>
+        <li><b>Wavelets.</b> A Morlet transform (ω₀ = 6) of the model residual covers periods from 20 minutes to 8 hours, normalized by the series variance so that white noise has power 1; values inside the cone of influence are not averaged<sup><a href="#r19">19</a></sup>.</li>
+        <li><b>Slow-wave decay.</b> The 75th percentile of NREM slow-wave activity in each hour of the main sleep period is fitted with a log-linear line, giving a decay time constant.</li>
+        <li><b>Ultradian coupling.</b> Slow-wave activity and the temperature residual are band-passed to 60–150 minutes and cross-correlated within the main sleep period.</li>
+      </ol>
+
+      <h2>How work from the three labs shaped the design</h2>
+      <div class="lab">
+        <h3>Benjamin Smarr: time structure first</h3>
+        <p>The wavelet panel, the sleep-versus-wake spectrum and the habit of asking which timescale carries the signal come from Smarr's analyses of continuous temperature<sup><a href="#r4">4</a>–<a href="#r7">7</a></sup>, summarised in his group's review of data science for circadian biology<sup><a href="#r13">13</a></sup>. The Sleep Cassette subjects span 25 to 101 years, so age is the natural next variable: in more than 20,000 TemPredict participants, people aged 65 and over had lower distal skin temperature during naps than those aged 30 and under<sup><a href="#r12">12</a></sup>.</p>
+      </div>
+      <div class="lab">
+        <h3>Ryan McGinnis: validate against the clinical reference</h3>
+        <p>McGinnis co-authored a validation of an adhesive wearable sensor against polysomnography, which matched PSG heart rate within an RMSE of 5 beats per minute and detected periodic limb movements with an AUC of 0.88<sup><a href="#r14">14</a></sup>. That is why the automatic sleep/wake scorer here is always checked against the expert hypnogram before its output is trusted. Ring-based LEMURS studies of first-year students that he co-authored linked nightly sleep to weekly stress<sup><a href="#r15">15</a></sup> and found that <em>when</em> the overnight heart-rate minimum occurs relates to mental health<sup><a href="#r16">16</a></sup>; the timing of the temperature nadir relative to sleep onset reported here is the thermal counterpart of that measure.</p>
+      </div>
+      <div class="lab">
+        <h3>Robert Scheidt: low-order system identification</h3>
+        <p>Scheidt, Dingwell and Mussa-Ivaldi used system identification to show that adaptation to randomly varying force fields could be predicted from the previous trial alone<sup><a href="#r17">17</a></sup>, and later used state variables estimated from behaviour to find neural correlates of that memory with fMRI<sup><a href="#r18">18</a></sup>. The masking term is the same kind of model applied to a slower loop: <i>m</i><sub>τ</sub>[<i>k</i>] = (1 − 1/τ) <i>m</i><sub>τ</sub>[<i>k</i>−1] + (1/τ) <i>S</i>[<i>k</i>] is a first-order autoregressive filter with sleep as its exogenous input, and its two parameters are read off the data rather than assumed.</p>
+      </div>
+
+      <h2>Reading the numbers, and where they can mislead</h2>
+      <ul>
+        <li>A Sleep Cassette recording covers about 20 hours, less than one circadian cycle, so the cosinor amplitude and the masking gain trade off. Compare the cosinor-alone amplitude with the demasked one: the gap is the part of the nightly drop that sleep explains.</li>
+        <li>The masking model is linear and first order. Real thermoregulation includes distal vasodilation, posture and activity; a large τ can also absorb slow drifts.</li>
+        <li>Rectal probes slip. The rejection rules catch drops and dropouts but cannot recover what the probe never measured, so check the usable-minutes figure.</li>
+        <li>Slow-wave decay mixes the homeostatic decline with the changing share of N3 across the night.</li>
+        <li>The coupling estimate rests on four or five sleep cycles and band-limited signals, so treat it as exploratory and look at the whole cross-correlation curve.</li>
+        <li>The simulated night is synthetic: its sleep masking (−0.28 °C, τ = 45 min), circadian minimum (05:00) and REM-linked warming were built in to test the pipeline and are not findings.</li>
+      </ul>
+      <p>A natural extension is to run all 153 Sleep Cassette nights and relate masking gain, demasked phase and nadir latency to age, the variable the original study was designed around<sup><a href="#r2">2</a></sup>.</p>
+
+      <h2 id="refs">References</h2>
+      <ol class="refs">
+        <li id="r1">Kemp B, Zwinderman AH, Tuk B, Kamphuisen HAC, Oberyé JJL. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. <i>IEEE Trans Biomed Eng.</i> 2000;47(9):1185–1194. <a href="https://doi.org/10.1109/10.867928">doi:10.1109/10.867928</a></li>
+        <li id="r2">Mourtazaev MS, Kemp B, Zwinderman AH, Kamphuisen HAC. Age and gender affect different characteristics of slow waves in the sleep EEG. <i>Sleep.</i> 1995;18(7):557–564. <a href="https://doi.org/10.1093/sleep/18.7.557">doi:10.1093/sleep/18.7.557</a></li>
+        <li id="r3">Pollard T, et al. PhysioNet as a global platform for biomedical research. <i>Nature Health.</i> 2026. <a href="https://doi.org/10.1038/s44360-026-00096-z">doi:10.1038/s44360-026-00096-z</a></li>
+        <li id="r4"><b>Smarr BL</b>, Zucker I, Kriegsfeld LJ. Detection of successful and unsuccessful pregnancies in mice within hours of pairing through frequency analysis of high temporal resolution core body temperature data. <i>PLoS One.</i> 2016;11(7):e0160127. <a href="https://doi.org/10.1371/journal.pone.0160127">doi:10.1371/journal.pone.0160127</a></li>
+        <li id="r5"><b>Smarr BL</b>, Grant AD, Zucker I, Prendergast BJ, Kriegsfeld LJ. Sex differences in variability across timescales in BALB/c mice. <i>Biol Sex Differ.</i> 2017;8:7. <a href="https://doi.org/10.1186/s13293-016-0125-3">doi:10.1186/s13293-016-0125-3</a></li>
+        <li id="r6">Grant AD, Wilsterman K, <b>Smarr BL</b>, Kriegsfeld LJ. Evidence for a coupled oscillator model of endocrine ultradian rhythms. <i>J Biol Rhythms.</i> 2018;33(5):475–496. <a href="https://doi.org/10.1177/0748730418791423">doi:10.1177/0748730418791423</a></li>
+        <li id="r7">Riggle JP, Kay LM, Onishi KG, Falk DT, <b>Smarr BL</b>, Zucker I, Prendergast BJ. Modified wavelet analyses permit quantification of dynamic interactions between ultradian and circadian rhythms. <i>J Biol Rhythms.</i> 2022;37(6):631–654. <a href="https://doi.org/10.1177/07487304221128652">doi:10.1177/07487304221128652</a></li>
+        <li id="r8"><b>Smarr BL</b>, Aschbacher K, Fisher SM, Chowdhary A, Dilchert S, Puldon K, Rao A, Hecht FM, Mason AE. Feasibility of continuous fever monitoring using wearable devices. <i>Sci Rep.</i> 2020;10:21640. <a href="https://doi.org/10.1038/s41598-020-78355-6">doi:10.1038/s41598-020-78355-6</a></li>
+        <li id="r9">Mason AE, Hecht FM, Davis SK, et al.; <b>Smarr BL</b> (senior author). Detection of COVID-19 using multimodal data from a wearable device: results from the first TemPredict Study. <i>Sci Rep.</i> 2022;12:3463. <a href="https://doi.org/10.1038/s41598-022-07314-0">doi:10.1038/s41598-022-07314-0</a></li>
+        <li id="r10">Burks JH, <b>Smarr BL</b>. Dynamical model of aperiodic locomotor activity effects on mouse core body temperature removes transient perturbations from longitudinal temperature signals. <i>Sci Rep.</i> 2026;16:2164. <a href="https://doi.org/10.1038/s41598-025-31953-8">doi:10.1038/s41598-025-31953-8</a></li>
+        <li id="r11">Burks JH, Hartogensis W, Dilchert S, Mason AE, <b>Smarr BL</b>. Wearable-derived skin temperature dynamics during sleep reveal cardiovascular perfusion deficits through mechanistic modeling. <i>NPJ Digit Med.</i> 2026;9:464. <a href="https://doi.org/10.1038/s41746-026-02633-2">doi:10.1038/s41746-026-02633-2</a></li>
+        <li id="r12">Soltani S, Hartogensis W, Kasl P, Dasgupta S, Dilchert S, Hecht FM, <b>Smarr BL</b>, Mason AE. Age-related patterns in distal skin temperature during naps. <i>Sleep.</i> 2026;49(6):zsag077. <a href="https://doi.org/10.1093/sleep/zsag077">doi:10.1093/sleep/zsag077</a></li>
+        <li id="r13">Soltani S, Burks JH, <b>Smarr BL</b>. Augmenting circadian biology research with data science. <i>J Biol Rhythms.</i> 2025;40(2):143–170. <a href="https://doi.org/10.1177/07487304241310923">doi:10.1177/07487304241310923</a></li>
+        <li id="r14">Jortberg E, Silva I, Bhatkar V, <b>McGinnis RS</b>, Sen-Gupta E, Morey B, Wright JA Jr, Pindado J, Bianchi MT. A novel adhesive biosensor system for detecting respiration, cardiac, and limb movement signals during sleep: validation with polysomnography. <i>Nat Sci Sleep.</i> 2018;10:397–408. <a href="https://doi.org/10.2147/NSS.S179588">doi:10.2147/NSS.S179588</a></li>
+        <li id="r15">Bloomfield LSP, Fudolig MI, Kim J, Llorin J, Lovato JL, McGinnis EW, <b>McGinnis RS</b>, Price M, Ricketts TH, Dodds PS, Stanton K, Danforth CM. Predicting stress in first-year college students using sleep data from wearable devices. <i>PLOS Digit Health.</i> 2024;3(4):e0000473. <a href="https://doi.org/10.1371/journal.pdig.0000473">doi:10.1371/journal.pdig.0000473</a></li>
+        <li id="r16">Fudolig MI, Bloomfield LSP, Price M, Bird YM, Hidalgo JE, Kim JN, Llorin J, Lovato J, McGinnis EW, <b>McGinnis RS</b>, Ricketts T, Stanton K, Dodds PS, Danforth CM. The two fundamental shapes of sleep heart rate dynamics and their connection to mental health in college students. <i>Digit Biomark.</i> 2024;8(1):120–131. <a href="https://doi.org/10.1159/000539487">doi:10.1159/000539487</a></li>
+        <li id="r17"><b>Scheidt RA</b>, Dingwell JB, Mussa-Ivaldi FA. Learning to move amid uncertainty. <i>J Neurophysiol.</i> 2001;86(2):971–985. <a href="https://doi.org/10.1152/jn.2001.86.2.971">doi:10.1152/jn.2001.86.2.971</a></li>
+        <li id="r18"><b>Scheidt RA</b>, Zimbelman JL, Salowitz NMG, Suminski AJ, Mosier KM, Houk J, Simo L. Remembering forward: neural correlates of memory and prediction in human motor adaptation. <i>NeuroImage.</i> 2012;59(1):582–600. <a href="https://doi.org/10.1016/j.neuroimage.2011.07.072">doi:10.1016/j.neuroimage.2011.07.072</a></li>
+        <li id="r19">Torrence C, Compo GP. A practical guide to wavelet analysis. <i>Bull Am Meteorol Soc.</i> 1998;79(1):61–78. <a href="https://doi.org/10.1175/1520-0477(1998)079%3C0061:APGTWA%3E2.0.CO;2">doi:10.1175/1520-0477(1998)079&lt;0061:APGTWA&gt;2.0.CO;2</a></li>
+        <li id="r20">Cornelissen G. Cosinor-based rhythmometry. <i>Theor Biol Med Model.</i> 2014;11:16. <a href="https://doi.org/10.1186/1742-4682-11-16">doi:10.1186/1742-4682-11-16</a></li>
+        <li id="r21">Welch PD. The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms. <i>IEEE Trans Audio Electroacoust.</i> 1967;15(2):70–73. <a href="https://doi.org/10.1109/TAU.1967.1161901">doi:10.1109/TAU.1967.1161901</a></li>
+      </ol>
+    </div>
+    <aside>
+      <h3>Dataset at a glance</h3>
+      <dl>
+        <dt>Source</dt><dd>PhysioNet, Sleep-EDF Database Expanded v1.0.0</dd>
+        <dt>Size</dt><dd>197 recordings, 8.1 GB</dd>
+        <dt>Licence</dt><dd>Open Data Commons Attribution v1.0</dd>
+        <dt>Signals</dt><dd>EEG ×2, EOG, chin EMG, airflow, rectal temperature, event marker</dd>
+        <dt>Rates</dt><dd>100 Hz EEG/EOG; 1 Hz others</dd>
+        <dt>Scoring</dt><dd>R&amp;K stages per 30 s</dd>
+        <dt>Format</dt><dd>EDF signals, EDF+ hypnograms</dd>
+      </dl>
+      <h3 style="margin-top:1.2em">Measures on this page</h3>
+      <p style="margin:.3em 0;color:var(--muted)">Masking gain β and time constant τ; demasked circadian minimum; nadir clock time and latency; slow-wave decay; ultradian power asleep vs awake; slow-wave–temperature lag; automatic-vs-expert κ.</p>
+    </aside>
+  </div>
+</article>
+<footer class="band foot"><div class="wrap">Analysis code runs entirely in this page. The demo record is simulated to resemble a Sleep Cassette night and is labelled wherever it appears.</div></footer>
+
+<script>
+/* core.js: shared signal processing, file parsers (EDF/EDF+, WFDB, delimited text) and canvas plots.
+   No DOM access at load time, so the numeric parts run in Node for testing. */
+const Core = (() => {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const isFiniteNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
+  /* ---------------- descriptive statistics ---------------- */
+  function nanmean(a, i0 = 0, i1 = a.length) {
+    let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && v !== Infinity && v !== -Infinity) { s += v; n++; } }
+    return n ? s / n : NaN;
+  }
+  function nanstd(a, i0 = 0, i1 = a.length) {
+    const m = nanmean(a, i0, i1); let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && Number.isFinite(v)) { s += (v - m) * (v - m); n++; } }
+    return n > 1 ? Math.sqrt(s / (n - 1)) : NaN;
+  }
+  function finite(a) { const out = []; for (let i = 0; i < a.length; i++) { const v = a[i]; if (Number.isFinite(v)) out.push(v); } return out; }
+  function quantile(a, q) {
+    const v = finite(a).sort((x, y) => x - y);
+    if (!v.length) return NaN;
+    const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
+  }
+  const median = (a) => quantile(a, 0.5);
+  function mad(a) { const m = median(a); return median(Array.from(a, (v) => Math.abs(v - m))); }
+  function sum(a) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; }
+
+  /* Small dense linear solve (Gaussian elimination with partial pivoting). */
+  function solve(A, b) {
+    const n = b.length, M = A.map((r) => Float64Array.from(r)), x = Float64Array.from(b);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      if (Math.abs(M[p][c]) < 1e-14) return null;
+      [M[c], M[p]] = [M[p], M[c]]; [x[c], x[p]] = [x[p], x[c]];
+      for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (!f) continue; for (let k = c; k < n; k++) M[r][k] -= f * M[c][k]; x[r] -= f * x[c]; }
+    }
+    for (let r = n - 1; r >= 0; r--) { let s = x[r]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+    return x;
+  }
+  /* Ordinary least squares on column vectors; rows with any NaN (or mask false) are skipped. */
+  function lstsq(cols, y, mask) {
+    const k = cols.length, n = y.length, A = Array.from({ length: k }, () => new Float64Array(k)), b = new Float64Array(k);
+    let used = 0;
+    for (let i = 0; i < n; i++) {
+      if (mask && !mask[i]) continue;
+      const yi = y[i]; if (!Number.isFinite(yi)) continue;
+      let ok = true; for (let c = 0; c < k; c++) if (!Number.isFinite(cols[c][i])) { ok = false; break; }
+      if (!ok) continue;
+      used++;
+      for (let r = 0; r < k; r++) { const xr = cols[r][i]; b[r] += xr * yi; for (let c = r; c < k; c++) A[r][c] += xr * cols[c][i]; }
+    }
+    for (let r = 0; r < k; r++) for (let c = 0; c < r; c++) A[r][c] = A[c][r];
+    const beta = used >= k ? solve(A, b) : null;
+    if (!beta) return { beta: null, rss: NaN, r2: NaN, n: used };
+    let rss = 0, ym = 0, m = 0;
+    const fit = new Float64Array(n).fill(NaN);
+    for (let i = 0; i < n; i++) {
+      let f = 0; let ok = true;
+      for (let c = 0; c < k; c++) { const v = cols[c][i]; if (!Number.isFinite(v)) { ok = false; break; } f += beta[c] * v; }
+      if (ok) fit[i] = f;
+      if ((mask && !mask[i]) || !ok || !Number.isFinite(y[i])) continue;
+      rss += (y[i] - f) ** 2; ym += y[i]; m++;
+    }
+    ym /= m; let tss = 0;
+    for (let i = 0; i < n; i++) { if ((mask && !mask[i]) || !Number.isFinite(y[i]) || !Number.isFinite(fit[i])) continue; tss += (y[i] - ym) ** 2; }
+    return { beta, rss, r2: tss > 0 ? 1 - rss / tss : NaN, n: m, fit };
+  }
+  function linreg(x, y) {
+    const r = lstsq([Array.from(x, () => 1), x], y);
+    return r.beta ? { intercept: r.beta[0], slope: r.beta[1], r2: r.r2, n: r.n } : { intercept: NaN, slope: NaN, r2: NaN, n: r.n };
+  }
+  function pearson(x, y) {
+    let n = 0, mx = 0, my = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { mx += x[i]; my += y[i]; n++; }
+    if (n < 3) return NaN; mx /= n; my /= n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+    return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : NaN;
+  }
+
+  /* ---------------- deterministic randomness ---------------- */
+  function rng(seed) {
+    let s = (seed >>> 0) || 1;
+    const u = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    let spare = null;
+    const n = () => { if (spare !== null) { const v = spare; spare = null; return v; } let a = 0; while (a === 0) a = u(); const b = u(); const r = Math.sqrt(-2 * Math.log(a)); spare = r * Math.sin(TAU * b); return r * Math.cos(TAU * b); };
+    return { u, n };
+  }
+  /* A fixed table of Gaussian draws for cheap per-sample noise in synthetic streams. */
+  const GTAB_BITS = 16, GTAB = (() => { const g = rng(20240611), t = new Float32Array(1 << GTAB_BITS); for (let i = 0; i < t.length; i++) t[i] = g.n(); return t; })();
+  function hashIndex(i, salt) { let h = Math.imul((i | 0) ^ Math.imul(salt | 0, 0x9E3779B1), 0x85EBCA6B); h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35); h ^= h >>> 16; return h >>> 0; }
+  const gaussAt = (i, salt) => GTAB[hashIndex(i, salt) & ((1 << GTAB_BITS) - 1)];
+
+  /* ---------------- FFT and spectra ---------------- */
+  const nextPow2 = (n) => { let p = 1; while (p < n) p <<= 1; return p; };
+  const fftCache = new Map();
+  function fftTables(n) {
+    let t = fftCache.get(n); if (t) return t;
+    const lv = Math.round(Math.log2(n)); if ((1 << lv) !== n) throw new Error('FFT length must be a power of two');
+    const cos = new Float64Array(n >> 1), sin = new Float64Array(n >> 1), rev = new Uint32Array(n);
+    for (let i = 0; i < n >> 1; i++) { cos[i] = Math.cos(TAU * i / n); sin[i] = Math.sin(TAU * i / n); }
+    for (let i = 0; i < n; i++) { let r = 0, x = i; for (let j = 0; j < lv; j++) { r = (r << 1) | (x & 1); x >>>= 1; } rev[i] = r; }
+    t = { cos, sin, rev }; fftCache.set(n, t); return t;
+  }
+  function fft(re, im, inverse = false) {
+    const n = re.length, { cos, sin, rev } = fftTables(n);
+    for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1, step = n / size;
+      for (let i = 0; i < n; i += size) {
+        for (let j = i, k = 0; j < i + half; j++, k += step) {
+          const c = cos[k], s = inverse ? sin[k] : -sin[k], a = j + half;
+          const tr = re[a] * c - im[a] * s, ti = re[a] * s + im[a] * c;
+          re[a] = re[j] - tr; im[a] = im[j] - ti; re[j] += tr; im[j] += ti;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  const winCache = new Map();
+  function hann(n) { let w = winCache.get(n); if (w) return w; w = new Float64Array(n); for (let i = 0; i < n; i++) w[i] = 0.5 - 0.5 * Math.cos(TAU * i / n); winCache.set(n, w); return w; }
+  /* Welch PSD (one-sided density, Hann window, mean-removed segments) matching scipy.signal.welch defaults. */
+  function welch(x, fs, opt = {}) {
+    const n = x.length, nper = Math.min(opt.nperseg || 256, n), nover = opt.noverlap ?? (nper >> 1), nfft = opt.nfft || nextPow2(nper);
+    const w = hann(nper); let wss = 0; for (let i = 0; i < nper; i++) wss += w[i] * w[i];
+    const step = nper - nover, nseg = n >= nper ? Math.floor((n - nper) / step) + 1 : 0, nf = (nfft >> 1) + 1;
+    const p = new Float64Array(nf), f = new Float64Array(nf), re = new Float64Array(nfft), im = new Float64Array(nfft);
+    for (let k = 0; k < nf; k++) f[k] = k * fs / nfft;
+    let used = 0;
+    for (let s = 0; s < nseg; s++) {
+      const off = s * step; let m = 0, bad = false;
+      for (let i = 0; i < nper; i++) { const v = x[off + i]; if (!Number.isFinite(v)) { bad = true; break; } m += v; }
+      if (bad) continue; m /= nper;
+      re.fill(0); im.fill(0);
+      for (let i = 0; i < nper; i++) re[i] = (x[off + i] - m) * w[i];
+      fft(re, im);
+      for (let k = 0; k < nf; k++) p[k] += re[k] * re[k] + im[k] * im[k];
+      used++;
+    }
+    if (!used) { p.fill(NaN); return { f, p, nseg: 0 }; }
+    const sc = 1 / (fs * wss * used);
+    for (let k = 0; k < nf; k++) p[k] *= sc * (k === 0 || k === nf - 1 ? 1 : 2);
+    return { f, p, nseg: used };
+  }
+  function bandPower(f, p, lo, hi) { let s = 0; const df = f[1] - f[0]; for (let k = 0; k < f.length; k++) if (f[k] >= lo && f[k] < hi) s += p[k]; return s * df; }
+  /* Hann-windowed, zero-padded periodogram (power spectrum, arbitrary units) for peak-shape measures. */
+  function periodogram(x, fs, nfft) {
+    const n = x.length; nfft = nfft || nextPow2(n * 4);
+    const re = new Float64Array(nfft), im = new Float64Array(nfft), m = nanmean(x);
+    for (let i = 0; i < n; i++) { const v = x[i]; re[i] = Number.isFinite(v) ? (v - m) * (0.5 - 0.5 * Math.cos(TAU * i / n)) : 0; }
+    fft(re, im);
+    const nf = (nfft >> 1) + 1, f = new Float64Array(nf), p = new Float64Array(nf);
+    for (let k = 0; k < nf; k++) { f[k] = k * fs / nfft; p[k] = re[k] * re[k] + im[k] * im[k]; }
+    return { f, p };
+  }
+
+  /* ---------------- IIR filters (Butterworth as cascaded biquads, bilinear with prewarp) ---------------- */
+  function butter(order, fc, fs, type = 'low') {
+    if (type === 'band') return [...butter(order, fc[0], fs, 'high'), ...butter(order, fc[1], fs, 'low')];
+    const K = Math.tan(Math.PI * fc / fs), K2 = K * K, secs = [];
+    for (let k = 1; k <= order >> 1; k++) {
+      const Q = 1 / (2 * Math.sin(Math.PI * (2 * k - 1) / (2 * order))), nrm = 1 / (1 + K / Q + K2);
+      const a1 = 2 * (K2 - 1) * nrm, a2 = (1 - K / Q + K2) * nrm;
+      if (type === 'low') { const b0 = K2 * nrm; secs.push([b0, 2 * b0, b0, a1, a2]); } else { secs.push([nrm, -2 * nrm, nrm, a1, a2]); }
+    }
+    if (order & 1) {
+      const nrm = 1 / (1 + K), a1 = (K - 1) * nrm;
+      if (type === 'low') secs.push([K * nrm, K * nrm, 0, a1, 0]); else secs.push([nrm, -nrm, 0, a1, 0]);
+    }
+    return secs;
+  }
+  function sosGainDC(s) { return (s[0] + s[1] + s[2]) / (1 + s[3] + s[4]); }
+  function sosfilt(sos, x, x0) {
+    let y = Float64Array.from(x);
+    let g = 1;
+    for (const s of sos) {
+      const [b0, b1, b2, a1, a2] = s; let z1 = 0, z2 = 0;
+      if (x0 !== undefined) { const xin = x0 * g, gs = sosGainDC(s), yout = xin * gs; z1 = yout - b0 * xin; z2 = b2 * xin - a2 * yout; g *= gs; }
+      for (let i = 0; i < y.length; i++) { const xi = y[i], yi = b0 * xi + z1; z1 = b1 * xi - a1 * yi + z2; z2 = b2 * xi - a2 * yi; y[i] = yi; }
+    }
+    return y;
+  }
+  /* Zero-phase filtering with odd extension and steady-state initial conditions (like scipy sosfiltfilt). */
+  function sosfiltfilt(sos, x, padlen) {
+    const n = x.length; if (n < 3) return Float64Array.from(x);
+    const pl = Math.min(n - 1, padlen ?? 3 * (2 * sos.length + 1));
+    const ext = new Float64Array(n + 2 * pl);
+    for (let i = 0; i < pl; i++) ext[i] = 2 * x[0] - x[pl - i];
+    for (let i = 0; i < n; i++) ext[pl + i] = x[i];
+    for (let i = 0; i < pl; i++) ext[pl + n + i] = 2 * x[n - 1] - x[n - 2 - i];
+    let y = sosfilt(sos, ext, ext[0]);
+    y.reverse(); y = sosfilt(sos, y, y[0]); y.reverse();
+    return y.slice(pl, pl + n);
+  }
+  /* Linear interpolation across NaN gaps up to maxGap samples; returns filled copy and mask of filled points. */
+  function fillGaps(x, maxGap = Infinity) {
+    const n = x.length, y = Float64Array.from(x), filled = new Uint8Array(n);
+    let i = 0;
+    while (i < n) {
+      if (Number.isFinite(y[i])) { i++; continue; }
+      let j = i; while (j < n && !Number.isFinite(y[j])) j++;
+      const len = j - i, left = i - 1, right = j;
+      if (len <= maxGap) {
+        if (left >= 0 && right < n) { for (let k = i; k < j; k++) { y[k] = y[left] + (y[right] - y[left]) * (k - left) / (right - left); filled[k] = 1; } }
+        else if (left >= 0) { for (let k = i; k < j; k++) { y[k] = y[left]; filled[k] = 1; } }
+        else if (right < n) { for (let k = i; k < j; k++) { y[k] = y[right]; filled[k] = 1; } }
+      }
+      i = j;
+    }
+    return { y, filled };
+  }
+  function movingMedian(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n), buf = [];
+    for (let i = 0; i < n; i++) {
+      buf.length = 0;
+      for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) buf.push(x[k]);
+      if (!buf.length) { out[i] = NaN; continue; }
+      buf.sort((a, b) => a - b); const m = buf.length; out[i] = m & 1 ? buf[m >> 1] : 0.5 * (buf[m / 2 - 1] + buf[m / 2]);
+    }
+    return out;
+  }
+  function movingMean(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n);
+    for (let i = 0; i < n; i++) { let s = 0, c = 0; for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) { s += x[k]; c++; } out[i] = c ? s / c : NaN; }
+    return out;
+  }
+  function detrendLinear(x) {
+    const n = x.length; let sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { sx += i; sy += x[i]; sxx += i * i; sxy += i * x[i]; m++; }
+    const d = m * sxx - sx * sx, b = d ? (m * sxy - sx * sy) / d : 0, a = (sy - b * sx) / m;
+    return Float64Array.from(x, (v, i) => v - (a + b * i));
+  }
+
+  /* ---------------- continuous wavelet transform (Morlet; Torrence & Compo 1998) ---------------- */
+  function cwtMorlet(x, dt, opt = {}) {
+    const n = x.length, w0 = opt.w0 ?? 6, dj = opt.dj ?? 1 / 8, s0 = opt.s0 ?? 2 * dt;
+    const ff = 4 * Math.PI / (w0 + Math.sqrt(2 + w0 * w0));
+    const maxPeriod = opt.maxPeriod ?? n * dt / 2;
+    const J = Math.max(1, Math.floor(Math.log2(maxPeriod / (s0 * ff)) / dj));
+    const npad = nextPow2(n) * 2, re = new Float64Array(npad), im = new Float64Array(npad);
+    const m = nanmean(x); let v = 0; for (let i = 0; i < n; i++) v += (x[i] - m) ** 2; v /= n; if (!(v > 0)) v = 1;
+    for (let i = 0; i < n; i++) re[i] = x[i] - m;
+    fft(re, im);
+    const k = new Float64Array(npad); for (let i = 0; i < npad; i++) k[i] = TAU * (i <= npad / 2 ? i : i - npad) / (npad * dt);
+    const ns = J + 1, power = new Float32Array(ns * n), scales = new Float64Array(ns), periods = new Float64Array(ns);
+    const wr = new Float64Array(npad), wi = new Float64Array(npad);
+    for (let j = 0; j < ns; j++) {
+      const s = s0 * Math.pow(2, j * dj); scales[j] = s; periods[j] = s * ff;
+      const nrm = Math.sqrt(TAU * s / dt) * Math.pow(Math.PI, -0.25);
+      for (let i = 0; i < npad; i++) { const ki = k[i]; if (ki > 0) { const e = s * ki - w0, d = nrm * Math.exp(-0.5 * e * e); wr[i] = re[i] * d; wi[i] = im[i] * d; } else { wr[i] = 0; wi[i] = 0; } }
+      fft(wr, wi, true);
+      for (let i = 0; i < n; i++) power[j * n + i] = (wr[i] * wr[i] + wi[i] * wi[i]) / v;
+    }
+    const coi = new Float64Array(n), cf = ff / Math.SQRT2;
+    for (let i = 0; i < n; i++) coi[i] = cf * dt * Math.min(i + 0.5, n - i - 0.5);
+    return { power, scales, periods, coi, n, ns, dt };
+  }
+
+  /* ---------------- correlation, peaks ---------------- */
+  function autocorr(x, maxLag, minLag = 0) {
+    const n = x.length; let clean = true; for (let i = 0; i < n; i++) if (!Number.isFinite(x[i])) { clean = false; break; }
+    if (clean) {
+      let m = 0; for (let i = 0; i < n; i++) m += x[i]; m /= n;
+      const d = new Float64Array(n); let v = 0; for (let i = 0; i < n; i++) { d[i] = x[i] - m; v += d[i] * d[i]; } v /= n;
+      const r = new Float64Array(maxLag + 1).fill(NaN);
+      for (let k = minLag; k <= maxLag && k < n - 1; k++) { let s = 0; for (let i = 0, L = n - k; i < L; i++) s += d[i] * d[i + k]; r[k] = v > 0 ? s / (n - k) / v : NaN; }
+      return r;
+    }
+    const m = nanmean(x); let v = 0, c = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { v += (x[i] - m) ** 2; c++; }
+    v /= c; const r = new Float64Array(maxLag + 1).fill(NaN);
+    for (let k = minLag; k <= maxLag && k < n - 1; k++) {
+      let s = 0, cnt = 0;
+      for (let i = 0; i + k < n; i++) { const a = x[i], b = x[i + k]; if (Number.isFinite(a) && Number.isFinite(b)) { s += (a - m) * (b - m); cnt++; } }
+      r[k] = cnt && v > 0 ? s / cnt / v : NaN;
+    }
+    return r;
+  }
+  function xcorr(x, y, maxLag) {
+    const lags = [], r = [];
+    for (let L = -maxLag; L <= maxLag; L++) {
+      const a = [], b = [];
+      for (let i = 0; i < x.length; i++) { const j = i + L; if (j < 0 || j >= y.length) continue; if (Number.isFinite(x[i]) && Number.isFinite(y[j])) { a.push(x[i]); b.push(y[j]); } }
+      lags.push(L); r.push(a.length > 10 ? pearson(a, b) : NaN);
+    }
+    return { lags, r };
+  }
+  /* Local maxima with minimum height, prominence (bounded search) and greedy minimum spacing. */
+  function findPeaks(x, opt = {}) {
+    const n = x.length, minDist = Math.max(1, opt.minDist || 1), minH = opt.minHeight ?? -Infinity, minProm = opt.minProm ?? 0, wlen = opt.wlen || 4 * minDist;
+    const cand = [];
+    for (let i = 1; i < n - 1; i++) {
+      const v = x[i]; if (!(v > x[i - 1] && v >= x[i + 1]) || v < minH) continue;
+      if (minProm > 0) {
+        let lmin = v, rmin = v;
+        for (let k = i - 1; k >= Math.max(0, i - wlen); k--) { if (x[k] > v) break; if (x[k] < lmin) lmin = x[k]; }
+        for (let k = i + 1; k <= Math.min(n - 1, i + wlen); k++) { if (x[k] > v) break; if (x[k] < rmin) rmin = x[k]; }
+        if (v - Math.max(lmin, rmin) < minProm) continue;
+      }
+      cand.push(i);
+    }
+    const order = cand.slice().sort((a, b) => x[b] - x[a]), keep = new Uint8Array(n), taken = new Uint8Array(n);
+    for (const i of order) {
+      let ok = true; for (let k = Math.max(0, i - minDist + 1); k <= Math.min(n - 1, i + minDist - 1); k++) if (taken[k]) { ok = false; break; }
+      if (ok) { keep[i] = 1; taken[i] = 1; }
+    }
+    return cand.filter((i) => keep[i]);
+  }
+  function parabolicPeak(x, i) {
+    if (i <= 0 || i >= x.length - 1) return i;
+    const a = x[i - 1], b = x[i], c = x[i + 1], d = a - 2 * b + c;
+    return d < 0 ? i + 0.5 * (a - c) / d : i;
+  }
+
+  /* ---------------- inference ---------------- */
+  function normCdf(z) {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+  function rankAvg(vals) {
+    const idx = vals.map((v, i) => i).sort((a, b) => vals[a] - vals[b]), r = new Array(vals.length); let ties = 0, i = 0;
+    while (i < idx.length) { let j = i; while (j + 1 < idx.length && vals[idx[j + 1]] === vals[idx[i]]) j++; const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k]] = avg; const t = j - i + 1; if (t > 1) ties += t * t * t - t; i = j + 1; }
+    return { r, ties };
+  }
+  /* Mann-Whitney U (normal approximation, tie and continuity corrected). effect = rank-biserial r (positive: a tends to exceed b). */
+  function mannWhitney(a, b) {
+    a = finite(a); b = finite(b); const n1 = a.length, n2 = b.length;
+    if (n1 < 2 || n2 < 2) return { U: NaN, p: NaN, effect: NaN, n1, n2 };
+    const { r, ties } = rankAvg([...a, ...b]), N = n1 + n2;
+    let R1 = 0; for (let i = 0; i < n1; i++) R1 += r[i];
+    const U = R1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sd = Math.sqrt(n1 * n2 / 12 * ((N + 1) - ties / (N * (N - 1))));
+    const z = sd > 0 ? (Math.abs(U - mu) - 0.5) / sd : 0;
+    return { U, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: 2 * U / (n1 * n2) - 1, n1, n2 };
+  }
+  /* Wilcoxon signed-rank on paired samples; effect = matched-pairs rank-biserial (positive: b > a). */
+  function wilcoxon(a, b) {
+    const d = []; for (let i = 0; i < a.length; i++) { const v = b[i] - a[i]; if (Number.isFinite(v) && v !== 0) d.push(v); }
+    const n = d.length; if (n < 5) return { p: NaN, effect: NaN, n };
+    const { r, ties } = rankAvg(d.map(Math.abs)); let Wp = 0, Wm = 0;
+    d.forEach((v, i) => { if (v > 0) Wp += r[i]; else Wm += r[i]; });
+    const mu = n * (n + 1) / 4, sd = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - ties / 48), z = sd > 0 ? (Math.abs(Wp - mu) - 0.5) / sd : 0;
+    return { Wp, Wm, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: (Wp - Wm) / (Wp + Wm), n };
+  }
+  function cohenKappa(a, b, labels) {
+    let n = 0; const cnt = new Map(), ca = new Map(), cb = new Map(); let agree = 0;
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i], y = b[i]; if (x == null || y == null || (labels && (!labels.includes(x) || !labels.includes(y)))) continue;
+      n++; if (x === y) agree++; ca.set(x, (ca.get(x) || 0) + 1); cb.set(y, (cb.get(y) || 0) + 1); cnt.set(x + '|' + y, (cnt.get(x + '|' + y) || 0) + 1);
+    }
+    if (!n) return { kappa: NaN, agreement: NaN, n };
+    let pe = 0; for (const [k, v] of ca) pe += (v / n) * ((cb.get(k) || 0) / n);
+    const po = agree / n; return { kappa: pe < 1 ? (po - pe) / (1 - pe) : NaN, agreement: po, n };
+  }
+
+  /* ---------------- EDF / EDF+ ---------------- */
+  function latin1(u8, o, l) { let s = ''; for (let i = o; i < o + l && i < u8.length; i++) s += String.fromCharCode(u8[i]); return s; }
+  function parseEDF(buf, name = '') {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    if (buf.byteLength < 256) throw new Error(`${name || 'File'} is too small to be an EDF file.`);
+    if (u8[0] === 255) throw new Error(`${name || 'File'} looks like BDF (24-bit); only 16-bit EDF/EDF+ is supported.`);
+    const h = (o, l) => latin1(u8, o, l).trim();
+    const version = h(0, 8), headerBytes = parseInt(h(184, 8), 10), reserved = h(192, 44), recDur = parseFloat(h(244, 8)), ns = parseInt(h(252, 4), 10);
+    if (version !== '0' || !(ns > 0) || headerBytes !== 256 * (ns + 1)) throw new Error(`${name || 'File'} is not a valid EDF file (header check failed).`);
+    let o = 256;
+    const field = (len) => { const a = []; for (let i = 0; i < ns; i++) { a.push(h(o, len)); o += len; } return a; };
+    const labels = field(16), transducer = field(80), dims = field(8), pmin = field(8).map(Number), pmax = field(8).map(Number), dmin = field(8).map(Number), dmax = field(8).map(Number), prefilter = field(80), nsamp = field(8).map((v) => parseInt(v, 10));
+    field(32);
+    const recSamples = nsamp.reduce((a, b) => a + b, 0), recBytes = recSamples * 2;
+    let nRec = parseInt(h(236, 8), 10); const avail = recBytes ? Math.floor((buf.byteLength - headerBytes) / recBytes) : 0;
+    if (!(nRec > 0) || nRec > avail) nRec = avail;
+    const offs = []; let acc = 0; for (let i = 0; i < ns; i++) { offs.push(acc); acc += nsamp[i] * 2; }
+    const sd = h(168, 8).split('.').map(Number), st = h(176, 8).split('.').map(Number);
+    const year = sd[2] >= 85 ? 1900 + sd[2] : 2000 + sd[2];
+    const start = { year, month: sd[1], day: sd[0], clock: (st[0] || 0) * 3600 + (st[1] || 0) * 60 + (st[2] || 0) };
+    const signals = labels.map((label, i) => {
+      const spr = nsamp[i], fs = recDur > 0 ? spr / recDur : NaN, gain = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i] || 1), off = pmin[i] - gain * dmin[i], so = offs[i], n = spr * nRec;
+      return {
+        label, unit: dims[i], fs, n, transducer: transducer[i], prefilter: prefilter[i], index: i, isAnnotation: label === 'EDF Annotations',
+        read(i0, len) {
+          const out = new Float32Array(len); let k = 0, idx = i0;
+          while (k < len) {
+            if (idx < 0 || idx >= n) { out[k++] = NaN; idx++; continue; }
+            const r = Math.floor(idx / spr), w = idx - r * spr, take = Math.min(spr - w, len - k);
+            let pos = headerBytes + r * recBytes + so + 2 * w;
+            for (let j = 0; j < take; j++, pos += 2) out[k++] = dv.getInt16(pos, true) * gain + off;
+            idx += take;
+          }
+          return out;
+        },
+      };
+    });
+    const edf = { name, edfPlus: reserved.startsWith('EDF+'), patient: h(8, 80), recording: h(88, 80), start, recDur, nRec, duration: nRec * recDur, signals };
+    edf.annotations = () => {
+      const out = [];
+      signals.forEach((s, i) => {
+        if (!s.isAnnotation) return;
+        for (let r = 0; r < nRec; r++) {
+          const b0 = headerBytes + r * recBytes + offs[i], b1 = b0 + nsamp[i] * 2; let p = b0;
+          while (p < b1) {
+            if (u8[p] === 0) { p++; continue; }
+            let q = p; while (q < b1 && u8[q] !== 0) q++;
+            const tal = latin1(u8, p, q - p); p = q + 1;
+            const parts = tal.split('\x14'), [on, du] = parts[0].split('\x15'), onset = parseFloat(on), duration = du !== undefined ? parseFloat(du) : 0;
+            for (let k = 1; k < parts.length; k++) if (parts[k]) out.push({ onset, duration, text: parts[k] });
+          }
+        }
+      });
+      return out;
+    };
+    return edf;
+  }
+
+  /* ---------------- WFDB (PhysioNet) ---------------- */
+  function parseWFDBHeader(text, name = '') {
+    const comments = [], lines = [];
+    for (const ln of text.split(/\r?\n/)) { const t = ln.trim(); if (!t) continue; if (t[0] === '#') comments.push(t.slice(1).trim()); else lines.push(t); }
+    if (!lines.length) throw new Error(`${name || 'Header'} is empty.`);
+    const rec = lines[0].split(/\s+/);
+    if (rec[0].includes('/')) throw new Error(`${name || 'Header'} is a multi-segment record, which this page does not read.`);
+    const nsig = parseInt(rec[1], 10), fsm = rec[2] ? rec[2].match(/^([\d.eE+-]+)/) : null, fs = fsm ? parseFloat(fsm[1]) : 250, nsamp = rec[3] ? parseInt(rec[3], 10) : NaN;
+    if (!(nsig >= 0) || lines.length < 1 + nsig) throw new Error(`${name || 'Header'} does not list ${nsig} signals.`);
+    const signals = [];
+    for (let i = 0; i < nsig; i++) {
+      const f = lines[1 + i].split(/\s+/), fm = (f[1] || '').match(/^(\d+)(?:x(\d+))?(?::(\d+))?(?:\+(\d+))?$/);
+      if (!fm) throw new Error(`Signal ${i + 1} in ${name || 'header'} has an unreadable format field.`);
+      let gain = 200, baseline = null, units = 'mV';
+      if (f[2]) { const gm = f[2].match(/^([-\d.eE+]+)(?:\(([-+\d]+)\))?(?:\/(.+))?$/); if (gm) { gain = parseFloat(gm[1]); if (gm[2] !== undefined) baseline = parseInt(gm[2], 10); if (gm[3]) units = gm[3]; } }
+      const adczero = f[4] !== undefined ? parseInt(f[4], 10) : 0;
+      signals.push({ file: f[0], fmt: +fm[1], spf: fm[2] ? +fm[2] : 1, byteOffset: fm[4] ? +fm[4] : 0, gain: gain || 200, baseline: baseline ?? adczero, units, desc: f.length > 8 ? f.slice(8).join(' ') : `signal ${i + 1}` });
+    }
+    const meta = {};
+    for (const c of comments) { const re = /([A-Za-z][\w ]*?):\s*([^:]+?)(?=\s+[A-Za-z][\w ]*?:|$)/g; let m; while ((m = re.exec(c))) meta[m[1].trim()] = m[2].trim(); }
+    return { name: rec[0], nsig, fs, nsamp, baseTime: rec[4] || null, baseDate: rec[5] || null, signals, comments, meta };
+  }
+  function wfdbChannels(hdr, files) {
+    const lookup = (fn) => { if (files.has(fn)) return files.get(fn); for (const [k, v] of files) if (k.toLowerCase() === fn.toLowerCase()) return v; return null; };
+    const byFile = new Map(); hdr.signals.forEach((s, i) => { if (!byFile.has(s.file)) byFile.set(s.file, []); byFile.get(s.file).push(i); });
+    const chans = new Array(hdr.nsig);
+    for (const [file, idxs] of byFile) {
+      const buf = lookup(file); if (!buf) throw new Error(`The data file ${file} for record ${hdr.name} was not among the files you chose.`);
+      const fmt = hdr.signals[idxs[0]].fmt, off = hdr.signals[idxs[0]].byteOffset, m = idxs.length;
+      if (idxs.some((i) => hdr.signals[i].fmt !== fmt)) throw new Error(`${file} mixes storage formats, which this page does not read.`);
+      if (idxs.some((i) => hdr.signals[i].spf !== 1)) throw new Error(`${file} uses several samples per frame, which this page does not read.`);
+      const bytes = { 80: 1, 16: 2, 61: 2, 24: 3, 32: 4, 212: 1.5 }[fmt];
+      if (!bytes) throw new Error(`WFDB format ${fmt} is not supported here (supported: 16, 32, 212, 24, 61, 80).`);
+      const total = Math.floor((buf.byteLength - off) / bytes), frames = Math.floor(total / m), n = Number.isFinite(hdr.nsamp) && hdr.nsamp > 0 ? Math.min(hdr.nsamp, frames) : frames;
+      const u8 = new Uint8Array(buf), dv = new DataView(buf);
+      const v16 = fmt === 16 && off % 2 === 0 ? new Int16Array(buf, off, Math.floor((buf.byteLength - off) / 2)) : null;
+      const v32 = fmt === 32 && off % 4 === 0 ? new Int32Array(buf, off, Math.floor((buf.byteLength - off) / 4)) : null;
+      idxs.forEach((si, pos) => {
+        const s = hdr.signals[si], g = s.gain, b = s.baseline;
+        let raw, bad;
+        if (fmt === 16) { raw = v16 ? (k) => v16[k] : (k) => dv.getInt16(off + 2 * k, true); bad = -32768; }
+        else if (fmt === 61) { raw = (k) => dv.getInt16(off + 2 * k, false); bad = -32768; }
+        else if (fmt === 32) { raw = v32 ? (k) => v32[k] : (k) => dv.getInt32(off + 4 * k, true); bad = -2147483648; }
+        else if (fmt === 24) { raw = (k) => { const p = off + 3 * k; let v = u8[p] | (u8[p + 1] << 8) | (u8[p + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; }; bad = -8388608; }
+        else if (fmt === 80) { raw = (k) => u8[off + k] - 128; bad = -128; }
+        else { raw = (k) => { const p = off + Math.floor(k / 2) * 3; let v = k % 2 === 0 ? u8[p] | ((u8[p + 1] & 0x0F) << 8) : u8[p + 2] | ((u8[p + 1] & 0xF0) << 4); if (v & 0x800) v -= 0x1000; return v; }; bad = -2048; }
+        chans[si] = {
+          label: s.desc, unit: s.units, fs: hdr.fs, n, gain: g, baseline: b, index: si,
+          read(i0, len) {
+            const out = new Float32Array(len);
+            for (let k = 0; k < len; k++) { const fr = i0 + k; if (fr < 0 || fr >= n) { out[k] = NaN; continue; } const d = raw(fr * m + pos); out[k] = d === bad ? NaN : (d - b) / g; }
+            return out;
+          },
+        };
+      });
+    }
+    return chans;
+  }
+
+  /* ---------------- delimited text ---------------- */
+  function parseTable(text) {
+    const lines = text.split(/\r?\n/).filter((l) => l.trim().length);
+    if (!lines.length) return { header: [], rows: [] };
+    const first = lines[0], counts = { '\t': first.split('\t').length, ',': first.split(',').length, ';': first.split(';').length };
+    let delim = '\t'; if (counts[','] > counts[delim]) delim = ','; if (counts[';'] > counts[delim]) delim = ';';
+    const split = counts[delim] > 1 ? (l) => l.split(delim).map((s) => s.trim().replace(/^"(.*)"$/, '$1')) : (l) => l.trim().split(/\s+/);
+    return { header: split(first), rows: lines.slice(1).map(split) };
+  }
+
+  /* ---------------- formatting ---------------- */
+  function fmt(v, d = 2) { if (!Number.isFinite(v)) return '–'; const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); return v.toFixed(d); }
+  function fmtSig(v, s = 3) { if (!Number.isFinite(v)) return '–'; if (v === 0) return '0'; const d = Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(v)))); return v.toFixed(Math.min(d, 6)); }
+  function fmtP(p) { if (!Number.isFinite(p)) return '–'; return p < 0.001 ? '<0.001' : p.toFixed(3); }
+  function fmtClock(sec) { if (!Number.isFinite(sec)) return '–'; let s = Math.round(sec) % 86400; if (s < 0) s += 86400; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+  function fmtDur(sec) { if (!Number.isFinite(sec)) return '–'; const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ---------------- cooperative scheduling for long jobs ---------------- */
+  function makeYielder(budgetMs = 30) {
+    if (typeof window === 'undefined') return async () => false;
+    let last = performance.now();
+    const ch = new MessageChannel(), q = [];
+    ch.port1.onmessage = () => { const r = q.shift(); if (r) r(); };
+    return async (force) => {
+      if (!force && performance.now() - last < budgetMs) return false;
+      await new Promise((r) => { q.push(r); ch.port2.postMessage(0); });
+      last = performance.now(); return true;
+    };
+  }
+
+  /* ======================= plotting (canvas) ======================= */
+  const Theme = {
+    tokens: ['bg', 'ink', 'muted', 'rule', 'grid', 'axis', 'accent', 'wash', 's1', 's2', 's3', 's4', 'heat0', 'heat1', 'heat2', 'heat3', 'heat4', 'heat5'],
+    col: null, plots: new Set(), font: '13px Inter, system-ui, sans-serif',
+    resolve() {
+      const p = document.createElement('span'); p.style.position = 'absolute'; p.style.visibility = 'hidden'; document.body.appendChild(p);
+      const c = {}; for (const t of this.tokens) { p.style.color = `var(--${t})`; c[t] = getComputedStyle(p).color; }
+      p.remove(); this.col = c; this.heat = [0, 1, 2, 3, 4, 5].map((i) => parseRGB(c['heat' + i])); return c;
+    },
+    get() { return this.col || this.resolve(); },
+    redrawAll() { this.resolve(); for (const p of this.plots) p.render(); },
+    init() {
+      if (this._init) return; this._init = true;
+      new MutationObserver(() => this.redrawAll()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => this.redrawAll());
+    },
+  };
+  function parseRGB(s) { const m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function heatColor(t) {
+    const H = Theme.heat; if (!Number.isFinite(t)) return [0, 0, 0, 0];
+    t = Math.max(0, Math.min(1, t)) * (H.length - 1); const i = Math.min(H.length - 2, Math.floor(t)), f = t - i;
+    return [H[i][0] + (H[i + 1][0] - H[i][0]) * f, H[i][1] + (H[i + 1][1] - H[i][1]) * f, H[i][2] + (H[i + 1][2] - H[i][2]) * f, 255];
+  }
+  const colorOf = (c, key) => (c[key] || key);
+  function niceStep(span, target) { const raw = span / Math.max(1, target), mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag; return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag; }
+  function niceTicks(min, max, target = 4) {
+    if (!(max > min)) return [min];
+    const st = niceStep(max - min, target), out = [];
+    for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
+    return out;
+  }
+  function logTicks(min, max) {
+    const out = []; const a = Math.floor(Math.log10(min)), b = Math.ceil(Math.log10(max));
+    const subs = b - a <= 2 ? [1, 2, 5] : [1];
+    for (let e = a; e <= b; e++) for (const m of subs) { const v = m * Math.pow(10, e); if (v >= min * 0.999 && v <= max * 1.001) out.push(v); }
+    return out;
+  }
+  function tickLabel(v) { const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); if (a >= 100 || v === 0) return String(Math.round(v * 100) / 100); if (a >= 1) return String(+v.toFixed(2)); return String(+v.toPrecision(2)); }
+
+  class Plot {
+    constructor(host, opts) {
+      Theme.init(); this.host = host; this.opts = opts || {};
+      host.classList.add('plot');
+      this.c = document.createElement('canvas'); this.o = document.createElement('canvas'); this.tip = document.createElement('div');
+      this.tip.className = 'tip'; this.tip.hidden = true; this.o.className = 'overlay';
+      host.replaceChildren(this.c, this.o, this.tip);
+      if (this.opts.ariaLabel) { host.setAttribute('role', 'img'); host.setAttribute('aria-label', this.opts.ariaLabel); }
+      host.tabIndex = 0; this.hover = null;
+      this.ro = new ResizeObserver(() => this.render()); this.ro.observe(host);
+      Theme.plots.add(this);
+      host.addEventListener('pointermove', (e) => this.onMove(e));
+      host.addEventListener('pointerdown', (e) => this.onMove(e));
+      host.addEventListener('pointerleave', () => { this.hover = null; this.drawOverlay(); });
+      host.addEventListener('click', (e) => this.onClick && this.onClick(e));
+      host.addEventListener('keydown', (e) => this.onKey && this.onKey(e));
+      host.addEventListener('blur', () => { this.hover = null; this.drawOverlay(); });
+    }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.ariaLabel) this.host.setAttribute('aria-label', o.ariaLabel); this.render(); }
+    prepare() {
+      const r = this.host.getBoundingClientRect(), W = Math.max(40, Math.round(r.width)), H = Math.max(40, Math.round(r.height)), dpr = Math.min(3, window.devicePixelRatio || 1);
+      for (const cv of [this.c, this.o]) { if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } }
+      const ctx = this.c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      this.W = W; this.H = H; this.dpr = dpr; this.col = Theme.get(); return ctx;
+    }
+    render() { if (!this.host.isConnected || !this.host.offsetParent && this.host.getClientRects().length === 0) return; const ctx = this.prepare(); ctx.font = Theme.font; this.draw(ctx); this.drawOverlay(); }
+    octx() { const ctx = this.o.getContext('2d'); ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H); return ctx; }
+    localXY(e) { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    showTip(rows, px, py) {
+      if (!rows || !rows.length) { this.tip.hidden = true; return; }
+      this.tip.replaceChildren();
+      for (const row of rows) {
+        const d = document.createElement('div'); d.className = row.head ? 'tip-head' : 'tip-row';
+        if (row.color) { const k = document.createElement('i'); k.style.background = colorOf(this.col, row.color); d.appendChild(k); }
+        const v = document.createElement('b'); v.textContent = row.value ?? ''; d.appendChild(v);
+        if (row.label) { const l = document.createElement('span'); l.textContent = row.label; d.appendChild(l); }
+        this.tip.appendChild(d);
+      }
+      this.tip.hidden = false;
+      const tw = this.tip.offsetWidth, th = this.tip.offsetHeight;
+      let x = px + 14; if (x + tw > this.W - 4) x = px - tw - 14; if (x < 4) x = 4;
+      let y = py - th / 2; if (y < 4) y = 4; if (y + th > this.H - 4) y = this.H - th - 4;
+      this.tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    }
+  }
+
+  function strokePath(ctx, xs, ys, xOf, yOf, x0, x1) {
+    /* Draws a polyline with NaN breaks; min/max decimation when points per pixel > 2. */
+    const n = ys.length; if (!n) return;
+    const dense = n > 2 * (x1 - x0);
+    ctx.beginPath(); let pen = false;
+    if (!dense) {
+      for (let i = 0; i < n; i++) { const y = ys[i]; if (!Number.isFinite(y)) { pen = false; continue; } const X = xOf(xs(i)), Y = yOf(y); if (pen) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); pen = true; } }
+    } else {
+      let col = null, mn = 0, mx = 0, first = 0, last = 0, has = false;
+      const flush = () => { if (!has) return; const a = yOf(first), b = yOf(mn), c = yOf(mx), d = yOf(last); if (pen) ctx.lineTo(col, a); else { ctx.moveTo(col, a); pen = true; } ctx.lineTo(col, b); ctx.lineTo(col, c); ctx.lineTo(col, d); has = false; };
+      for (let i = 0; i < n; i++) {
+        const y = ys[i]; const X = Math.round(xOf(xs(i)));
+        if (!Number.isFinite(y)) { flush(); pen = false; col = null; continue; }
+        if (X !== col) { flush(); col = X; mn = mx = first = last = y; has = true; } else { if (y < mn) mn = y; if (y > mx) mx = y; last = y; }
+      }
+      flush();
+    }
+    ctx.stroke();
+  }
+
+  /* Multi-track timeline sharing one time axis, with a synchronized crosshair. */
+  class TrackPlot extends Plot {
+    constructor(host, opts) { super(host, opts); this.layoutHeight(); }
+    layoutHeight() { const h = (this.opts.tracks || []).reduce((a, t) => a + t.h + 22, 0) + 30; this.host.style.height = h + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; this.layoutHeight(); this.render(); }
+    xTicks(t0, t1, w) {
+      const span = t1 - t0, steps = this.opts.xUnit === 's' ? [0.5, 1, 2, 5, 10, 20, 30, 60, 120] : [300, 600, 900, 1800, 3600, 7200, 10800, 14400, 21600, 43200, 86400];
+      const minPx = w < 520 ? 70 : 64; let st = steps[steps.length - 1];
+      for (const s of steps) if (w * s / span >= minPx) { st = s; break; }
+      const c0 = this.opts.clock0; const base = c0 == null ? 0 : c0; const out = [];
+      for (let v = Math.ceil((t0 + base) / st) * st - base; v <= t1; v += st) out.push(v);
+      return { ticks: out, step: st };
+    }
+    tLabel(t) { if (this.opts.xUnit === 's') return `${+t.toFixed(1)} s`; const c0 = this.opts.clock0; if (c0 == null) { const h = t / 3600; return Math.abs(h - Math.round(h)) < 1e-6 ? `${Math.round(h)} h` : `${h.toFixed(1)} h`; } return fmtClock(c0 + t); }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W; const L = W < 520 ? 44 : 56, R = 14, x0 = L, x1 = W - R;
+      const t0 = o.t0, t1 = o.t1; this.geom = { x0, x1, t0, t1, tracks: [] };
+      const xOf = (t) => x0 + (t - t0) / (t1 - t0) * (x1 - x0);
+      let y = 4;
+      ctx.textBaseline = 'middle'; ctx.lineWidth = 1;
+      for (const tr of o.tracks) {
+        const top = y + 20, bot = top + tr.h; this.geom.tracks.push({ tr, top, bot });
+        ctx.fillStyle = c.ink; ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.textAlign = 'left';
+        const ttl = tr.title + (tr.unit ? ` (${tr.unit})` : ''); ctx.fillText(ttl, x0, y + 9); const tw0 = ctx.measureText(ttl).width;
+        if (tr.note) { ctx.font = Theme.font; if (tw0 + ctx.measureText(tr.note).width + 18 < x1 - x0) { ctx.fillStyle = c.muted; ctx.textAlign = 'right'; ctx.fillText(tr.note, x1, y + 9); } }
+        ctx.font = Theme.font;
+        for (const b of tr.bands || []) { ctx.fillStyle = colorOf(c, b.color || 'wash'); const a = Math.max(x0, xOf(b.x0)), z = Math.min(x1, xOf(b.x1)); if (z > a) ctx.fillRect(a, top, z - a, tr.h); }
+        if (tr.heat) this.drawHeat(ctx, tr, top, xOf);
+        let yOf;
+        if (tr.cats) {
+          const nC = tr.cats.length; yOf = (v) => top + (v + 0.5) * tr.h / nC;
+          ctx.textAlign = 'right'; ctx.fillStyle = c.muted;
+          tr.cats.forEach((lab, i) => { ctx.fillText(lab, x0 - 8, yOf(i)); ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Math.round(yOf(i)) + 0.5); ctx.lineTo(x1, Math.round(yOf(i)) + 0.5); ctx.stroke(); });
+        } else if (tr.y) {
+          const { min, max } = tr.y, log = tr.y.log; const lo = log ? Math.log10(min) : min, hi = log ? Math.log10(max) : max;
+          yOf = (v) => { const u = log ? Math.log10(Math.max(v, 1e-12)) : v; return bot - (u - lo) / (hi - lo) * tr.h; };
+          const ticks = tr.y.ticks || (log ? logTicks(min, max) : niceTicks(min, max, tr.h < 90 ? 2 : 3));
+          ctx.textAlign = 'right';
+          const tf = (W < 520 && tr.y.fmtNarrow) || tr.y.fmt || tickLabel;
+          for (const v of ticks) { const Y = Math.round(yOf(v)) + 0.5; if (Y < top - 1 || Y > bot + 1) continue; if (!tr.heat) { ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); } ctx.fillStyle = c.muted; ctx.fillText(tf(v), x0 - 8, Y); }
+        }
+        this.geom.tracks[this.geom.tracks.length - 1].yOf = yOf;
+        if (yOf) {
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, top - 2, x1 - x0, tr.h + 4); ctx.clip();
+          for (const s of tr.series || []) this.drawSeries(ctx, s, xOf, yOf, x0, x1, tr);
+          ctx.restore();
+          for (const mk of tr.marks || []) this.drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1);
+        }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(bot) + 0.5); ctx.lineTo(x1, Math.round(bot) + 0.5); ctx.stroke();
+        y = bot + 2;
+      }
+      const { ticks } = this.xTicks(t0, t1, x1 - x0); ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.font = Theme.font;
+      const yb = y + 12; let lastX = -1e9;
+      for (const t of ticks) { const X = xOf(t); if (X - lastX < 48) continue; ctx.fillText(this.tLabel(t), Math.min(x1 - 18, Math.max(x0 + 18, X)), yb); ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y - 2); ctx.lineTo(Math.round(X) + 0.5, y + 3); ctx.stroke(); lastX = X; }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, this.H / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col; const xs = s.x ? (i) => s.x[i] : (i) => s.t0 + i * s.dt; ctx.strokeStyle = colorOf(c, s.color || 'ink'); ctx.fillStyle = ctx.strokeStyle;
+      ctx.globalAlpha = s.alpha ?? 1; ctx.lineWidth = s.width || 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'step') {
+        ctx.beginPath(); let prev = null;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; const X0 = xOf(xs(i)), X1 = xOf(xs(i) + s.dt); if (v == null || v < 0) { prev = null; continue; } const Y = yOf(v); if (prev === null) ctx.moveTo(X0, Y); else ctx.lineTo(X0, Y); ctx.lineTo(X1, Y); prev = v; }
+        ctx.stroke();
+        if (s.emph) { ctx.lineWidth = (s.width || 2) + 3; ctx.strokeStyle = colorOf(c, s.emph.color); ctx.beginPath(); for (let i = 0; i < s.y.length; i++) if (s.y[i] === s.emph.value) { const Y = yOf(s.y[i]); ctx.moveTo(xOf(xs(i)), Y); ctx.lineTo(xOf(xs(i) + s.dt), Y); } ctx.stroke(); }
+      } else if (s.kind === 'dots') {
+        const r = s.r || 3;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; if (!Number.isFinite(v)) continue; ctx.beginPath(); ctx.arc(xOf(xs(i)), yOf(v), r, 0, TAU); ctx.fill(); }
+      } else if (s.kind === 'ticks') {
+        ctx.lineWidth = s.width || 1; ctx.beginPath(); for (let i = 0; i < s.y.length; i++) { if (!s.y[i]) continue; const X = Math.round(xOf(xs(i))) + 0.5; ctx.moveTo(X, yOf(s.yTop ?? 1)); ctx.lineTo(X, yOf(s.yBot ?? 0)); } ctx.stroke();
+      } else {
+        strokePath(ctx, xs, s.y, xOf, yOf, x0, x1);
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1) {
+      const c = this.col, X = xOf(mk.x), Y = yOf(mk.y); if (!Number.isFinite(X) || !Number.isFinite(Y)) return;
+      ctx.fillStyle = colorOf(c, mk.color || 'ink'); ctx.strokeStyle = c.bg; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      if (mk.text) {
+        ctx.font = '500 13px Inter, system-ui, sans-serif'; const tw = ctx.measureText(mk.text).width; let tx = X + 10, align = 'left';
+        if (tx + tw > x1) { tx = X - 10; align = 'right'; }
+        const ty = Math.min(bot - 8, Math.max(top + 8, Y + (mk.dy ?? 16)));
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, Y + (ty > Y ? 5 : -5)); ctx.lineTo(align === 'left' ? tx - 3 : tx + 3, ty); ctx.stroke();
+        ctx.textAlign = align; ctx.fillStyle = c.ink; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(mk.text, tx, ty); ctx.fillText(mk.text, tx, ty); ctx.font = Theme.font;
+      }
+    }
+    drawHeat(ctx, tr, top, xOf) {
+      const hm = tr.heat, nx = hm.nx, ny = hm.ny; if (!nx || !ny) return;
+      const off = document.createElement('canvas'); off.width = nx; off.height = ny; const octx = off.getContext('2d'), img = octx.createImageData(nx, ny);
+      const lo = hm.vmin, hi = hm.vmax;
+      for (let r = 0; r < ny; r++) for (let i = 0; i < nx; i++) { const v = hm.values[r * nx + i], t = (v - lo) / (hi - lo), col = heatColor(t), p = ((ny - 1 - r) * nx + i) * 4; img.data[p] = col[0]; img.data[p + 1] = col[1]; img.data[p + 2] = col[2]; img.data[p + 3] = col[3]; }
+      octx.putImageData(img, 0, 0);
+      const X0 = xOf(hm.x0), X1 = xOf(hm.x1); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, X0, top, X1 - X0, tr.h);
+      if (hm.coi) {
+        const yOfP = (p) => { const u = (Math.log2(p) - Math.log2(hm.pmin)) / (Math.log2(hm.pmax) - Math.log2(hm.pmin)); return top + tr.h - u * tr.h; };
+        ctx.save(); ctx.beginPath(); ctx.rect(X0, top, X1 - X0, tr.h); ctx.clip(); ctx.beginPath(); ctx.moveTo(X0, top);
+        const step = Math.max(1, Math.floor(hm.coi.length / 400));
+        for (let i = 0; i < hm.coi.length; i += step) ctx.lineTo(xOf(hm.x0 + (i + 0.5) * hm.dx), Math.max(top, yOfP(Math.max(hm.coi[i], hm.pmin * 0.5))));
+        ctx.lineTo(X1, top); ctx.closePath(); ctx.fillStyle = this.col.bg; ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1; ctx.restore();
+      }
+    }
+    timeAt(px) { const g = this.geom; if (!g) return null; return g.t0 + (Math.min(g.x1, Math.max(g.x0, px)) - g.x0) / (g.x1 - g.x0) * (g.t1 - g.t0); }
+    onMove(e) { const [px, py] = this.localXY(e); const g = this.geom; if (!g || px < g.x0 - 6 || px > g.x1 + 6) { this.hover = null; this.drawOverlay(); return; } this.hover = { t: this.timeAt(px), py }; this.drawOverlay(); }
+    onKey(e) {
+      const g = this.geom; if (!g) return; const span = g.t1 - g.t0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const t = this.hover ? this.hover.t : g.t0 + span / 2; this.hover = { t: Math.min(g.t1, Math.max(g.t0, t + (e.key === 'ArrowRight' ? 1 : -1) * span * (e.shiftKey ? 0.1 : 0.01))), py: 40 }; this.drawOverlay(); }
+      else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+      else if (e.key === 'Enter' && this.hover && this.opts.onPick) this.opts.onPick(this.hover.t);
+    }
+    onClick(e) { if (this.opts.onPick && this.hover) this.opts.onPick(this.hover.t); }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      const X = Math.round(g.x0 + (this.hover.t - g.t0) / (g.t1 - g.t0) * (g.x1 - g.x0)) + 0.5, c = this.col;
+      ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, g.tracks[0].top - 2); ctx.lineTo(X, g.tracks[g.tracks.length - 1].bot); ctx.stroke(); ctx.globalAlpha = 1;
+      for (const gt of g.tracks) for (const s of gt.tr.series || []) {
+        if (!s.hoverDot || !gt.yOf) continue; const v = valueAt(s, this.hover.t); if (!Number.isFinite(v)) continue;
+        ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, gt.yOf(v), 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+      const rows = this.opts.tooltip ? this.opts.tooltip(this.hover.t) : [{ head: true, value: this.tLabel(this.hover.t) }];
+      this.showTip(rows, X, this.hover.py);
+    }
+  }
+  function valueAt(s, t) {
+    if (s.x) { let lo = 0, hi = s.x.length - 1; if (hi < 0) return NaN; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.x[m] <= t) lo = m; else hi = m; } return Math.abs(s.x[lo] - t) <= Math.abs(s.x[hi] - t) ? s.y[lo] : s.y[hi]; }
+    const i = Math.round((t - s.t0) / s.dt - (s.kind === 'step' ? 0.5 : 0)); return i >= 0 && i < s.y.length ? s.y[i] : NaN;
+  }
+
+  /* General x/y plot: linear or log axes, lines, points, paths, ellipses, categorical strips. */
+  class XYPlot extends Plot {
+    constructor(host, opts) { super(host, opts); if (opts.height) host.style.height = opts.height + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.height) this.host.style.height = o.height + 'px'; this.render(); }
+    axisMap(ax, a, b) {
+      if (ax.type === 'log') { const lo = Math.log10(ax.min), hi = Math.log10(ax.max); return (v) => a + (Math.log10(Math.max(v, 1e-300)) - lo) / (hi - lo) * (b - a); }
+      return (v) => a + (v - ax.min) / (ax.max - ax.min) * (b - a);
+    }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W, H = this.H, narrow = W < 420;
+      const L = o.yLabelWidth ?? (narrow ? 46 : 56), R = o.right ?? (narrow ? 12 : 18), T = o.top ?? 10, B = o.x.hideAxis ? 8 : 40;
+      let x0 = L, x1 = W - R, y0 = H - B, y1 = T; const xa = { ...o.x }, ya = { ...o.y };
+      if (o.equal) {
+        const pxw = x1 - x0, pxh = y0 - y1, ux = (xa.max - xa.min) / pxw, uy = (ya.max - ya.min) / pxh, u = Math.max(ux, uy);
+        const cx = (xa.max + xa.min) / 2, cy = (ya.max + ya.min) / 2; xa.min = cx - u * pxw / 2; xa.max = cx + u * pxw / 2; ya.min = cy - u * pxh / 2; ya.max = cy + u * pxh / 2;
+      }
+      const xOf = xa.type === 'cat' ? (v) => x0 + (v + 0.5) / xa.cats.length * (x1 - x0) : this.axisMap(xa, x0, x1), yOf = this.axisMap(ya, y0, y1);
+      this.geom = { x0, x1, y0, y1, xOf, yOf, xa, ya };
+      ctx.lineWidth = 1; ctx.textBaseline = 'middle';
+      const yt = ya.ticks || (ya.type === 'log' ? logTicks(ya.min, ya.max) : niceTicks(ya.min, ya.max, Math.max(2, Math.floor((y0 - y1) / 56))));
+      ctx.textAlign = 'right';
+      for (const v of yt) { const Y = Math.round(yOf(v)) + 0.5; if (Y < y1 - 1 || Y > y0 + 1) continue; ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((ya.fmt || tickLabel)(v), x0 - 8, Y); }
+      if (!xa.hideAxis) {
+        ctx.textAlign = 'center';
+        if (xa.type === 'cat') xa.cats.forEach((lab, i) => { ctx.fillStyle = c.ink; ctx.fillText(narrow && xa.short ? xa.short[i] : lab, xOf(i), y0 + 14); });
+        else {
+          const xt = xa.ticks || (xa.type === 'log' ? logTicks(xa.min, xa.max) : niceTicks(xa.min, xa.max, Math.max(2, Math.floor((x1 - x0) / (narrow ? 80 : 90)))));
+          let last = -1e9;
+          for (const v of xt) { const X = xOf(v); if (X < x0 - 1 || X > x1 + 1 || X - last < (narrow ? 34 : 40)) continue; last = X; ctx.strokeStyle = c.grid; if (o.xGrid) { ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y1); ctx.lineTo(Math.round(X) + 0.5, y0); ctx.stroke(); } ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y0); ctx.lineTo(Math.round(X) + 0.5, y0 + 4); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((xa.fmt || tickLabel)(v), X, y0 + 14); }
+        }
+        if (xa.label) { ctx.fillStyle = c.muted; ctx.fillText(xa.label, (x0 + x1) / 2, y0 + 31); }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(y0) + 0.5); ctx.lineTo(x1, Math.round(y0) + 0.5); ctx.stroke();
+      }
+      if (ya.label) { ctx.save(); ctx.fillStyle = c.muted; ctx.textAlign = 'left'; ctx.fillText(ya.label, x0 + 4, y1 + 2); ctx.restore(); }
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y1 - 2, x1 - x0, y0 - y1 + 4); ctx.clip();
+      for (const s of o.series) this.drawSeries(ctx, s, xOf, yOf, x0, x1);
+      ctx.restore();
+      const labels = [];
+      for (const s of o.series) {
+        if (!s.label) continue; let lx, ly;
+        if (s.labelAt) { lx = xOf(s.labelAt[0]); ly = yOf(s.labelAt[1]); } else { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i < 0) continue; lx = xOf(s.x[i]); ly = yOf(s.y[i]); }
+        labels.push({ s, lx, ly });
+      }
+      ctx.font = '500 13px Inter, system-ui, sans-serif';
+      labels.sort((a, b) => a.ly - b.ly); let lastY = -1e9;
+      for (const lb of labels) {
+        const tw = ctx.measureText(lb.s.label).width; let tx = lb.lx + 8, al = 'left'; if (tx + tw > W - 2) { tx = lb.lx - 8; al = 'right'; }
+        let ty = Math.max(lb.ly + (lb.s.labelDy || 0), lastY + 16); ty = Math.min(ty, y0 - 4); lastY = ty;
+        ctx.textAlign = al; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(lb.s.label, tx, ty); ctx.fillStyle = c.ink; ctx.fillText(lb.s.label, tx, ty);
+      }
+      ctx.font = Theme.font;
+      for (const a of o.notes || []) { ctx.textAlign = a.align || 'left'; ctx.fillStyle = c[a.color || 'muted']; ctx.fillText(a.text, a.px ?? xOf(a.x), a.py ?? yOf(a.y)); }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, (y0 + y1) / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col, col = colorOf(c, s.color || 'ink'); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s.width || 2; ctx.globalAlpha = s.alpha ?? 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'points') {
+        const r = s.r || 4;
+        for (let i = 0; i < s.y.length; i++) { const X = xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; ctx.beginPath(); ctx.arc(X, Y, r, 0, TAU); ctx.fill(); if (s.ring !== false) { ctx.globalAlpha = 1; ctx.strokeStyle = c.bg; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = s.alpha ?? 1; } }
+      } else if (s.kind === 'ellipse') {
+        ctx.beginPath(); for (let k = 0; k <= 96; k++) { const a = TAU * k / 96, ex = s.cx + s.a * Math.cos(a) * Math.cos(s.th) - s.b * Math.sin(a) * Math.sin(s.th), ey = s.cy + s.a * Math.cos(a) * Math.sin(s.th) + s.b * Math.sin(a) * Math.cos(s.th); if (k) ctx.lineTo(xOf(ex), yOf(ey)); else ctx.moveTo(xOf(ex), yOf(ey)); } ctx.stroke();
+      } else if (s.kind === 'segments') {
+        ctx.beginPath(); for (const sg of s.segs) { ctx.moveTo(xOf(sg[0]) + (sg[4] || 0), yOf(sg[1])); ctx.lineTo(xOf(sg[2]) + (sg[5] || 0), yOf(sg[3])); } ctx.stroke();
+      } else if (s.kind === 'band') {
+        ctx.beginPath(); let started = false; for (let i = 0; i < s.x.length; i++) { const X = xOf(s.x[i]), Y = yOf(s.hi[i]); if (!Number.isFinite(Y)) continue; if (started) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); started = true; } }
+        for (let i = s.x.length - 1; i >= 0; i--) { const X = xOf(s.x[i]), Y = yOf(s.lo[i]); if (Number.isFinite(Y)) ctx.lineTo(X, Y); } ctx.closePath(); ctx.fill();
+      } else {
+        strokePath(ctx, (i) => s.x[i], s.y, xOf, yOf, x0, x1);
+        if (s.endDot) { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i >= 0) { ctx.beginPath(); ctx.arc(xOf(s.x[i]), yOf(s.y[i]), 4, 0, TAU); ctx.fill(); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.stroke(); } }
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    onMove(e) {
+      const [px, py] = this.localXY(e), g = this.geom, o = this.opts; if (!g || !o.hover) return;
+      if (px < g.x0 - 8 || px > g.x1 + 8 || py < g.y1 - 8 || py > g.y0 + 8) { this.hover = null; this.drawOverlay(); return; }
+      if (o.hover === 'x') {
+        let best = null;
+        for (const s of o.series) { if (!s.hover || !s.x) continue; for (let i = 0; i < s.x.length; i++) { if (!Number.isFinite(s.y[i])) continue; const d = Math.abs(g.xOf(s.x[i]) - px); if (!best || d < best.d) best = { d, xv: s.x[i] }; } }
+        this.hover = best ? { xv: best.xv, px, py } : null;
+      } else {
+        let best = null;
+        for (const s of o.series) { if (!s.hover) continue; for (let i = 0; i < s.y.length; i++) { const X = g.xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = g.yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; const d = Math.hypot(X - px, Y - py); if (d < 24 && (!best || d < best.d)) best = { d, s, i, X, Y }; } }
+        this.hover = best;
+      }
+      this.drawOverlay();
+    }
+    onClick() { if (this.opts.onPick && this.hover && this.hover.s) this.opts.onPick(this.hover.s, this.hover.i); }
+    onKey(e) {
+      const o = this.opts; if (!o.hover || !this.geom) return;
+      if (e.key === 'Enter' && o.onPick && this.hover && this.hover.s) { o.onPick(this.hover.s, this.hover.i); return; }
+      const pts = []; for (const s of o.series) if (s.hover) for (let i = 0; i < s.y.length; i++) if (Number.isFinite(s.y[i])) pts.push({ s, i });
+      if (!pts.length) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); const g = this.geom;
+        if (o.hover === 'x') { const xs = [...new Set(pts.map((p) => p.s.x[p.i]))].sort((a, b) => a - b); let k = this.hover ? xs.indexOf(this.hover.xv) : -1; k = Math.max(0, Math.min(xs.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); this.hover = { xv: xs[k], px: g.xOf(xs[k]), py: (g.y0 + g.y1) / 2 }; }
+        else { let k = this.hover && this.hover.s ? pts.findIndex((p) => p.s === this.hover.s && p.i === this.hover.i) : -1; k = Math.max(0, Math.min(pts.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); const p = pts[k]; this.hover = { s: p.s, i: p.i, X: g.xOf(p.s.x[p.i]) + (p.s.jitter ? p.s.jitter[p.i] : 0), Y: g.yOf(p.s.y[p.i]) }; }
+        this.drawOverlay();
+      } else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+    }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom, o = this.opts, c = this.col; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      if (o.hover === 'x') {
+        const X = Math.round(g.xOf(this.hover.xv)) + 0.5; ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(X, g.y1); ctx.lineTo(X, g.y0); ctx.stroke(); ctx.globalAlpha = 1;
+        const rows = [{ head: true, value: (o.xTipFmt || tickLabel)(this.hover.xv) }];
+        for (const s of o.series) { if (!s.hover) continue; const i = s.x.indexOf(this.hover.xv); if (i < 0 || !Number.isFinite(s.y[i])) continue; ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, g.yOf(s.y[i]), 4.5, 0, TAU); ctx.fill(); ctx.stroke(); rows.push({ color: s.color, value: (o.yTipFmt || tickLabel)(s.y[i]), label: s.name || '' }); }
+        this.showTip(rows, X, this.hover.py);
+      } else {
+        const h = this.hover; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.X, h.Y, (h.s.r || 4) + 3, 0, TAU); ctx.stroke();
+        const rows = o.tooltip ? o.tooltip(h.s, h.i) : [{ head: true, value: h.s.name || '' }, { value: tickLabel(h.s.y[h.i]), label: 'value' }];
+        this.showTip(rows, h.X, h.Y);
+      }
+    }
+  }
+
+  return {
+    TAU, isFiniteNum, nanmean, nanstd, finite, quantile, median, mad, sum, solve, lstsq, linreg, pearson,
+    rng, gaussAt, hashIndex, nextPow2, fft, hann, welch, bandPower, periodogram,
+    butter, sosfilt, sosfiltfilt, fillGaps, movingMedian, movingMean, detrendLinear, cwtMorlet,
+    autocorr, xcorr, findPeaks, parabolicPeak, normCdf, mannWhitney, wilcoxon, cohenKappa,
+    parseEDF, parseWFDBHeader, wfdbChannels, parseTable,
+    fmt, fmtSig, fmtP, fmtClock, fmtDur, esc, makeYielder,
+    Theme, heatColor, niceTicks, logTicks, tickLabel, Plot, TrackPlot, XYPlot, valueAt,
+  };
+})();
+
+</script>
+<script>
+/* p1-lib.js: Sleep-EDF temperature x sleep analysis (pure functions + simulated record). */
+const P1 = (() => {
+  'use strict';
+  const C = (typeof Core !== 'undefined') ? Core : require('./core.js');
+  const EPOCH = 30;
+  const CATS = ['W', 'R', 'N1', 'N2', 'N3'];
+  const CODE = { W: 0, R: 1, N1: 2, N2: 3, N3: 4 };
+  const BANDS = { delta: [0.5, 4.5], theta: [4.5, 8], alpha: [8, 12], sigma: [12, 16], beta: [16, 30] };
+
+  function stageFromText(t) {
+    const s = t.toLowerCase();
+    if (s.includes('stage w')) return CODE.W; if (s.includes('stage r')) return CODE.R;
+    if (s.includes('stage 1')) return CODE.N1; if (s.includes('stage 2')) return CODE.N2;
+    if (s.includes('stage 3') || s.includes('stage 4')) return CODE.N3;
+    if (s.includes('movement')) return -2;
+    return null;
+  }
+  function hypnogramFromAnnotations(ann, offset, nEp) {
+    const st = new Int8Array(nEp).fill(-1); let used = 0;
+    for (const a of ann) {
+      const c = stageFromText(a.text); if (c === null) continue;
+      const e0 = Math.round((a.onset + offset) / EPOCH), ne = Math.max(1, Math.round(a.duration / EPOCH));
+      for (let e = Math.max(0, e0); e < Math.min(nEp, e0 + ne); e++) { st[e] = c; used++; }
+    }
+    return used ? st : null;
+  }
+
+  /* ---------------- simulated Sleep Cassette-like record ---------------- */
+  function makeSimulated(seed = 11) {
+    const R = C.rng(seed), clock0 = 16 * 3600 + 10 * 60, dur = 22 * 3600, nEp = dur / EPOCH;
+    const hyp = new Int8Array(nEp).fill(CODE.W);
+    const onset = 23 * 3600 + 22 * 60 - clock0; let e = Math.round(onset / EPOCH);
+    const cycles = [[4, 12, 42, 20, 9], [1, 15, 30, 22, 16], [1, 22, 14, 24, 23], [2, 30, 6, 22, 28], [2, 34, 0, 18, 26]];
+    const put = (code, minutes) => { for (let k = 0; k < minutes * 2 && e < nEp; k++) hyp[e++] = code; };
+    cycles.forEach((cy, i) => {
+      put(CODE.N1, cy[0]); put(CODE.N2, cy[1]); put(CODE.N3, cy[2]);
+      if (i > 1) { put(CODE.W, 1); put(CODE.N1, 1); }
+      put(CODE.N2, cy[3]); put(CODE.R, cy[4]); put(CODE.W, i === 2 ? 2.5 : 1);
+    });
+    const finalWake = e * EPOCH;
+    const tau = 45 * 60, beta = -0.28;
+    const n = dur, temp = new Float32Array(n), emg = new Float32Array(n);
+    let m = hyp[0] ? 1 : 0, rem = 0, n3 = 0, act = 0, drift = 0;
+    const exercise = [[18 * 3600 + 5 * 60, 18 * 3600 + 40 * 60], [24 * 3600 + 11 * 3600, 24 * 3600 + 11 * 3600 + 30 * 60]];
+    for (let t = 0; t < n; t++) {
+      const st = hyp[Math.floor(t / EPOCH)], sl = st !== CODE.W ? 1 : 0, clk = clock0 + t;
+      m += (sl - m) / tau; rem += ((st === CODE.R ? 1 : 0) - rem) / 720; n3 += ((st === CODE.N3 ? 1 : 0) - n3) / 720;
+      const ex = exercise.some(([a, b]) => clk >= a && clk < b) ? 1 : 0; act += (ex - act) / 1200;
+      drift = 0.9995 * drift + 0.0006 * R.n();
+      const circ = 0.32 * Math.cos(C.TAU * (clk - 17 * 3600) / 86400);
+      temp[t] = 37.05 + circ + beta * m + 0.07 * rem - 0.035 * n3 + 0.35 * act + drift + 0.004 * R.n();
+      const base = [9, 1.6, 6, 4.5, 4][st]; emg[t] = base * Math.exp(0.35 * R.n()) * (st === CODE.W && R.u() < 0.08 ? 3 : 1);
+    }
+    const slip = [(24 + 10) * 3600 + 40 * 60 - clock0, (24 + 10) * 3600 + 56 * 60 - clock0];
+    for (let t = slip[0]; t < slip[1]; t++) { const u = (t - slip[0]) / (slip[1] - slip[0]); temp[t] = temp[t] - 1.9 * Math.sin(Math.PI * u) ** 0.4; }
+    const drop = [(24 + 13) * 3600 + 5 * 60 - clock0, (24 + 13) * 3600 + 8 * 60 - clock0];
+    for (let t = drop[0]; t < drop[1]; t++) temp[t] = 30;
+    // EEG: per-epoch spectral synthesis (deterministic per epoch), plus spindles and movement artifacts
+    const fsE = 100, N = 4096, cache = new Map();
+    const amps = { delta: [6, 9, 14, 26, 52], theta: [5, 9, 10, 8, 7], alpha: [9, 4, 5, 3.5, 3], sigma: [2, 2, 2.5, 3.5, 3], beta: [6, 4, 3.5, 2.5, 2] };
+    function epochEEG(ep) {
+      if (cache.has(ep)) return cache.get(ep);
+      const r = C.rng(seed * 7919 + ep * 104729 + 13), st = ep < nEp ? hyp[ep] : CODE.W, tEp = ep * EPOCH;
+      const swa = (st === CODE.N2 || st === CODE.N3) && tEp > onset ? 0.42 + 0.58 * Math.exp(-(tEp - onset) / (3.2 * 3600)) : 1;
+      const re = new Float64Array(N), im = new Float64Array(N), df = fsE / N;
+      for (let k = 1; k < N / 2; k++) {
+        const f = k * df; let P = f > 0.3 && f < 45 ? 7.2 / f : 0;
+        for (const b of Object.keys(BANDS)) { const [lo, hi] = BANDS[b]; if (f >= lo && f < hi) { let A = amps[b][st]; if (b === 'delta') A *= swa; P += A * A / (hi - lo); } }
+        const a = Math.sqrt(N * fsE * P / 2) / Math.SQRT2; re[k] = a * r.n(); im[k] = a * r.n(); re[N - k] = re[k]; im[N - k] = -im[k];
+      }
+      C.fft(re, im, true);
+      const x = new Float32Array(EPOCH * fsE); for (let i = 0; i < x.length; i++) x[i] = re[i];
+      if (st === CODE.N2) { const nb = 2 + Math.floor(r.u() * 4); for (let b = 0; b < nb; b++) { const tc = 1 + r.u() * 28, A = 18 + 10 * r.u(); for (let i = Math.floor((tc - 1) * fsE); i < Math.min(x.length, (tc + 1) * fsE); i++) { if (i < 0) continue; const tt = i / fsE - tc; x[i] += A * Math.exp(-(tt * tt) / 0.08) * Math.sin(C.TAU * 13.5 * tt); } } }
+      if (st === CODE.W && (tEp < onset - 1800 || tEp > finalWake + 1800) && r.u() < 0.05) { const tc = 5 + r.u() * 20; for (let i = 0; i < x.length; i++) x[i] += 160 * Math.tanh((i / fsE - tc) / 0.4) + 60 * Math.sin(C.TAU * 0.7 * i / fsE); }
+      if (cache.size > 6) cache.delete(cache.keys().next().value);
+      cache.set(ep, x); return x;
+    }
+    const chan = (label, unit, fs, nn, arr) => ({ label, unit, fs, n: nn, read(i0, len) { const out = new Float32Array(len); for (let k = 0; k < len; k++) { const i = i0 + k; out[k] = i >= 0 && i < nn ? arr[i] : NaN; } return out; } });
+    const eeg = { label: 'EEG Fpz-Cz', unit: 'uV', fs: fsE, n: dur * fsE, read(i0, len) { const out = new Float32Array(len); let k = 0; while (k < len) { const i = i0 + k, ep = Math.floor(i / (EPOCH * fsE)); if (i < 0 || i >= this.n) { out[k++] = NaN; continue; } const x = epochEEG(ep), w = i - ep * EPOCH * fsE, take = Math.min(x.length - w, len - k); out.set(x.subarray(w, w + take), k); k += take; } return out; } };
+    return { name: 'Simulated Sleep Cassette-style record', simulated: true, clock0, dur, eeg, emg: chan('EMG submental', 'uV', 1, n, emg), temp: chan('Temp rectal', 'DegC', 1, n, temp), hyp, truth: { tau: tau / 60, beta, nadirClock: 5 * 3600, swaTauH: 3.2 } };
+  }
+
+  /* ---------------- record from EDF files ---------------- */
+  function recordFromEDF(psg, hypEdf) {
+    const sig = psg.signals.filter((s) => !s.isAnnotation);
+    const pick = (re) => sig.find((s) => re.test(s.label));
+    const eeg = pick(/fpz/i) || pick(/eeg/i) || null, temp = pick(/temp/i) || null, emg = pick(/emg/i) || null;
+    const dur = Math.floor(psg.duration), nEp = Math.floor(dur / EPOCH);
+    let hyp = null, hypNote = '';
+    if (hypEdf) {
+      let off = hypEdf.start.clock - psg.start.clock; if (off < -43200) off += 86400; if (off > 43200) off -= 86400;
+      hyp = hypnogramFromAnnotations(hypEdf.annotations(), off, nEp);
+      if (!hyp) hypNote = 'The hypnogram file had no sleep-stage annotations.';
+    }
+    if (!hyp && psg.edfPlus) { const a = psg.annotations(); if (a.length) hyp = hypnogramFromAnnotations(a, 0, nEp); }
+    return { name: psg.name, simulated: false, clock0: psg.start.clock, dur, eeg, emg, temp, hyp, hypNote, labels: sig.map((s) => `${s.label} (${C.fmt(s.fs, s.fs < 10 ? 2 : 0)} Hz)`) };
+  }
+
+  /* ---------------- analysis ---------------- */
+  function otsu(vals) {
+    const v = C.finite(vals).sort((a, b) => a - b); if (v.length < 10) return C.median(v);
+    let best = -1, thr = v[0]; const n = v.length, tot = C.sum(v); let sb = 0;
+    for (let i = 0; i < n - 1; i++) { sb += v[i]; const w0 = (i + 1) / n, w1 = 1 - w0, m0 = sb / (i + 1), m1 = (tot - sb) / (n - i - 1), s = w0 * w1 * (m0 - m1) ** 2; if (s > best) { best = s; thr = (v[i] + v[i + 1]) / 2; } }
+    return thr;
+  }
+  function lowpass1(S, tau) { const m = new Float64Array(S.length); let v = S[0] || 0; for (let i = 0; i < S.length; i++) { const s = Number.isFinite(S[i]) ? S[i] : v; v += (s - v) / tau; m[i] = v; } return m; }
+  function sleepBlocks(sl, maxGap) {
+    const blocks = []; let i = 0; const n = sl.length;
+    while (i < n) { if (sl[i] !== 1) { i++; continue; } let j = i, last = i; while (j < n) { if (sl[j] === 1) last = j; else if (j - last > maxGap) break; j++; } blocks.push([i, last]); i = last + 1; }
+    return blocks;
+  }
+
+  async function analyze(rec, opt = {}, progress = () => {}) {
+    const yieldNow = C.makeYielder();
+    const dur = rec.dur, nEp = Math.floor(dur / EPOCH), nMin = Math.floor(dur / 60), res = { rec, nEp, nMin, notes: [] };
+    /* 1. EEG spectra per 30-s epoch */
+    const ep = { delta: new Float64Array(nEp).fill(NaN), theta: new Float64Array(nEp).fill(NaN), alpha: new Float64Array(nEp).fill(NaN), sigma: new Float64Array(nEp).fill(NaN), beta: new Float64Array(nEp).fill(NaN), total: new Float64Array(nEp).fill(NaN), emg: new Float64Array(nEp).fill(NaN), art: new Uint8Array(nEp) };
+    if (rec.eeg) {
+      const fs = rec.eeg.fs, L = Math.round(EPOCH * fs), nper = Math.round(4 * fs);
+      for (let e = 0; e < nEp; e++) {
+        const x = rec.eeg.read(e * L, L), w = C.welch(x, fs, { nperseg: nper, noverlap: nper >> 1 });
+        for (const b of Object.keys(BANDS)) ep[b][e] = C.bandPower(w.f, w.p, BANDS[b][0], BANDS[b][1]);
+        ep.total[e] = C.bandPower(w.f, w.p, 0.5, 30);
+        if (e % 40 === 0) { progress(0.05 + 0.55 * e / nEp, 'EEG spectra'); await yieldNow(); }
+      }
+      /* artifact = total power >5.6x above (or 30x below) the median of the surrounding 20 minutes; local, so deep sleep is not mistaken for artifact */
+      const lt = Array.from(ep.total, (v) => Math.log10(v));
+      for (let e = 0; e < nEp; e++) {
+        if (!Number.isFinite(lt[e])) { ep.art[e] = 1; continue; }
+        const nb = []; for (let k = Math.max(0, e - 20); k <= Math.min(nEp - 1, e + 20); k++) if (k !== e && Number.isFinite(lt[k])) nb.push(lt[k]);
+        const loc = C.median(nb); if (lt[e] - loc > 0.75 || lt[e] - loc < -1.5) ep.art[e] = 1;
+      }
+    } else res.notes.push('No EEG channel was found, so slow-wave activity and automatic staging are skipped.');
+    if (rec.emg) {
+      const fs = rec.emg.fs, L = Math.max(1, Math.round(EPOCH * fs));
+      for (let e = 0; e < nEp; e++) { const x = rec.emg.read(e * L, L); ep.emg[e] = fs <= 5 ? C.median(x) : C.nanstd(x); }
+    }
+    progress(0.62, 'Sleep staging'); await yieldNow(true);
+    /* 2. unsupervised sleep/wake from EEG ratio and chin EMG */
+    const auto = new Int8Array(nEp).fill(-1), autoFill = new Int8Array(nEp).fill(-1);
+    if (rec.eeg) {
+      const r = Array.from(ep.delta, (d, i) => Math.log10(d / ep.beta[i])), lm = Array.from(ep.emg, (v) => Math.log10(v));
+      const ok = (i) => !ep.art[i] && Number.isFinite(r[i]);
+      const zr = (a) => { const v = a.filter((x, i) => ok(i) && Number.isFinite(x)), m = C.median(v), s = C.mad(v) * 1.4826 || 1; return a.map((x) => (x - m) / s); };
+      const z1 = zr(r), z2 = rec.emg ? zr(lm) : null;
+      const score = z1.map((v, i) => (z2 && Number.isFinite(z2[i]) ? v - 0.6 * z2[i] : v));
+      const thr = otsu(score.filter((v, i) => ok(i)));
+      const raw = score.map((v, i) => (ok(i) ? (v > thr ? 1 : 0) : -1));
+      for (let i = 0; i < nEp; i++) { const w = []; for (let k = i - 2; k <= i + 2; k++) if (k >= 0 && k < nEp && raw[k] >= 0) w.push(raw[k]); auto[i] = w.length ? (C.median(w) >= 0.5 ? 1 : 0) : -1; }
+      /* epochs left unscored (long artifact runs) inherit the nearest scored state */
+      let prev = -1; for (let i = 0; i < nEp; i++) { if (auto[i] >= 0) prev = auto[i]; else if (prev >= 0) autoFill[i] = prev; }
+      let next = -1; for (let i = nEp - 1; i >= 0; i--) { if (auto[i] >= 0) next = auto[i]; else if (autoFill[i] < 0 && next >= 0) autoFill[i] = next; }
+    }
+    const expertSleep = rec.hyp ? Array.from(rec.hyp, (c) => (c >= 1 ? 1 : c === 0 ? 0 : -1)) : null;
+    const autoAll = Array.from(auto, (v, i) => (v >= 0 ? v : autoFill[i]));
+    const sleepEp = expertSleep ? expertSleep.map((v, i) => (v >= 0 ? v : autoAll[i])) : autoAll;
+    res.source = expertSleep ? 'expert hypnogram' : 'automatic EEG/EMG staging';
+    if (expertSleep && rec.eeg) res.kappa = C.cohenKappa(expertSleep.map((v) => (v >= 0 ? v : null)), Array.from(auto, (v) => (v >= 0 ? v : null)));
+    const blocks = sleepBlocks(sleepEp, 60); let main = null;
+    for (const b of blocks) if (!main || (b[1] - b[0]) > (main[1] - main[0])) main = b;
+    res.mainSleep = main ? { e0: main[0], e1: main[1], t0: main[0] * EPOCH, t1: (main[1] + 1) * EPOCH } : null;
+    Object.assign(res, { ep, auto, sleepEp });
+    /* 3. temperature: 1-min medians, artifact rejection, gap filling, zero-phase smoothing */
+    if (rec.temp) {
+      const fs = rec.temp.fs, per = Math.max(1, Math.round(60 * fs)), raw = new Float64Array(nMin).fill(NaN);
+      for (let m = 0; m < nMin; m++) { const v = C.finite(rec.temp.read(m * per, per)); raw[m] = v.length ? C.median(v) : NaN; }
+      const flag = new Uint8Array(nMin), clean = Float64Array.from(raw);
+      for (let m = 0; m < nMin; m++) if (!(raw[m] >= 33 && raw[m] <= 41)) flag[m] = 1;
+      const tmp = Float64Array.from(raw, (v, i) => (flag[i] ? NaN : v)), med = C.movingMedian(tmp, 61);
+      for (let m = 0; m < nMin; m++) if (!flag[m] && Math.abs(tmp[m] - med[m]) > 0.3) flag[m] = 2;
+      for (let m = 1; m < nMin; m++) if (!flag[m] && !flag[m - 1] && Math.abs(tmp[m] - tmp[m - 1]) > 0.12) { flag[m] = 2; flag[m - 1] = 2; }
+      const dil = Uint8Array.from(flag); for (let m = 0; m < nMin; m++) if (flag[m]) for (let k = Math.max(0, m - 2); k <= Math.min(nMin - 1, m + 2); k++) if (!dil[k]) dil[k] = 3;
+      for (let m = 0; m < nMin; m++) if (dil[m]) clean[m] = NaN;
+      const { y: filled } = C.fillGaps(clean, 90), valid = Array.from(clean, Number.isFinite);
+      const lo = filled.findIndex(Number.isFinite); let hi = filled.length - 1; while (hi >= 0 && !Number.isFinite(filled[hi])) hi--;
+      const smooth = new Float64Array(nMin).fill(NaN);
+      if (lo >= 0 && hi - lo > 30) { const seg = C.fillGaps(filled.slice(lo, hi + 1)).y, sm = C.sosfiltfilt(C.butter(2, 1 / 30, 1, 'low'), seg, 60); for (let i = 0; i < sm.length; i++) smooth[lo + i] = Number.isFinite(filled[lo + i]) ? sm[i] : NaN; }
+      const pctValid = valid.filter(Boolean).length / nMin;
+      /* 4. rhythm + sleep-masking model: T = M + a cos wt + b sin wt + beta * lowpass(S, tau) */
+      const S = new Float64Array(nMin); for (let m = 0; m < nMin; m++) { const e1 = Math.min(nEp - 1, Math.floor(m * 60 / EPOCH)), a = sleepEp[e1], b = sleepEp[Math.min(nEp - 1, e1 + 1)]; S[m] = (a === 1) + (b === 1) > 0 ? ((a === 1) + (b === 1)) / 2 : 0; }
+      const th = Array.from({ length: nMin }, (_, m) => (rec.clock0 + (m + 0.5) * 60) / 3600), w = C.TAU / 24;
+      const one = th.map(() => 1), cs = th.map((h) => Math.cos(w * h)), sn = th.map((h) => Math.sin(w * h));
+      const fit0 = C.lstsq([one, cs, sn], clean);
+      let best = null; const grid = [];
+      for (const tau of [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 90, 105, 120, 150, 180, 240]) {
+        const mt = lowpass1(S, tau), f = C.lstsq([one, cs, sn, mt], clean); grid.push({ tau, rss: f.rss });
+        if (f.beta && (!best || f.rss < best.fit.rss)) best = { tau, fit: f, m: mt };
+      }
+      const bic = (rss, k, n) => n * Math.log(rss / n) + k * Math.log(n);
+      const model = { grid };
+      if (fit0.beta) {
+        const amp0 = Math.hypot(fit0.beta[1], fit0.beta[2]), acro0 = ((Math.atan2(fit0.beta[2], fit0.beta[1]) / w) % 24 + 24) % 24;
+        Object.assign(model, { mesor0: fit0.beta[0], amp0, acro0, bathy0: (acro0 + 12) % 24, r2_0: fit0.r2, bic0: bic(fit0.rss, 3, fit0.n) });
+      }
+      if (best) {
+        const b = best.fit.beta, amp = Math.hypot(b[1], b[2]), acro = ((Math.atan2(b[2], b[1]) / w) % 24 + 24) % 24;
+        Object.assign(model, { tau: best.tau, beta: b[3], mesor: b[0], amp, acro, bathy: (acro + 12) % 24, r2: best.fit.r2, bic: bic(best.fit.rss, 4, best.fit.n), mask: best.m });
+        model.fit = Float64Array.from(th, (h, i) => b[0] + b[1] * cs[i] + b[2] * sn[i] + b[3] * best.m[i]);
+        model.circ = Float64Array.from(th, (h, i) => b[0] + b[1] * cs[i] + b[2] * sn[i]);
+        model.demasked = Float64Array.from(filled, (v, i) => v - b[3] * best.m[i]);
+        model.resid = Float64Array.from(filled, (v, i) => v - model.fit[i]);
+      }
+      /* nadir of smoothed temperature (ignoring the first and last hour) */
+      let nadir = null; for (let m = 60; m < nMin - 60; m++) if (Number.isFinite(smooth[m]) && valid[m] && (!nadir || smooth[m] < nadir.v)) nadir = { m, v: smooth[m] };
+      res.temp = { raw, clean, filled, smooth, flag: dil, pctValid, model, nadir, S };
+      progress(0.72, 'Wavelets'); await yieldNow(true);
+      /* 5. Morlet CWT of the model residual (or detrended series) */
+      const src = opt.waveletInput === 'detrended' ? C.detrendLinear(C.fillGaps(filled).y) : (model.resid ? C.fillGaps(model.resid).y : null);
+      if (src && src.length > 240) {
+        const ff = 4 * Math.PI / (6 + Math.sqrt(38)), cw = C.cwtMorlet(src, 1, { s0: 20 / ff, dj: 1 / 10, maxPeriod: Math.min(360, nMin / 2) });
+        const inCoi = (j, i) => cw.periods[j] > cw.coi[i];
+        const band = (lo, hi, pick) => { let s = 0, c = 0; for (let j = 0; j < cw.ns; j++) { if (cw.periods[j] < lo || cw.periods[j] > hi) continue; for (let i = 0; i < nMin; i++) if (!inCoi(j, i) && pick(i)) { s += cw.power[j * nMin + i]; c++; } } return c ? s / c : NaN; };
+        const isSleep = (i) => S[i] >= 0.5 && valid[i], isWake = (i) => S[i] < 0.5 && valid[i];
+        const gws = (pick) => Array.from(cw.periods, (p, j) => { let s = 0, c = 0; for (let i = 0; i < nMin; i++) if (!inCoi(j, i) && pick(i)) { s += cw.power[j * nMin + i]; c++; } return c >= 120 ? s / c : NaN; });
+        res.cwt = { ...cw, gwsSleep: gws(isSleep), gwsWake: gws(isWake), ultraSleep: band(60, 150, isSleep), ultraWake: band(60, 150, isWake) };
+      }
+      /* 6. coupling: SWA vs temperature in the 60-150 min band, within the main sleep period */
+      if (rec.eeg && res.mainSleep && model.resid) {
+        const m0 = Math.floor(res.mainSleep.t0 / 60), m1 = Math.min(nMin - 1, Math.floor(res.mainSleep.t1 / 60));
+        if (m1 - m0 > 180) {
+          const sw = new Float64Array(m1 - m0 + 1), tt = new Float64Array(m1 - m0 + 1);
+          for (let m = m0; m <= m1; m++) { const e = Math.min(nEp - 1, Math.floor(m * 60 / EPOCH)); sw[m - m0] = ep.art[e] ? NaN : Math.log10(ep.delta[e]); tt[m - m0] = valid[m] ? model.resid[m] : NaN; }
+          const bp = C.butter(2, [1 / 150, 1 / 60], 1, 'band');
+          const a = C.sosfiltfilt(bp, C.fillGaps(sw).y, 120), b = C.sosfiltfilt(bp, C.fillGaps(tt).y, 120);
+          /* narrowband signals give an oscillating cross-correlation, so the extremum is taken within +/-40 min (less than half a sleep cycle) */
+          const xc = C.xcorr(a, b, 90); let pk = -1; xc.r.forEach((r, i) => { if (Math.abs(xc.lags[i]) <= 40 && Number.isFinite(r) && (pk < 0 || Math.abs(r) > Math.abs(xc.r[pk]))) pk = i; });
+          res.coupling = { lags: xc.lags, r: xc.r, peakLag: xc.lags[pk], peakR: xc.r[pk] };
+        }
+      }
+      /* 7. temperature slope by stage (degC per hour), expert stages only */
+      if (rec.hyp && res.mainSleep) {
+        const slope = {}, cnt = {}; for (const k of CATS) { slope[k] = 0; cnt[k] = 0; }
+        for (let m = Math.floor(res.mainSleep.t0 / 60) + 1; m < Math.min(nMin, res.mainSleep.t1 / 60); m++) {
+          const d = (smooth[m] - smooth[m - 1]) * 60; if (!Number.isFinite(d) || !valid[m]) continue;
+          const c = rec.hyp[Math.min(nEp - 1, Math.floor(m * 60 / EPOCH))]; if (c < 0) continue; slope[CATS[c]] += d; cnt[CATS[c]]++;
+        }
+        res.stageSlope = CATS.map((k) => ({ stage: k, v: cnt[k] >= 10 ? slope[k] / cnt[k] : NaN, n: cnt[k] }));
+      }
+    } else res.notes.push('No temperature channel was found in this file (the Sleep Telemetry recordings have none), so the thermal analyses are skipped.');
+    progress(0.9, 'Summaries'); await yieldNow(true);
+    /* 8. slow-wave activity decay across the main sleep period */
+    if (rec.eeg && res.mainSleep) {
+      const isN = (e) => (rec.hyp ? rec.hyp[e] === CODE.N2 || rec.hyp[e] === CODE.N3 : sleepEp[e] === 1) && !ep.art[e];
+      const pts = [];
+      for (let b0 = res.mainSleep.e0; b0 <= res.mainSleep.e1; b0 += 120) { const v = []; for (let e = b0; e < Math.min(b0 + 120, res.mainSleep.e1 + 1); e++) if (isN(e)) v.push(ep.delta[e]); if (v.length >= 20) pts.push({ h: (b0 + 60 - res.mainSleep.e0) * EPOCH / 3600, v: C.quantile(v, 0.75) }); }
+      if (pts.length >= 3) { const lr = C.linreg(pts.map((p) => p.h), pts.map((p) => Math.log(p.v))); res.swa = { pts, slope: lr.slope, tauH: lr.slope < 0 ? -1 / lr.slope : NaN, ratio: pts[0].v / pts[pts.length - 1].v, r2: lr.r2 }; }
+    }
+    res.metrics = summarize(res);
+    progress(1, 'Done');
+    return res;
+  }
+
+  function summarize(res) {
+    const rec = res.rec, out = [], add = (group, label, value, note = '') => out.push({ group, label, value, note });
+    const clk = (sec) => C.fmtClock(rec.clock0 + sec);
+    add('Recording', 'Start and length', `${C.fmtClock(rec.clock0)}, ${C.fmtDur(rec.dur)}`);
+    if (res.mainSleep) {
+      const ms = res.mainSleep, n = ms.e1 - ms.e0 + 1; let sl = 0; for (let e = ms.e0; e <= ms.e1; e++) if (res.sleepEp[e] === 1) sl++;
+      add('Sleep', 'Main sleep period', `${clk(ms.t0)} to ${clk(ms.t1)}`, res.source);
+      add('Sleep', 'Total sleep time', C.fmtDur(sl * EPOCH), `efficiency ${(100 * sl / n).toFixed(0)}% of the period`);
+      if (rec.hyp) {
+        const c = [0, 0, 0, 0, 0]; for (let e = ms.e0; e <= ms.e1; e++) if (rec.hyp[e] >= 0) c[rec.hyp[e]]++;
+        const s = c[1] + c[2] + c[3] + c[4];
+        add('Sleep', 'N3 and REM share', `${(100 * c[4] / s).toFixed(0)}% N3, ${(100 * c[1] / s).toFixed(0)}% REM`, 'of sleep epochs');
+        let rl = -1; for (let e = ms.e0; e <= ms.e1; e++) if (rec.hyp[e] === CODE.R) { rl = e; break; }
+        if (rl >= 0) add('Sleep', 'REM latency', C.fmtDur((rl - ms.e0) * EPOCH));
+      }
+      if (res.kappa) add('Sleep', 'Automatic vs expert sleep/wake', `κ = ${res.kappa.kappa.toFixed(2)}`, `${(100 * res.kappa.agreement).toFixed(1)}% epoch agreement`);
+    }
+    if (res.swa) add('Slow waves', 'SWA decay time constant', Number.isFinite(res.swa.tauH) ? `${res.swa.tauH.toFixed(1)} h` : 'no decay', `first/last hour ratio ${res.swa.ratio.toFixed(2)}`);
+    const T = res.temp;
+    if (T) {
+      add('Temperature', 'Usable minutes', `${(100 * T.pctValid).toFixed(1)}%`, 'after range, spike and jump rejection');
+      if (T.nadir) add('Temperature', 'Nadir (smoothed)', `${T.nadir.v.toFixed(2)} °C at ${clk(T.nadir.m * 60)}`, res.mainSleep ? `${C.fmtDur(T.nadir.m * 60 - res.mainSleep.t0)} after sleep onset` : '');
+      if (res.mainSleep) { const m0 = Math.floor(res.mainSleep.t0 / 60), pre = C.nanmean(T.smooth, Math.max(0, m0 - 120), m0); if (Number.isFinite(pre) && T.nadir) add('Temperature', 'Fall from pre-sleep level', `${(pre - T.nadir.v).toFixed(2)} °C`, '2-h pre-sleep mean minus nadir'); }
+      const M = T.model;
+      if (Number.isFinite(M.amp0)) add('Rhythm model', '24-h cosinor alone', `amplitude ${M.amp0.toFixed(2)} °C, minimum ${C.fmtClock(M.bathy0 * 3600)}`, `R² ${M.r2_0.toFixed(2)}`);
+      if (Number.isFinite(M.beta)) {
+        add('Rhythm model', 'Sleep masking', `${M.beta.toFixed(2)} °C, τ = ${M.tau} min`, `R² ${M.r2.toFixed(2)}, ΔBIC ${(M.bic - M.bic0).toFixed(0)}`);
+        add('Rhythm model', 'Demasked rhythm', `amplitude ${M.amp.toFixed(2)} °C, minimum ${C.fmtClock(M.bathy * 3600)}`);
+      }
+      if (res.cwt && Number.isFinite(res.cwt.ultraSleep)) add('Ultradian', '60–150 min power, sleep vs wake', `${res.cwt.ultraSleep.toFixed(2)} vs ${res.cwt.ultraWake.toFixed(2)}`, 'normalized wavelet power (white noise = 1)');
+      if (res.coupling) add('Ultradian', 'SWA–temperature coupling', `r = ${res.coupling.peakR.toFixed(2)} at ${res.coupling.peakLag > 0 ? '+' : ''}${res.coupling.peakLag} min`, 'positive lag: temperature follows SWA');
+    }
+    return out;
+  }
+
+  function epochCSV(res) {
+    const rec = res.rec, rows = ['epoch_start,stage_expert,sleep_auto,delta_uV2,theta_uV2,alpha_uV2,sigma_uV2,beta_uV2,emg,artifact,temp_C,temp_smooth_C'];
+    for (let e = 0; e < res.nEp; e++) {
+      const m = Math.min(res.nMin - 1, Math.floor(e * EPOCH / 60)), T = res.temp;
+      rows.push([C.fmtClock(rec.clock0 + e * EPOCH), rec.hyp && rec.hyp[e] >= 0 ? CATS[rec.hyp[e]] : '', res.auto[e] >= 0 ? res.auto[e] : '', ...['delta', 'theta', 'alpha', 'sigma', 'beta'].map((b) => C.fmtSig(res.ep[b][e], 4)), C.fmtSig(res.ep.emg[e], 3), res.ep.art[e], T ? C.fmt(T.clean[m], 3) : '', T ? C.fmt(T.smooth[m], 3) : ''].join(','));
+    }
+    return rows.join('\n');
+  }
+
+  return { EPOCH, CATS, CODE, BANDS, makeSimulated, recordFromEDF, hypnogramFromAnnotations, analyze, epochCSV };
+})();
+
+</script>
+<script>
+{
+  const C = Core, $ = (s) => document.querySelector(s);
+  const statusEl = $('#status'), prog = $('#prog'), bar = prog.querySelector('i');
+  let tp = null, gws = null, xc = null, current = null, busy = false, lastRec = null;
+  const hm = (h) => C.fmtClock(h * 3600);
+  const setStatus = (html, err) => { statusEl.innerHTML = html; statusEl.classList.toggle('err', !!err); };
+  const progress = (f, label) => { prog.classList.add('on'); bar.style.width = `${Math.round(f * 100)}%`; if (label) statusEl.textContent = `${label}…`; };
+
+  function legend1(res) {
+    const items = [['s1', 'Slow-wave activity'], ['s2', 'Temperature, cleaned'], ['ink', 'Rhythm + masking model'], ['muted', 'Circadian part', true], ['muted', 'Rejected reading', 'dot']];
+    if (!res.temp) items.splice(1);
+    $('#legend1').innerHTML = items.map(([c, t, d]) => `<span><i${d === 'dot' ? ' class="dot"' : ''} style="background:${d === true ? `repeating-linear-gradient(90deg,var(--${c}) 0 5px,transparent 5px 8px)` : `var(--${c})`}"></i>${t}</span>`).join('');
+  }
+
+  function buildTracks(res) {
+    const rec = res.rec, T = res.temp, tracks = [];
+    const bands = res.mainSleep ? [{ x0: res.mainSleep.t0, x1: res.mainSleep.t1, color: 'wash' }] : [];
+    if (rec.hyp) tracks.push({ title: 'Sleep stage', note: 'expert scoring', h: 92, cats: P1.CATS, bands, series: [{ kind: 'step', color: 'ink', width: 1.5, t0: 0, dt: 30, y: Int8Array.from(rec.hyp, (v) => (v >= 0 ? v : -1)), emph: { value: 1, color: 's1' } }] });
+    else tracks.push({ title: 'Sleep or wake', note: 'automatic scoring', h: 50, cats: ['Wake', 'Sleep'], bands, series: [{ kind: 'step', color: 'ink', width: 1.5, t0: 0, dt: 30, y: Int8Array.from(res.sleepEp, (v) => (v === 1 ? 1 : v === 0 ? 0 : -1)) }] });
+    if (rec.eeg) {
+      const swa = Float64Array.from(res.ep.delta, (v, i) => (res.ep.art[i] ? NaN : v)), sm = C.movingMedian(swa, 9);
+      const fin = C.finite(swa), lo = Math.max(1, C.quantile(fin, 0.01) * 0.8), hi = C.quantile(fin, 0.995) * 1.25;
+      tracks.push({ title: 'Slow-wave activity', unit: 'µV²', note: '0.5–4.5 Hz', h: 96, y: { min: lo, max: hi, log: true }, bands, series: [{ kind: 'line', color: 's1', width: 1, alpha: 0.35, t0: 15, dt: 30, y: swa }, { kind: 'line', color: 's1', width: 2, t0: 15, dt: 30, y: sm, hoverDot: true }] });
+    }
+    if (T) {
+      const M = T.model, vals = C.finite([...T.clean, ...(M.fit || [])]), lo = Math.floor((Math.min(C.quantile(vals, 0.002) - 0.1, T.nadir ? T.nadir.v - 0.24 : Infinity)) * 10) / 10, hi = Math.ceil((C.quantile(vals, 0.998) + 0.1) * 10) / 10;
+      const rawDisp = Float64Array.from(T.raw, (v, i) => (Number.isFinite(v) && !T.flag[i] ? v : NaN));
+      const flagged = Float64Array.from(T.raw, (v, i) => (T.flag[i] && T.flag[i] !== 3 && Number.isFinite(v) ? Math.min(hi, Math.max(lo + 0.04 * (hi - lo), v)) : NaN));
+      const series = [{ kind: 'line', color: 'muted', width: 1, alpha: 0.7, t0: 30, dt: 60, y: rawDisp }, { kind: 'dots', color: 'muted', r: 2.2, t0: 30, dt: 60, y: flagged }];
+      if (M.circ) series.push({ kind: 'line', color: 'muted', width: 1.5, dash: [5, 4], t0: 30, dt: 60, y: M.circ }, { kind: 'line', color: 'ink', width: 1.5, alpha: 0.85, t0: 30, dt: 60, y: M.fit });
+      series.push({ kind: 'line', color: 's2', width: 2, t0: 30, dt: 60, y: T.smooth, hoverDot: true });
+      const marks = T.nadir ? [{ x: T.nadir.m * 60 + 30, y: T.nadir.v, text: `Nadir ${T.nadir.v.toFixed(2)} °C, ${C.fmtClock(rec.clock0 + T.nadir.m * 60)}`, color: 's2', dy: 18 }] : [];
+      tracks.push({ title: 'Rectal temperature', unit: '°C', h: 160, y: { min: lo, max: hi, fmt: (v) => v.toFixed(1) }, bands, series, marks });
+    }
+    if (res.cwt) {
+      const cw = res.cwt, n = cw.n, step = Math.max(1, Math.ceil(n / 700)), nx = Math.ceil(n / step), ny = cw.ns, vals = new Float32Array(nx * ny), coi = new Float64Array(nx);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0, c = 0; for (let k = i * step; k < Math.min(n, (i + 1) * step); k++) { s += cw.power[j * n + k]; c++; } vals[j * nx + i] = Math.log2(Math.max(1e-3, s / c)); }
+      for (let i = 0; i < nx; i++) coi[i] = cw.coi[Math.min(n - 1, i * step + (step >> 1))];
+      const fin = C.finite(vals), pmin = cw.periods[0], pmax = cw.periods[ny - 1];
+      tracks.push({ title: 'Wavelet power of the residual', note: 'log₂, white noise = 0', h: 120, y: { min: pmin, max: pmax, log: true, ticks: [30, 60, 120, 240].filter((p) => p >= pmin && p <= pmax), fmt: (v) => (v < 60 ? `${v} min` : `${v / 60} h`), fmtNarrow: (v) => (v < 60 ? `${v}m` : `${v / 60}h`) }, heat: { values: vals, nx, ny, x0: 0, x1: nx * step * 60, dx: step * 60, vmin: -1, vmax: Math.max(2, C.quantile(fin, 0.985)), coi, pmin, pmax }, series: [] });
+    }
+    return tracks;
+  }
+
+  function tooltip(res) {
+    const rec = res.rec, T = res.temp;
+    return (t) => {
+      const e = Math.min(res.nEp - 1, Math.max(0, Math.floor(t / 30))), m = Math.min(res.nMin - 1, Math.max(0, Math.floor(t / 60)));
+      const rows = [{ head: true, value: C.fmtClock(rec.clock0 + t) }];
+      if (rec.hyp) rows.push({ value: rec.hyp[e] >= 0 ? P1.CATS[rec.hyp[e]] : rec.hyp[e] === -2 ? 'Movement' : 'Unscored', label: 'expert stage' });
+      if (res.auto[e] >= 0) rows.push({ value: res.auto[e] ? 'Sleep' : 'Wake', label: 'automatic' });
+      if (rec.eeg) rows.push({ color: 's1', value: res.ep.art[e] ? 'artifact' : `${C.fmtSig(res.ep.delta[e], 3)} µV²`, label: 'slow-wave activity' });
+      if (T) {
+        rows.push({ color: 's2', value: Number.isFinite(T.smooth[m]) ? `${T.smooth[m].toFixed(2)} °C` : 'rejected', label: 'temperature' });
+        if (T.model.fit) rows.push({ color: 'ink', value: `${T.model.fit[m].toFixed(2)} °C`, label: 'model' });
+        if (T.flag[m] && T.flag[m] !== 3) rows.push({ value: Number.isFinite(T.raw[m]) ? `${T.raw[m].toFixed(2)} °C` : 'no data', label: 'rejected reading' });
+      }
+      return rows;
+    };
+  }
+
+  function renderKey(res) {
+    const T = res.temp, M = T ? T.model : {}, items = [];
+    items.push([Number.isFinite(M.beta) ? `${M.beta.toFixed(2)} °C` : '–', Number.isFinite(M.tau) ? `sleep masking, τ = ${M.tau} min` : 'sleep masking']);
+    items.push([Number.isFinite(M.bathy) ? hm(M.bathy) : '–', 'demasked circadian minimum']);
+    items.push([T && T.nadir ? C.fmtClock(res.rec.clock0 + T.nadir.m * 60) : '–', T && T.nadir ? `raw nadir, ${T.nadir.v.toFixed(2)} °C` : 'raw nadir']);
+    items.push([res.swa && Number.isFinite(res.swa.tauH) ? `${res.swa.tauH.toFixed(1)} h` : '–', 'slow-wave decay constant']);
+    $('#key').innerHTML = items.map(([v, l]) => `<div><b>${C.esc(v)}</b><span>${C.esc(l)}</span></div>`).join('');
+  }
+  function renderTable(res) {
+    $('#metrics tbody').innerHTML = res.metrics.map((m) => `<tr><td>${C.esc(m.label)}<span class="grp">${C.esc(m.group)}</span></td><td class="v">${C.esc(m.value)}</td><td class="n">${C.esc(m.note)}</td></tr>`).join('');
+    $('#notes').textContent = [...res.notes, res.rec.hypNote || ''].filter(Boolean).join(' ');
+  }
+  function renderSmall(res) {
+    const cw = res.cwt, opts = { height: 230, hover: 'x', xTipFmt: (v) => (v < 60 ? `${v.toFixed(0)} min` : `${(v / 60).toFixed(1)} h`), yTipFmt: (v) => v.toFixed(2) };
+    if (cw) {
+      const P = Array.from(cw.periods), ys = C.finite([...cw.gwsSleep, ...cw.gwsWake]);
+      const o = { ...opts, x: { type: 'log', min: P[0], max: P[P.length - 1], ticks: [30, 60, 120, 240], fmt: (v) => (v < 60 ? `${v} min` : `${v / 60} h`) }, y: { min: 0, max: Math.max(2, Math.max(...ys) * 1.1) }, series: [['Asleep', 's1', cw.gwsSleep], ['Awake', 's2', cw.gwsWake]].map(([nm, col, g]) => { const y = Array.from(g); let k = 0; y.forEach((v, i) => { if (Number.isFinite(v) && !(y[k] >= v)) k = i; }); return { name: nm, color: col, x: P, y, hover: true, label: nm, labelAt: [P[k], y[k]], labelDy: -12 }; }) };
+      if (!gws) gws = new C.XYPlot($('#gws'), { ...o, ariaLabel: 'Wavelet spectrum asleep versus awake' }); else gws.setOptions(o);
+    } else if (gws) gws.setOptions({ series: [], empty: 'No temperature channel' });
+    else gws = new C.XYPlot($('#gws'), { height: 230, x: { min: 0, max: 1 }, y: { min: 0, max: 1 }, series: [], empty: 'No temperature channel' });
+    if (res.coupling) {
+      const cp = res.coupling;
+      const o = { height: 220, hover: 'x', xTipFmt: (v) => `lag ${v > 0 ? '+' : ''}${v} min`, yTipFmt: (v) => `r = ${v.toFixed(2)}`, x: { min: -90, max: 90, ticks: [-90, -60, -30, 0, 30, 60, 90], label: 'lag (min)' }, y: { min: -1, max: 1, ticks: [-1, -0.5, 0, 0.5, 1] },
+        series: [{ kind: 'band', color: 'wash', x: [-40, 40], lo: [-1, -1], hi: [1, 1] }, { name: 'r', color: 's1', x: cp.lags, y: cp.r, hover: true }, { kind: 'points', color: 'ink', r: 4.5, x: [cp.peakLag], y: [cp.peakR], label: `r = ${cp.peakR.toFixed(2)} at ${cp.peakLag > 0 ? '+' : ''}${cp.peakLag} min`, labelAt: [cp.peakLag, cp.peakR], labelDy: cp.peakR < 0 ? -16 : 16 }] };
+      if (!xc) xc = new C.XYPlot($('#xc'), { ...o, ariaLabel: 'Cross-correlation of slow-wave activity and temperature' }); else xc.setOptions(o);
+    } else { const o = { height: 220, x: { min: -90, max: 90 }, y: { min: -1, max: 1 }, series: [], empty: 'Needs EEG, temperature and a sleep period over 3 h' }; if (!xc) xc = new C.XYPlot($('#xc'), o); else xc.setOptions(o); }
+    const sl = res.stageSlope;
+    if (sl) {
+      const mx = Math.max(0.2, ...sl.map((s) => Math.abs(s.v || 0)));
+      $('#slopes').innerHTML = sl.map((s) => { const w = Number.isFinite(s.v) ? Math.abs(s.v) / mx * 50 : 0, left = s.v < 0 ? 50 - w : 50; return `<div class="bar"><span>${s.stage}</span><span class="track" title="${s.n} minutes"><i style="left:${left}%;width:${w}%"></i></span><b>${Number.isFinite(s.v) ? (s.v > 0 ? '+' : '') + s.v.toFixed(2) + ' °C/h' : 'too few'}</b></div>`; }).join('');
+    } else $('#slopes').innerHTML = '<p class="status">Needs an expert hypnogram and a temperature channel.</p>';
+  }
+
+  function render(res) {
+    current = res; legend1(res);
+    $('#simTag').hidden = !res.rec.simulated;
+    $('#cap1').textContent = res.rec.hyp ? 'Expert sleep stages (REM drawn thick)' : 'Automatic sleep/wake scoring from EEG and chin EMG';
+    $('#figTitle').firstChild.textContent = res.rec.simulated ? 'One night on one clock ' : `${res.rec.name} `;
+    const opts = { empty: null, t0: 0, t1: res.rec.dur, clock0: res.rec.clock0, tracks: buildTracks(res), tooltip: tooltip(res), ariaLabel: 'Overnight record: sleep stages, slow-wave activity, rectal temperature with model, wavelet power' };
+    if (!tp) tp = new C.TrackPlot($('#tracks'), opts); else tp.setOptions(opts);
+    renderKey(res); renderTable(res); renderSmall(res);
+  }
+
+  async function run(rec) {
+    if (busy) return; busy = true; lastRec = rec; $('#copyHolder').replaceChildren();
+    try {
+      progress(0.02, 'Reading signals');
+      const res = await P1.analyze(rec, { waveletInput: $('#wsrc').value }, progress);
+      render(res);
+      const what = rec.simulated ? '<b>Simulated night</b> (synthetic signals built to resemble a Sleep Cassette recording).' : `<b>${C.esc(rec.name)}</b>: ${C.esc((rec.labels || []).join(', '))}. Sleep from ${C.esc(res.source)}.`;
+      setStatus(what);
+    } catch (err) { setStatus(C.esc(err.message || String(err)), true); console.error(err); }
+    finally { busy = false; prog.classList.remove('on'); }
+  }
+
+  $('#btnSim').addEventListener('click', () => { $('#btnSim').setAttribute('aria-pressed', 'true'); run(P1.makeSimulated()); });
+  $('#wsrc').addEventListener('change', () => { if (lastRec) run(lastRec); });
+  $('#file').addEventListener('change', async (ev) => {
+    const files = [...ev.target.files]; ev.target.value = ''; if (!files.length || busy) return;
+    try {
+      progress(0.01, 'Reading files');
+      const skipped = files.filter((f) => !/\.edf$/i.test(f.name)).map((f) => f.name), edfs = [];
+      for (const f of files.filter((f) => /\.edf$/i.test(f.name))) edfs.push(C.parseEDF(await f.arrayBuffer(), f.name));
+      const psg = edfs.find((e) => e.signals.some((s) => !s.isAnnotation)), hyp = edfs.find((e) => e !== psg && e.signals.every((s) => s.isAnnotation)) || null;
+      if (!psg) throw new Error('None of the chosen files holds signals. Choose a *-PSG.edf file, and optionally its *-Hypnogram.edf.');
+      $('#btnSim').setAttribute('aria-pressed', 'false');
+      await run(P1.recordFromEDF(psg, hyp));
+      if (skipped.length) statusEl.insertAdjacentText('beforeend', ` Skipped (not EDF): ${skipped.join(', ')}.`);
+    } catch (err) { prog.classList.remove('on'); setStatus(C.esc(err.message || String(err)), true); }
+  });
+  $('#btnCopy').addEventListener('click', async () => {
+    if (!current) return; const csv = P1.epochCSV(current);
+    try { await navigator.clipboard.writeText(csv); $('#btnCopy').textContent = 'Copied'; setTimeout(() => { $('#btnCopy').textContent = 'Copy epoch table (CSV)'; }, 1600); }
+    catch (e) { const ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; ta.value = csv; ta.setAttribute('aria-label', 'Epoch table as CSV'); $('#copyHolder').replaceChildren(ta); ta.select(); }
+  });
+  tp = new C.TrackPlot($('#tracks'), { t0: 0, t1: 22 * 3600, clock0: 16 * 3600 + 600, tracks: [{ title: 'Sleep stage', h: 92, cats: P1.CATS, series: [] }, { title: 'Slow-wave activity', h: 96, y: { min: 1, max: 1000, log: true }, series: [] }, { title: 'Rectal temperature', unit: '°C', h: 160, y: { min: 36, max: 37.6 }, series: [] }], empty: 'Analysing…' });
+  run(P1.makeSimulated());
+}
+</script>
+</body>
+</html>

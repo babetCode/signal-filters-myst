@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Under Sensory Conflict</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a research write-up whose figures are live instruments; calm and exact
+   IDEA    a journal article whose lead figure is the stabilometry printout: centre-of-pressure paths in four sensory conditions
+   PICTURE four statokinesigrams on one scale with their 95% ellipses, so the growth of sway reads at a glance
+   COLOUR  white ground, near-black ink, ultramarine for controls; one validated series hue per condition
+   TYPE    Spectral 600 for headings + Inter for text and figures
+   LAYOUT  modest title and controls, four panels across (two by two on phones), time series beneath; results beside small figures; reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#575b68,#a5a8b8);--rule:light-dark(#e1e1e8,#2a2e3c);--grid:light-dark(#efeff4,#1c202d);--axis:light-dark(#c2c2cb,#4b5061);--accent:light-dark(#1d2bd8,#a6afff);--panel:light-dark(#f5f5f9,#161a26);--wash:light-dark(#eef0fd,#1a1f3a);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--heat0:light-dark(#f8fbff,#0f1117);--heat1:light-dark(#cce3fd,#0e3d7e);--heat2:light-dark(#84b9f3,#1b64be);--heat3:light-dark(#338ced,#338ced);--heat4:light-dark(#1b64be,#84b9f3);--heat5:light-dark(#0e3d7e,#cce3fd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding-block:clamp(22px,3.4vw,46px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(31px,4.4vw,50px);max-width:24ch}
+h2{font-size:clamp(25px,2.6vw,31px);margin:1.9em 0 .45em}
+h3{font-size:20px;margin:1.5em 0 .35em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:2px}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:68ch;margin-top:14px}
+.top{padding-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{font:500 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;position:relative}
+.btn:hover{background:var(--panel)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.plot:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:16px}
+.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink)}
+label.field{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.status b{color:var(--ink);font-weight:600}
+.status.err{color:light-dark(#b42318,#ff9b8f)}
+.progress{height:3px;background:var(--rule);border-radius:2px;overflow:hidden;margin-top:8px;max-width:520px;visibility:hidden}
+.progress.on{visibility:visible}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.tag{display:inline-block;font:600 13px/1.5 Inter,system-ui,sans-serif;padding:1px 9px;border-radius:999px;background:var(--wash);color:var(--accent);white-space:nowrap}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:86ch}
+figcaption b{color:var(--ink);font-weight:600}
+.plot{position:relative;width:100%;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.plot>canvas{position:absolute;inset:0;width:100%;height:100%}
+.plot>canvas.overlay{pointer-events:none}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 2px 12px rgb(0 0 0/.14);min-width:120px;max-width:270px}
+.tip-head{font-weight:600;margin-bottom:3px}
+.tip-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip-row i{width:12px;height:2px;border-radius:1px;flex:none}
+.tip-row b{font-weight:600}
+.tip-row span{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:16px;height:2px;border-radius:1px;display:inline-block}
+.legend i.dot{width:8px;height:8px;border-radius:50%}
+.legend i.box{width:12px;height:12px;border-radius:2px}
+.fighead{font:600 16px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+.figsub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:4px 0 22px}
+.key div{padding:14px 14px 14px 0}
+.key b{display:block;font:600 clamp(22px,2.3vw,28px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.key span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.v{white-space:nowrap;font-weight:600}
+td.n{color:var(--muted)}
+.grp{display:block;color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:14px}
+.bar .track{position:relative;height:14px}
+.bar .track i{position:absolute;top:0;height:14px;border-radius:3px;background:var(--s2)}
+.bar .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--axis)}
+.bar b{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.results{grid-template-columns:minmax(0,1fr)}}
+.article{display:grid;grid-template-columns:minmax(0,720px) minmax(0,320px);gap:clamp(28px,5vw,72px);align-items:start}
+.article aside{position:sticky;top:20px;font-size:15px;border-top:2px solid var(--ink);padding-top:12px}
+.article aside h3{font-size:18px;margin:.2em 0 .5em}
+.article aside dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.article aside dt{color:var(--muted)}
+.article aside dd{margin:0}
+.read>h2:first-child{margin-top:.2em}
+.read p,.read li{font-size:16.5px;max-width:70ch}
+.read ol,.read ul{padding-left:1.25em}
+.read li{margin:.45em 0}
+.eq{font:15px/1.6 "Spectral",Georgia,serif;background:var(--panel);border-radius:6px;padding:10px 14px;margin:.8em 0;overflow-x:auto;white-space:nowrap}
+.eq i{font-style:italic}
+.lab{border-left:3px solid var(--rule);padding-left:14px;margin:1em 0}
+.lab h3{margin-top:.2em}
+.refs{font-size:14.5px;padding-left:1.6em}
+.refs li{margin:.5em 0;overflow-wrap:anywhere;max-width:none}
+.refs li:target{background:var(--wash)}
+sup{line-height:0}
+sup a{text-decoration:none;font-size:.78em;padding:0 1px}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.copybox{width:100%;min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace;margin-top:8px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:980px){.article{grid-template-columns:minmax(0,1fr)}.article aside{position:static;order:-1}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}.stack td.v{white-space:normal;text-align:right}.key b{font-size:22px}.mtable thead{display:none}.mtable tr{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}.mtable td{display:block;border:0;padding:1px 0}.mtable td.v{white-space:normal;font-size:15px}.mtable .grp{display:inline;margin-left:6px}.mtable .grp::before{content:'· '}}
+
+.stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stabs figure{border-top:1px solid var(--rule);padding-top:8px}
+.stabs .fighead{font-size:15px;display:flex;align-items:center;gap:8px}
+.stabs .fighead i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+@media (max-width:900px){.stabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px;margin:8px 0 16px}
+.qbig div{background:var(--panel);border-radius:8px;padding:12px 14px}
+.qbig b{display:block;font:600 22px/1.2 Inter,system-ui,sans-serif}
+.qbig span{font-size:14px;color:var(--muted)}
+.ctable td,.ctable th{white-space:nowrap}
+.ctable td:first-child,.ctable th:first-child{white-space:normal}
+.ctable th .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.cohortgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media (max-width:900px){.cohortgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>How standing balance re-weights vision and proprioception</h1>
+    <p class="lede">A signal-processing project on the <a href="https://physionet.org/content/hbedb/1.0.0/">Human Balance Evaluation Database</a>: it turns force-plate centre-of-pressure recordings into sway, frequency and diffusion measures, then tests whether closing the eyes costs more when standing on foam, the signature of sensory re-weighting.</p>
+    <div class="controls">
+      <button class="btn" id="btnSim" aria-pressed="true" type="button">Simulated cohort</button>
+      <span class="btn">Load HBEDB files…<input id="file" type="file" accept=".hea,.dat,.txt" multiple aria-label="Choose BDSinfo.txt and BDS trial .hea and .dat files"></span>
+      <label class="field" for="subj">Person <select id="subj"></select></label>
+      <label class="field" for="trim">Discard first <select id="trim"><option value="0">0 s</option><option value="5">5 s</option><option value="10">10 s</option></select></label>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Analysing the simulated cohort…</p>
+    <div class="progress" id="prog"><i></i></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <p class="fighead"><span id="heroTitle">Centre of pressure in four sensory conditions</span> <span class="tag" id="simTag">Simulated cohort</span></p>
+    <p class="figsub" id="heroSub"></p>
+    <div class="stabs" id="stabs"></div>
+    <figcaption style="margin-top:12px"><b>Figure 1.</b> Statokinesigrams for one person, one trial per condition (the repetition with the median sway area), all on the same scale: mediolateral position across, anteroposterior up, in cm with the mean removed. The dark outline is the 95% prediction ellipse. Removing vision and standing on foam each enlarge the path; together they compound.</figcaption>
+    <figure style="margin-top:26px">
+      <p class="fighead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">Centre of pressure over time <label class="field" for="trialSel" style="font-weight:400">Trial <select id="trialSel"></select></label></p>
+      <div class="legend"><span style="white-space:normal"><i style="background:var(--s1)" id="tsKey"></i><span id="tsName" style="white-space:normal">Anteroposterior and mediolateral COP</span></span></div>
+      <div id="ts"></div>
+      <figcaption><b>Figure 2.</b> The two COP components of the chosen trial (cm, mean removed). Slow drifts carry most of the area; fast corrections carry most of the path length and velocity.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="padding-top:4px">
+  <div class="wrap">
+    <h2 style="margin-top:0">What this person's trials show</h2>
+    <div class="key" id="key"></div>
+    <div class="results">
+      <div>
+        <div class="tbl"><table class="ctable" id="ctable"><thead></thead><tbody></tbody></table></div>
+        <p class="figsub" style="margin-top:8px">Means of the repetitions in each condition. Romberg quotient = eyes-closed ÷ eyes-open sway area; foam ratio = foam ÷ firm.</p>
+        <p style="margin-top:14px"><button class="btn" id="btnCopy" type="button">Copy trial table (CSV)</button></p>
+        <div id="copyHolder"></div>
+      </div>
+      <div style="display:grid;gap:26px">
+        <figure>
+          <p class="fighead">Stabilogram diffusion</p>
+          <div class="legend" id="sdaLegend"></div>
+          <div id="sda"></div>
+          <figcaption>Mean square planar displacement against time lag (log–log), averaged over repetitions. The kink is the critical point where short-term, persistent drift gives way to long-term, corrective control; dots mark it for each condition.</figcaption>
+        </figure>
+        <figure>
+          <p class="fighead">Anteroposterior sway spectrum</p>
+          <div class="legend" id="psdLegend"></div>
+          <div id="psd"></div>
+          <figcaption>Welch power spectral density of AP centre of pressure, averaged over repetitions.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:4px">
+  <div class="wrap">
+    <h2 style="margin-top:0">Across people <span class="tag" id="cohortTag">Simulated cohort</span></h2>
+    <p class="figsub" id="cohortSub"></p>
+    <div class="qbig" id="qbig"></div>
+    <div class="cohortgrid">
+      <figure>
+        <p class="fighead">Sway area by condition and age group</p>
+        <div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Younger than 60</span><span><i class="dot" style="background:var(--s2)"></i>60 and older</span><span><i style="background:var(--ink)"></i>Group median</span></div>
+        <div id="cohortDots"></div>
+        <figcaption>Each dot is one person's mean 95% ellipse area (log scale). Click a dot to open that person above.</figcaption>
+      </figure>
+      <figure>
+        <p class="fighead">Closing the eyes costs more on foam</p>
+        <div id="slope"></div>
+        <figcaption>Romberg quotient on the firm surface and on foam for each person (thin lines) and the median (thick). Lines that rise mean vision mattered more once proprioception was degraded.</figcaption>
+      </figure>
+    </div>
+    <h3>Is sway more variable in women or in men?</h3>
+    <div class="tbl"><table class="ctable" id="sexTable"><thead><tr><th>Condition</th><th class="num">SD of log area, women</th><th class="num">SD of log area, men</th><th class="num">p</th><th class="num">Trial CV, women</th><th class="num">Trial CV, men</th></tr></thead><tbody></tbody></table></div>
+    <p class="figsub" style="margin-top:8px">Between-person spread is the standard deviation of log ellipse area; p compares absolute deviations from each group's median (a Brown–Forsythe-style test using Mann–Whitney U). Trial CV is the median within-person coefficient of variation across repetitions.</p>
+  </div>
+</section>
+
+<article class="band" style="padding-top:8px">
+  <div class="wrap article">
+    <div class="read">
+      <h2>Balance is a sensor-fusion problem, and this dataset perturbs the senses one at a time</h2>
+      <p>Standing still depends on combining vision, proprioception from muscles and joints, and vestibular cues. Closing the eyes removes vision; standing on foam degrades the ankle and foot information proprioception relies on. If the nervous system shifts weight toward whichever sense is still reliable, removing vision should cost more when proprioception is already degraded, so the Romberg quotient should grow on foam. That interaction, a central idea in models of sensory re-weighting in posture<sup><a href="#r20">20</a></sup>, is what this project measures.</p>
+      <p>Robert Scheidt's work asks the same question of the arm. When visual feedback of hand-path errors was removed, people stopped correcting the initial direction errors caused by perturbations, yet still adapted using proprioception alone<sup><a href="#r3">3</a></sup>. With both senses available, adaptation to unpredictable spring-like loads matched vision-only performance even though proprioceptive estimates were only about 47% noisier: vision dominated<sup><a href="#r4">4</a></sup>. During wrist stabilization in the scanner, errors grew faster without vision or with incongruent vision, and when visual fidelity was poor, brain activity tracked proprioceptive rather than visual errors<sup><a href="#r5">5</a></sup>.</p>
+      <p>His lab also builds substitutes for a lost sense. Vibrotactile feedback of limb state or of position error helped people stabilise and reach without vision, with error encoding working better<sup><a href="#r6">6</a></sup>; a two-dimensional vibrotactile display improved reaching precision<sup><a href="#r7">7</a></sup>; and about ten hours of training brought feedback-guided reaching to match or beat reaching guided by proprioception alone<sup><a href="#r8">8</a></sup>. Tendon vibration improved arm stability in unstable workspaces after stroke<sup><a href="#r9">9</a></sup>, and a review with Sainburg treats stopping and stabilising as a control problem of its own<sup><a href="#r10">10</a></sup>. Quiet stance on foam with the eyes closed is the postural version of that unstable, under-sensed workspace.</p>
+
+      <h2>The dataset is 1,930 force-plate trials from 163 people</h2>
+      <p>The Human Balance Evaluation Database<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup> holds 60-second recordings of quiet standing from 163 people aged 18 to 85 (87 younger than 60, 76 aged 60 or older). Each stood barefoot with arms at the sides, feet at 20° with heels 10 cm apart, looking at a target 3 m away, in four conditions: eyes open or closed, on the rigid platform or on a 6-cm foam pad, three times each in random order. A force platform sampled forces, moments and centre of pressure at 100 Hz, low-passed at 10 Hz with a zero-lag filter. COPx is anteroposterior and COPy mediolateral, both in centimetres. A companion table gives age, sex, falls in the past year and clinical balance scores.</p>
+      <p>To run the analysis on real data, download <a href="https://physionet.org/content/hbedb/1.0.0/BDSinfo.txt">BDSinfo.txt</a> and the <code>.hea</code> and <code>.dat</code> pair of each trial you want (one person is twelve trials, for example <a href="https://physionet.org/content/hbedb/1.0.0/BDS00001.hea">BDS00001</a> to BDS00012), then choose them all at once. The trial table supplies each trial's condition and person. More people fill the cohort panels; everything runs in your browser.</p>
+
+      <h2>The pipeline computes six families of measures</h2>
+      <ol>
+        <li><b>Read WFDB format 32.</b> Each channel has a very large gain and a baseline that can exceed the 32-bit range, so the conversion (<i>d</i> − baseline)/gain is done in double precision. COPx and COPy are selected by name and their means removed.</li>
+        <li><b>Sway magnitude.</b> RMS distance on each axis, mean velocity (path length divided by duration) and the 95% prediction ellipse<sup><a href="#r19">19</a></sup>:
+          <div class="eq">area = π · χ²<sub>0.95, 2</sub> · √(λ<sub>1</sub> λ<sub>2</sub>),&nbsp;&nbsp; χ²<sub>0.95, 2</sub> = 5.991</div>
+          where λ<sub>1</sub>, λ<sub>2</sub> are the eigenvalues of the COP covariance matrix.</li>
+        <li><b>Frequency content.</b> A Welch spectrum with 20.48-s Hann segments gives the median and 95% power frequencies between 0.05 and 5 Hz.</li>
+        <li><b>Stabilogram diffusion.</b> For lags Δ<i>t</i> from 0.01 to 10 s,
+          <div class="eq">⟨Δ<i>r</i>²⟩(Δ<i>t</i>) = mean<sub><i>i</i></sub> [ (<i>x</i><sub><i>i</i>+Δ</sub> − <i>x</i><sub><i>i</i></sub>)² + (<i>y</i><sub><i>i</i>+Δ</sub> − <i>y</i><sub><i>i</i></sub>)² ]</div>
+          Straight lines fitted over 0.02–0.5 s and 2–10 s give diffusion coefficients <i>D</i> = slope/2; log–log slopes give scaling exponents <i>H</i> = slope/2, persistent above 0.5 and anti-persistent below; the lines' intersection is the critical time<sup><a href="#r18">18</a></sup>.</li>
+        <li><b>Sensory contrasts.</b> For each person, repetitions are averaged and the Romberg quotient (eyes closed ÷ open) is computed on each surface, along with the foam ratio (foam ÷ firm).</li>
+        <li><b>Cohort statistics.</b> Within-person contrasts use Wilcoxon signed-rank tests, including the interaction (Romberg quotient on foam versus firm); younger and older groups are compared with Mann–Whitney U; spread and trial-to-trial variability are compared between women and men.</li>
+      </ol>
+
+      <h2>How work from the three labs shaped the design</h2>
+      <div class="lab">
+        <h3>Robert Scheidt: weigh the senses, then substitute for the weak one</h3>
+        <p>The four-condition contrast is the posture analogue of Scheidt's visual and proprioceptive manipulations in reaching<sup><a href="#r3">3</a>–<a href="#r5">5</a></sup>. His vibrotactile work<sup><a href="#r6">6</a>–<a href="#r8">8</a></sup> suggests the obvious next experiment for this pipeline: whether supplemental feedback shrinks the eyes-closed, foam condition toward the eyes-open one.</p>
+      </div>
+      <div class="lab">
+        <h3>Ryan McGinnis: sway from wearables, checked against a force plate</h3>
+        <p>McGinnis's group validated postural sway from a chest-worn accelerometer against a force platform in people with MS, finding 5 of 15 features significantly correlated, and showed that individualised distributions detected more clinical differences than single recordings<sup><a href="#r11">11</a></sup>. Measured at home, sway related moderately to self-reported balance, and fall-risk classification fell from an AUC of 0.79 in the lab to 0.51 at home before a subject-specific clustering step raised it to 0.74<sup><a href="#r12">12</a></sup>. Earlier, an array of inertial sensors on people crossing a balance beam with and without a 20.5-kg load revealed a speed-for-stability trade-off<sup><a href="#r13">13</a></sup>. The force-plate measures here are the reference such wearable measures are validated against, and his how-much-data framework<sup><a href="#r14">14</a></sup> is why trial-to-trial variability is reported.</p>
+      </div>
+      <div class="lab">
+        <h3>Benjamin Smarr: is variability really sex-linked?</h3>
+        <p>A long-standing assumption holds that female physiology is more variable. Smarr's wavelet analysis of mice found that sex differences in variability depend on timescale<sup><a href="#r15">15</a></sup>; across 13,777 students' learning-system logins, men were more variable within and across individuals<sup><a href="#r16">16</a></sup>; and in six months of nightly ring temperature, women did not differ significantly from men on daily or monthly timescales<sup><a href="#r17">17</a></sup>. The diffusion analysis is itself a multi-timescale view of variability, and the table above asks his question of sway: between-person spread and trial-to-trial variability, by sex, in each condition.</p>
+      </div>
+
+      <h2>Reading the numbers, and where they can mislead</h2>
+      <ul>
+        <li>Sway area and velocity depend on trial length, filtering and foot position; compare them within one protocol, not across studies.</li>
+        <li>Foam degrades proprioception but also changes the mechanics of the base of support, so the foam ratio is not a pure sensory measure.</li>
+        <li>The diffusion fit regions are conventions; the critical time moves if they move.</li>
+        <li>Three repetitions per condition make trial-to-trial variability noisy for any single person.</li>
+        <li>The cohort shown at first is simulated: the condition effects (sway amplitude about 1.25×, 1.75× and 2.9× the eyes-open, firm level, with a person-specific reliance on vision) and an age effect (1.3×) were built in, and no sex difference was simulated. Those numbers test the pipeline and are not findings.</li>
+      </ul>
+
+      <h2 id="refs">References</h2>
+      <ol class="refs">
+        <li id="r1">Santos DA, Duarte M. A public data set of human balance evaluations. <i>PeerJ.</i> 2016;4:e2648. <a href="https://doi.org/10.7717/peerj.2648">doi:10.7717/peerj.2648</a></li>
+        <li id="r2">Pollard T, et al. PhysioNet as a global platform for biomedical research. <i>Nature Health.</i> 2026. <a href="https://doi.org/10.1038/s44360-026-00096-z">doi:10.1038/s44360-026-00096-z</a></li>
+        <li id="r3"><b>Scheidt RA</b>, Conditt MA, Secco EL, Mussa-Ivaldi FA. Interaction of visual and proprioceptive feedback during adaptation of human reaching movements. <i>J Neurophysiol.</i> 2005;93(6):3200–3213. <a href="https://doi.org/10.1152/jn.00947.2004">doi:10.1152/jn.00947.2004</a></li>
+        <li id="r4">Judkins T, <b>Scheidt RA</b>. Visuo-proprioceptive interactions during adaptation of the human reach. <i>J Neurophysiol.</i> 2014;111(4):868–887. <a href="https://doi.org/10.1152/jn.00314.2012">doi:10.1152/jn.00314.2012</a></li>
+        <li id="r5">Suminski AJ, Doudlah RC, <b>Scheidt RA</b>. Neural correlates of multisensory integration for feedback stabilization of the wrist. <i>Front Integr Neurosci.</i> 2022;16:815750. <a href="https://doi.org/10.3389/fnint.2022.815750">doi:10.3389/fnint.2022.815750</a></li>
+        <li id="r6">Krueger AR, Giannoni P, Shah V, Casadio M, <b>Scheidt RA</b>. Supplemental vibrotactile feedback control of stabilization and reaching actions of the arm using limb state and position error encodings. <i>J Neuroeng Rehabil.</i> 2017;14:36. <a href="https://doi.org/10.1186/s12984-017-0248-8">doi:10.1186/s12984-017-0248-8</a></li>
+        <li id="r7">Risi N, Shah V, Mrotek LA, Casadio M, <b>Scheidt RA</b>. Supplemental vibrotactile feedback of real-time limb position enhances precision of goal-directed reaching. <i>J Neurophysiol.</i> 2019;122(1):22–38. <a href="https://doi.org/10.1152/jn.00337.2018">doi:10.1152/jn.00337.2018</a></li>
+        <li id="r8">Shah VA, Thomas A, Mrotek LA, Casadio M, <b>Scheidt RA</b>. Extended training improves the accuracy and efficiency of goal-directed reaching guided by supplemental kinesthetic vibrotactile feedback. <i>Exp Brain Res.</i> 2023;241(2):479–493. <a href="https://doi.org/10.1007/s00221-022-06533-1">doi:10.1007/s00221-022-06533-1</a></li>
+        <li id="r9">Conrad MO, Gadhoke B, <b>Scheidt RA</b>, Schmit BD. Effect of tendon vibration on hemiparetic arm stability in unstable workspaces. <i>PLoS One.</i> 2015;10(12):e0144377. <a href="https://doi.org/10.1371/journal.pone.0144377">doi:10.1371/journal.pone.0144377</a></li>
+        <li id="r10">Jayasinghe SAL, <b>Scheidt RA</b>, Sainburg RL. Neural control of stopping and stabilizing the arm. <i>Front Integr Neurosci.</i> 2022;16:835852. <a href="https://doi.org/10.3389/fnint.2022.835852">doi:10.3389/fnint.2022.835852</a></li>
+        <li id="r11">Meyer BM, Cohen JG, Donahue N, Fox SR, O'Leary A, Brown AJ, Leahy C, VanDyk T, DePetrillo P, Ceruolo M, Cheney N, Solomon AJ, <b>McGinnis RS</b>. Chest-based wearables and individualized distributions for assessing postural sway in persons with multiple sclerosis. <i>IEEE Trans Neural Syst Rehabil Eng.</i> 2023;31:2132–2139. <a href="https://doi.org/10.1109/TNSRE.2023.3267807">doi:10.1109/TNSRE.2023.3267807</a></li>
+        <li id="r12">Meyer BM, Cohen JG, DePetrillo P, Ceruolo M, Jangraw D, Cheney N, Solomon AJ, <b>McGinnis RS</b>. Assessing free-living postural sway in persons with multiple sclerosis. <i>IEEE Trans Neural Syst Rehabil Eng.</i> 2024;32:967–973. <a href="https://doi.org/10.1109/TNSRE.2024.3366903">doi:10.1109/TNSRE.2024.3366903</a></li>
+        <li id="r13">Cain SM, <b>McGinnis RS</b>, Davidson SP, Vitali RV, Perkins NC, McLean SG. Quantifying performance and effects of load carriage during a challenging balancing task using an array of wireless inertial sensors. <i>Gait Posture.</i> 2016;43:65–69. <a href="https://doi.org/10.1016/j.gaitpost.2015.10.022">doi:10.1016/j.gaitpost.2015.10.022</a></li>
+        <li id="r14">Meyer BM, Depetrillo P, Franco J, Donahue N, Fox SR, O'Leary A, Loftness BC, Gurchiek RD, Buckley M, Solomon AJ, Ng SK, Cheney N, Ceruolo M, <b>McGinnis RS</b>. How much data is enough? A reliable methodology to examine long-term wearable data acquisition in gait and postural sway. <i>Sensors.</i> 2022;22(18):6982. <a href="https://doi.org/10.3390/s22186982">doi:10.3390/s22186982</a></li>
+        <li id="r15"><b>Smarr BL</b>, Grant AD, Zucker I, Prendergast BJ, Kriegsfeld LJ. Sex differences in variability across timescales in BALB/c mice. <i>Biol Sex Differ.</i> 2017;8:7. <a href="https://doi.org/10.1186/s13293-016-0125-3">doi:10.1186/s13293-016-0125-3</a></li>
+        <li id="r16"><b>Smarr BL</b>, Ishami AL, Schirmer AE. Lower variability in female students than male students at multiple timescales supports the use of sex as a biological variable in human studies. <i>Biol Sex Differ.</i> 2021;12:32. <a href="https://doi.org/10.1186/s13293-021-00375-2">doi:10.1186/s13293-021-00375-2</a></li>
+        <li id="r17">Bruce LK, Kasl P, Soltani S, Viswanath VK, Hartogensis W, Dilchert S, Hecht FM, Chowdhary A, Anglo C, Pandya L, Dasgupta S, Altintas I, Gupta A, Mason AE, <b>Smarr BL</b>. Variability of temperature measurements recorded by a wearable device by biological sex. <i>Biol Sex Differ.</i> 2023;14:76. <a href="https://doi.org/10.1186/s13293-023-00558-z">doi:10.1186/s13293-023-00558-z</a></li>
+        <li id="r18">Collins JJ, De Luca CJ. Open-loop and closed-loop control of posture: a random-walk analysis of center-of-pressure trajectories. <i>Exp Brain Res.</i> 1993;95(2):308–318. <a href="https://doi.org/10.1007/BF00229788">doi:10.1007/BF00229788</a></li>
+        <li id="r19">Prieto TE, Myklebust JB, Hoffmann RG, Lovett EG, Myklebust BM. Measures of postural steadiness: differences between healthy young and elderly adults. <i>IEEE Trans Biomed Eng.</i> 1996;43(9):956–966. <a href="https://doi.org/10.1109/10.532130">doi:10.1109/10.532130</a></li>
+        <li id="r20">Peterka RJ. Sensorimotor integration in human postural control. <i>J Neurophysiol.</i> 2002;88(3):1097–1118. <a href="https://doi.org/10.1152/jn.2002.88.3.1097">doi:10.1152/jn.2002.88.3.1097</a></li>
+      </ol>
+    </div>
+    <aside>
+      <h3>Dataset at a glance</h3>
+      <dl>
+        <dt>Source</dt><dd>PhysioNet, Human Balance Evaluation Database v1.0.0; also on Figshare</dd>
+        <dt>Size</dt><dd>163 people, 1,930 trials, 356 MB</dd>
+        <dt>Licence</dt><dd>Open Data Commons Attribution v1.0</dd>
+        <dt>Signals</dt><dd>Forces, moments, COPx (AP), COPy (ML)</dd>
+        <dt>Rate</dt><dd>100 Hz, 60 s per trial</dd>
+        <dt>Conditions</dt><dd>Eyes open/closed × firm/foam, 3 each</dd>
+        <dt>Format</dt><dd>WFDB, format 32, plus BDSinfo table</dd>
+      </dl>
+      <h3 style="margin-top:1.2em">Measures on this page</h3>
+      <p style="margin:.3em 0;color:var(--muted)">95% ellipse area; mean velocity; RMS distance; median and 95% frequencies; diffusion coefficients, scaling exponents and critical time; Romberg quotients and foam ratios; age and sex comparisons.</p>
+    </aside>
+  </div>
+</article>
+<footer class="band foot"><div class="wrap">Analysis code runs entirely in this page. The demo cohort is simulated and labelled wherever it appears.</div></footer>
+
+<script>
+/* core.js: shared signal processing, file parsers (EDF/EDF+, WFDB, delimited text) and canvas plots.
+   No DOM access at load time, so the numeric parts run in Node for testing. */
+const Core = (() => {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const isFiniteNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
+  /* ---------------- descriptive statistics ---------------- */
+  function nanmean(a, i0 = 0, i1 = a.length) {
+    let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && v !== Infinity && v !== -Infinity) { s += v; n++; } }
+    return n ? s / n : NaN;
+  }
+  function nanstd(a, i0 = 0, i1 = a.length) {
+    const m = nanmean(a, i0, i1); let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && Number.isFinite(v)) { s += (v - m) * (v - m); n++; } }
+    return n > 1 ? Math.sqrt(s / (n - 1)) : NaN;
+  }
+  function finite(a) { const out = []; for (let i = 0; i < a.length; i++) { const v = a[i]; if (Number.isFinite(v)) out.push(v); } return out; }
+  function quantile(a, q) {
+    const v = finite(a).sort((x, y) => x - y);
+    if (!v.length) return NaN;
+    const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
+  }
+  const median = (a) => quantile(a, 0.5);
+  function mad(a) { const m = median(a); return median(Array.from(a, (v) => Math.abs(v - m))); }
+  function sum(a) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; }
+
+  /* Small dense linear solve (Gaussian elimination with partial pivoting). */
+  function solve(A, b) {
+    const n = b.length, M = A.map((r) => Float64Array.from(r)), x = Float64Array.from(b);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      if (Math.abs(M[p][c]) < 1e-14) return null;
+      [M[c], M[p]] = [M[p], M[c]]; [x[c], x[p]] = [x[p], x[c]];
+      for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (!f) continue; for (let k = c; k < n; k++) M[r][k] -= f * M[c][k]; x[r] -= f * x[c]; }
+    }
+    for (let r = n - 1; r >= 0; r--) { let s = x[r]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+    return x;
+  }
+  /* Ordinary least squares on column vectors; rows with any NaN (or mask false) are skipped. */
+  function lstsq(cols, y, mask) {
+    const k = cols.length, n = y.length, A = Array.from({ length: k }, () => new Float64Array(k)), b = new Float64Array(k);
+    let used = 0;
+    for (let i = 0; i < n; i++) {
+      if (mask && !mask[i]) continue;
+      const yi = y[i]; if (!Number.isFinite(yi)) continue;
+      let ok = true; for (let c = 0; c < k; c++) if (!Number.isFinite(cols[c][i])) { ok = false; break; }
+      if (!ok) continue;
+      used++;
+      for (let r = 0; r < k; r++) { const xr = cols[r][i]; b[r] += xr * yi; for (let c = r; c < k; c++) A[r][c] += xr * cols[c][i]; }
+    }
+    for (let r = 0; r < k; r++) for (let c = 0; c < r; c++) A[r][c] = A[c][r];
+    const beta = used >= k ? solve(A, b) : null;
+    if (!beta) return { beta: null, rss: NaN, r2: NaN, n: used };
+    let rss = 0, ym = 0, m = 0;
+    const fit = new Float64Array(n).fill(NaN);
+    for (let i = 0; i < n; i++) {
+      let f = 0; let ok = true;
+      for (let c = 0; c < k; c++) { const v = cols[c][i]; if (!Number.isFinite(v)) { ok = false; break; } f += beta[c] * v; }
+      if (ok) fit[i] = f;
+      if ((mask && !mask[i]) || !ok || !Number.isFinite(y[i])) continue;
+      rss += (y[i] - f) ** 2; ym += y[i]; m++;
+    }
+    ym /= m; let tss = 0;
+    for (let i = 0; i < n; i++) { if ((mask && !mask[i]) || !Number.isFinite(y[i]) || !Number.isFinite(fit[i])) continue; tss += (y[i] - ym) ** 2; }
+    return { beta, rss, r2: tss > 0 ? 1 - rss / tss : NaN, n: m, fit };
+  }
+  function linreg(x, y) {
+    const r = lstsq([Array.from(x, () => 1), x], y);
+    return r.beta ? { intercept: r.beta[0], slope: r.beta[1], r2: r.r2, n: r.n } : { intercept: NaN, slope: NaN, r2: NaN, n: r.n };
+  }
+  function pearson(x, y) {
+    let n = 0, mx = 0, my = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { mx += x[i]; my += y[i]; n++; }
+    if (n < 3) return NaN; mx /= n; my /= n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+    return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : NaN;
+  }
+
+  /* ---------------- deterministic randomness ---------------- */
+  function rng(seed) {
+    let s = (seed >>> 0) || 1;
+    const u = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    let spare = null;
+    const n = () => { if (spare !== null) { const v = spare; spare = null; return v; } let a = 0; while (a === 0) a = u(); const b = u(); const r = Math.sqrt(-2 * Math.log(a)); spare = r * Math.sin(TAU * b); return r * Math.cos(TAU * b); };
+    return { u, n };
+  }
+  /* A fixed table of Gaussian draws for cheap per-sample noise in synthetic streams. */
+  const GTAB_BITS = 16, GTAB = (() => { const g = rng(20240611), t = new Float32Array(1 << GTAB_BITS); for (let i = 0; i < t.length; i++) t[i] = g.n(); return t; })();
+  function hashIndex(i, salt) { let h = Math.imul((i | 0) ^ Math.imul(salt | 0, 0x9E3779B1), 0x85EBCA6B); h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35); h ^= h >>> 16; return h >>> 0; }
+  const gaussAt = (i, salt) => GTAB[hashIndex(i, salt) & ((1 << GTAB_BITS) - 1)];
+
+  /* ---------------- FFT and spectra ---------------- */
+  const nextPow2 = (n) => { let p = 1; while (p < n) p <<= 1; return p; };
+  const fftCache = new Map();
+  function fftTables(n) {
+    let t = fftCache.get(n); if (t) return t;
+    const lv = Math.round(Math.log2(n)); if ((1 << lv) !== n) throw new Error('FFT length must be a power of two');
+    const cos = new Float64Array(n >> 1), sin = new Float64Array(n >> 1), rev = new Uint32Array(n);
+    for (let i = 0; i < n >> 1; i++) { cos[i] = Math.cos(TAU * i / n); sin[i] = Math.sin(TAU * i / n); }
+    for (let i = 0; i < n; i++) { let r = 0, x = i; for (let j = 0; j < lv; j++) { r = (r << 1) | (x & 1); x >>>= 1; } rev[i] = r; }
+    t = { cos, sin, rev }; fftCache.set(n, t); return t;
+  }
+  function fft(re, im, inverse = false) {
+    const n = re.length, { cos, sin, rev } = fftTables(n);
+    for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1, step = n / size;
+      for (let i = 0; i < n; i += size) {
+        for (let j = i, k = 0; j < i + half; j++, k += step) {
+          const c = cos[k], s = inverse ? sin[k] : -sin[k], a = j + half;
+          const tr = re[a] * c - im[a] * s, ti = re[a] * s + im[a] * c;
+          re[a] = re[j] - tr; im[a] = im[j] - ti; re[j] += tr; im[j] += ti;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  const winCache = new Map();
+  function hann(n) { let w = winCache.get(n); if (w) return w; w = new Float64Array(n); for (let i = 0; i < n; i++) w[i] = 0.5 - 0.5 * Math.cos(TAU * i / n); winCache.set(n, w); return w; }
+  /* Welch PSD (one-sided density, Hann window, mean-removed segments) matching scipy.signal.welch defaults. */
+  function welch(x, fs, opt = {}) {
+    const n = x.length, nper = Math.min(opt.nperseg || 256, n), nover = opt.noverlap ?? (nper >> 1), nfft = opt.nfft || nextPow2(nper);
+    const w = hann(nper); let wss = 0; for (let i = 0; i < nper; i++) wss += w[i] * w[i];
+    const step = nper - nover, nseg = n >= nper ? Math.floor((n - nper) / step) + 1 : 0, nf = (nfft >> 1) + 1;
+    const p = new Float64Array(nf), f = new Float64Array(nf), re = new Float64Array(nfft), im = new Float64Array(nfft);
+    for (let k = 0; k < nf; k++) f[k] = k * fs / nfft;
+    let used = 0;
+    for (let s = 0; s < nseg; s++) {
+      const off = s * step; let m = 0, bad = false;
+      for (let i = 0; i < nper; i++) { const v = x[off + i]; if (!Number.isFinite(v)) { bad = true; break; } m += v; }
+      if (bad) continue; m /= nper;
+      re.fill(0); im.fill(0);
+      for (let i = 0; i < nper; i++) re[i] = (x[off + i] - m) * w[i];
+      fft(re, im);
+      for (let k = 0; k < nf; k++) p[k] += re[k] * re[k] + im[k] * im[k];
+      used++;
+    }
+    if (!used) { p.fill(NaN); return { f, p, nseg: 0 }; }
+    const sc = 1 / (fs * wss * used);
+    for (let k = 0; k < nf; k++) p[k] *= sc * (k === 0 || k === nf - 1 ? 1 : 2);
+    return { f, p, nseg: used };
+  }
+  function bandPower(f, p, lo, hi) { let s = 0; const df = f[1] - f[0]; for (let k = 0; k < f.length; k++) if (f[k] >= lo && f[k] < hi) s += p[k]; return s * df; }
+  /* Hann-windowed, zero-padded periodogram (power spectrum, arbitrary units) for peak-shape measures. */
+  function periodogram(x, fs, nfft) {
+    const n = x.length; nfft = nfft || nextPow2(n * 4);
+    const re = new Float64Array(nfft), im = new Float64Array(nfft), m = nanmean(x);
+    for (let i = 0; i < n; i++) { const v = x[i]; re[i] = Number.isFinite(v) ? (v - m) * (0.5 - 0.5 * Math.cos(TAU * i / n)) : 0; }
+    fft(re, im);
+    const nf = (nfft >> 1) + 1, f = new Float64Array(nf), p = new Float64Array(nf);
+    for (let k = 0; k < nf; k++) { f[k] = k * fs / nfft; p[k] = re[k] * re[k] + im[k] * im[k]; }
+    return { f, p };
+  }
+
+  /* ---------------- IIR filters (Butterworth as cascaded biquads, bilinear with prewarp) ---------------- */
+  function butter(order, fc, fs, type = 'low') {
+    if (type === 'band') return [...butter(order, fc[0], fs, 'high'), ...butter(order, fc[1], fs, 'low')];
+    const K = Math.tan(Math.PI * fc / fs), K2 = K * K, secs = [];
+    for (let k = 1; k <= order >> 1; k++) {
+      const Q = 1 / (2 * Math.sin(Math.PI * (2 * k - 1) / (2 * order))), nrm = 1 / (1 + K / Q + K2);
+      const a1 = 2 * (K2 - 1) * nrm, a2 = (1 - K / Q + K2) * nrm;
+      if (type === 'low') { const b0 = K2 * nrm; secs.push([b0, 2 * b0, b0, a1, a2]); } else { secs.push([nrm, -2 * nrm, nrm, a1, a2]); }
+    }
+    if (order & 1) {
+      const nrm = 1 / (1 + K), a1 = (K - 1) * nrm;
+      if (type === 'low') secs.push([K * nrm, K * nrm, 0, a1, 0]); else secs.push([nrm, -nrm, 0, a1, 0]);
+    }
+    return secs;
+  }
+  function sosGainDC(s) { return (s[0] + s[1] + s[2]) / (1 + s[3] + s[4]); }
+  function sosfilt(sos, x, x0) {
+    let y = Float64Array.from(x);
+    let g = 1;
+    for (const s of sos) {
+      const [b0, b1, b2, a1, a2] = s; let z1 = 0, z2 = 0;
+      if (x0 !== undefined) { const xin = x0 * g, gs = sosGainDC(s), yout = xin * gs; z1 = yout - b0 * xin; z2 = b2 * xin - a2 * yout; g *= gs; }
+      for (let i = 0; i < y.length; i++) { const xi = y[i], yi = b0 * xi + z1; z1 = b1 * xi - a1 * yi + z2; z2 = b2 * xi - a2 * yi; y[i] = yi; }
+    }
+    return y;
+  }
+  /* Zero-phase filtering with odd extension and steady-state initial conditions (like scipy sosfiltfilt). */
+  function sosfiltfilt(sos, x, padlen) {
+    const n = x.length; if (n < 3) return Float64Array.from(x);
+    const pl = Math.min(n - 1, padlen ?? 3 * (2 * sos.length + 1));
+    const ext = new Float64Array(n + 2 * pl);
+    for (let i = 0; i < pl; i++) ext[i] = 2 * x[0] - x[pl - i];
+    for (let i = 0; i < n; i++) ext[pl + i] = x[i];
+    for (let i = 0; i < pl; i++) ext[pl + n + i] = 2 * x[n - 1] - x[n - 2 - i];
+    let y = sosfilt(sos, ext, ext[0]);
+    y.reverse(); y = sosfilt(sos, y, y[0]); y.reverse();
+    return y.slice(pl, pl + n);
+  }
+  /* Linear interpolation across NaN gaps up to maxGap samples; returns filled copy and mask of filled points. */
+  function fillGaps(x, maxGap = Infinity) {
+    const n = x.length, y = Float64Array.from(x), filled = new Uint8Array(n);
+    let i = 0;
+    while (i < n) {
+      if (Number.isFinite(y[i])) { i++; continue; }
+      let j = i; while (j < n && !Number.isFinite(y[j])) j++;
+      const len = j - i, left = i - 1, right = j;
+      if (len <= maxGap) {
+        if (left >= 0 && right < n) { for (let k = i; k < j; k++) { y[k] = y[left] + (y[right] - y[left]) * (k - left) / (right - left); filled[k] = 1; } }
+        else if (left >= 0) { for (let k = i; k < j; k++) { y[k] = y[left]; filled[k] = 1; } }
+        else if (right < n) { for (let k = i; k < j; k++) { y[k] = y[right]; filled[k] = 1; } }
+      }
+      i = j;
+    }
+    return { y, filled };
+  }
+  function movingMedian(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n), buf = [];
+    for (let i = 0; i < n; i++) {
+      buf.length = 0;
+      for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) buf.push(x[k]);
+      if (!buf.length) { out[i] = NaN; continue; }
+      buf.sort((a, b) => a - b); const m = buf.length; out[i] = m & 1 ? buf[m >> 1] : 0.5 * (buf[m / 2 - 1] + buf[m / 2]);
+    }
+    return out;
+  }
+  function movingMean(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n);
+    for (let i = 0; i < n; i++) { let s = 0, c = 0; for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) { s += x[k]; c++; } out[i] = c ? s / c : NaN; }
+    return out;
+  }
+  function detrendLinear(x) {
+    const n = x.length; let sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { sx += i; sy += x[i]; sxx += i * i; sxy += i * x[i]; m++; }
+    const d = m * sxx - sx * sx, b = d ? (m * sxy - sx * sy) / d : 0, a = (sy - b * sx) / m;
+    return Float64Array.from(x, (v, i) => v - (a + b * i));
+  }
+
+  /* ---------------- continuous wavelet transform (Morlet; Torrence & Compo 1998) ---------------- */
+  function cwtMorlet(x, dt, opt = {}) {
+    const n = x.length, w0 = opt.w0 ?? 6, dj = opt.dj ?? 1 / 8, s0 = opt.s0 ?? 2 * dt;
+    const ff = 4 * Math.PI / (w0 + Math.sqrt(2 + w0 * w0));
+    const maxPeriod = opt.maxPeriod ?? n * dt / 2;
+    const J = Math.max(1, Math.floor(Math.log2(maxPeriod / (s0 * ff)) / dj));
+    const npad = nextPow2(n) * 2, re = new Float64Array(npad), im = new Float64Array(npad);
+    const m = nanmean(x); let v = 0; for (let i = 0; i < n; i++) v += (x[i] - m) ** 2; v /= n; if (!(v > 0)) v = 1;
+    for (let i = 0; i < n; i++) re[i] = x[i] - m;
+    fft(re, im);
+    const k = new Float64Array(npad); for (let i = 0; i < npad; i++) k[i] = TAU * (i <= npad / 2 ? i : i - npad) / (npad * dt);
+    const ns = J + 1, power = new Float32Array(ns * n), scales = new Float64Array(ns), periods = new Float64Array(ns);
+    const wr = new Float64Array(npad), wi = new Float64Array(npad);
+    for (let j = 0; j < ns; j++) {
+      const s = s0 * Math.pow(2, j * dj); scales[j] = s; periods[j] = s * ff;
+      const nrm = Math.sqrt(TAU * s / dt) * Math.pow(Math.PI, -0.25);
+      for (let i = 0; i < npad; i++) { const ki = k[i]; if (ki > 0) { const e = s * ki - w0, d = nrm * Math.exp(-0.5 * e * e); wr[i] = re[i] * d; wi[i] = im[i] * d; } else { wr[i] = 0; wi[i] = 0; } }
+      fft(wr, wi, true);
+      for (let i = 0; i < n; i++) power[j * n + i] = (wr[i] * wr[i] + wi[i] * wi[i]) / v;
+    }
+    const coi = new Float64Array(n), cf = ff / Math.SQRT2;
+    for (let i = 0; i < n; i++) coi[i] = cf * dt * Math.min(i + 0.5, n - i - 0.5);
+    return { power, scales, periods, coi, n, ns, dt };
+  }
+
+  /* ---------------- correlation, peaks ---------------- */
+  function autocorr(x, maxLag, minLag = 0) {
+    const n = x.length; let clean = true; for (let i = 0; i < n; i++) if (!Number.isFinite(x[i])) { clean = false; break; }
+    if (clean) {
+      let m = 0; for (let i = 0; i < n; i++) m += x[i]; m /= n;
+      const d = new Float64Array(n); let v = 0; for (let i = 0; i < n; i++) { d[i] = x[i] - m; v += d[i] * d[i]; } v /= n;
+      const r = new Float64Array(maxLag + 1).fill(NaN);
+      for (let k = minLag; k <= maxLag && k < n - 1; k++) { let s = 0; for (let i = 0, L = n - k; i < L; i++) s += d[i] * d[i + k]; r[k] = v > 0 ? s / (n - k) / v : NaN; }
+      return r;
+    }
+    const m = nanmean(x); let v = 0, c = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { v += (x[i] - m) ** 2; c++; }
+    v /= c; const r = new Float64Array(maxLag + 1).fill(NaN);
+    for (let k = minLag; k <= maxLag && k < n - 1; k++) {
+      let s = 0, cnt = 0;
+      for (let i = 0; i + k < n; i++) { const a = x[i], b = x[i + k]; if (Number.isFinite(a) && Number.isFinite(b)) { s += (a - m) * (b - m); cnt++; } }
+      r[k] = cnt && v > 0 ? s / cnt / v : NaN;
+    }
+    return r;
+  }
+  function xcorr(x, y, maxLag) {
+    const lags = [], r = [];
+    for (let L = -maxLag; L <= maxLag; L++) {
+      const a = [], b = [];
+      for (let i = 0; i < x.length; i++) { const j = i + L; if (j < 0 || j >= y.length) continue; if (Number.isFinite(x[i]) && Number.isFinite(y[j])) { a.push(x[i]); b.push(y[j]); } }
+      lags.push(L); r.push(a.length > 10 ? pearson(a, b) : NaN);
+    }
+    return { lags, r };
+  }
+  /* Local maxima with minimum height, prominence (bounded search) and greedy minimum spacing. */
+  function findPeaks(x, opt = {}) {
+    const n = x.length, minDist = Math.max(1, opt.minDist || 1), minH = opt.minHeight ?? -Infinity, minProm = opt.minProm ?? 0, wlen = opt.wlen || 4 * minDist;
+    const cand = [];
+    for (let i = 1; i < n - 1; i++) {
+      const v = x[i]; if (!(v > x[i - 1] && v >= x[i + 1]) || v < minH) continue;
+      if (minProm > 0) {
+        let lmin = v, rmin = v;
+        for (let k = i - 1; k >= Math.max(0, i - wlen); k--) { if (x[k] > v) break; if (x[k] < lmin) lmin = x[k]; }
+        for (let k = i + 1; k <= Math.min(n - 1, i + wlen); k++) { if (x[k] > v) break; if (x[k] < rmin) rmin = x[k]; }
+        if (v - Math.max(lmin, rmin) < minProm) continue;
+      }
+      cand.push(i);
+    }
+    const order = cand.slice().sort((a, b) => x[b] - x[a]), keep = new Uint8Array(n), taken = new Uint8Array(n);
+    for (const i of order) {
+      let ok = true; for (let k = Math.max(0, i - minDist + 1); k <= Math.min(n - 1, i + minDist - 1); k++) if (taken[k]) { ok = false; break; }
+      if (ok) { keep[i] = 1; taken[i] = 1; }
+    }
+    return cand.filter((i) => keep[i]);
+  }
+  function parabolicPeak(x, i) {
+    if (i <= 0 || i >= x.length - 1) return i;
+    const a = x[i - 1], b = x[i], c = x[i + 1], d = a - 2 * b + c;
+    return d < 0 ? i + 0.5 * (a - c) / d : i;
+  }
+
+  /* ---------------- inference ---------------- */
+  function normCdf(z) {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+  function rankAvg(vals) {
+    const idx = vals.map((v, i) => i).sort((a, b) => vals[a] - vals[b]), r = new Array(vals.length); let ties = 0, i = 0;
+    while (i < idx.length) { let j = i; while (j + 1 < idx.length && vals[idx[j + 1]] === vals[idx[i]]) j++; const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k]] = avg; const t = j - i + 1; if (t > 1) ties += t * t * t - t; i = j + 1; }
+    return { r, ties };
+  }
+  /* Mann-Whitney U (normal approximation, tie and continuity corrected). effect = rank-biserial r (positive: a tends to exceed b). */
+  function mannWhitney(a, b) {
+    a = finite(a); b = finite(b); const n1 = a.length, n2 = b.length;
+    if (n1 < 2 || n2 < 2) return { U: NaN, p: NaN, effect: NaN, n1, n2 };
+    const { r, ties } = rankAvg([...a, ...b]), N = n1 + n2;
+    let R1 = 0; for (let i = 0; i < n1; i++) R1 += r[i];
+    const U = R1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sd = Math.sqrt(n1 * n2 / 12 * ((N + 1) - ties / (N * (N - 1))));
+    const z = sd > 0 ? (Math.abs(U - mu) - 0.5) / sd : 0;
+    return { U, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: 2 * U / (n1 * n2) - 1, n1, n2 };
+  }
+  /* Wilcoxon signed-rank on paired samples; effect = matched-pairs rank-biserial (positive: b > a). */
+  function wilcoxon(a, b) {
+    const d = []; for (let i = 0; i < a.length; i++) { const v = b[i] - a[i]; if (Number.isFinite(v) && v !== 0) d.push(v); }
+    const n = d.length; if (n < 5) return { p: NaN, effect: NaN, n };
+    const { r, ties } = rankAvg(d.map(Math.abs)); let Wp = 0, Wm = 0;
+    d.forEach((v, i) => { if (v > 0) Wp += r[i]; else Wm += r[i]; });
+    const mu = n * (n + 1) / 4, sd = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - ties / 48), z = sd > 0 ? (Math.abs(Wp - mu) - 0.5) / sd : 0;
+    return { Wp, Wm, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: (Wp - Wm) / (Wp + Wm), n };
+  }
+  function cohenKappa(a, b, labels) {
+    let n = 0; const cnt = new Map(), ca = new Map(), cb = new Map(); let agree = 0;
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i], y = b[i]; if (x == null || y == null || (labels && (!labels.includes(x) || !labels.includes(y)))) continue;
+      n++; if (x === y) agree++; ca.set(x, (ca.get(x) || 0) + 1); cb.set(y, (cb.get(y) || 0) + 1); cnt.set(x + '|' + y, (cnt.get(x + '|' + y) || 0) + 1);
+    }
+    if (!n) return { kappa: NaN, agreement: NaN, n };
+    let pe = 0; for (const [k, v] of ca) pe += (v / n) * ((cb.get(k) || 0) / n);
+    const po = agree / n; return { kappa: pe < 1 ? (po - pe) / (1 - pe) : NaN, agreement: po, n };
+  }
+
+  /* ---------------- EDF / EDF+ ---------------- */
+  function latin1(u8, o, l) { let s = ''; for (let i = o; i < o + l && i < u8.length; i++) s += String.fromCharCode(u8[i]); return s; }
+  function parseEDF(buf, name = '') {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    if (buf.byteLength < 256) throw new Error(`${name || 'File'} is too small to be an EDF file.`);
+    if (u8[0] === 255) throw new Error(`${name || 'File'} looks like BDF (24-bit); only 16-bit EDF/EDF+ is supported.`);
+    const h = (o, l) => latin1(u8, o, l).trim();
+    const version = h(0, 8), headerBytes = parseInt(h(184, 8), 10), reserved = h(192, 44), recDur = parseFloat(h(244, 8)), ns = parseInt(h(252, 4), 10);
+    if (version !== '0' || !(ns > 0) || headerBytes !== 256 * (ns + 1)) throw new Error(`${name || 'File'} is not a valid EDF file (header check failed).`);
+    let o = 256;
+    const field = (len) => { const a = []; for (let i = 0; i < ns; i++) { a.push(h(o, len)); o += len; } return a; };
+    const labels = field(16), transducer = field(80), dims = field(8), pmin = field(8).map(Number), pmax = field(8).map(Number), dmin = field(8).map(Number), dmax = field(8).map(Number), prefilter = field(80), nsamp = field(8).map((v) => parseInt(v, 10));
+    field(32);
+    const recSamples = nsamp.reduce((a, b) => a + b, 0), recBytes = recSamples * 2;
+    let nRec = parseInt(h(236, 8), 10); const avail = recBytes ? Math.floor((buf.byteLength - headerBytes) / recBytes) : 0;
+    if (!(nRec > 0) || nRec > avail) nRec = avail;
+    const offs = []; let acc = 0; for (let i = 0; i < ns; i++) { offs.push(acc); acc += nsamp[i] * 2; }
+    const sd = h(168, 8).split('.').map(Number), st = h(176, 8).split('.').map(Number);
+    const year = sd[2] >= 85 ? 1900 + sd[2] : 2000 + sd[2];
+    const start = { year, month: sd[1], day: sd[0], clock: (st[0] || 0) * 3600 + (st[1] || 0) * 60 + (st[2] || 0) };
+    const signals = labels.map((label, i) => {
+      const spr = nsamp[i], fs = recDur > 0 ? spr / recDur : NaN, gain = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i] || 1), off = pmin[i] - gain * dmin[i], so = offs[i], n = spr * nRec;
+      return {
+        label, unit: dims[i], fs, n, transducer: transducer[i], prefilter: prefilter[i], index: i, isAnnotation: label === 'EDF Annotations',
+        read(i0, len) {
+          const out = new Float32Array(len); let k = 0, idx = i0;
+          while (k < len) {
+            if (idx < 0 || idx >= n) { out[k++] = NaN; idx++; continue; }
+            const r = Math.floor(idx / spr), w = idx - r * spr, take = Math.min(spr - w, len - k);
+            let pos = headerBytes + r * recBytes + so + 2 * w;
+            for (let j = 0; j < take; j++, pos += 2) out[k++] = dv.getInt16(pos, true) * gain + off;
+            idx += take;
+          }
+          return out;
+        },
+      };
+    });
+    const edf = { name, edfPlus: reserved.startsWith('EDF+'), patient: h(8, 80), recording: h(88, 80), start, recDur, nRec, duration: nRec * recDur, signals };
+    edf.annotations = () => {
+      const out = [];
+      signals.forEach((s, i) => {
+        if (!s.isAnnotation) return;
+        for (let r = 0; r < nRec; r++) {
+          const b0 = headerBytes + r * recBytes + offs[i], b1 = b0 + nsamp[i] * 2; let p = b0;
+          while (p < b1) {
+            if (u8[p] === 0) { p++; continue; }
+            let q = p; while (q < b1 && u8[q] !== 0) q++;
+            const tal = latin1(u8, p, q - p); p = q + 1;
+            const parts = tal.split('\x14'), [on, du] = parts[0].split('\x15'), onset = parseFloat(on), duration = du !== undefined ? parseFloat(du) : 0;
+            for (let k = 1; k < parts.length; k++) if (parts[k]) out.push({ onset, duration, text: parts[k] });
+          }
+        }
+      });
+      return out;
+    };
+    return edf;
+  }
+
+  /* ---------------- WFDB (PhysioNet) ---------------- */
+  function parseWFDBHeader(text, name = '') {
+    const comments = [], lines = [];
+    for (const ln of text.split(/\r?\n/)) { const t = ln.trim(); if (!t) continue; if (t[0] === '#') comments.push(t.slice(1).trim()); else lines.push(t); }
+    if (!lines.length) throw new Error(`${name || 'Header'} is empty.`);
+    const rec = lines[0].split(/\s+/);
+    if (rec[0].includes('/')) throw new Error(`${name || 'Header'} is a multi-segment record, which this page does not read.`);
+    const nsig = parseInt(rec[1], 10), fsm = rec[2] ? rec[2].match(/^([\d.eE+-]+)/) : null, fs = fsm ? parseFloat(fsm[1]) : 250, nsamp = rec[3] ? parseInt(rec[3], 10) : NaN;
+    if (!(nsig >= 0) || lines.length < 1 + nsig) throw new Error(`${name || 'Header'} does not list ${nsig} signals.`);
+    const signals = [];
+    for (let i = 0; i < nsig; i++) {
+      const f = lines[1 + i].split(/\s+/), fm = (f[1] || '').match(/^(\d+)(?:x(\d+))?(?::(\d+))?(?:\+(\d+))?$/);
+      if (!fm) throw new Error(`Signal ${i + 1} in ${name || 'header'} has an unreadable format field.`);
+      let gain = 200, baseline = null, units = 'mV';
+      if (f[2]) { const gm = f[2].match(/^([-\d.eE+]+)(?:\(([-+\d]+)\))?(?:\/(.+))?$/); if (gm) { gain = parseFloat(gm[1]); if (gm[2] !== undefined) baseline = parseInt(gm[2], 10); if (gm[3]) units = gm[3]; } }
+      const adczero = f[4] !== undefined ? parseInt(f[4], 10) : 0;
+      signals.push({ file: f[0], fmt: +fm[1], spf: fm[2] ? +fm[2] : 1, byteOffset: fm[4] ? +fm[4] : 0, gain: gain || 200, baseline: baseline ?? adczero, units, desc: f.length > 8 ? f.slice(8).join(' ') : `signal ${i + 1}` });
+    }
+    const meta = {};
+    for (const c of comments) { const re = /([A-Za-z][\w ]*?):\s*([^:]+?)(?=\s+[A-Za-z][\w ]*?:|$)/g; let m; while ((m = re.exec(c))) meta[m[1].trim()] = m[2].trim(); }
+    return { name: rec[0], nsig, fs, nsamp, baseTime: rec[4] || null, baseDate: rec[5] || null, signals, comments, meta };
+  }
+  function wfdbChannels(hdr, files) {
+    const lookup = (fn) => { if (files.has(fn)) return files.get(fn); for (const [k, v] of files) if (k.toLowerCase() === fn.toLowerCase()) return v; return null; };
+    const byFile = new Map(); hdr.signals.forEach((s, i) => { if (!byFile.has(s.file)) byFile.set(s.file, []); byFile.get(s.file).push(i); });
+    const chans = new Array(hdr.nsig);
+    for (const [file, idxs] of byFile) {
+      const buf = lookup(file); if (!buf) throw new Error(`The data file ${file} for record ${hdr.name} was not among the files you chose.`);
+      const fmt = hdr.signals[idxs[0]].fmt, off = hdr.signals[idxs[0]].byteOffset, m = idxs.length;
+      if (idxs.some((i) => hdr.signals[i].fmt !== fmt)) throw new Error(`${file} mixes storage formats, which this page does not read.`);
+      if (idxs.some((i) => hdr.signals[i].spf !== 1)) throw new Error(`${file} uses several samples per frame, which this page does not read.`);
+      const bytes = { 80: 1, 16: 2, 61: 2, 24: 3, 32: 4, 212: 1.5 }[fmt];
+      if (!bytes) throw new Error(`WFDB format ${fmt} is not supported here (supported: 16, 32, 212, 24, 61, 80).`);
+      const total = Math.floor((buf.byteLength - off) / bytes), frames = Math.floor(total / m), n = Number.isFinite(hdr.nsamp) && hdr.nsamp > 0 ? Math.min(hdr.nsamp, frames) : frames;
+      const u8 = new Uint8Array(buf), dv = new DataView(buf);
+      const v16 = fmt === 16 && off % 2 === 0 ? new Int16Array(buf, off, Math.floor((buf.byteLength - off) / 2)) : null;
+      const v32 = fmt === 32 && off % 4 === 0 ? new Int32Array(buf, off, Math.floor((buf.byteLength - off) / 4)) : null;
+      idxs.forEach((si, pos) => {
+        const s = hdr.signals[si], g = s.gain, b = s.baseline;
+        let raw, bad;
+        if (fmt === 16) { raw = v16 ? (k) => v16[k] : (k) => dv.getInt16(off + 2 * k, true); bad = -32768; }
+        else if (fmt === 61) { raw = (k) => dv.getInt16(off + 2 * k, false); bad = -32768; }
+        else if (fmt === 32) { raw = v32 ? (k) => v32[k] : (k) => dv.getInt32(off + 4 * k, true); bad = -2147483648; }
+        else if (fmt === 24) { raw = (k) => { const p = off + 3 * k; let v = u8[p] | (u8[p + 1] << 8) | (u8[p + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; }; bad = -8388608; }
+        else if (fmt === 80) { raw = (k) => u8[off + k] - 128; bad = -128; }
+        else { raw = (k) => { const p = off + Math.floor(k / 2) * 3; let v = k % 2 === 0 ? u8[p] | ((u8[p + 1] & 0x0F) << 8) : u8[p + 2] | ((u8[p + 1] & 0xF0) << 4); if (v & 0x800) v -= 0x1000; return v; }; bad = -2048; }
+        chans[si] = {
+          label: s.desc, unit: s.units, fs: hdr.fs, n, gain: g, baseline: b, index: si,
+          read(i0, len) {
+            const out = new Float32Array(len);
+            for (let k = 0; k < len; k++) { const fr = i0 + k; if (fr < 0 || fr >= n) { out[k] = NaN; continue; } const d = raw(fr * m + pos); out[k] = d === bad ? NaN : (d - b) / g; }
+            return out;
+          },
+        };
+      });
+    }
+    return chans;
+  }
+
+  /* ---------------- delimited text ---------------- */
+  function parseTable(text) {
+    const lines = text.split(/\r?\n/).filter((l) => l.trim().length);
+    if (!lines.length) return { header: [], rows: [] };
+    const first = lines[0], counts = { '\t': first.split('\t').length, ',': first.split(',').length, ';': first.split(';').length };
+    let delim = '\t'; if (counts[','] > counts[delim]) delim = ','; if (counts[';'] > counts[delim]) delim = ';';
+    const split = counts[delim] > 1 ? (l) => l.split(delim).map((s) => s.trim().replace(/^"(.*)"$/, '$1')) : (l) => l.trim().split(/\s+/);
+    return { header: split(first), rows: lines.slice(1).map(split) };
+  }
+
+  /* ---------------- formatting ---------------- */
+  function fmt(v, d = 2) { if (!Number.isFinite(v)) return '–'; const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); return v.toFixed(d); }
+  function fmtSig(v, s = 3) { if (!Number.isFinite(v)) return '–'; if (v === 0) return '0'; const d = Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(v)))); return v.toFixed(Math.min(d, 6)); }
+  function fmtP(p) { if (!Number.isFinite(p)) return '–'; return p < 0.001 ? '<0.001' : p.toFixed(3); }
+  function fmtClock(sec) { if (!Number.isFinite(sec)) return '–'; let s = Math.round(sec) % 86400; if (s < 0) s += 86400; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+  function fmtDur(sec) { if (!Number.isFinite(sec)) return '–'; const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ---------------- cooperative scheduling for long jobs ---------------- */
+  function makeYielder(budgetMs = 30) {
+    if (typeof window === 'undefined') return async () => false;
+    let last = performance.now();
+    const ch = new MessageChannel(), q = [];
+    ch.port1.onmessage = () => { const r = q.shift(); if (r) r(); };
+    return async (force) => {
+      if (!force && performance.now() - last < budgetMs) return false;
+      await new Promise((r) => { q.push(r); ch.port2.postMessage(0); });
+      last = performance.now(); return true;
+    };
+  }
+
+  /* ======================= plotting (canvas) ======================= */
+  const Theme = {
+    tokens: ['bg', 'ink', 'muted', 'rule', 'grid', 'axis', 'accent', 'wash', 's1', 's2', 's3', 's4', 'heat0', 'heat1', 'heat2', 'heat3', 'heat4', 'heat5'],
+    col: null, plots: new Set(), font: '13px Inter, system-ui, sans-serif',
+    resolve() {
+      const p = document.createElement('span'); p.style.position = 'absolute'; p.style.visibility = 'hidden'; document.body.appendChild(p);
+      const c = {}; for (const t of this.tokens) { p.style.color = `var(--${t})`; c[t] = getComputedStyle(p).color; }
+      p.remove(); this.col = c; this.heat = [0, 1, 2, 3, 4, 5].map((i) => parseRGB(c['heat' + i])); return c;
+    },
+    get() { return this.col || this.resolve(); },
+    redrawAll() { this.resolve(); for (const p of this.plots) p.render(); },
+    init() {
+      if (this._init) return; this._init = true;
+      new MutationObserver(() => this.redrawAll()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => this.redrawAll());
+    },
+  };
+  function parseRGB(s) { const m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function heatColor(t) {
+    const H = Theme.heat; if (!Number.isFinite(t)) return [0, 0, 0, 0];
+    t = Math.max(0, Math.min(1, t)) * (H.length - 1); const i = Math.min(H.length - 2, Math.floor(t)), f = t - i;
+    return [H[i][0] + (H[i + 1][0] - H[i][0]) * f, H[i][1] + (H[i + 1][1] - H[i][1]) * f, H[i][2] + (H[i + 1][2] - H[i][2]) * f, 255];
+  }
+  const colorOf = (c, key) => (c[key] || key);
+  function niceStep(span, target) { const raw = span / Math.max(1, target), mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag; return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag; }
+  function niceTicks(min, max, target = 4) {
+    if (!(max > min)) return [min];
+    const st = niceStep(max - min, target), out = [];
+    for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
+    return out;
+  }
+  function logTicks(min, max) {
+    const out = []; const a = Math.floor(Math.log10(min)), b = Math.ceil(Math.log10(max));
+    const subs = b - a <= 2 ? [1, 2, 5] : [1];
+    for (let e = a; e <= b; e++) for (const m of subs) { const v = m * Math.pow(10, e); if (v >= min * 0.999 && v <= max * 1.001) out.push(v); }
+    return out;
+  }
+  function tickLabel(v) { const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); if (a >= 100 || v === 0) return String(Math.round(v * 100) / 100); if (a >= 1) return String(+v.toFixed(2)); return String(+v.toPrecision(2)); }
+
+  class Plot {
+    constructor(host, opts) {
+      Theme.init(); this.host = host; this.opts = opts || {};
+      host.classList.add('plot');
+      this.c = document.createElement('canvas'); this.o = document.createElement('canvas'); this.tip = document.createElement('div');
+      this.tip.className = 'tip'; this.tip.hidden = true; this.o.className = 'overlay';
+      host.replaceChildren(this.c, this.o, this.tip);
+      if (this.opts.ariaLabel) { host.setAttribute('role', 'img'); host.setAttribute('aria-label', this.opts.ariaLabel); }
+      host.tabIndex = 0; this.hover = null;
+      this.ro = new ResizeObserver(() => this.render()); this.ro.observe(host);
+      Theme.plots.add(this);
+      host.addEventListener('pointermove', (e) => this.onMove(e));
+      host.addEventListener('pointerdown', (e) => this.onMove(e));
+      host.addEventListener('pointerleave', () => { this.hover = null; this.drawOverlay(); });
+      host.addEventListener('click', (e) => this.onClick && this.onClick(e));
+      host.addEventListener('keydown', (e) => this.onKey && this.onKey(e));
+      host.addEventListener('blur', () => { this.hover = null; this.drawOverlay(); });
+    }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.ariaLabel) this.host.setAttribute('aria-label', o.ariaLabel); this.render(); }
+    prepare() {
+      const r = this.host.getBoundingClientRect(), W = Math.max(40, Math.round(r.width)), H = Math.max(40, Math.round(r.height)), dpr = Math.min(3, window.devicePixelRatio || 1);
+      for (const cv of [this.c, this.o]) { if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } }
+      const ctx = this.c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      this.W = W; this.H = H; this.dpr = dpr; this.col = Theme.get(); return ctx;
+    }
+    render() { if (!this.host.isConnected || !this.host.offsetParent && this.host.getClientRects().length === 0) return; const ctx = this.prepare(); ctx.font = Theme.font; this.draw(ctx); this.drawOverlay(); }
+    octx() { const ctx = this.o.getContext('2d'); ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H); return ctx; }
+    localXY(e) { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    showTip(rows, px, py) {
+      if (!rows || !rows.length) { this.tip.hidden = true; return; }
+      this.tip.replaceChildren();
+      for (const row of rows) {
+        const d = document.createElement('div'); d.className = row.head ? 'tip-head' : 'tip-row';
+        if (row.color) { const k = document.createElement('i'); k.style.background = colorOf(this.col, row.color); d.appendChild(k); }
+        const v = document.createElement('b'); v.textContent = row.value ?? ''; d.appendChild(v);
+        if (row.label) { const l = document.createElement('span'); l.textContent = row.label; d.appendChild(l); }
+        this.tip.appendChild(d);
+      }
+      this.tip.hidden = false;
+      const tw = this.tip.offsetWidth, th = this.tip.offsetHeight;
+      let x = px + 14; if (x + tw > this.W - 4) x = px - tw - 14; if (x < 4) x = 4;
+      let y = py - th / 2; if (y < 4) y = 4; if (y + th > this.H - 4) y = this.H - th - 4;
+      this.tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    }
+  }
+
+  function strokePath(ctx, xs, ys, xOf, yOf, x0, x1) {
+    /* Draws a polyline with NaN breaks; min/max decimation when points per pixel > 2. */
+    const n = ys.length; if (!n) return;
+    const dense = n > 2 * (x1 - x0);
+    ctx.beginPath(); let pen = false;
+    if (!dense) {
+      for (let i = 0; i < n; i++) { const y = ys[i]; if (!Number.isFinite(y)) { pen = false; continue; } const X = xOf(xs(i)), Y = yOf(y); if (pen) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); pen = true; } }
+    } else {
+      let col = null, mn = 0, mx = 0, first = 0, last = 0, has = false;
+      const flush = () => { if (!has) return; const a = yOf(first), b = yOf(mn), c = yOf(mx), d = yOf(last); if (pen) ctx.lineTo(col, a); else { ctx.moveTo(col, a); pen = true; } ctx.lineTo(col, b); ctx.lineTo(col, c); ctx.lineTo(col, d); has = false; };
+      for (let i = 0; i < n; i++) {
+        const y = ys[i]; const X = Math.round(xOf(xs(i)));
+        if (!Number.isFinite(y)) { flush(); pen = false; col = null; continue; }
+        if (X !== col) { flush(); col = X; mn = mx = first = last = y; has = true; } else { if (y < mn) mn = y; if (y > mx) mx = y; last = y; }
+      }
+      flush();
+    }
+    ctx.stroke();
+  }
+
+  /* Multi-track timeline sharing one time axis, with a synchronized crosshair. */
+  class TrackPlot extends Plot {
+    constructor(host, opts) { super(host, opts); this.layoutHeight(); }
+    layoutHeight() { const h = (this.opts.tracks || []).reduce((a, t) => a + t.h + 22, 0) + 30; this.host.style.height = h + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; this.layoutHeight(); this.render(); }
+    xTicks(t0, t1, w) {
+      const span = t1 - t0, steps = this.opts.xUnit === 's' ? [0.5, 1, 2, 5, 10, 20, 30, 60, 120] : [300, 600, 900, 1800, 3600, 7200, 10800, 14400, 21600, 43200, 86400];
+      const minPx = w < 520 ? 70 : 64; let st = steps[steps.length - 1];
+      for (const s of steps) if (w * s / span >= minPx) { st = s; break; }
+      const c0 = this.opts.clock0; const base = c0 == null ? 0 : c0; const out = [];
+      for (let v = Math.ceil((t0 + base) / st) * st - base; v <= t1; v += st) out.push(v);
+      return { ticks: out, step: st };
+    }
+    tLabel(t) { if (this.opts.xUnit === 's') return `${+t.toFixed(1)} s`; const c0 = this.opts.clock0; if (c0 == null) { const h = t / 3600; return Math.abs(h - Math.round(h)) < 1e-6 ? `${Math.round(h)} h` : `${h.toFixed(1)} h`; } return fmtClock(c0 + t); }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W; const L = W < 520 ? 44 : 56, R = 14, x0 = L, x1 = W - R;
+      const t0 = o.t0, t1 = o.t1; this.geom = { x0, x1, t0, t1, tracks: [] };
+      const xOf = (t) => x0 + (t - t0) / (t1 - t0) * (x1 - x0);
+      let y = 4;
+      ctx.textBaseline = 'middle'; ctx.lineWidth = 1;
+      for (const tr of o.tracks) {
+        const top = y + 20, bot = top + tr.h; this.geom.tracks.push({ tr, top, bot });
+        ctx.fillStyle = c.ink; ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.textAlign = 'left';
+        const ttl = tr.title + (tr.unit ? ` (${tr.unit})` : ''); ctx.fillText(ttl, x0, y + 9); const tw0 = ctx.measureText(ttl).width;
+        if (tr.note) { ctx.font = Theme.font; if (tw0 + ctx.measureText(tr.note).width + 18 < x1 - x0) { ctx.fillStyle = c.muted; ctx.textAlign = 'right'; ctx.fillText(tr.note, x1, y + 9); } }
+        ctx.font = Theme.font;
+        for (const b of tr.bands || []) { ctx.fillStyle = colorOf(c, b.color || 'wash'); const a = Math.max(x0, xOf(b.x0)), z = Math.min(x1, xOf(b.x1)); if (z > a) ctx.fillRect(a, top, z - a, tr.h); }
+        if (tr.heat) this.drawHeat(ctx, tr, top, xOf);
+        let yOf;
+        if (tr.cats) {
+          const nC = tr.cats.length; yOf = (v) => top + (v + 0.5) * tr.h / nC;
+          ctx.textAlign = 'right'; ctx.fillStyle = c.muted;
+          tr.cats.forEach((lab, i) => { ctx.fillText(lab, x0 - 8, yOf(i)); ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Math.round(yOf(i)) + 0.5); ctx.lineTo(x1, Math.round(yOf(i)) + 0.5); ctx.stroke(); });
+        } else if (tr.y) {
+          const { min, max } = tr.y, log = tr.y.log; const lo = log ? Math.log10(min) : min, hi = log ? Math.log10(max) : max;
+          yOf = (v) => { const u = log ? Math.log10(Math.max(v, 1e-12)) : v; return bot - (u - lo) / (hi - lo) * tr.h; };
+          const ticks = tr.y.ticks || (log ? logTicks(min, max) : niceTicks(min, max, tr.h < 90 ? 2 : 3));
+          ctx.textAlign = 'right';
+          const tf = (W < 520 && tr.y.fmtNarrow) || tr.y.fmt || tickLabel;
+          for (const v of ticks) { const Y = Math.round(yOf(v)) + 0.5; if (Y < top - 1 || Y > bot + 1) continue; if (!tr.heat) { ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); } ctx.fillStyle = c.muted; ctx.fillText(tf(v), x0 - 8, Y); }
+        }
+        this.geom.tracks[this.geom.tracks.length - 1].yOf = yOf;
+        if (yOf) {
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, top - 2, x1 - x0, tr.h + 4); ctx.clip();
+          for (const s of tr.series || []) this.drawSeries(ctx, s, xOf, yOf, x0, x1, tr);
+          ctx.restore();
+          for (const mk of tr.marks || []) this.drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1);
+        }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(bot) + 0.5); ctx.lineTo(x1, Math.round(bot) + 0.5); ctx.stroke();
+        y = bot + 2;
+      }
+      const { ticks } = this.xTicks(t0, t1, x1 - x0); ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.font = Theme.font;
+      const yb = y + 12; let lastX = -1e9;
+      for (const t of ticks) { const X = xOf(t); if (X - lastX < 48) continue; ctx.fillText(this.tLabel(t), Math.min(x1 - 18, Math.max(x0 + 18, X)), yb); ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y - 2); ctx.lineTo(Math.round(X) + 0.5, y + 3); ctx.stroke(); lastX = X; }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, this.H / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col; const xs = s.x ? (i) => s.x[i] : (i) => s.t0 + i * s.dt; ctx.strokeStyle = colorOf(c, s.color || 'ink'); ctx.fillStyle = ctx.strokeStyle;
+      ctx.globalAlpha = s.alpha ?? 1; ctx.lineWidth = s.width || 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'step') {
+        ctx.beginPath(); let prev = null;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; const X0 = xOf(xs(i)), X1 = xOf(xs(i) + s.dt); if (v == null || v < 0) { prev = null; continue; } const Y = yOf(v); if (prev === null) ctx.moveTo(X0, Y); else ctx.lineTo(X0, Y); ctx.lineTo(X1, Y); prev = v; }
+        ctx.stroke();
+        if (s.emph) { ctx.lineWidth = (s.width || 2) + 3; ctx.strokeStyle = colorOf(c, s.emph.color); ctx.beginPath(); for (let i = 0; i < s.y.length; i++) if (s.y[i] === s.emph.value) { const Y = yOf(s.y[i]); ctx.moveTo(xOf(xs(i)), Y); ctx.lineTo(xOf(xs(i) + s.dt), Y); } ctx.stroke(); }
+      } else if (s.kind === 'dots') {
+        const r = s.r || 3;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; if (!Number.isFinite(v)) continue; ctx.beginPath(); ctx.arc(xOf(xs(i)), yOf(v), r, 0, TAU); ctx.fill(); }
+      } else if (s.kind === 'ticks') {
+        ctx.lineWidth = s.width || 1; ctx.beginPath(); for (let i = 0; i < s.y.length; i++) { if (!s.y[i]) continue; const X = Math.round(xOf(xs(i))) + 0.5; ctx.moveTo(X, yOf(s.yTop ?? 1)); ctx.lineTo(X, yOf(s.yBot ?? 0)); } ctx.stroke();
+      } else {
+        strokePath(ctx, xs, s.y, xOf, yOf, x0, x1);
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1) {
+      const c = this.col, X = xOf(mk.x), Y = yOf(mk.y); if (!Number.isFinite(X) || !Number.isFinite(Y)) return;
+      ctx.fillStyle = colorOf(c, mk.color || 'ink'); ctx.strokeStyle = c.bg; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      if (mk.text) {
+        ctx.font = '500 13px Inter, system-ui, sans-serif'; const tw = ctx.measureText(mk.text).width; let tx = X + 10, align = 'left';
+        if (tx + tw > x1) { tx = X - 10; align = 'right'; }
+        const ty = Math.min(bot - 8, Math.max(top + 8, Y + (mk.dy ?? 16)));
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, Y + (ty > Y ? 5 : -5)); ctx.lineTo(align === 'left' ? tx - 3 : tx + 3, ty); ctx.stroke();
+        ctx.textAlign = align; ctx.fillStyle = c.ink; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(mk.text, tx, ty); ctx.fillText(mk.text, tx, ty); ctx.font = Theme.font;
+      }
+    }
+    drawHeat(ctx, tr, top, xOf) {
+      const hm = tr.heat, nx = hm.nx, ny = hm.ny; if (!nx || !ny) return;
+      const off = document.createElement('canvas'); off.width = nx; off.height = ny; const octx = off.getContext('2d'), img = octx.createImageData(nx, ny);
+      const lo = hm.vmin, hi = hm.vmax;
+      for (let r = 0; r < ny; r++) for (let i = 0; i < nx; i++) { const v = hm.values[r * nx + i], t = (v - lo) / (hi - lo), col = heatColor(t), p = ((ny - 1 - r) * nx + i) * 4; img.data[p] = col[0]; img.data[p + 1] = col[1]; img.data[p + 2] = col[2]; img.data[p + 3] = col[3]; }
+      octx.putImageData(img, 0, 0);
+      const X0 = xOf(hm.x0), X1 = xOf(hm.x1); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, X0, top, X1 - X0, tr.h);
+      if (hm.coi) {
+        const yOfP = (p) => { const u = (Math.log2(p) - Math.log2(hm.pmin)) / (Math.log2(hm.pmax) - Math.log2(hm.pmin)); return top + tr.h - u * tr.h; };
+        ctx.save(); ctx.beginPath(); ctx.rect(X0, top, X1 - X0, tr.h); ctx.clip(); ctx.beginPath(); ctx.moveTo(X0, top);
+        const step = Math.max(1, Math.floor(hm.coi.length / 400));
+        for (let i = 0; i < hm.coi.length; i += step) ctx.lineTo(xOf(hm.x0 + (i + 0.5) * hm.dx), Math.max(top, yOfP(Math.max(hm.coi[i], hm.pmin * 0.5))));
+        ctx.lineTo(X1, top); ctx.closePath(); ctx.fillStyle = this.col.bg; ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1; ctx.restore();
+      }
+    }
+    timeAt(px) { const g = this.geom; if (!g) return null; return g.t0 + (Math.min(g.x1, Math.max(g.x0, px)) - g.x0) / (g.x1 - g.x0) * (g.t1 - g.t0); }
+    onMove(e) { const [px, py] = this.localXY(e); const g = this.geom; if (!g || px < g.x0 - 6 || px > g.x1 + 6) { this.hover = null; this.drawOverlay(); return; } this.hover = { t: this.timeAt(px), py }; this.drawOverlay(); }
+    onKey(e) {
+      const g = this.geom; if (!g) return; const span = g.t1 - g.t0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const t = this.hover ? this.hover.t : g.t0 + span / 2; this.hover = { t: Math.min(g.t1, Math.max(g.t0, t + (e.key === 'ArrowRight' ? 1 : -1) * span * (e.shiftKey ? 0.1 : 0.01))), py: 40 }; this.drawOverlay(); }
+      else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+      else if (e.key === 'Enter' && this.hover && this.opts.onPick) this.opts.onPick(this.hover.t);
+    }
+    onClick(e) { if (this.opts.onPick && this.hover) this.opts.onPick(this.hover.t); }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      const X = Math.round(g.x0 + (this.hover.t - g.t0) / (g.t1 - g.t0) * (g.x1 - g.x0)) + 0.5, c = this.col;
+      ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, g.tracks[0].top - 2); ctx.lineTo(X, g.tracks[g.tracks.length - 1].bot); ctx.stroke(); ctx.globalAlpha = 1;
+      for (const gt of g.tracks) for (const s of gt.tr.series || []) {
+        if (!s.hoverDot || !gt.yOf) continue; const v = valueAt(s, this.hover.t); if (!Number.isFinite(v)) continue;
+        ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, gt.yOf(v), 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+      const rows = this.opts.tooltip ? this.opts.tooltip(this.hover.t) : [{ head: true, value: this.tLabel(this.hover.t) }];
+      this.showTip(rows, X, this.hover.py);
+    }
+  }
+  function valueAt(s, t) {
+    if (s.x) { let lo = 0, hi = s.x.length - 1; if (hi < 0) return NaN; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.x[m] <= t) lo = m; else hi = m; } return Math.abs(s.x[lo] - t) <= Math.abs(s.x[hi] - t) ? s.y[lo] : s.y[hi]; }
+    const i = Math.round((t - s.t0) / s.dt - (s.kind === 'step' ? 0.5 : 0)); return i >= 0 && i < s.y.length ? s.y[i] : NaN;
+  }
+
+  /* General x/y plot: linear or log axes, lines, points, paths, ellipses, categorical strips. */
+  class XYPlot extends Plot {
+    constructor(host, opts) { super(host, opts); if (opts.height) host.style.height = opts.height + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.height) this.host.style.height = o.height + 'px'; this.render(); }
+    axisMap(ax, a, b) {
+      if (ax.type === 'log') { const lo = Math.log10(ax.min), hi = Math.log10(ax.max); return (v) => a + (Math.log10(Math.max(v, 1e-300)) - lo) / (hi - lo) * (b - a); }
+      return (v) => a + (v - ax.min) / (ax.max - ax.min) * (b - a);
+    }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W, H = this.H, narrow = W < 420;
+      const L = o.yLabelWidth ?? (narrow ? 46 : 56), R = o.right ?? (narrow ? 12 : 18), T = o.top ?? 10, B = o.x.hideAxis ? 8 : 40;
+      let x0 = L, x1 = W - R, y0 = H - B, y1 = T; const xa = { ...o.x }, ya = { ...o.y };
+      if (o.equal) {
+        const pxw = x1 - x0, pxh = y0 - y1, ux = (xa.max - xa.min) / pxw, uy = (ya.max - ya.min) / pxh, u = Math.max(ux, uy);
+        const cx = (xa.max + xa.min) / 2, cy = (ya.max + ya.min) / 2; xa.min = cx - u * pxw / 2; xa.max = cx + u * pxw / 2; ya.min = cy - u * pxh / 2; ya.max = cy + u * pxh / 2;
+      }
+      const xOf = xa.type === 'cat' ? (v) => x0 + (v + 0.5) / xa.cats.length * (x1 - x0) : this.axisMap(xa, x0, x1), yOf = this.axisMap(ya, y0, y1);
+      this.geom = { x0, x1, y0, y1, xOf, yOf, xa, ya };
+      ctx.lineWidth = 1; ctx.textBaseline = 'middle';
+      const yt = ya.ticks || (ya.type === 'log' ? logTicks(ya.min, ya.max) : niceTicks(ya.min, ya.max, Math.max(2, Math.floor((y0 - y1) / 56))));
+      ctx.textAlign = 'right';
+      for (const v of yt) { const Y = Math.round(yOf(v)) + 0.5; if (Y < y1 - 1 || Y > y0 + 1) continue; ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((ya.fmt || tickLabel)(v), x0 - 8, Y); }
+      if (!xa.hideAxis) {
+        ctx.textAlign = 'center';
+        if (xa.type === 'cat') xa.cats.forEach((lab, i) => { ctx.fillStyle = c.ink; ctx.fillText(narrow && xa.short ? xa.short[i] : lab, xOf(i), y0 + 14); });
+        else {
+          const xt = xa.ticks || (xa.type === 'log' ? logTicks(xa.min, xa.max) : niceTicks(xa.min, xa.max, Math.max(2, Math.floor((x1 - x0) / (narrow ? 80 : 90)))));
+          let last = -1e9;
+          for (const v of xt) { const X = xOf(v); if (X < x0 - 1 || X > x1 + 1 || X - last < (narrow ? 34 : 40)) continue; last = X; ctx.strokeStyle = c.grid; if (o.xGrid) { ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y1); ctx.lineTo(Math.round(X) + 0.5, y0); ctx.stroke(); } ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y0); ctx.lineTo(Math.round(X) + 0.5, y0 + 4); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((xa.fmt || tickLabel)(v), X, y0 + 14); }
+        }
+        if (xa.label) { ctx.fillStyle = c.muted; ctx.fillText(xa.label, (x0 + x1) / 2, y0 + 31); }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(y0) + 0.5); ctx.lineTo(x1, Math.round(y0) + 0.5); ctx.stroke();
+      }
+      if (ya.label) { ctx.save(); ctx.fillStyle = c.muted; ctx.textAlign = 'left'; ctx.fillText(ya.label, x0 + 4, y1 + 2); ctx.restore(); }
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y1 - 2, x1 - x0, y0 - y1 + 4); ctx.clip();
+      for (const s of o.series) this.drawSeries(ctx, s, xOf, yOf, x0, x1);
+      ctx.restore();
+      const labels = [];
+      for (const s of o.series) {
+        if (!s.label) continue; let lx, ly;
+        if (s.labelAt) { lx = xOf(s.labelAt[0]); ly = yOf(s.labelAt[1]); } else { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i < 0) continue; lx = xOf(s.x[i]); ly = yOf(s.y[i]); }
+        labels.push({ s, lx, ly });
+      }
+      ctx.font = '500 13px Inter, system-ui, sans-serif';
+      labels.sort((a, b) => a.ly - b.ly); let lastY = -1e9;
+      for (const lb of labels) {
+        const tw = ctx.measureText(lb.s.label).width; let tx = lb.lx + 8, al = 'left'; if (tx + tw > W - 2) { tx = lb.lx - 8; al = 'right'; }
+        let ty = Math.max(lb.ly + (lb.s.labelDy || 0), lastY + 16); ty = Math.min(ty, y0 - 4); lastY = ty;
+        ctx.textAlign = al; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(lb.s.label, tx, ty); ctx.fillStyle = c.ink; ctx.fillText(lb.s.label, tx, ty);
+      }
+      ctx.font = Theme.font;
+      for (const a of o.notes || []) { ctx.textAlign = a.align || 'left'; ctx.fillStyle = c[a.color || 'muted']; ctx.fillText(a.text, a.px ?? xOf(a.x), a.py ?? yOf(a.y)); }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, (y0 + y1) / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col, col = colorOf(c, s.color || 'ink'); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s.width || 2; ctx.globalAlpha = s.alpha ?? 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'points') {
+        const r = s.r || 4;
+        for (let i = 0; i < s.y.length; i++) { const X = xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; ctx.beginPath(); ctx.arc(X, Y, r, 0, TAU); ctx.fill(); if (s.ring !== false) { ctx.globalAlpha = 1; ctx.strokeStyle = c.bg; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = s.alpha ?? 1; } }
+      } else if (s.kind === 'ellipse') {
+        ctx.beginPath(); for (let k = 0; k <= 96; k++) { const a = TAU * k / 96, ex = s.cx + s.a * Math.cos(a) * Math.cos(s.th) - s.b * Math.sin(a) * Math.sin(s.th), ey = s.cy + s.a * Math.cos(a) * Math.sin(s.th) + s.b * Math.sin(a) * Math.cos(s.th); if (k) ctx.lineTo(xOf(ex), yOf(ey)); else ctx.moveTo(xOf(ex), yOf(ey)); } ctx.stroke();
+      } else if (s.kind === 'segments') {
+        ctx.beginPath(); for (const sg of s.segs) { ctx.moveTo(xOf(sg[0]) + (sg[4] || 0), yOf(sg[1])); ctx.lineTo(xOf(sg[2]) + (sg[5] || 0), yOf(sg[3])); } ctx.stroke();
+      } else if (s.kind === 'band') {
+        ctx.beginPath(); let started = false; for (let i = 0; i < s.x.length; i++) { const X = xOf(s.x[i]), Y = yOf(s.hi[i]); if (!Number.isFinite(Y)) continue; if (started) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); started = true; } }
+        for (let i = s.x.length - 1; i >= 0; i--) { const X = xOf(s.x[i]), Y = yOf(s.lo[i]); if (Number.isFinite(Y)) ctx.lineTo(X, Y); } ctx.closePath(); ctx.fill();
+      } else {
+        strokePath(ctx, (i) => s.x[i], s.y, xOf, yOf, x0, x1);
+        if (s.endDot) { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i >= 0) { ctx.beginPath(); ctx.arc(xOf(s.x[i]), yOf(s.y[i]), 4, 0, TAU); ctx.fill(); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.stroke(); } }
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    onMove(e) {
+      const [px, py] = this.localXY(e), g = this.geom, o = this.opts; if (!g || !o.hover) return;
+      if (px < g.x0 - 8 || px > g.x1 + 8 || py < g.y1 - 8 || py > g.y0 + 8) { this.hover = null; this.drawOverlay(); return; }
+      if (o.hover === 'x') {
+        let best = null;
+        for (const s of o.series) { if (!s.hover || !s.x) continue; for (let i = 0; i < s.x.length; i++) { if (!Number.isFinite(s.y[i])) continue; const d = Math.abs(g.xOf(s.x[i]) - px); if (!best || d < best.d) best = { d, xv: s.x[i] }; } }
+        this.hover = best ? { xv: best.xv, px, py } : null;
+      } else {
+        let best = null;
+        for (const s of o.series) { if (!s.hover) continue; for (let i = 0; i < s.y.length; i++) { const X = g.xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = g.yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; const d = Math.hypot(X - px, Y - py); if (d < 24 && (!best || d < best.d)) best = { d, s, i, X, Y }; } }
+        this.hover = best;
+      }
+      this.drawOverlay();
+    }
+    onClick() { if (this.opts.onPick && this.hover && this.hover.s) this.opts.onPick(this.hover.s, this.hover.i); }
+    onKey(e) {
+      const o = this.opts; if (!o.hover || !this.geom) return;
+      if (e.key === 'Enter' && o.onPick && this.hover && this.hover.s) { o.onPick(this.hover.s, this.hover.i); return; }
+      const pts = []; for (const s of o.series) if (s.hover) for (let i = 0; i < s.y.length; i++) if (Number.isFinite(s.y[i])) pts.push({ s, i });
+      if (!pts.length) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); const g = this.geom;
+        if (o.hover === 'x') { const xs = [...new Set(pts.map((p) => p.s.x[p.i]))].sort((a, b) => a - b); let k = this.hover ? xs.indexOf(this.hover.xv) : -1; k = Math.max(0, Math.min(xs.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); this.hover = { xv: xs[k], px: g.xOf(xs[k]), py: (g.y0 + g.y1) / 2 }; }
+        else { let k = this.hover && this.hover.s ? pts.findIndex((p) => p.s === this.hover.s && p.i === this.hover.i) : -1; k = Math.max(0, Math.min(pts.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); const p = pts[k]; this.hover = { s: p.s, i: p.i, X: g.xOf(p.s.x[p.i]) + (p.s.jitter ? p.s.jitter[p.i] : 0), Y: g.yOf(p.s.y[p.i]) }; }
+        this.drawOverlay();
+      } else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+    }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom, o = this.opts, c = this.col; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      if (o.hover === 'x') {
+        const X = Math.round(g.xOf(this.hover.xv)) + 0.5; ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(X, g.y1); ctx.lineTo(X, g.y0); ctx.stroke(); ctx.globalAlpha = 1;
+        const rows = [{ head: true, value: (o.xTipFmt || tickLabel)(this.hover.xv) }];
+        for (const s of o.series) { if (!s.hover) continue; const i = s.x.indexOf(this.hover.xv); if (i < 0 || !Number.isFinite(s.y[i])) continue; ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, g.yOf(s.y[i]), 4.5, 0, TAU); ctx.fill(); ctx.stroke(); rows.push({ color: s.color, value: (o.yTipFmt || tickLabel)(s.y[i]), label: s.name || '' }); }
+        this.showTip(rows, X, this.hover.py);
+      } else {
+        const h = this.hover; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.X, h.Y, (h.s.r || 4) + 3, 0, TAU); ctx.stroke();
+        const rows = o.tooltip ? o.tooltip(h.s, h.i) : [{ head: true, value: h.s.name || '' }, { value: tickLabel(h.s.y[h.i]), label: 'value' }];
+        this.showTip(rows, h.X, h.Y);
+      }
+    }
+  }
+
+  return {
+    TAU, isFiniteNum, nanmean, nanstd, finite, quantile, median, mad, sum, solve, lstsq, linreg, pearson,
+    rng, gaussAt, hashIndex, nextPow2, fft, hann, welch, bandPower, periodogram,
+    butter, sosfilt, sosfiltfilt, fillGaps, movingMedian, movingMean, detrendLinear, cwtMorlet,
+    autocorr, xcorr, findPeaks, parabolicPeak, normCdf, mannWhitney, wilcoxon, cohenKappa,
+    parseEDF, parseWFDBHeader, wfdbChannels, parseTable,
+    fmt, fmtSig, fmtP, fmtClock, fmtDur, esc, makeYielder,
+    Theme, heatColor, niceTicks, logTicks, tickLabel, Plot, TrackPlot, XYPlot, valueAt,
+  };
+})();
+
+</script>
+<script>
+/* p3-lib.js: posturography (center of pressure) under visual and surface manipulations. Pure functions + simulated cohort. */
+const P3 = (() => {
+  'use strict';
+  const C = (typeof Core !== 'undefined') ? Core : require('./core.js');
+  const CONDS = [
+    { key: 'EO-Firm', vision: 'Open', surface: 'Firm', label: 'Eyes open, firm', short: 'EO firm', color: 's1' },
+    { key: 'EC-Firm', vision: 'Closed', surface: 'Firm', label: 'Eyes closed, firm', short: 'EC firm', color: 's2' },
+    { key: 'EO-Foam', vision: 'Open', surface: 'Foam', label: 'Eyes open, foam', short: 'EO foam', color: 's3' },
+    { key: 'EC-Foam', vision: 'Closed', surface: 'Foam', label: 'Eyes closed, foam', short: 'EC foam', color: 's4' },
+  ];
+  const condKey = (vision, surface) => { const v = /clos/i.test(vision) ? 'EC' : /open/i.test(vision) ? 'EO' : null, s = /foam|unstab/i.test(surface) ? 'Foam' : /firm|rigid/i.test(surface) ? 'Firm' : null; return v && s ? `${v}-${s}` : 'Unknown'; };
+
+  /* ---------------- simulation: slow mean-reverting drift + damped oscillation, then a 10 Hz zero-lag low-pass ---------------- */
+  function simAxis(n, fs, p, R) {
+    const dt = 1 / fs, burn = 20 * fs, out = new Float64Array(n);
+    let s = 0, y = 0, v = 0; const w = C.TAU * p.f0;
+    for (let k = -burn; k < n; k++) {
+      s += -s / p.tau * dt + p.sigS * Math.sqrt(dt) * R.n();
+      const a = -w * w * y - 2 * p.zeta * w * v + p.sigF * R.n() / Math.sqrt(dt); v += a * dt; y += v * dt;
+      if (k >= 0) out[k] = s + y + 0.002 * R.n();
+    }
+    return C.sosfiltfilt(C.butter(4, 10, fs, 'low'), out, 300);
+  }
+  const MULT = { 'EO-Firm': [1, 1], 'EC-Firm': [1.25, 1.45], 'EO-Foam': [1.75, 1.6], 'EC-Foam': [2.9, 2.6] };
+  function makeSimulatedCohort(seed = 31) {
+    const R = C.rng(seed), trials = [], fs = 100, n = 6000; let id = 1;
+    for (let sub = 1; sub <= 24; sub++) {
+      const old = sub > 12, sex = sub % 2 ? 'F' : 'M', age = old ? 60 + Math.round(20 * R.u()) : 20 + Math.round(18 * R.u());
+      const indiv = Math.exp(0.22 * R.n()) * (old ? 1.3 : 1), visDep = Math.exp(0.25 * R.n());
+      const order = []; for (const c of CONDS) for (let rep = 1; rep <= 3; rep++) order.push([c, rep]);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(R.u() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      for (const [c, rep] of order) {
+        const [ma, mf] = MULT[c.key], vis = c.vision === 'Closed' ? visDep : 1, g = indiv * ma ** vis * Math.exp(0.1 * R.n());
+        const base = { tau: 3.5, sigS: 0.22, f0: 0.35, zeta: 0.35, sigF: 0.06 };
+        const pAP = { ...base, sigS: base.sigS * g, sigF: base.sigF * g * mf / ma };
+        const pML = { ...base, tau: 2.5, f0: 0.45, sigS: base.sigS * g * 0.7, sigF: base.sigF * g * 0.7 * mf / ma };
+        trials.push({ id: `SIM${String(id++).padStart(5, '0')}`, subject: sub, vision: c.vision, surface: c.surface, cond: c.key, rep, fs, ap: simAxis(n, fs, pAP, R), ml: simAxis(n, fs, pML, R), meta: { Age: String(age), AgeGroup: old ? 'Old' : 'Young', Gender: sex } });
+      }
+    }
+    return trials;
+  }
+
+  /* ---------------- real files ---------------- */
+  function parseInfo(text) {
+    const t = C.parseTable(text), h = t.header.map((x) => x.trim()), idx = (name) => h.findIndex((x) => x.toLowerCase() === name.toLowerCase());
+    const iT = idx('Trial'), iS = idx('Subject'), iV = idx('Vision'), iF = idx('Surface');
+    if (iT < 0 || iV < 0 || iF < 0) throw new Error('BDSinfo.txt must have Trial, Vision and Surface columns.');
+    const map = new Map();
+    for (const r of t.rows) { const num = parseInt(String(r[iT]).replace(/\D/g, ''), 10); if (!Number.isFinite(num)) continue; const row = {}; h.forEach((k, j) => { row[k] = r[j]; }); map.set(num, { subject: iS >= 0 ? parseInt(r[iS], 10) : NaN, vision: r[iV], surface: r[iF], row }); }
+    return map;
+  }
+  function trialFromWFDB(hdr, chans, info) {
+    const by = (re) => chans.find((c) => re.test(c.label));
+    const cx = by(/^copx$/i) || by(/cop.?x/i), cy = by(/^copy$/i) || by(/cop.?y/i);
+    if (!cx || !cy) throw new Error(`${hdr.name} has no COPx/COPy channels.`);
+    const scale = /mm/i.test(cx.unit) ? 0.1 : /^m$/i.test(cx.unit) ? 100 : 1;
+    const num = parseInt(hdr.name.replace(/\D/g, ''), 10), inf = info ? info.get(num) : null, meta = { ...hdr.meta, ...(inf ? inf.row : {}) };
+    const subject = inf && Number.isFinite(inf.subject) ? inf.subject : parseInt(hdr.meta.Subject || '0', 10) || 0;
+    const ap = Float64Array.from(cx.read(0, cx.n), (v) => v * scale), ml = Float64Array.from(cy.read(0, cy.n), (v) => v * scale);
+    const cond = inf ? condKey(inf.vision, inf.surface) : 'Unknown';
+    return { id: hdr.name, subject, vision: inf ? inf.vision : '?', surface: inf ? inf.surface : '?', cond, rep: 0, fs: hdr.fs, ap, ml, meta };
+  }
+
+  /* ---------------- sway measures ---------------- */
+  function trialMetrics(tr, trimS = 0) {
+    const fs = tr.fs, i0 = Math.min(Math.round(trimS * fs), Math.floor(tr.ap.length / 2)), n = tr.ap.length - i0;
+    const dm = (x) => { let m = 0, c = 0; for (let i = i0; i < x.length; i++) if (Number.isFinite(x[i])) { m += x[i]; c++; } m /= c; return Float64Array.from(x.subarray(i0), (v) => (Number.isFinite(v) ? v - m : 0)); };
+    const ap = dm(tr.ap), ml = dm(tr.ml), T = n / fs, M = {};
+    let sap = 0, sml = 0, cov = 0, path = 0, pap = 0, pml = 0;
+    for (let i = 0; i < n; i++) { sap += ap[i] * ap[i]; sml += ml[i] * ml[i]; cov += ap[i] * ml[i]; if (i) { const da = ap[i] - ap[i - 1], dl = ml[i] - ml[i - 1]; path += Math.hypot(da, dl); pap += Math.abs(da); pml += Math.abs(dl); } }
+    M.rmsAP = Math.sqrt(sap / n); M.rmsML = Math.sqrt(sml / n); M.vel = path / T; M.velAP = pap / T; M.velML = pml / T; M.path = path;
+    M.rangeAP = Math.max(...ap) - Math.min(...ap); M.rangeML = Math.max(...ml) - Math.min(...ml);
+    const vap = sap / (n - 1), vml = sml / (n - 1), c = cov / (n - 1), tr2 = vap + vml, det = vap * vml - c * c, disc = Math.sqrt(Math.max(0, tr2 * tr2 / 4 - det));
+    const l1 = tr2 / 2 + disc, l2 = Math.max(0, tr2 / 2 - disc), chi = 5.991;
+    M.area = Math.PI * chi * Math.sqrt(l1 * l2); M.ellA = Math.sqrt(chi * l1); M.ellB = Math.sqrt(chi * l2);
+    M.ellTh = 0.5 * Math.atan2(2 * c, vml - vap); /* angle of major axis in (ML=x, AP=y) plane */
+    const spec = (x) => { const w = C.welch(x, fs, { nperseg: Math.min(2048, n), noverlap: Math.min(1024, n >> 1), nfft: 4096 }); let tot = 0; const cum = []; for (let k = 0; k < w.f.length; k++) { if (w.f[k] >= 0.05 && w.f[k] <= 5) tot += w.p[k]; cum.push(tot); } const q = (p) => { for (let k = 0; k < w.f.length; k++) if (cum[k] >= p * tot) return w.f[k]; return NaN; }; return { f: w.f, p: w.p, f50: q(0.5), f95: q(0.95) }; };
+    const sa = spec(ap), sm = spec(ml); M.f50AP = sa.f50; M.f95AP = sa.f95; M.f50ML = sm.f50; M.f95ML = sm.f95; M.psd = { f: sa.f, ap: sa.p, ml: sm.p };
+    /* stabilogram diffusion (Collins & De Luca 1993): mean square planar displacement against time lag */
+    const lags = []; for (let k = 1; k <= Math.min(10 * fs, n / 3); k = Math.max(k + 1, Math.round(k * 1.12))) lags.push(k);
+    const dt = [], msd = [];
+    for (const k of lags) { let s = 0; for (let i = 0; i + k < n; i++) { const a = ap[i + k] - ap[i], b = ml[i + k] - ml[i]; s += a * a + b * b; } dt.push(k / fs); msd.push(s / (n - k)); }
+    const sel = (lo, hi) => dt.map((t, i) => (t >= lo && t <= hi ? i : -1)).filter((i) => i >= 0);
+    const fitLin = (ix) => C.linreg(ix.map((i) => dt[i]), ix.map((i) => msd[i])), fitLog = (ix) => C.linreg(ix.map((i) => Math.log10(dt[i])), ix.map((i) => Math.log10(msd[i])));
+    const S = sel(0.02, 0.5), L = sel(2, 10), fs1 = fitLin(S), fl1 = fitLin(L);
+    M.Ds = fs1.slope / 2; M.Dl = fl1.slope / 2; M.Hs = fitLog(S).slope / 2; M.Hl = fitLog(L).slope / 2;
+    M.tc = (fl1.intercept - fs1.intercept) / (fs1.slope - fl1.slope); M.msdc = fs1.slope * M.tc + fs1.intercept;
+    M.sda = { dt, msd, fs: fs1, fl: fl1 };
+    M.trace = { ap, ml };
+    return M;
+  }
+
+  const METRICS = [
+    { k: 'area', label: '95% ellipse area', unit: 'cm²', d: 2 },
+    { k: 'vel', label: 'Mean velocity', unit: 'cm/s', d: 2 },
+    { k: 'rmsAP', label: 'RMS distance, AP', unit: 'cm', d: 2 },
+    { k: 'rmsML', label: 'RMS distance, ML', unit: 'cm', d: 2 },
+    { k: 'velAP', label: 'Mean velocity, AP', unit: 'cm/s', d: 2 },
+    { k: 'f50AP', label: 'Median frequency, AP', unit: 'Hz', d: 2 },
+    { k: 'f95AP', label: '95% power frequency, AP', unit: 'Hz', d: 2 },
+    { k: 'Ds', label: 'Short-term diffusion Dₛ', unit: 'cm²/s', d: 3 },
+    { k: 'Dl', label: 'Long-term diffusion Dₗ', unit: 'cm²/s', d: 3 },
+    { k: 'Hs', label: 'Short-term scaling Hₛ', unit: '', d: 2 },
+    { k: 'Hl', label: 'Long-term scaling Hₗ', unit: '', d: 2 },
+    { k: 'tc', label: 'Critical time Δtc', unit: 's', d: 2 },
+  ];
+
+  async function analyze(trials, opt = {}, progress = () => {}) {
+    const yieldNow = C.makeYielder(), out = [];
+    for (let i = 0; i < trials.length; i++) { const t = trials[i]; out.push({ ...t, m: trialMetrics(t, opt.trim || 0) }); if (i % 12 === 0) { progress(i / trials.length, 'Measuring sway'); await yieldNow(); } }
+    const subjects = new Map();
+    for (const t of out) { if (!subjects.has(t.subject)) subjects.set(t.subject, { id: t.subject, meta: t.meta, trials: [] }); subjects.get(t.subject).trials.push(t); }
+    for (const s of subjects.values()) {
+      s.cond = {};
+      for (const c of CONDS) {
+        const ts = s.trials.filter((t) => t.cond === c.key); if (!ts.length) continue;
+        const mean = {}; for (const M of METRICS) mean[M.k] = C.nanmean(ts.map((t) => t.m[M.k]));
+        const areas = ts.map((t) => t.m.area); mean.cvArea = ts.length > 1 ? 100 * C.nanstd(areas) / C.nanmean(areas) : NaN;
+        s.cond[c.key] = { n: ts.length, mean, trials: ts };
+      }
+      const q = (a, b, k) => (s.cond[a] && s.cond[b] ? s.cond[a].mean[k] / s.cond[b].mean[k] : NaN);
+      s.rqFirm = q('EC-Firm', 'EO-Firm', 'area'); s.rqFoam = q('EC-Foam', 'EO-Foam', 'area'); s.frEO = q('EO-Foam', 'EO-Firm', 'area'); s.frEC = q('EC-Foam', 'EC-Firm', 'area');
+      s.rqvFirm = q('EC-Firm', 'EO-Firm', 'vel'); s.rqvFoam = q('EC-Foam', 'EO-Foam', 'vel');
+      s.sex = String(s.meta.Gender || s.meta.Sex || '').trim().toUpperCase().slice(0, 1); s.ageGroup = s.meta.AgeGroup || (parseFloat(s.meta.Age) >= 60 ? 'Old' : parseFloat(s.meta.Age) < 60 ? 'Young' : '');
+    }
+    const subs = [...subjects.values()].sort((a, b) => a.id - b.id);
+    progress(1, 'Done');
+    return { trials: out, subjects: subs, cohort: cohortStats(subs) };
+  }
+
+  function cohortStats(subs) {
+    const full = subs.filter((s) => CONDS.every((c) => s.cond[c.key]));
+    const res = { n: subs.length, nFull: full.length };
+    if (full.length < 5) return res;
+    const col = (k, key = 'area') => full.map((s) => s.cond[k].mean[key]);
+    res.ecVsEoFirm = C.wilcoxon(col('EO-Firm'), col('EC-Firm')); res.ecVsEoFoam = C.wilcoxon(col('EO-Foam'), col('EC-Foam'));
+    res.foamVsFirm = C.wilcoxon(col('EO-Firm'), col('EO-Foam'));
+    res.interaction = C.wilcoxon(full.map((s) => s.rqFirm), full.map((s) => s.rqFoam));
+    res.medRqFirm = C.median(full.map((s) => s.rqFirm)); res.medRqFoam = C.median(full.map((s) => s.rqFoam)); res.medFrEO = C.median(full.map((s) => s.frEO)); res.medFrEC = C.median(full.map((s) => s.frEC));
+    res.byCond = CONDS.map((c) => ({ key: c.key, medArea: C.median(col(c.key)), medVel: C.median(col(c.key, 'vel')) }));
+    const yo = full.filter((s) => s.ageGroup === 'Young'), ol = full.filter((s) => s.ageGroup === 'Old');
+    res.age = CONDS.map((c) => { const a = yo.map((s) => Math.log(s.cond[c.key].mean.area)), b = ol.map((s) => Math.log(s.cond[c.key].mean.area)); return { key: c.key, nY: a.length, nO: b.length, medY: Math.exp(C.median(a)), medO: Math.exp(C.median(b)), ...C.mannWhitney(b, a) }; });
+    /* variability by sex (Smarr): spread of log area across people, and trial-to-trial CV within people */
+    const F = full.filter((s) => s.sex === 'F'), Mm = full.filter((s) => s.sex === 'M');
+    res.sex = CONDS.map((c) => {
+      const lf = F.map((s) => Math.log(s.cond[c.key].mean.area)), lm = Mm.map((s) => Math.log(s.cond[c.key].mean.area));
+      const absdev = (a) => { const m = C.median(a); return a.map((v) => Math.abs(v - m)); };
+      const bf = C.mannWhitney(absdev(lf), absdev(lm));
+      return { key: c.key, nF: lf.length, nM: lm.length, sdF: C.nanstd(lf), sdM: C.nanstd(lm), cvF: C.median(F.map((s) => s.cond[c.key].mean.cvArea)), cvM: C.median(Mm.map((s) => s.cond[c.key].mean.cvArea)), p: bf.p };
+    });
+    return res;
+  }
+
+  function trialCSV(res) {
+    const rows = ['trial,subject,condition,vision,surface,age,sex,' + METRICS.map((m) => m.k).join(',')];
+    for (const t of res.trials) rows.push([t.id, t.subject, t.cond, t.vision, t.surface, t.meta.Age || '', t.meta.Gender || t.meta.Sex || '', ...METRICS.map((m) => C.fmtSig(t.m[m.k], 4))].join(','));
+    return rows.join('\n');
+  }
+  return { CONDS, METRICS, condKey, makeSimulatedCohort, parseInfo, trialFromWFDB, trialMetrics, analyze, trialCSV };
+})();
+
+</script>
+<script>
+{
+  const C = Core, $ = (s) => document.querySelector(s), CONDS = P3.CONDS;
+  const statusEl = $('#status'), prog = $('#prog'), bar = prog.querySelector('i');
+  const st = { trials: null, res: null, subject: null, trial: null, simulated: true, busy: false };
+  const stabPlots = [], plots = {};
+  const setStatus = (html, err) => { statusEl.innerHTML = html; statusEl.classList.toggle('err', !!err); };
+  const progress = (f, label) => { prog.classList.add('on'); bar.style.width = `${Math.round(f * 100)}%`; if (label) statusEl.textContent = `${label}…`; };
+  const subjLabel = (s) => `Person ${s.id}${s.sex ? `, ${s.sex}` : ''}${s.meta.Age ? `, ${Math.round(parseFloat(s.meta.Age))} y` : ''}`;
+
+  function pickRep(sub, key) { const c = sub.cond[key]; if (!c) return null; const ts = c.trials.slice().sort((a, b) => a.m.area - b.m.area); return ts[Math.floor((ts.length - 1) / 2)]; }
+
+  function renderSubject() {
+    const sub = st.res.subjects.find((s) => s.id === st.subject) || st.res.subjects[0]; if (!sub) return; st.subject = sub.id;
+    $('#heroSub').textContent = `${subjLabel(sub)}${sub.ageGroup ? `, ${sub.ageGroup === 'Old' ? '60 or older' : 'younger than 60'}` : ''}. Each panel shows the repetition with the median sway area.`;
+    const reps = CONDS.map((c) => pickRep(sub, c.key));
+    let L = 0.5; for (const t of reps) if (t) for (const a of [t.m.trace.ap, t.m.trace.ml]) for (let i = 0; i < a.length; i += 3) L = Math.max(L, Math.abs(a[i]));
+    L = Math.ceil(L * 1.08 * 2) / 2;
+    const host = $('#stabs');
+    if (!stabPlots.length) CONDS.forEach((c, j) => { const fig = document.createElement('figure'); fig.innerHTML = `<p class="fighead"><i style="background:var(--${c.color})"></i>${c.label}</p><p class="figsub" id="stabsub${j}"></p><div></div>`; host.appendChild(fig); stabPlots.push(new C.XYPlot(fig.lastChild, { height: 250, x: { min: -L, max: L }, y: { min: -L, max: L }, series: [], ariaLabel: `Centre of pressure path, ${c.label}` })); });
+    reps.forEach((t, j) => {
+      const c = CONDS[j], sub2 = $(`#stabsub${j}`);
+      if (!t) { sub2.textContent = 'no trial'; stabPlots[j].setOptions({ series: [], empty: 'No trial in this condition' }); return; }
+      const m = t.m, step = 2; const x = [], y = []; for (let i = 0; i < m.trace.ml.length; i += step) { x.push(m.trace.ml[i]); y.push(m.trace.ap[i]); }
+      sub2.textContent = `${C.fmt(m.area, 2)} cm² area, ${C.fmt(m.vel, 2)} cm/s`;
+      const ticks = C.niceTicks(-L, L, 2);
+      stabPlots[j].setOptions({ empty: null, equal: true, height: stabPlots[j].host.clientWidth < 200 ? 200 : 250, x: { min: -L, max: L, ticks, fmt: (v) => String(+v.toFixed(1)) }, y: { min: -L, max: L, ticks, fmt: (v) => String(+v.toFixed(1)) }, yLabelWidth: 34, right: 8, series: [{ kind: 'line', color: c.color, width: 1.1, alpha: 0.9, x, y }, { kind: 'ellipse', color: 'ink', width: 1.8, cx: 0, cy: 0, a: m.ellA, b: m.ellB, th: m.ellTh }] });
+    });
+    const opts = sub.trials.slice().sort((a, b) => CONDS.findIndex((c) => c.key === a.cond) - CONDS.findIndex((c) => c.key === b.cond) || a.id.localeCompare(b.id));
+    $('#trialSel').innerHTML = opts.map((t) => `<option value="${C.esc(t.id)}">${C.esc(t.id)}: ${C.esc((CONDS.find((c) => c.key === t.cond) || { short: t.cond }).short)}</option>`).join('');
+    const def = reps[0] || opts[0]; st.trial = def.id; $('#trialSel').value = def.id;
+    renderTrial(); renderSubjectResults(sub);
+  }
+
+  function renderTrial() {
+    const t = st.res.trials.find((x) => x.id === st.trial); if (!t) return;
+    const m = t.m, fs = t.fs, c = CONDS.find((k) => k.key === t.cond) || { color: 's1', label: t.cond };
+    const lim = Math.max(0.3, ...[m.trace.ap, m.trace.ml].map((a) => Math.max(...Array.from(a, Math.abs)))) * 1.1;
+    $('#tsKey').style.background = `var(--${c.color})`; $('#tsName').textContent = `${c.label}: anteroposterior (top) and mediolateral (bottom), cm`;
+    const tr = (title, y) => ({ title, unit: 'cm', h: 96, y: { min: -lim, max: lim, ticks: C.niceTicks(-lim, lim, 3), fmt: (v) => String(+v.toFixed(1)) }, series: [{ kind: 'line', color: c.color, width: 1.5, t0: 0, dt: 1 / fs, y, hoverDot: true }] });
+    const o = { xUnit: 's', t0: 0, t1: m.trace.ap.length / fs, clock0: null, tracks: [tr('Anteroposterior', m.trace.ap), tr('Mediolateral', m.trace.ml)], tooltip: (tt) => { const k = Math.max(0, Math.min(m.trace.ap.length - 1, Math.round(tt * fs))); return [{ head: true, value: `${tt.toFixed(2)} s` }, { color: c.color, value: `${m.trace.ap[k].toFixed(2)} cm`, label: 'AP' }, { color: c.color, value: `${m.trace.ml[k].toFixed(2)} cm`, label: 'ML' }]; }, ariaLabel: 'Centre of pressure over time' };
+    if (!plots.ts) plots.ts = new C.TrackPlot($('#ts'), o); else plots.ts.setOptions(o);
+  }
+
+  function renderSubjectResults(sub) {
+    const has = CONDS.filter((c) => sub.cond[c.key]), v = (k, key) => (sub.cond[k] ? sub.cond[k].mean[key] : NaN);
+    const key = [[C.fmt(sub.rqFirm, 2), 'Romberg quotient, firm'], [C.fmt(sub.rqFoam, 2), 'Romberg quotient, foam'], [C.fmt(sub.frEO, 2), 'foam ratio, eyes open'], [`${C.fmt(v('EC-Foam', 'area') / v('EO-Firm', 'area'), 1)}×`, 'area, hardest vs easiest condition']];
+    $('#key').innerHTML = key.map(([a, b]) => `<div><b>${C.esc(a)}</b><span>${C.esc(b)}</span></div>`).join('');
+    $('#ctable thead').innerHTML = `<tr><th>Measure</th>${has.map((c) => `<th class="num"><span class="sw" style="background:var(--${c.color})"></span>${C.esc(c.short)}</th>`).join('')}</tr>`;
+    const rows = P3.METRICS.map((M) => `<tr><td>${C.esc(M.label)}${M.unit ? ` (${C.esc(M.unit)})` : ''}</td>${has.map((c) => `<td class="num">${C.fmt(v(c.key, M.k), M.d)}</td>`).join('')}</tr>`);
+    rows.push(`<tr><td>Trial-to-trial CV of area (%)</td>${has.map((c) => `<td class="num">${C.fmt(v(c.key, 'cvArea'), 0)}</td>`).join('')}</tr>`);
+    $('#ctable tbody').innerHTML = rows.join('');
+    const legend = has.map((c) => `<span><i style="background:var(--${c.color})"></i>${C.esc(c.short)}</span>`).join('');
+    $('#sdaLegend').innerHTML = legend; $('#psdLegend').innerHTML = legend;
+    const sdaSeries = [], psdSeries = []; let ymin = Infinity, ymax = 0, pmin = Infinity, pmax = 0;
+    for (const c of has) {
+      const ts = sub.cond[c.key].trials, dt = ts[0].m.sda.dt, msd = dt.map((_, i) => C.nanmean(ts.map((t) => t.m.sda.msd[i])));
+      msd.forEach((y) => { if (y > 0) { ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); } });
+      sdaSeries.push({ name: c.short, color: c.color, x: dt, y: msd, hover: true, label: $('#sda').clientWidth < 420 ? '' : c.short });
+      const tc = C.nanmean(ts.map((t) => t.m.tc)), msdc = C.nanmean(ts.map((t) => t.m.msdc));
+      if (tc > 0.01 && tc < 10 && msdc > 0) sdaSeries.push({ kind: 'points', color: c.color, r: 4.5, x: [tc], y: [msdc] });
+      const f = ts[0].m.psd.f, idx = []; for (let k = 0; k < f.length; k++) if (f[k] >= 0.05 && f[k] <= 5) idx.push(k);
+      const p = idx.map((k) => C.nanmean(ts.map((t) => t.m.psd.ap[k]))); p.forEach((y) => { if (y > 0) { pmin = Math.min(pmin, y); pmax = Math.max(pmax, y); } });
+      psdSeries.push({ name: c.short, color: c.color, x: idx.map((k) => f[k]), y: p, hover: true });
+    }
+    const lt = (a, b) => [Math.pow(10, Math.floor(Math.log10(a))), Math.pow(10, Math.ceil(Math.log10(b)))];
+    const [y0, y1] = lt(ymin, ymax), [q0, q1] = lt(Math.max(pmin, pmax * 2e-4), pmax);
+    const so = { height: 250, hover: 'x', right: $('#sda').clientWidth < 420 ? 12 : 70, xTipFmt: (x) => `Δt ${x < 1 ? x.toFixed(2) : x.toFixed(1)} s`, yTipFmt: (y) => `${C.fmtSig(y, 3)} cm²`, x: { type: 'log', min: 0.01, max: 10, label: 'time lag (s)', fmt: (v) => String(v) }, y: { type: 'log', min: y0, max: y1 }, series: sdaSeries };
+    const po = { height: 230, hover: 'x', xTipFmt: (x) => `${x.toFixed(2)} Hz`, yTipFmt: (y) => `${C.fmtSig(y, 3)} cm²/Hz`, x: { type: 'log', min: 0.05, max: 5, label: 'frequency (Hz)', ticks: [0.05, 0.1, 0.2, 0.5, 1, 2, 5], fmt: (v) => String(v) }, y: { type: 'log', min: q0, max: q1 }, series: psdSeries };
+    if (!plots.sda) plots.sda = new C.XYPlot($('#sda'), { ...so, ariaLabel: 'Stabilogram diffusion plot' }); else plots.sda.setOptions(so);
+    if (!plots.psd) plots.psd = new C.XYPlot($('#psd'), { ...po, ariaLabel: 'Sway spectrum' }); else plots.psd.setOptions(po);
+  }
+
+  function renderCohort() {
+    const res = st.res, K = res.cohort, subs = res.subjects;
+    $('#cohortTag').hidden = !st.simulated;
+    const nY = subs.filter((s) => s.ageGroup === 'Young').length, nO = subs.filter((s) => s.ageGroup === 'Old').length;
+    $('#cohortSub').textContent = `${subs.length} ${subs.length === 1 ? 'person' : 'people'}${nY + nO ? ` (${nY} younger than 60, ${nO} aged 60 or older)` : ''}, ${K.nFull} with all four conditions.${K.nFull < 5 ? ' Cohort statistics need at least five people with all four conditions.' : ''}`;
+    if (K.nFull >= 5) {
+      const w = (x) => `p ${C.fmtP(x.p)}, r = ${C.fmt(x.effect, 2)}`;
+      $('#qbig').innerHTML = [[`${C.fmt(K.medRqFirm, 2)} → ${C.fmt(K.medRqFoam, 2)}`, `median Romberg quotient, firm → foam (${w(K.interaction)})`], [`${C.fmt(K.medFrEO, 2)}×`, `median foam ratio with eyes open (${w(K.foamVsFirm)})`], [`${C.fmt(K.byCond[3].medArea / K.byCond[0].medArea, 1)}×`, 'median area, eyes closed on foam vs eyes open on firm']].map(([a, b]) => `<div><b>${C.esc(a)}</b><span>${C.esc(b)}</span></div>`).join('');
+    } else $('#qbig').innerHTML = '';
+    const full = subs.filter((s) => CONDS.every((c) => s.cond[c.key]));
+    const groups = [['Young', 's1', -14], ['Old', 's2', 14]], series = [], segs = []; let lo = Infinity, hi = 0;
+    for (const [g, col, dx] of groups) {
+      const idx = [], xs = [], ys = [], jit = [];
+      subs.forEach((s, si) => CONDS.forEach((c, ci) => { if (s.ageGroup !== g || !s.cond[c.key]) return; const a = s.cond[c.key].mean.area; idx.push([si, ci]); xs.push(ci); ys.push(a); jit.push(dx + ((C.hashIndex(si * 7 + ci, 3) % 1000) / 1000 - 0.5) * 16); lo = Math.min(lo, a); hi = Math.max(hi, a); }));
+      series.push({ kind: 'points', color: col, r: 3.8, alpha: 0.8, x: xs, y: ys, jitter: jit, hover: true, idx, name: g });
+      CONDS.forEach((c, ci) => { const v = ys.filter((_, i) => xs[i] === ci); if (v.length) { const m = C.median(v); segs.push([ci, m, ci, m, dx - 11, dx + 11]); } });
+    }
+    series.push({ kind: 'segments', color: 'ink', width: 2.5, segs });
+    if (!Number.isFinite(lo)) { lo = 0.1; hi = 10; }
+    const dotO = { height: 280, hover: 'nearest', x: { type: 'cat', cats: CONDS.map((c) => c.short), short: ['EO firm', 'EC firm', 'EO foam', 'EC foam'] }, y: { type: 'log', min: Math.pow(10, Math.floor(Math.log10(lo))), max: Math.pow(10, Math.ceil(Math.log10(hi))), label: 'ellipse area (cm²)' }, series,
+      tooltip: (s, i) => { const [si, ci] = s.idx[i], sub = subs[si]; return [{ head: true, value: subjLabel(sub) }, { color: s.color, value: `${C.fmt(sub.cond[CONDS[ci].key].mean.area, 2)} cm²`, label: CONDS[ci].label.toLowerCase() }]; },
+      onPick: (s, i) => { st.subject = subs[s.idx[i][0]].id; $('#subj').value = String(st.subject); renderSubject(); $('#stabs').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    if (!plots.dots) plots.dots = new C.XYPlot($('#cohortDots'), { ...dotO, ariaLabel: 'Sway area by condition and age group' }); else plots.dots.setOptions(dotO);
+    const rq = full.map((s) => [s.rqFirm, s.rqFoam]).filter((p) => p.every((v) => v > 0 && Number.isFinite(v)));
+    const all = rq.flat(), rlo = all.length ? Math.min(...all, 1) : 0.5, rhi = all.length ? Math.max(...all) : 4;
+    const med = [C.median(rq.map((p) => p[0])), C.median(rq.map((p) => p[1]))];
+    const slO = { height: 280, hover: 'nearest', x: { type: 'cat', cats: ['Firm surface', 'Foam'], short: ['Firm', 'Foam'] }, y: { type: 'log', min: Math.max(0.2, rlo * 0.85), max: rhi * 1.15, label: 'Romberg quotient (EC ÷ EO area)', fmt: (v) => String(+v.toFixed(1)) },
+      series: [{ kind: 'segments', color: 'muted', width: 1, alpha: 0.45, segs: rq.map((p) => [0, p[0], 1, p[1]]) }, { kind: 'line', color: 'ink', width: 3, x: [0, 1], y: med }, { kind: 'points', color: 'ink', r: 5, x: [0, 1], y: med, hover: true, name: 'median', label: rq.length ? `median ${C.fmt(med[1], 2)}` : '', labelAt: [1, med[1]] }],
+      tooltip: (s, i) => [{ head: true, value: i ? 'Foam' : 'Firm surface' }, { value: C.fmt(s.y[i], 2), label: 'median Romberg quotient' }] };
+    if (!plots.slope) plots.slope = new C.XYPlot($('#slope'), { ...slO, ariaLabel: 'Romberg quotient firm versus foam' }); else plots.slope.setOptions(slO);
+    $('#sexTable tbody').innerHTML = K.sex ? K.sex.map((r) => `<tr><td>${C.esc(CONDS.find((c) => c.key === r.key).label)}</td><td class="num">${C.fmt(r.sdF, 2)} (n ${r.nF})</td><td class="num">${C.fmt(r.sdM, 2)} (n ${r.nM})</td><td class="num">${C.fmtP(r.p)}</td><td class="num">${C.fmt(r.cvF, 0)}%</td><td class="num">${C.fmt(r.cvM, 0)}%</td></tr>`).join('') : '<tr><td colspan="6">Needs at least five people with all four conditions and recorded sex.</td></tr>';
+  }
+
+  async function run(trials, simulated) {
+    if (st.busy) return; st.busy = true; $('#copyHolder').replaceChildren();
+    try {
+      st.trials = trials; st.simulated = simulated;
+      const res = await P3.analyze(trials, { trim: +$('#trim').value }, progress); st.res = res;
+      $('#simTag').hidden = !simulated;
+      $('#subj').innerHTML = res.subjects.map((s) => `<option value="${s.id}">${C.esc(subjLabel(s))}</option>`).join('');
+      if (!res.subjects.some((s) => s.id === st.subject)) st.subject = res.subjects[0] ? res.subjects[0].id : null;
+      $('#subj').value = String(st.subject);
+      renderSubject(); renderCohort();
+      const unknown = trials.filter((t) => t.cond === 'Unknown').length;
+      setStatus(simulated ? '<b>Simulated cohort</b>: 24 people × 4 conditions × 3 repetitions of 60 s, built to resemble the HBEDB protocol.' : `<b>${trials.length} trial${trials.length > 1 ? 's' : ''}</b> from ${res.subjects.length} ${res.subjects.length > 1 ? 'people' : 'person'} loaded.${unknown ? ` ${unknown} without a condition (add BDSinfo.txt).` : ''}`);
+    } catch (err) { setStatus(C.esc(err.message || String(err)), true); console.error(err); }
+    finally { st.busy = false; prog.classList.remove('on'); }
+  }
+
+  $('#btnSim').addEventListener('click', () => { $('#btnSim').setAttribute('aria-pressed', 'true'); run(P3.makeSimulatedCohort(), true); });
+  $('#subj').addEventListener('change', () => { st.subject = +$('#subj').value; renderSubject(); });
+  $('#trialSel').addEventListener('change', () => { st.trial = $('#trialSel').value; renderTrial(); });
+  $('#trim').addEventListener('change', () => { if (st.trials) run(st.trials, st.simulated); });
+  $('#file').addEventListener('change', async (ev) => {
+    const files = [...ev.target.files]; ev.target.value = ''; if (!files.length || st.busy) return;
+    try {
+      progress(0.01, 'Reading files');
+      const infoFile = files.find((f) => /\.txt$/i.test(f.name)), heads = files.filter((f) => /\.hea$/i.test(f.name)), problems = [];
+      const info = infoFile ? P3.parseInfo(await infoFile.text()) : null;
+      if (!heads.length) throw new Error('Choose the trials\' .hea and .dat files (and BDSinfo.txt for conditions).');
+      const trials = [];
+      for (const h of heads) {
+        try {
+          const hdr = C.parseWFDBHeader(await h.text(), h.name), bufs = new Map();
+          for (const fn of new Set(hdr.signals.map((s) => s.file))) { const f = files.find((x) => x.name.toLowerCase() === fn.toLowerCase()); if (!f) throw new Error(`${fn} is missing`); bufs.set(fn, await f.arrayBuffer()); }
+          trials.push(P3.trialFromWFDB(hdr, C.wfdbChannels(hdr, bufs), info));
+        } catch (e) { problems.push(`${h.name}: ${e.message}`); }
+      }
+      if (!trials.length) throw new Error(problems.join(' '));
+      if (!info) problems.unshift('No BDSinfo.txt was chosen, so conditions are unknown and only per-trial measures are meaningful.');
+      const byS = new Map(); for (const t of trials) { const k = `${t.subject}|${t.cond}`; byS.set(k, (byS.get(k) || 0) + 1); t.rep = byS.get(k); }
+      $('#btnSim').setAttribute('aria-pressed', 'false'); st.subject = null;
+      await run(trials, false);
+      if (problems.length) statusEl.insertAdjacentText('beforeend', ` ${problems.join(' ')}`);
+    } catch (err) { prog.classList.remove('on'); setStatus(C.esc(err.message || String(err)), true); }
+  });
+  $('#btnCopy').addEventListener('click', async () => {
+    if (!st.res) return; const csv = P3.trialCSV(st.res);
+    try { await navigator.clipboard.writeText(csv); $('#btnCopy').textContent = 'Copied'; setTimeout(() => { $('#btnCopy').textContent = 'Copy trial table (CSV)'; }, 1600); }
+    catch (e) { const ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; ta.value = csv; ta.setAttribute('aria-label', 'Trial table as CSV'); $('#copyHolder').replaceChildren(ta); ta.select(); }
+  });
+  run(P3.makeSimulatedCohort(), true);
+}
+</script>
+</body>
+</html>

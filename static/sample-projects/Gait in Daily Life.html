@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gait in Daily Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a research write-up whose figures are live instruments; calm and exact
+   IDEA    a journal article whose lead figure is an actogram, the day-by-day strip chart used in activity and circadian research
+   PICTURE each recorded day as a row, walking bouts as marks, and the strides inside any bout one click away
+   COLOUR  white ground, near-black ink, ultramarine for controls; data in validated series hues (blue walking, orange fallers)
+   TYPE    Spectral 600 for headings + Inter for text and figures
+   LAYOUT  modest title and controls, actogram across the width, stride view beneath; results beside small figures; reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#575b68,#a5a8b8);--rule:light-dark(#e1e1e8,#2a2e3c);--grid:light-dark(#efeff4,#1c202d);--axis:light-dark(#c2c2cb,#4b5061);--accent:light-dark(#1d2bd8,#a6afff);--panel:light-dark(#f5f5f9,#161a26);--wash:light-dark(#eef0fd,#1a1f3a);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--heat0:light-dark(#f8fbff,#0f1117);--heat1:light-dark(#cce3fd,#0e3d7e);--heat2:light-dark(#84b9f3,#1b64be);--heat3:light-dark(#338ced,#338ced);--heat4:light-dark(#1b64be,#84b9f3);--heat5:light-dark(#0e3d7e,#cce3fd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding-block:clamp(22px,3.4vw,46px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(31px,4.4vw,50px);max-width:24ch}
+h2{font-size:clamp(25px,2.6vw,31px);margin:1.9em 0 .45em}
+h3{font-size:20px;margin:1.5em 0 .35em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:2px}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:68ch;margin-top:14px}
+.top{padding-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{font:500 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;position:relative}
+.btn:hover{background:var(--panel)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.plot:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:16px}
+.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink)}
+label.field{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.status b{color:var(--ink);font-weight:600}
+.status.err{color:light-dark(#b42318,#ff9b8f)}
+.progress{height:3px;background:var(--rule);border-radius:2px;overflow:hidden;margin-top:8px;max-width:520px;visibility:hidden}
+.progress.on{visibility:visible}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.tag{display:inline-block;font:600 13px/1.5 Inter,system-ui,sans-serif;padding:1px 9px;border-radius:999px;background:var(--wash);color:var(--accent);white-space:nowrap}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:86ch}
+figcaption b{color:var(--ink);font-weight:600}
+.plot{position:relative;width:100%;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.plot>canvas{position:absolute;inset:0;width:100%;height:100%}
+.plot>canvas.overlay{pointer-events:none}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 2px 12px rgb(0 0 0/.14);min-width:120px;max-width:270px}
+.tip-head{font-weight:600;margin-bottom:3px}
+.tip-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip-row i{width:12px;height:2px;border-radius:1px;flex:none}
+.tip-row b{font-weight:600}
+.tip-row span{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:16px;height:2px;border-radius:1px;display:inline-block}
+.legend i.dot{width:8px;height:8px;border-radius:50%}
+.legend i.box{width:12px;height:12px;border-radius:2px}
+.fighead{font:600 16px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+.figsub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:4px 0 22px}
+.key div{padding:14px 14px 14px 0}
+.key b{display:block;font:600 clamp(22px,2.3vw,28px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.key span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.v{white-space:nowrap;font-weight:600}
+td.n{color:var(--muted)}
+.grp{display:block;color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:14px}
+.bar .track{position:relative;height:14px}
+.bar .track i{position:absolute;top:0;height:14px;border-radius:3px;background:var(--s2)}
+.bar .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--axis)}
+.bar b{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.results{grid-template-columns:minmax(0,1fr)}}
+.article{display:grid;grid-template-columns:minmax(0,720px) minmax(0,320px);gap:clamp(28px,5vw,72px);align-items:start}
+.article aside{position:sticky;top:20px;font-size:15px;border-top:2px solid var(--ink);padding-top:12px}
+.article aside h3{font-size:18px;margin:.2em 0 .5em}
+.article aside dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.article aside dt{color:var(--muted)}
+.article aside dd{margin:0}
+.read>h2:first-child{margin-top:.2em}
+.read p,.read li{font-size:16.5px;max-width:70ch}
+.read ol,.read ul{padding-left:1.25em}
+.read li{margin:.45em 0}
+.eq{font:15px/1.6 "Spectral",Georgia,serif;background:var(--panel);border-radius:6px;padding:10px 14px;margin:.8em 0;overflow-x:auto;white-space:nowrap}
+.eq i{font-style:italic}
+.lab{border-left:3px solid var(--rule);padding-left:14px;margin:1em 0}
+.lab h3{margin-top:.2em}
+.refs{font-size:14.5px;padding-left:1.6em}
+.refs li{margin:.5em 0;overflow-wrap:anywhere;max-width:none}
+.refs li:target{background:var(--wash)}
+sup{line-height:0}
+sup a{text-decoration:none;font-size:.78em;padding:0 1px}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.copybox{width:100%;min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace;margin-top:8px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:980px){.article{grid-template-columns:minmax(0,1fr)}.article aside{position:static;order:-1}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}.stack td.v{white-space:normal;text-align:right}.key b{font-size:22px}.mtable thead{display:none}.mtable tr{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}.mtable td{display:block;border:0;padding:1px 0}.mtable td.v{white-space:normal;font-size:15px}.mtable .grp{display:inline;margin-left:6px}.mtable .grp::before{content:'· '}}
+
+.acto{position:relative}
+.cols{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:2px;height:150px;border-bottom:1px solid var(--axis);margin-top:8px}
+.cols div{background:var(--s1);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.cols div:hover,.cols div:focus{outline:2px solid var(--ink);outline-offset:1px}
+.colx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--muted);margin-top:4px}
+.scales{display:grid;gap:10px;margin-top:6px}
+.scale{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.scale .track{height:14px;position:relative}
+.scale .track i{position:absolute;left:0;top:0;height:14px;border-radius:0 3px 3px 0;background:var(--s1)}
+.scale b{text-align:right;font-variant-numeric:tabular-nums}
+.small{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:1100px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.small{grid-template-columns:minmax(0,1fr)}}
+.cmp td,.cmp th{white-space:nowrap}
+.cmp td:first-child,.cmp th:first-child{white-space:normal}
+@media (max-width:600px){.scale{grid-template-columns:minmax(0,1fr) 4.2em}.scale .track{grid-column:1/-1;order:3}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Reading gait quality from three days of everyday walking</h1>
+    <p class="lede">A signal-processing project on the <a href="https://physionet.org/content/ltmm/1.0.0/">Long Term Movement Monitoring</a> database: it finds every walking bout in a multi-day lower-back accelerometer recording, measures stride regularity, symmetry and variability inside each bout, and compares fallers with non-fallers in the lab walks.</p>
+    <div class="controls">
+      <button class="btn" id="btnSim" aria-pressed="true" type="button">Simulated data</button>
+      <span class="btn">Load LTMM files…<input id="file" type="file" accept=".hea,.dat" multiple aria-label="Choose LTMM .hea and .dat files"></span>
+      <label class="field" for="start">Recording start <input id="start" type="time" step="60" style="font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);color:var(--ink)"></label>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Analysing the simulated recording…</p>
+    <div class="progress" id="prog"><i></i></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <figure>
+      <p class="fighead"><span id="actoTitle">Two days of walking, bout by bout</span> <span class="tag" id="simTag">Simulated record</span></p>
+      <div class="legend"><span><i class="box" style="background:var(--s1)"></i>Walking bout</span><span><i class="box" style="background:var(--axis)"></i>Upright, moving</span><span><i class="box" style="background:var(--wash);outline:1px solid var(--rule)"></i>Lying</span><span><i class="box" style="background:transparent;outline:2px solid var(--ink)"></i>Selected bout</span></div>
+      <div id="acto" class="acto"></div>
+      <figcaption><b>Figure 1.</b> Actogram of the recording: one row per day, built from one-second posture and movement summaries. Every blue mark is a walking bout of at least 10 seconds found by the periodicity detector. Select a bout (click, or focus the chart and use the arrow keys and Enter) to see its strides below.</figcaption>
+    </figure>
+    <figure style="margin-top:26px">
+      <p class="fighead" id="strideTitle">Inside the selected bout</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Vertical</span><span><i style="background:var(--s2)"></i>Anteroposterior</span><span><i style="background:var(--s3)"></i>Mediolateral</span><span><i class="dot" style="background:var(--ink)"></i>Detected step</span></div>
+      <div id="stride"></div>
+      <figcaption><b>Figure 2.</b> Trunk acceleration (mean removed, in g) for up to 12 seconds of the selected walk (6 on narrow screens). Steps are peaks of the low-passed vertical signal; their spacing gives step time, cadence and step-time variability.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="padding-top:4px">
+  <div class="wrap">
+    <h2 style="margin-top:0">What this recording shows</h2>
+    <div class="key" id="key"></div>
+    <div class="results">
+      <div>
+        <div class="tbl"><table class="mtable" id="metrics"><thead><tr><th>Measure</th><th class="num">All bouts</th><th class="num">Bouts ≥ 30 s</th></tr></thead><tbody></tbody></table></div>
+        <p class="status" id="notes"></p>
+        <p style="margin-top:14px"><button class="btn" id="btnCopy" type="button">Copy bout table (CSV)</button></p>
+        <div id="copyHolder"></div>
+      </div>
+      <div style="display:grid;gap:26px">
+        <figure>
+          <p class="fighead">Longer bouts walk more regularly</p>
+          <div id="boutsPlot"></div>
+          <figcaption>Step regularity of each bout against its duration (log scale). Short bouts start, stop and turn, so their gait looks less regular; this is why bout length matters when daily-life gait is summarised.</figcaption>
+        </figure>
+        <figure>
+          <p class="fighead">How much walking is enough</p>
+          <div id="convPlot"></div>
+          <figcaption>Running median of step regularity as walking accumulates in time order. The band is ±0.02 around the final value; the marker shows when the estimate settles inside it for good.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="results" style="margin-top:28px">
+      <figure>
+        <p class="fighead" id="hourTitle">Walking by hour of day</p>
+        <div class="cols" id="cols" role="img" aria-label="Walking minutes per hour of day"></div>
+        <div class="colx" id="colx"></div>
+        <figcaption>Minutes of walking per hour, averaged over recorded days. Without a start time the hours count from the start of the recording.</figcaption>
+      </figure>
+      <figure>
+        <p class="fighead">Variability at four timescales</p>
+        <div class="scales" id="scales"></div>
+        <figcaption>Standard deviation of step regularity within a bout, between bouts in the same hour, between hours of the same day, and between days. Cadence variability at the same timescale is listed under each bar.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:4px">
+  <div class="wrap">
+    <h2 style="margin-top:0">Fallers and non-fallers in the lab walks <span class="tag" id="cohortTag">Simulated cohort</span></h2>
+    <p class="figsub" id="cohortSub">38 simulated one-minute walks (20 non-fallers, 18 fallers). Load LTMM LabWalks files to replace them.</p>
+    <div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Non-faller (CO)</span><span><i class="dot" style="background:var(--s2)"></i>Faller (FL)</span><span><i style="background:var(--ink)"></i>Group median</span></div>
+    <div class="small" id="dots"></div>
+    <div class="tbl" style="margin-top:18px"><table class="cmp" id="cmp"><thead><tr><th>Feature</th><th class="num">Non-fallers</th><th class="num">Fallers</th><th class="num">Effect r</th><th class="num">p</th></tr></thead><tbody></tbody></table></div>
+    <p class="figsub" style="margin-top:8px">Medians per group; Mann–Whitney U test with rank-biserial effect r (positive: higher in fallers). Click a point to open that walk in Figure 2.</p>
+  </div>
+</section>
+
+<article class="band" style="padding-top:8px">
+  <div class="wrap article">
+    <div class="read">
+      <h2>Daily-life gait carries information that a clinic walk misses</h2>
+      <p>A clinic gait test captures a few minutes of best-effort walking. A sensor worn at home records hundreds of short, unplanned bouts, and the way people walk in them can differ from the way they walk when observed. Ryan McGinnis's group has spent a decade moving gait analysis out of the lab. Skin-mounted sensors estimated gait speed with an RMSE of 0.12 m/s in healthy adults and 0.14 m/s in people with multiple sclerosis<sup><a href="#r3">3</a></sup>, and matched research-grade systems for step counts and step timing in 45 people with MS<sup><a href="#r4">4</a></sup>. An open-source platform for free-living gait analysed 41,893 strides after knee surgery; its asymmetry index tracked recovery far better than step counts (r = −0.87 versus 0.25)<sup><a href="#r5">5</a></sup>.</p>
+      <p>Falls are where this matters most. Deep learning on two wearable sensors classified recent fallers with MS from a one-minute walk with an AUC of 0.88<sup><a href="#r6">6</a></sup>, and the group's open dataset showed that free-living bout duration changes both gait parameters and fall-risk classification: short bouts were least like lab walking, and pooling all bouts classified best<sup><a href="#r7">7</a></sup>. A companion analysis suggested that two to three days of monitoring capture most of the variability in gait and sway<sup><a href="#r8">8</a></sup>. This page builds the same chain, from raw acceleration to bout-level features, on an older-adult fall-risk dataset.</p>
+
+      <h2>The dataset is three days of lower-back acceleration from 71 older adults</h2>
+      <p>The Long Term Movement Monitoring database on PhysioNet<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup> holds recordings from 71 community-living older adults aged 65 to 87, classified as fallers (at least two falls in the past year) or non-fallers. Each wore a three-axis accelerometer with a gyroscope on the lower back for three days, sampled at 100 Hz and stored in WFDB format; a <code>LabWalks</code> folder adds a short walk at self-selected speed for each person, and spreadsheets give clinical tests and wear times. In the original study, step counts over the three days were similar in fallers and non-fallers (7,842 versus 9,055), but frequency-based gait-quality measures from the three days differed and improved the identification of fall status compared with performance tests<sup><a href="#r1">1</a></sup>.</p>
+      <p>To run the analysis on real data, download a record's <code>.hea</code> and <code>.dat</code> files (for example <a href="https://physionet.org/content/ltmm/1.0.0/CO001.hea">CO001.hea</a> with <a href="https://physionet.org/content/ltmm/1.0.0/CO001.dat">CO001.dat</a>, about 205 MB, or any number of files from the <a href="https://physionet.org/content/ltmm/1.0.0/LabWalks/">LabWalks</a> folder) and choose them together. A long record fills the actogram; lab walks fill the cohort comparison, grouped by their <code>co</code> or <code>fl</code> prefix. The headers carry no clock time, so enter the start time from <code>ReportHome75h.xlsx</code> if you want hours of the day. Everything runs in your browser.</p>
+
+      <h2>The pipeline turns raw acceleration into bout-level gait features in seven steps</h2>
+      <ol>
+        <li><b>Read WFDB.</b> The header gives each channel's gain and baseline, so a stored integer <i>d</i> becomes (<i>d</i> − baseline)/gain in g. The six channels (three accelerations, three angular velocities) are interleaved 16-bit samples.</li>
+        <li><b>One-second summaries.</b> The mean of each axis tracks gravity, and therefore posture; the standard deviation of the acceleration magnitude tracks movement. The sign of the vertical axis is fixed from seconds with clear movement, then seconds are labelled lying, upright still or upright moving.</li>
+        <li><b>Walking detection.</b> In 4-second windows of vertical acceleration the detector requires an autocorrelation peak at a step lag of 0.27–0.8 s (at least 0.3) and a second peak near twice that lag (at least 0.3). Windows that pass are merged across gaps of up to 2 s, and bouts shorter than 10 s are dropped. On the simulated recording this recovers 98% of true walking seconds with under 2% false detections.</li>
+        <li><b>Regularity and symmetry.</b> For each 10-second window, the unbiased autocorrelation
+          <div class="eq"><i>r</i>(<i>k</i>) = [1/(<i>N</i> − <i>k</i>)] Σ<sub><i>i</i></sub> (<i>x</i><sub><i>i</i></sub> − <i>x̄</i>)(<i>x</i><sub><i>i</i>+<i>k</i></sub> − <i>x̄</i>) / σ²</div>
+          gives step regularity (first dominant peak, <i>A</i><sub>d1</sub>) and stride regularity (second peak, <i>A</i><sub>d2</sub>); their ratio is step symmetry<sup><a href="#r17">17</a></sup>. Cadence is 120·<i>f</i><sub>s</sub>/<i>L</i><sub>2</sub> from the stride lag <i>L</i><sub>2</sub>.</li>
+        <li><b>Spectral and harmonic features.</b> A Hann-windowed, zero-padded periodogram of vertical acceleration gives the dominant frequency in 0.5–3 Hz, the share of band power in that peak and its half-power width, the frequency-domain gait-quality measures used in the original LTMM analysis<sup><a href="#r1">1</a></sup>. For each stride, the harmonic ratio divides the summed even harmonics by the odd ones (vertical and anteroposterior; inverted for mediolateral)<sup><a href="#r18">18</a></sup>.</li>
+        <li><b>Steps and variability.</b> Peaks of the low-passed vertical signal, refined by parabolic interpolation, give step times. Their coefficient of variation is step-time variability, and the lag-1 autocorrelation of stride times (bouts of 20 strides or more) measures whether a long or short stride tends to be followed by another like it.</li>
+        <li><b>Aggregation.</b> Window features are summarised per bout, per hour and per day; a running median shows how much walking a stable estimate needs; and lab walks are compared between groups with Mann–Whitney U tests and rank-biserial effect sizes.</li>
+      </ol>
+
+      <h2>How work from the three labs shaped the design</h2>
+      <div class="lab">
+        <h3>Ryan McGinnis: free-living, bout-aware gait</h3>
+        <p>The whole structure follows McGinnis's remote-monitoring work: detect bouts in unsupervised data<sup><a href="#r5">5</a></sup>, keep bout duration as a variable rather than a nuisance<sup><a href="#r7">7</a></sup>, check how many days a stable estimate needs<sup><a href="#r8">8</a></sup>, and validate the wearable pipeline against a reference before trusting it<sup><a href="#r4">4</a></sup>. The hand-built features here are the transparent baseline that the machine-learning approaches reviewed by his group<sup><a href="#r9">9</a></sup> and the deep-learning fall classifiers<sup><a href="#r6">6</a></sup> are measured against.</p>
+      </div>
+      <div class="lab">
+        <h3>Benjamin Smarr: variability has timescales</h3>
+        <p>In minute-level wearable activity from 596 people over 206 days, Smarr's group found that women's day-to-day activity varied less than men's, and that sex, age and weekly rhythm together explained only 11% of population variability<sup><a href="#r10">10</a></sup>. A related analysis of more than 40,000 people showed that within-person sampling needed about 40 times fewer sample pairs than between-person comparisons and revealed weekend effects that aggregation hid<sup><a href="#r11">11</a></sup>. Hence the panel that splits gait variability into within-bout, between-bout, between-hour and between-day parts, and the hour-of-day profile, an approach rooted in his multi-timescale analyses<sup><a href="#r12">12</a>,<a href="#r13">13</a></sup>.</p>
+      </div>
+      <div class="lab">
+        <h3>Robert Scheidt: motor control in the community</h3>
+        <p>Scheidt co-authored a comparison of six machine-learning classifiers and two deep-learning models for recognising four everyday activities from IMU data collected in an age-diverse community sample; accuracy ranged from 0.43 to 0.64<sup><a href="#r14">14</a></sup>. That spread is the reason the walking detector here is a transparent rule that can be checked against known truth. His system-identification work showed that adaptation to unpredictable forces could be predicted from the previous trial alone<sup><a href="#r15">15</a></sup>; the stride-persistence measure asks the same question of walking, stride by stride. And in a reach-and-hold task, people with MS moved more slowly and more variably and had longer sensory response delays than controls<sup><a href="#r16">16</a></sup>, the same kind of slowing and variability the gait features quantify.</p>
+      </div>
+
+      <h2>Reading the numbers, and where they can mislead</h2>
+      <ul>
+        <li>Trunk-acceleration regularity depends on sensor placement and on what the bout contains; turns, stairs and carrying lower it without any change in the walker.</li>
+        <li>Step times come from 100 Hz peaks refined by interpolation, about 10 ms resolution before refinement, which limits step-time CV for very regular walkers.</li>
+        <li>Stride persistence needs 20 or more strides, so it is reported only for longer bouts and lab walks.</li>
+        <li>Daily-life bouts at the start and end of the recording, sensor removal and long sitting periods change what is counted; check the bout count and walking minutes per day first.</li>
+        <li>The two-day recording and the 38-person cohort on this page are simulated: short bouts and evenings were made less regular, and fallers were given lower regularity and higher step-time variability. Those differences test the pipeline and are not findings.</li>
+      </ul>
+
+      <h2 id="refs">References</h2>
+      <ol class="refs">
+        <li id="r1">Weiss A, Brozgol M, Dorfman M, Herman T, Shema S, Giladi N, Hausdorff JM. Does the evaluation of gait quality during daily life provide insight into fall risk? A novel approach using 3-day accelerometer recordings. <i>Neurorehabil Neural Repair.</i> 2013;27(8):742–752. <a href="https://doi.org/10.1177/1545968313491004">doi:10.1177/1545968313491004</a></li>
+        <li id="r2">Pollard T, et al. PhysioNet as a global platform for biomedical research. <i>Nature Health.</i> 2026. <a href="https://doi.org/10.1038/s44360-026-00096-z">doi:10.1038/s44360-026-00096-z</a></li>
+        <li id="r3"><b>McGinnis RS</b>, Mahadevan N, Moon Y, Seagers K, Sheth N, Wright JA Jr, DiCristofaro S, Silva I, Jortberg E, Ceruolo M, Pindado JA, Sosnoff J, Ghaffari R, Patel S. A machine learning approach for gait speed estimation using skin-mounted wearable sensors: from healthy controls to individuals with multiple sclerosis. <i>PLoS One.</i> 2017;12(6):e0178366. <a href="https://doi.org/10.1371/journal.pone.0178366">doi:10.1371/journal.pone.0178366</a></li>
+        <li id="r4">Moon Y, <b>McGinnis RS</b>, Seagers K, Motl RW, Sheth N, Wright JA Jr, Ghaffari R, Sosnoff JJ. Monitoring gait in multiple sclerosis with novel wearable motion sensors. <i>PLoS One.</i> 2017;12(2):e0171346. <a href="https://doi.org/10.1371/journal.pone.0171346">doi:10.1371/journal.pone.0171346</a></li>
+        <li id="r5">Gurchiek RD, Choquette RH, Beynnon BD, Slauterbeck JR, Tourville TW, Toth MJ, <b>McGinnis RS</b>. Open-source remote gait analysis: a post-surgery patient monitoring application. <i>Sci Rep.</i> 2019;9:17966. <a href="https://doi.org/10.1038/s41598-019-54399-1">doi:10.1038/s41598-019-54399-1</a></li>
+        <li id="r6">Meyer BM, Tulipani LJ, Gurchiek RD, Allen DA, Adamowicz L, Larie D, Solomon AJ, Cheney N, <b>McGinnis RS</b>. Wearables and deep learning classify fall risk from gait in multiple sclerosis. <i>IEEE J Biomed Health Inform.</i> 2021;25(5):1824–1831. <a href="https://doi.org/10.1109/JBHI.2020.3025049">doi:10.1109/JBHI.2020.3025049</a></li>
+        <li id="r7">Meyer BM, Tulipani LJ, Gurchiek RD, Allen DA, Solomon AJ, Cheney N, <b>McGinnis RS</b>. Open-source dataset reveals relationship between walking bout duration and fall risk classification performance in persons with multiple sclerosis. <i>PLOS Digit Health.</i> 2022;1(10):e0000120. <a href="https://doi.org/10.1371/journal.pdig.0000120">doi:10.1371/journal.pdig.0000120</a></li>
+        <li id="r8">Meyer BM, Depetrillo P, Franco J, Donahue N, Fox SR, O'Leary A, Loftness BC, Gurchiek RD, Buckley M, Solomon AJ, Ng SK, Cheney N, Ceruolo M, <b>McGinnis RS</b>. How much data is enough? A reliable methodology to examine long-term wearable data acquisition in gait and postural sway. <i>Sensors.</i> 2022;22(18):6982. <a href="https://doi.org/10.3390/s22186982">doi:10.3390/s22186982</a></li>
+        <li id="r9">Gurchiek RD, Cheney N, <b>McGinnis RS</b>. Estimating biomechanical time-series with wearable sensors: a systematic review of machine learning techniques. <i>Sensors.</i> 2019;19(23):5227. <a href="https://doi.org/10.3390/s19235227">doi:10.3390/s19235227</a></li>
+        <li id="r10">Varner KJ, Keeler Bruce L, Soltani S, Hartogensis W, Dilchert S, Hecht FM, Chowdhary A, Pandya L, Dasgupta S, Altintas I, Gupta A, Mason AE, <b>Smarr BL</b>. Sex differences in the variability of physical activity measurements across multiple timescales recorded by a wearable device: observational retrospective cohort study. <i>J Med Internet Res.</i> 2025;27:e66231. <a href="https://doi.org/10.2196/66231">doi:10.2196/66231</a></li>
+        <li id="r11">Soltani S, Viswanath VK, Kasl P, Hartogensis W, Dilchert S, Hecht FM, Mason AE, <b>Smarr BL</b>. Testing the impact of intensive, longitudinal sampling on assessments of statistical power and effect size within a heterogeneous human population: natural experiment using change in heart rate on weekends as a surrogate intervention. <i>J Med Internet Res.</i> 2025;27:e60284. <a href="https://doi.org/10.2196/60284">doi:10.2196/60284</a></li>
+        <li id="r12"><b>Smarr BL</b>, Grant AD, Zucker I, Prendergast BJ, Kriegsfeld LJ. Sex differences in variability across timescales in BALB/c mice. <i>Biol Sex Differ.</i> 2017;8:7. <a href="https://doi.org/10.1186/s13293-016-0125-3">doi:10.1186/s13293-016-0125-3</a></li>
+        <li id="r13">Soltani S, Burks JH, <b>Smarr BL</b>. Augmenting circadian biology research with data science. <i>J Biol Rhythms.</i> 2025;40(2):143–170. <a href="https://doi.org/10.1177/07487304241310923">doi:10.1177/07487304241310923</a></li>
+        <li id="r14">Anderson HE, <b>Scheidt RA</b>, Bassindale KD. A comparison of machine learning approaches to activity classification using IMU data collected in a community-based setting. <i>Sensors.</i> 2026;26(17):5357. <a href="https://doi.org/10.3390/s26175357">doi:10.3390/s26175357</a></li>
+        <li id="r15"><b>Scheidt RA</b>, Dingwell JB, Mussa-Ivaldi FA. Learning to move amid uncertainty. <i>J Neurophysiol.</i> 2001;86(2):971–985. <a href="https://doi.org/10.1152/jn.2001.86.2.971">doi:10.1152/jn.2001.86.2.971</a></li>
+        <li id="r16">Wagner JC, Ingram FM, Boccia VD, Inglese M, Casadio M, Pierella C, Canessa A, <b>Scheidt RA</b>, Beardsley SA. Increased visual response delay impact on sensorimotor control in persons with multiple sclerosis. <i>IEEE Trans Neural Syst Rehabil Eng.</i> 2025;33:2381–2392. <a href="https://doi.org/10.1109/TNSRE.2025.3576669">doi:10.1109/TNSRE.2025.3576669</a></li>
+        <li id="r17">Moe-Nilssen R, Helbostad JL. Estimation of gait cycle characteristics by trunk accelerometry. <i>J Biomech.</i> 2004;37(1):121–126. <a href="https://doi.org/10.1016/S0021-9290(03)00233-1">doi:10.1016/S0021-9290(03)00233-1</a></li>
+        <li id="r18">Menz HB, Lord SR, Fitzpatrick RC. Acceleration patterns of the head and pelvis when walking on level and irregular surfaces. <i>Gait Posture.</i> 2003;18(1):35–46. <a href="https://doi.org/10.1016/S0966-6362(02)00159-5">doi:10.1016/S0966-6362(02)00159-5</a></li>
+      </ol>
+    </div>
+    <aside>
+      <h3>Dataset at a glance</h3>
+      <dl>
+        <dt>Source</dt><dd>PhysioNet, Long Term Movement Monitoring Database v1.0.0</dd>
+        <dt>Size</dt><dd>71 older adults, 20.8 GB</dd>
+        <dt>Licence</dt><dd>Open Data Commons Attribution v1.0</dd>
+        <dt>Sensor</dt><dd>3-axis accelerometer and gyroscope, lower back</dd>
+        <dt>Rate</dt><dd>100 Hz, about 3 days at home</dd>
+        <dt>Groups</dt><dd>Fallers (2+ falls in a year) and non-fallers</dd>
+        <dt>Format</dt><dd>WFDB, format 16, 6 channels</dd>
+      </dl>
+      <h3 style="margin-top:1.2em">Measures on this page</h3>
+      <p style="margin:.3em 0;color:var(--muted)">Walking minutes and bouts per day; bout duration; cadence; step and stride regularity; step symmetry; harmonic ratios; dominant-peak power share and width; step-time CV; stride persistence; variability by timescale.</p>
+    </aside>
+  </div>
+</article>
+<footer class="band foot"><div class="wrap">Analysis code runs entirely in this page. The demo recording and cohort are simulated and labelled wherever they appear.</div></footer>
+
+<script>
+/* core.js: shared signal processing, file parsers (EDF/EDF+, WFDB, delimited text) and canvas plots.
+   No DOM access at load time, so the numeric parts run in Node for testing. */
+const Core = (() => {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const isFiniteNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
+  /* ---------------- descriptive statistics ---------------- */
+  function nanmean(a, i0 = 0, i1 = a.length) {
+    let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && v !== Infinity && v !== -Infinity) { s += v; n++; } }
+    return n ? s / n : NaN;
+  }
+  function nanstd(a, i0 = 0, i1 = a.length) {
+    const m = nanmean(a, i0, i1); let s = 0, n = 0;
+    for (let i = i0; i < i1; i++) { const v = a[i]; if (v === v && Number.isFinite(v)) { s += (v - m) * (v - m); n++; } }
+    return n > 1 ? Math.sqrt(s / (n - 1)) : NaN;
+  }
+  function finite(a) { const out = []; for (let i = 0; i < a.length; i++) { const v = a[i]; if (Number.isFinite(v)) out.push(v); } return out; }
+  function quantile(a, q) {
+    const v = finite(a).sort((x, y) => x - y);
+    if (!v.length) return NaN;
+    const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
+  }
+  const median = (a) => quantile(a, 0.5);
+  function mad(a) { const m = median(a); return median(Array.from(a, (v) => Math.abs(v - m))); }
+  function sum(a) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; }
+
+  /* Small dense linear solve (Gaussian elimination with partial pivoting). */
+  function solve(A, b) {
+    const n = b.length, M = A.map((r) => Float64Array.from(r)), x = Float64Array.from(b);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      if (Math.abs(M[p][c]) < 1e-14) return null;
+      [M[c], M[p]] = [M[p], M[c]]; [x[c], x[p]] = [x[p], x[c]];
+      for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (!f) continue; for (let k = c; k < n; k++) M[r][k] -= f * M[c][k]; x[r] -= f * x[c]; }
+    }
+    for (let r = n - 1; r >= 0; r--) { let s = x[r]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+    return x;
+  }
+  /* Ordinary least squares on column vectors; rows with any NaN (or mask false) are skipped. */
+  function lstsq(cols, y, mask) {
+    const k = cols.length, n = y.length, A = Array.from({ length: k }, () => new Float64Array(k)), b = new Float64Array(k);
+    let used = 0;
+    for (let i = 0; i < n; i++) {
+      if (mask && !mask[i]) continue;
+      const yi = y[i]; if (!Number.isFinite(yi)) continue;
+      let ok = true; for (let c = 0; c < k; c++) if (!Number.isFinite(cols[c][i])) { ok = false; break; }
+      if (!ok) continue;
+      used++;
+      for (let r = 0; r < k; r++) { const xr = cols[r][i]; b[r] += xr * yi; for (let c = r; c < k; c++) A[r][c] += xr * cols[c][i]; }
+    }
+    for (let r = 0; r < k; r++) for (let c = 0; c < r; c++) A[r][c] = A[c][r];
+    const beta = used >= k ? solve(A, b) : null;
+    if (!beta) return { beta: null, rss: NaN, r2: NaN, n: used };
+    let rss = 0, ym = 0, m = 0;
+    const fit = new Float64Array(n).fill(NaN);
+    for (let i = 0; i < n; i++) {
+      let f = 0; let ok = true;
+      for (let c = 0; c < k; c++) { const v = cols[c][i]; if (!Number.isFinite(v)) { ok = false; break; } f += beta[c] * v; }
+      if (ok) fit[i] = f;
+      if ((mask && !mask[i]) || !ok || !Number.isFinite(y[i])) continue;
+      rss += (y[i] - f) ** 2; ym += y[i]; m++;
+    }
+    ym /= m; let tss = 0;
+    for (let i = 0; i < n; i++) { if ((mask && !mask[i]) || !Number.isFinite(y[i]) || !Number.isFinite(fit[i])) continue; tss += (y[i] - ym) ** 2; }
+    return { beta, rss, r2: tss > 0 ? 1 - rss / tss : NaN, n: m, fit };
+  }
+  function linreg(x, y) {
+    const r = lstsq([Array.from(x, () => 1), x], y);
+    return r.beta ? { intercept: r.beta[0], slope: r.beta[1], r2: r.r2, n: r.n } : { intercept: NaN, slope: NaN, r2: NaN, n: r.n };
+  }
+  function pearson(x, y) {
+    let n = 0, mx = 0, my = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { mx += x[i]; my += y[i]; n++; }
+    if (n < 3) return NaN; mx /= n; my /= n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < x.length; i++) if (Number.isFinite(x[i]) && Number.isFinite(y[i])) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+    return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : NaN;
+  }
+
+  /* ---------------- deterministic randomness ---------------- */
+  function rng(seed) {
+    let s = (seed >>> 0) || 1;
+    const u = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    let spare = null;
+    const n = () => { if (spare !== null) { const v = spare; spare = null; return v; } let a = 0; while (a === 0) a = u(); const b = u(); const r = Math.sqrt(-2 * Math.log(a)); spare = r * Math.sin(TAU * b); return r * Math.cos(TAU * b); };
+    return { u, n };
+  }
+  /* A fixed table of Gaussian draws for cheap per-sample noise in synthetic streams. */
+  const GTAB_BITS = 16, GTAB = (() => { const g = rng(20240611), t = new Float32Array(1 << GTAB_BITS); for (let i = 0; i < t.length; i++) t[i] = g.n(); return t; })();
+  function hashIndex(i, salt) { let h = Math.imul((i | 0) ^ Math.imul(salt | 0, 0x9E3779B1), 0x85EBCA6B); h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35); h ^= h >>> 16; return h >>> 0; }
+  const gaussAt = (i, salt) => GTAB[hashIndex(i, salt) & ((1 << GTAB_BITS) - 1)];
+
+  /* ---------------- FFT and spectra ---------------- */
+  const nextPow2 = (n) => { let p = 1; while (p < n) p <<= 1; return p; };
+  const fftCache = new Map();
+  function fftTables(n) {
+    let t = fftCache.get(n); if (t) return t;
+    const lv = Math.round(Math.log2(n)); if ((1 << lv) !== n) throw new Error('FFT length must be a power of two');
+    const cos = new Float64Array(n >> 1), sin = new Float64Array(n >> 1), rev = new Uint32Array(n);
+    for (let i = 0; i < n >> 1; i++) { cos[i] = Math.cos(TAU * i / n); sin[i] = Math.sin(TAU * i / n); }
+    for (let i = 0; i < n; i++) { let r = 0, x = i; for (let j = 0; j < lv; j++) { r = (r << 1) | (x & 1); x >>>= 1; } rev[i] = r; }
+    t = { cos, sin, rev }; fftCache.set(n, t); return t;
+  }
+  function fft(re, im, inverse = false) {
+    const n = re.length, { cos, sin, rev } = fftTables(n);
+    for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1, step = n / size;
+      for (let i = 0; i < n; i += size) {
+        for (let j = i, k = 0; j < i + half; j++, k += step) {
+          const c = cos[k], s = inverse ? sin[k] : -sin[k], a = j + half;
+          const tr = re[a] * c - im[a] * s, ti = re[a] * s + im[a] * c;
+          re[a] = re[j] - tr; im[a] = im[j] - ti; re[j] += tr; im[j] += ti;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  const winCache = new Map();
+  function hann(n) { let w = winCache.get(n); if (w) return w; w = new Float64Array(n); for (let i = 0; i < n; i++) w[i] = 0.5 - 0.5 * Math.cos(TAU * i / n); winCache.set(n, w); return w; }
+  /* Welch PSD (one-sided density, Hann window, mean-removed segments) matching scipy.signal.welch defaults. */
+  function welch(x, fs, opt = {}) {
+    const n = x.length, nper = Math.min(opt.nperseg || 256, n), nover = opt.noverlap ?? (nper >> 1), nfft = opt.nfft || nextPow2(nper);
+    const w = hann(nper); let wss = 0; for (let i = 0; i < nper; i++) wss += w[i] * w[i];
+    const step = nper - nover, nseg = n >= nper ? Math.floor((n - nper) / step) + 1 : 0, nf = (nfft >> 1) + 1;
+    const p = new Float64Array(nf), f = new Float64Array(nf), re = new Float64Array(nfft), im = new Float64Array(nfft);
+    for (let k = 0; k < nf; k++) f[k] = k * fs / nfft;
+    let used = 0;
+    for (let s = 0; s < nseg; s++) {
+      const off = s * step; let m = 0, bad = false;
+      for (let i = 0; i < nper; i++) { const v = x[off + i]; if (!Number.isFinite(v)) { bad = true; break; } m += v; }
+      if (bad) continue; m /= nper;
+      re.fill(0); im.fill(0);
+      for (let i = 0; i < nper; i++) re[i] = (x[off + i] - m) * w[i];
+      fft(re, im);
+      for (let k = 0; k < nf; k++) p[k] += re[k] * re[k] + im[k] * im[k];
+      used++;
+    }
+    if (!used) { p.fill(NaN); return { f, p, nseg: 0 }; }
+    const sc = 1 / (fs * wss * used);
+    for (let k = 0; k < nf; k++) p[k] *= sc * (k === 0 || k === nf - 1 ? 1 : 2);
+    return { f, p, nseg: used };
+  }
+  function bandPower(f, p, lo, hi) { let s = 0; const df = f[1] - f[0]; for (let k = 0; k < f.length; k++) if (f[k] >= lo && f[k] < hi) s += p[k]; return s * df; }
+  /* Hann-windowed, zero-padded periodogram (power spectrum, arbitrary units) for peak-shape measures. */
+  function periodogram(x, fs, nfft) {
+    const n = x.length; nfft = nfft || nextPow2(n * 4);
+    const re = new Float64Array(nfft), im = new Float64Array(nfft), m = nanmean(x);
+    for (let i = 0; i < n; i++) { const v = x[i]; re[i] = Number.isFinite(v) ? (v - m) * (0.5 - 0.5 * Math.cos(TAU * i / n)) : 0; }
+    fft(re, im);
+    const nf = (nfft >> 1) + 1, f = new Float64Array(nf), p = new Float64Array(nf);
+    for (let k = 0; k < nf; k++) { f[k] = k * fs / nfft; p[k] = re[k] * re[k] + im[k] * im[k]; }
+    return { f, p };
+  }
+
+  /* ---------------- IIR filters (Butterworth as cascaded biquads, bilinear with prewarp) ---------------- */
+  function butter(order, fc, fs, type = 'low') {
+    if (type === 'band') return [...butter(order, fc[0], fs, 'high'), ...butter(order, fc[1], fs, 'low')];
+    const K = Math.tan(Math.PI * fc / fs), K2 = K * K, secs = [];
+    for (let k = 1; k <= order >> 1; k++) {
+      const Q = 1 / (2 * Math.sin(Math.PI * (2 * k - 1) / (2 * order))), nrm = 1 / (1 + K / Q + K2);
+      const a1 = 2 * (K2 - 1) * nrm, a2 = (1 - K / Q + K2) * nrm;
+      if (type === 'low') { const b0 = K2 * nrm; secs.push([b0, 2 * b0, b0, a1, a2]); } else { secs.push([nrm, -2 * nrm, nrm, a1, a2]); }
+    }
+    if (order & 1) {
+      const nrm = 1 / (1 + K), a1 = (K - 1) * nrm;
+      if (type === 'low') secs.push([K * nrm, K * nrm, 0, a1, 0]); else secs.push([nrm, -nrm, 0, a1, 0]);
+    }
+    return secs;
+  }
+  function sosGainDC(s) { return (s[0] + s[1] + s[2]) / (1 + s[3] + s[4]); }
+  function sosfilt(sos, x, x0) {
+    let y = Float64Array.from(x);
+    let g = 1;
+    for (const s of sos) {
+      const [b0, b1, b2, a1, a2] = s; let z1 = 0, z2 = 0;
+      if (x0 !== undefined) { const xin = x0 * g, gs = sosGainDC(s), yout = xin * gs; z1 = yout - b0 * xin; z2 = b2 * xin - a2 * yout; g *= gs; }
+      for (let i = 0; i < y.length; i++) { const xi = y[i], yi = b0 * xi + z1; z1 = b1 * xi - a1 * yi + z2; z2 = b2 * xi - a2 * yi; y[i] = yi; }
+    }
+    return y;
+  }
+  /* Zero-phase filtering with odd extension and steady-state initial conditions (like scipy sosfiltfilt). */
+  function sosfiltfilt(sos, x, padlen) {
+    const n = x.length; if (n < 3) return Float64Array.from(x);
+    const pl = Math.min(n - 1, padlen ?? 3 * (2 * sos.length + 1));
+    const ext = new Float64Array(n + 2 * pl);
+    for (let i = 0; i < pl; i++) ext[i] = 2 * x[0] - x[pl - i];
+    for (let i = 0; i < n; i++) ext[pl + i] = x[i];
+    for (let i = 0; i < pl; i++) ext[pl + n + i] = 2 * x[n - 1] - x[n - 2 - i];
+    let y = sosfilt(sos, ext, ext[0]);
+    y.reverse(); y = sosfilt(sos, y, y[0]); y.reverse();
+    return y.slice(pl, pl + n);
+  }
+  /* Linear interpolation across NaN gaps up to maxGap samples; returns filled copy and mask of filled points. */
+  function fillGaps(x, maxGap = Infinity) {
+    const n = x.length, y = Float64Array.from(x), filled = new Uint8Array(n);
+    let i = 0;
+    while (i < n) {
+      if (Number.isFinite(y[i])) { i++; continue; }
+      let j = i; while (j < n && !Number.isFinite(y[j])) j++;
+      const len = j - i, left = i - 1, right = j;
+      if (len <= maxGap) {
+        if (left >= 0 && right < n) { for (let k = i; k < j; k++) { y[k] = y[left] + (y[right] - y[left]) * (k - left) / (right - left); filled[k] = 1; } }
+        else if (left >= 0) { for (let k = i; k < j; k++) { y[k] = y[left]; filled[k] = 1; } }
+        else if (right < n) { for (let k = i; k < j; k++) { y[k] = y[right]; filled[k] = 1; } }
+      }
+      i = j;
+    }
+    return { y, filled };
+  }
+  function movingMedian(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n), buf = [];
+    for (let i = 0; i < n; i++) {
+      buf.length = 0;
+      for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) buf.push(x[k]);
+      if (!buf.length) { out[i] = NaN; continue; }
+      buf.sort((a, b) => a - b); const m = buf.length; out[i] = m & 1 ? buf[m >> 1] : 0.5 * (buf[m / 2 - 1] + buf[m / 2]);
+    }
+    return out;
+  }
+  function movingMean(x, w) {
+    const n = x.length, h = w >> 1, out = new Float64Array(n);
+    for (let i = 0; i < n; i++) { let s = 0, c = 0; for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) if (Number.isFinite(x[k])) { s += x[k]; c++; } out[i] = c ? s / c : NaN; }
+    return out;
+  }
+  function detrendLinear(x) {
+    const n = x.length; let sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { sx += i; sy += x[i]; sxx += i * i; sxy += i * x[i]; m++; }
+    const d = m * sxx - sx * sx, b = d ? (m * sxy - sx * sy) / d : 0, a = (sy - b * sx) / m;
+    return Float64Array.from(x, (v, i) => v - (a + b * i));
+  }
+
+  /* ---------------- continuous wavelet transform (Morlet; Torrence & Compo 1998) ---------------- */
+  function cwtMorlet(x, dt, opt = {}) {
+    const n = x.length, w0 = opt.w0 ?? 6, dj = opt.dj ?? 1 / 8, s0 = opt.s0 ?? 2 * dt;
+    const ff = 4 * Math.PI / (w0 + Math.sqrt(2 + w0 * w0));
+    const maxPeriod = opt.maxPeriod ?? n * dt / 2;
+    const J = Math.max(1, Math.floor(Math.log2(maxPeriod / (s0 * ff)) / dj));
+    const npad = nextPow2(n) * 2, re = new Float64Array(npad), im = new Float64Array(npad);
+    const m = nanmean(x); let v = 0; for (let i = 0; i < n; i++) v += (x[i] - m) ** 2; v /= n; if (!(v > 0)) v = 1;
+    for (let i = 0; i < n; i++) re[i] = x[i] - m;
+    fft(re, im);
+    const k = new Float64Array(npad); for (let i = 0; i < npad; i++) k[i] = TAU * (i <= npad / 2 ? i : i - npad) / (npad * dt);
+    const ns = J + 1, power = new Float32Array(ns * n), scales = new Float64Array(ns), periods = new Float64Array(ns);
+    const wr = new Float64Array(npad), wi = new Float64Array(npad);
+    for (let j = 0; j < ns; j++) {
+      const s = s0 * Math.pow(2, j * dj); scales[j] = s; periods[j] = s * ff;
+      const nrm = Math.sqrt(TAU * s / dt) * Math.pow(Math.PI, -0.25);
+      for (let i = 0; i < npad; i++) { const ki = k[i]; if (ki > 0) { const e = s * ki - w0, d = nrm * Math.exp(-0.5 * e * e); wr[i] = re[i] * d; wi[i] = im[i] * d; } else { wr[i] = 0; wi[i] = 0; } }
+      fft(wr, wi, true);
+      for (let i = 0; i < n; i++) power[j * n + i] = (wr[i] * wr[i] + wi[i] * wi[i]) / v;
+    }
+    const coi = new Float64Array(n), cf = ff / Math.SQRT2;
+    for (let i = 0; i < n; i++) coi[i] = cf * dt * Math.min(i + 0.5, n - i - 0.5);
+    return { power, scales, periods, coi, n, ns, dt };
+  }
+
+  /* ---------------- correlation, peaks ---------------- */
+  function autocorr(x, maxLag, minLag = 0) {
+    const n = x.length; let clean = true; for (let i = 0; i < n; i++) if (!Number.isFinite(x[i])) { clean = false; break; }
+    if (clean) {
+      let m = 0; for (let i = 0; i < n; i++) m += x[i]; m /= n;
+      const d = new Float64Array(n); let v = 0; for (let i = 0; i < n; i++) { d[i] = x[i] - m; v += d[i] * d[i]; } v /= n;
+      const r = new Float64Array(maxLag + 1).fill(NaN);
+      for (let k = minLag; k <= maxLag && k < n - 1; k++) { let s = 0; for (let i = 0, L = n - k; i < L; i++) s += d[i] * d[i + k]; r[k] = v > 0 ? s / (n - k) / v : NaN; }
+      return r;
+    }
+    const m = nanmean(x); let v = 0, c = 0;
+    for (let i = 0; i < n; i++) if (Number.isFinite(x[i])) { v += (x[i] - m) ** 2; c++; }
+    v /= c; const r = new Float64Array(maxLag + 1).fill(NaN);
+    for (let k = minLag; k <= maxLag && k < n - 1; k++) {
+      let s = 0, cnt = 0;
+      for (let i = 0; i + k < n; i++) { const a = x[i], b = x[i + k]; if (Number.isFinite(a) && Number.isFinite(b)) { s += (a - m) * (b - m); cnt++; } }
+      r[k] = cnt && v > 0 ? s / cnt / v : NaN;
+    }
+    return r;
+  }
+  function xcorr(x, y, maxLag) {
+    const lags = [], r = [];
+    for (let L = -maxLag; L <= maxLag; L++) {
+      const a = [], b = [];
+      for (let i = 0; i < x.length; i++) { const j = i + L; if (j < 0 || j >= y.length) continue; if (Number.isFinite(x[i]) && Number.isFinite(y[j])) { a.push(x[i]); b.push(y[j]); } }
+      lags.push(L); r.push(a.length > 10 ? pearson(a, b) : NaN);
+    }
+    return { lags, r };
+  }
+  /* Local maxima with minimum height, prominence (bounded search) and greedy minimum spacing. */
+  function findPeaks(x, opt = {}) {
+    const n = x.length, minDist = Math.max(1, opt.minDist || 1), minH = opt.minHeight ?? -Infinity, minProm = opt.minProm ?? 0, wlen = opt.wlen || 4 * minDist;
+    const cand = [];
+    for (let i = 1; i < n - 1; i++) {
+      const v = x[i]; if (!(v > x[i - 1] && v >= x[i + 1]) || v < minH) continue;
+      if (minProm > 0) {
+        let lmin = v, rmin = v;
+        for (let k = i - 1; k >= Math.max(0, i - wlen); k--) { if (x[k] > v) break; if (x[k] < lmin) lmin = x[k]; }
+        for (let k = i + 1; k <= Math.min(n - 1, i + wlen); k++) { if (x[k] > v) break; if (x[k] < rmin) rmin = x[k]; }
+        if (v - Math.max(lmin, rmin) < minProm) continue;
+      }
+      cand.push(i);
+    }
+    const order = cand.slice().sort((a, b) => x[b] - x[a]), keep = new Uint8Array(n), taken = new Uint8Array(n);
+    for (const i of order) {
+      let ok = true; for (let k = Math.max(0, i - minDist + 1); k <= Math.min(n - 1, i + minDist - 1); k++) if (taken[k]) { ok = false; break; }
+      if (ok) { keep[i] = 1; taken[i] = 1; }
+    }
+    return cand.filter((i) => keep[i]);
+  }
+  function parabolicPeak(x, i) {
+    if (i <= 0 || i >= x.length - 1) return i;
+    const a = x[i - 1], b = x[i], c = x[i + 1], d = a - 2 * b + c;
+    return d < 0 ? i + 0.5 * (a - c) / d : i;
+  }
+
+  /* ---------------- inference ---------------- */
+  function normCdf(z) {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+  function rankAvg(vals) {
+    const idx = vals.map((v, i) => i).sort((a, b) => vals[a] - vals[b]), r = new Array(vals.length); let ties = 0, i = 0;
+    while (i < idx.length) { let j = i; while (j + 1 < idx.length && vals[idx[j + 1]] === vals[idx[i]]) j++; const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k]] = avg; const t = j - i + 1; if (t > 1) ties += t * t * t - t; i = j + 1; }
+    return { r, ties };
+  }
+  /* Mann-Whitney U (normal approximation, tie and continuity corrected). effect = rank-biserial r (positive: a tends to exceed b). */
+  function mannWhitney(a, b) {
+    a = finite(a); b = finite(b); const n1 = a.length, n2 = b.length;
+    if (n1 < 2 || n2 < 2) return { U: NaN, p: NaN, effect: NaN, n1, n2 };
+    const { r, ties } = rankAvg([...a, ...b]), N = n1 + n2;
+    let R1 = 0; for (let i = 0; i < n1; i++) R1 += r[i];
+    const U = R1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sd = Math.sqrt(n1 * n2 / 12 * ((N + 1) - ties / (N * (N - 1))));
+    const z = sd > 0 ? (Math.abs(U - mu) - 0.5) / sd : 0;
+    return { U, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: 2 * U / (n1 * n2) - 1, n1, n2 };
+  }
+  /* Wilcoxon signed-rank on paired samples; effect = matched-pairs rank-biserial (positive: b > a). */
+  function wilcoxon(a, b) {
+    const d = []; for (let i = 0; i < a.length; i++) { const v = b[i] - a[i]; if (Number.isFinite(v) && v !== 0) d.push(v); }
+    const n = d.length; if (n < 5) return { p: NaN, effect: NaN, n };
+    const { r, ties } = rankAvg(d.map(Math.abs)); let Wp = 0, Wm = 0;
+    d.forEach((v, i) => { if (v > 0) Wp += r[i]; else Wm += r[i]; });
+    const mu = n * (n + 1) / 4, sd = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - ties / 48), z = sd > 0 ? (Math.abs(Wp - mu) - 0.5) / sd : 0;
+    return { Wp, Wm, z, p: Math.min(1, 2 * (1 - normCdf(Math.max(0, z)))), effect: (Wp - Wm) / (Wp + Wm), n };
+  }
+  function cohenKappa(a, b, labels) {
+    let n = 0; const cnt = new Map(), ca = new Map(), cb = new Map(); let agree = 0;
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i], y = b[i]; if (x == null || y == null || (labels && (!labels.includes(x) || !labels.includes(y)))) continue;
+      n++; if (x === y) agree++; ca.set(x, (ca.get(x) || 0) + 1); cb.set(y, (cb.get(y) || 0) + 1); cnt.set(x + '|' + y, (cnt.get(x + '|' + y) || 0) + 1);
+    }
+    if (!n) return { kappa: NaN, agreement: NaN, n };
+    let pe = 0; for (const [k, v] of ca) pe += (v / n) * ((cb.get(k) || 0) / n);
+    const po = agree / n; return { kappa: pe < 1 ? (po - pe) / (1 - pe) : NaN, agreement: po, n };
+  }
+
+  /* ---------------- EDF / EDF+ ---------------- */
+  function latin1(u8, o, l) { let s = ''; for (let i = o; i < o + l && i < u8.length; i++) s += String.fromCharCode(u8[i]); return s; }
+  function parseEDF(buf, name = '') {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    if (buf.byteLength < 256) throw new Error(`${name || 'File'} is too small to be an EDF file.`);
+    if (u8[0] === 255) throw new Error(`${name || 'File'} looks like BDF (24-bit); only 16-bit EDF/EDF+ is supported.`);
+    const h = (o, l) => latin1(u8, o, l).trim();
+    const version = h(0, 8), headerBytes = parseInt(h(184, 8), 10), reserved = h(192, 44), recDur = parseFloat(h(244, 8)), ns = parseInt(h(252, 4), 10);
+    if (version !== '0' || !(ns > 0) || headerBytes !== 256 * (ns + 1)) throw new Error(`${name || 'File'} is not a valid EDF file (header check failed).`);
+    let o = 256;
+    const field = (len) => { const a = []; for (let i = 0; i < ns; i++) { a.push(h(o, len)); o += len; } return a; };
+    const labels = field(16), transducer = field(80), dims = field(8), pmin = field(8).map(Number), pmax = field(8).map(Number), dmin = field(8).map(Number), dmax = field(8).map(Number), prefilter = field(80), nsamp = field(8).map((v) => parseInt(v, 10));
+    field(32);
+    const recSamples = nsamp.reduce((a, b) => a + b, 0), recBytes = recSamples * 2;
+    let nRec = parseInt(h(236, 8), 10); const avail = recBytes ? Math.floor((buf.byteLength - headerBytes) / recBytes) : 0;
+    if (!(nRec > 0) || nRec > avail) nRec = avail;
+    const offs = []; let acc = 0; for (let i = 0; i < ns; i++) { offs.push(acc); acc += nsamp[i] * 2; }
+    const sd = h(168, 8).split('.').map(Number), st = h(176, 8).split('.').map(Number);
+    const year = sd[2] >= 85 ? 1900 + sd[2] : 2000 + sd[2];
+    const start = { year, month: sd[1], day: sd[0], clock: (st[0] || 0) * 3600 + (st[1] || 0) * 60 + (st[2] || 0) };
+    const signals = labels.map((label, i) => {
+      const spr = nsamp[i], fs = recDur > 0 ? spr / recDur : NaN, gain = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i] || 1), off = pmin[i] - gain * dmin[i], so = offs[i], n = spr * nRec;
+      return {
+        label, unit: dims[i], fs, n, transducer: transducer[i], prefilter: prefilter[i], index: i, isAnnotation: label === 'EDF Annotations',
+        read(i0, len) {
+          const out = new Float32Array(len); let k = 0, idx = i0;
+          while (k < len) {
+            if (idx < 0 || idx >= n) { out[k++] = NaN; idx++; continue; }
+            const r = Math.floor(idx / spr), w = idx - r * spr, take = Math.min(spr - w, len - k);
+            let pos = headerBytes + r * recBytes + so + 2 * w;
+            for (let j = 0; j < take; j++, pos += 2) out[k++] = dv.getInt16(pos, true) * gain + off;
+            idx += take;
+          }
+          return out;
+        },
+      };
+    });
+    const edf = { name, edfPlus: reserved.startsWith('EDF+'), patient: h(8, 80), recording: h(88, 80), start, recDur, nRec, duration: nRec * recDur, signals };
+    edf.annotations = () => {
+      const out = [];
+      signals.forEach((s, i) => {
+        if (!s.isAnnotation) return;
+        for (let r = 0; r < nRec; r++) {
+          const b0 = headerBytes + r * recBytes + offs[i], b1 = b0 + nsamp[i] * 2; let p = b0;
+          while (p < b1) {
+            if (u8[p] === 0) { p++; continue; }
+            let q = p; while (q < b1 && u8[q] !== 0) q++;
+            const tal = latin1(u8, p, q - p); p = q + 1;
+            const parts = tal.split('\x14'), [on, du] = parts[0].split('\x15'), onset = parseFloat(on), duration = du !== undefined ? parseFloat(du) : 0;
+            for (let k = 1; k < parts.length; k++) if (parts[k]) out.push({ onset, duration, text: parts[k] });
+          }
+        }
+      });
+      return out;
+    };
+    return edf;
+  }
+
+  /* ---------------- WFDB (PhysioNet) ---------------- */
+  function parseWFDBHeader(text, name = '') {
+    const comments = [], lines = [];
+    for (const ln of text.split(/\r?\n/)) { const t = ln.trim(); if (!t) continue; if (t[0] === '#') comments.push(t.slice(1).trim()); else lines.push(t); }
+    if (!lines.length) throw new Error(`${name || 'Header'} is empty.`);
+    const rec = lines[0].split(/\s+/);
+    if (rec[0].includes('/')) throw new Error(`${name || 'Header'} is a multi-segment record, which this page does not read.`);
+    const nsig = parseInt(rec[1], 10), fsm = rec[2] ? rec[2].match(/^([\d.eE+-]+)/) : null, fs = fsm ? parseFloat(fsm[1]) : 250, nsamp = rec[3] ? parseInt(rec[3], 10) : NaN;
+    if (!(nsig >= 0) || lines.length < 1 + nsig) throw new Error(`${name || 'Header'} does not list ${nsig} signals.`);
+    const signals = [];
+    for (let i = 0; i < nsig; i++) {
+      const f = lines[1 + i].split(/\s+/), fm = (f[1] || '').match(/^(\d+)(?:x(\d+))?(?::(\d+))?(?:\+(\d+))?$/);
+      if (!fm) throw new Error(`Signal ${i + 1} in ${name || 'header'} has an unreadable format field.`);
+      let gain = 200, baseline = null, units = 'mV';
+      if (f[2]) { const gm = f[2].match(/^([-\d.eE+]+)(?:\(([-+\d]+)\))?(?:\/(.+))?$/); if (gm) { gain = parseFloat(gm[1]); if (gm[2] !== undefined) baseline = parseInt(gm[2], 10); if (gm[3]) units = gm[3]; } }
+      const adczero = f[4] !== undefined ? parseInt(f[4], 10) : 0;
+      signals.push({ file: f[0], fmt: +fm[1], spf: fm[2] ? +fm[2] : 1, byteOffset: fm[4] ? +fm[4] : 0, gain: gain || 200, baseline: baseline ?? adczero, units, desc: f.length > 8 ? f.slice(8).join(' ') : `signal ${i + 1}` });
+    }
+    const meta = {};
+    for (const c of comments) { const re = /([A-Za-z][\w ]*?):\s*([^:]+?)(?=\s+[A-Za-z][\w ]*?:|$)/g; let m; while ((m = re.exec(c))) meta[m[1].trim()] = m[2].trim(); }
+    return { name: rec[0], nsig, fs, nsamp, baseTime: rec[4] || null, baseDate: rec[5] || null, signals, comments, meta };
+  }
+  function wfdbChannels(hdr, files) {
+    const lookup = (fn) => { if (files.has(fn)) return files.get(fn); for (const [k, v] of files) if (k.toLowerCase() === fn.toLowerCase()) return v; return null; };
+    const byFile = new Map(); hdr.signals.forEach((s, i) => { if (!byFile.has(s.file)) byFile.set(s.file, []); byFile.get(s.file).push(i); });
+    const chans = new Array(hdr.nsig);
+    for (const [file, idxs] of byFile) {
+      const buf = lookup(file); if (!buf) throw new Error(`The data file ${file} for record ${hdr.name} was not among the files you chose.`);
+      const fmt = hdr.signals[idxs[0]].fmt, off = hdr.signals[idxs[0]].byteOffset, m = idxs.length;
+      if (idxs.some((i) => hdr.signals[i].fmt !== fmt)) throw new Error(`${file} mixes storage formats, which this page does not read.`);
+      if (idxs.some((i) => hdr.signals[i].spf !== 1)) throw new Error(`${file} uses several samples per frame, which this page does not read.`);
+      const bytes = { 80: 1, 16: 2, 61: 2, 24: 3, 32: 4, 212: 1.5 }[fmt];
+      if (!bytes) throw new Error(`WFDB format ${fmt} is not supported here (supported: 16, 32, 212, 24, 61, 80).`);
+      const total = Math.floor((buf.byteLength - off) / bytes), frames = Math.floor(total / m), n = Number.isFinite(hdr.nsamp) && hdr.nsamp > 0 ? Math.min(hdr.nsamp, frames) : frames;
+      const u8 = new Uint8Array(buf), dv = new DataView(buf);
+      const v16 = fmt === 16 && off % 2 === 0 ? new Int16Array(buf, off, Math.floor((buf.byteLength - off) / 2)) : null;
+      const v32 = fmt === 32 && off % 4 === 0 ? new Int32Array(buf, off, Math.floor((buf.byteLength - off) / 4)) : null;
+      idxs.forEach((si, pos) => {
+        const s = hdr.signals[si], g = s.gain, b = s.baseline;
+        let raw, bad;
+        if (fmt === 16) { raw = v16 ? (k) => v16[k] : (k) => dv.getInt16(off + 2 * k, true); bad = -32768; }
+        else if (fmt === 61) { raw = (k) => dv.getInt16(off + 2 * k, false); bad = -32768; }
+        else if (fmt === 32) { raw = v32 ? (k) => v32[k] : (k) => dv.getInt32(off + 4 * k, true); bad = -2147483648; }
+        else if (fmt === 24) { raw = (k) => { const p = off + 3 * k; let v = u8[p] | (u8[p + 1] << 8) | (u8[p + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; }; bad = -8388608; }
+        else if (fmt === 80) { raw = (k) => u8[off + k] - 128; bad = -128; }
+        else { raw = (k) => { const p = off + Math.floor(k / 2) * 3; let v = k % 2 === 0 ? u8[p] | ((u8[p + 1] & 0x0F) << 8) : u8[p + 2] | ((u8[p + 1] & 0xF0) << 4); if (v & 0x800) v -= 0x1000; return v; }; bad = -2048; }
+        chans[si] = {
+          label: s.desc, unit: s.units, fs: hdr.fs, n, gain: g, baseline: b, index: si,
+          read(i0, len) {
+            const out = new Float32Array(len);
+            for (let k = 0; k < len; k++) { const fr = i0 + k; if (fr < 0 || fr >= n) { out[k] = NaN; continue; } const d = raw(fr * m + pos); out[k] = d === bad ? NaN : (d - b) / g; }
+            return out;
+          },
+        };
+      });
+    }
+    return chans;
+  }
+
+  /* ---------------- delimited text ---------------- */
+  function parseTable(text) {
+    const lines = text.split(/\r?\n/).filter((l) => l.trim().length);
+    if (!lines.length) return { header: [], rows: [] };
+    const first = lines[0], counts = { '\t': first.split('\t').length, ',': first.split(',').length, ';': first.split(';').length };
+    let delim = '\t'; if (counts[','] > counts[delim]) delim = ','; if (counts[';'] > counts[delim]) delim = ';';
+    const split = counts[delim] > 1 ? (l) => l.split(delim).map((s) => s.trim().replace(/^"(.*)"$/, '$1')) : (l) => l.trim().split(/\s+/);
+    return { header: split(first), rows: lines.slice(1).map(split) };
+  }
+
+  /* ---------------- formatting ---------------- */
+  function fmt(v, d = 2) { if (!Number.isFinite(v)) return '–'; const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); return v.toFixed(d); }
+  function fmtSig(v, s = 3) { if (!Number.isFinite(v)) return '–'; if (v === 0) return '0'; const d = Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(v)))); return v.toFixed(Math.min(d, 6)); }
+  function fmtP(p) { if (!Number.isFinite(p)) return '–'; return p < 0.001 ? '<0.001' : p.toFixed(3); }
+  function fmtClock(sec) { if (!Number.isFinite(sec)) return '–'; let s = Math.round(sec) % 86400; if (s < 0) s += 86400; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+  function fmtDur(sec) { if (!Number.isFinite(sec)) return '–'; const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ---------------- cooperative scheduling for long jobs ---------------- */
+  function makeYielder(budgetMs = 30) {
+    if (typeof window === 'undefined') return async () => false;
+    let last = performance.now();
+    const ch = new MessageChannel(), q = [];
+    ch.port1.onmessage = () => { const r = q.shift(); if (r) r(); };
+    return async (force) => {
+      if (!force && performance.now() - last < budgetMs) return false;
+      await new Promise((r) => { q.push(r); ch.port2.postMessage(0); });
+      last = performance.now(); return true;
+    };
+  }
+
+  /* ======================= plotting (canvas) ======================= */
+  const Theme = {
+    tokens: ['bg', 'ink', 'muted', 'rule', 'grid', 'axis', 'accent', 'wash', 's1', 's2', 's3', 's4', 'heat0', 'heat1', 'heat2', 'heat3', 'heat4', 'heat5'],
+    col: null, plots: new Set(), font: '13px Inter, system-ui, sans-serif',
+    resolve() {
+      const p = document.createElement('span'); p.style.position = 'absolute'; p.style.visibility = 'hidden'; document.body.appendChild(p);
+      const c = {}; for (const t of this.tokens) { p.style.color = `var(--${t})`; c[t] = getComputedStyle(p).color; }
+      p.remove(); this.col = c; this.heat = [0, 1, 2, 3, 4, 5].map((i) => parseRGB(c['heat' + i])); return c;
+    },
+    get() { return this.col || this.resolve(); },
+    redrawAll() { this.resolve(); for (const p of this.plots) p.render(); },
+    init() {
+      if (this._init) return; this._init = true;
+      new MutationObserver(() => this.redrawAll()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => this.redrawAll());
+    },
+  };
+  function parseRGB(s) { const m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function heatColor(t) {
+    const H = Theme.heat; if (!Number.isFinite(t)) return [0, 0, 0, 0];
+    t = Math.max(0, Math.min(1, t)) * (H.length - 1); const i = Math.min(H.length - 2, Math.floor(t)), f = t - i;
+    return [H[i][0] + (H[i + 1][0] - H[i][0]) * f, H[i][1] + (H[i + 1][1] - H[i][1]) * f, H[i][2] + (H[i + 1][2] - H[i][2]) * f, 255];
+  }
+  const colorOf = (c, key) => (c[key] || key);
+  function niceStep(span, target) { const raw = span / Math.max(1, target), mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag; return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag; }
+  function niceTicks(min, max, target = 4) {
+    if (!(max > min)) return [min];
+    const st = niceStep(max - min, target), out = [];
+    for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
+    return out;
+  }
+  function logTicks(min, max) {
+    const out = []; const a = Math.floor(Math.log10(min)), b = Math.ceil(Math.log10(max));
+    const subs = b - a <= 2 ? [1, 2, 5] : [1];
+    for (let e = a; e <= b; e++) for (const m of subs) { const v = m * Math.pow(10, e); if (v >= min * 0.999 && v <= max * 1.001) out.push(v); }
+    return out;
+  }
+  function tickLabel(v) { const a = Math.abs(v); if (a >= 1e4) return Math.round(v).toLocaleString('en-US'); if (a >= 100 || v === 0) return String(Math.round(v * 100) / 100); if (a >= 1) return String(+v.toFixed(2)); return String(+v.toPrecision(2)); }
+
+  class Plot {
+    constructor(host, opts) {
+      Theme.init(); this.host = host; this.opts = opts || {};
+      host.classList.add('plot');
+      this.c = document.createElement('canvas'); this.o = document.createElement('canvas'); this.tip = document.createElement('div');
+      this.tip.className = 'tip'; this.tip.hidden = true; this.o.className = 'overlay';
+      host.replaceChildren(this.c, this.o, this.tip);
+      if (this.opts.ariaLabel) { host.setAttribute('role', 'img'); host.setAttribute('aria-label', this.opts.ariaLabel); }
+      host.tabIndex = 0; this.hover = null;
+      this.ro = new ResizeObserver(() => this.render()); this.ro.observe(host);
+      Theme.plots.add(this);
+      host.addEventListener('pointermove', (e) => this.onMove(e));
+      host.addEventListener('pointerdown', (e) => this.onMove(e));
+      host.addEventListener('pointerleave', () => { this.hover = null; this.drawOverlay(); });
+      host.addEventListener('click', (e) => this.onClick && this.onClick(e));
+      host.addEventListener('keydown', (e) => this.onKey && this.onKey(e));
+      host.addEventListener('blur', () => { this.hover = null; this.drawOverlay(); });
+    }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.ariaLabel) this.host.setAttribute('aria-label', o.ariaLabel); this.render(); }
+    prepare() {
+      const r = this.host.getBoundingClientRect(), W = Math.max(40, Math.round(r.width)), H = Math.max(40, Math.round(r.height)), dpr = Math.min(3, window.devicePixelRatio || 1);
+      for (const cv of [this.c, this.o]) { if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } }
+      const ctx = this.c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      this.W = W; this.H = H; this.dpr = dpr; this.col = Theme.get(); return ctx;
+    }
+    render() { if (!this.host.isConnected || !this.host.offsetParent && this.host.getClientRects().length === 0) return; const ctx = this.prepare(); ctx.font = Theme.font; this.draw(ctx); this.drawOverlay(); }
+    octx() { const ctx = this.o.getContext('2d'); ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H); return ctx; }
+    localXY(e) { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    showTip(rows, px, py) {
+      if (!rows || !rows.length) { this.tip.hidden = true; return; }
+      this.tip.replaceChildren();
+      for (const row of rows) {
+        const d = document.createElement('div'); d.className = row.head ? 'tip-head' : 'tip-row';
+        if (row.color) { const k = document.createElement('i'); k.style.background = colorOf(this.col, row.color); d.appendChild(k); }
+        const v = document.createElement('b'); v.textContent = row.value ?? ''; d.appendChild(v);
+        if (row.label) { const l = document.createElement('span'); l.textContent = row.label; d.appendChild(l); }
+        this.tip.appendChild(d);
+      }
+      this.tip.hidden = false;
+      const tw = this.tip.offsetWidth, th = this.tip.offsetHeight;
+      let x = px + 14; if (x + tw > this.W - 4) x = px - tw - 14; if (x < 4) x = 4;
+      let y = py - th / 2; if (y < 4) y = 4; if (y + th > this.H - 4) y = this.H - th - 4;
+      this.tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    }
+  }
+
+  function strokePath(ctx, xs, ys, xOf, yOf, x0, x1) {
+    /* Draws a polyline with NaN breaks; min/max decimation when points per pixel > 2. */
+    const n = ys.length; if (!n) return;
+    const dense = n > 2 * (x1 - x0);
+    ctx.beginPath(); let pen = false;
+    if (!dense) {
+      for (let i = 0; i < n; i++) { const y = ys[i]; if (!Number.isFinite(y)) { pen = false; continue; } const X = xOf(xs(i)), Y = yOf(y); if (pen) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); pen = true; } }
+    } else {
+      let col = null, mn = 0, mx = 0, first = 0, last = 0, has = false;
+      const flush = () => { if (!has) return; const a = yOf(first), b = yOf(mn), c = yOf(mx), d = yOf(last); if (pen) ctx.lineTo(col, a); else { ctx.moveTo(col, a); pen = true; } ctx.lineTo(col, b); ctx.lineTo(col, c); ctx.lineTo(col, d); has = false; };
+      for (let i = 0; i < n; i++) {
+        const y = ys[i]; const X = Math.round(xOf(xs(i)));
+        if (!Number.isFinite(y)) { flush(); pen = false; col = null; continue; }
+        if (X !== col) { flush(); col = X; mn = mx = first = last = y; has = true; } else { if (y < mn) mn = y; if (y > mx) mx = y; last = y; }
+      }
+      flush();
+    }
+    ctx.stroke();
+  }
+
+  /* Multi-track timeline sharing one time axis, with a synchronized crosshair. */
+  class TrackPlot extends Plot {
+    constructor(host, opts) { super(host, opts); this.layoutHeight(); }
+    layoutHeight() { const h = (this.opts.tracks || []).reduce((a, t) => a + t.h + 22, 0) + 30; this.host.style.height = h + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; this.layoutHeight(); this.render(); }
+    xTicks(t0, t1, w) {
+      const span = t1 - t0, steps = this.opts.xUnit === 's' ? [0.5, 1, 2, 5, 10, 20, 30, 60, 120] : [300, 600, 900, 1800, 3600, 7200, 10800, 14400, 21600, 43200, 86400];
+      const minPx = w < 520 ? 70 : 64; let st = steps[steps.length - 1];
+      for (const s of steps) if (w * s / span >= minPx) { st = s; break; }
+      const c0 = this.opts.clock0; const base = c0 == null ? 0 : c0; const out = [];
+      for (let v = Math.ceil((t0 + base) / st) * st - base; v <= t1; v += st) out.push(v);
+      return { ticks: out, step: st };
+    }
+    tLabel(t) { if (this.opts.xUnit === 's') return `${+t.toFixed(1)} s`; const c0 = this.opts.clock0; if (c0 == null) { const h = t / 3600; return Math.abs(h - Math.round(h)) < 1e-6 ? `${Math.round(h)} h` : `${h.toFixed(1)} h`; } return fmtClock(c0 + t); }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W; const L = W < 520 ? 44 : 56, R = 14, x0 = L, x1 = W - R;
+      const t0 = o.t0, t1 = o.t1; this.geom = { x0, x1, t0, t1, tracks: [] };
+      const xOf = (t) => x0 + (t - t0) / (t1 - t0) * (x1 - x0);
+      let y = 4;
+      ctx.textBaseline = 'middle'; ctx.lineWidth = 1;
+      for (const tr of o.tracks) {
+        const top = y + 20, bot = top + tr.h; this.geom.tracks.push({ tr, top, bot });
+        ctx.fillStyle = c.ink; ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.textAlign = 'left';
+        const ttl = tr.title + (tr.unit ? ` (${tr.unit})` : ''); ctx.fillText(ttl, x0, y + 9); const tw0 = ctx.measureText(ttl).width;
+        if (tr.note) { ctx.font = Theme.font; if (tw0 + ctx.measureText(tr.note).width + 18 < x1 - x0) { ctx.fillStyle = c.muted; ctx.textAlign = 'right'; ctx.fillText(tr.note, x1, y + 9); } }
+        ctx.font = Theme.font;
+        for (const b of tr.bands || []) { ctx.fillStyle = colorOf(c, b.color || 'wash'); const a = Math.max(x0, xOf(b.x0)), z = Math.min(x1, xOf(b.x1)); if (z > a) ctx.fillRect(a, top, z - a, tr.h); }
+        if (tr.heat) this.drawHeat(ctx, tr, top, xOf);
+        let yOf;
+        if (tr.cats) {
+          const nC = tr.cats.length; yOf = (v) => top + (v + 0.5) * tr.h / nC;
+          ctx.textAlign = 'right'; ctx.fillStyle = c.muted;
+          tr.cats.forEach((lab, i) => { ctx.fillText(lab, x0 - 8, yOf(i)); ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Math.round(yOf(i)) + 0.5); ctx.lineTo(x1, Math.round(yOf(i)) + 0.5); ctx.stroke(); });
+        } else if (tr.y) {
+          const { min, max } = tr.y, log = tr.y.log; const lo = log ? Math.log10(min) : min, hi = log ? Math.log10(max) : max;
+          yOf = (v) => { const u = log ? Math.log10(Math.max(v, 1e-12)) : v; return bot - (u - lo) / (hi - lo) * tr.h; };
+          const ticks = tr.y.ticks || (log ? logTicks(min, max) : niceTicks(min, max, tr.h < 90 ? 2 : 3));
+          ctx.textAlign = 'right';
+          const tf = (W < 520 && tr.y.fmtNarrow) || tr.y.fmt || tickLabel;
+          for (const v of ticks) { const Y = Math.round(yOf(v)) + 0.5; if (Y < top - 1 || Y > bot + 1) continue; if (!tr.heat) { ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); } ctx.fillStyle = c.muted; ctx.fillText(tf(v), x0 - 8, Y); }
+        }
+        this.geom.tracks[this.geom.tracks.length - 1].yOf = yOf;
+        if (yOf) {
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, top - 2, x1 - x0, tr.h + 4); ctx.clip();
+          for (const s of tr.series || []) this.drawSeries(ctx, s, xOf, yOf, x0, x1, tr);
+          ctx.restore();
+          for (const mk of tr.marks || []) this.drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1);
+        }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(bot) + 0.5); ctx.lineTo(x1, Math.round(bot) + 0.5); ctx.stroke();
+        y = bot + 2;
+      }
+      const { ticks } = this.xTicks(t0, t1, x1 - x0); ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.font = Theme.font;
+      const yb = y + 12; let lastX = -1e9;
+      for (const t of ticks) { const X = xOf(t); if (X - lastX < 48) continue; ctx.fillText(this.tLabel(t), Math.min(x1 - 18, Math.max(x0 + 18, X)), yb); ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y - 2); ctx.lineTo(Math.round(X) + 0.5, y + 3); ctx.stroke(); lastX = X; }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, this.H / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col; const xs = s.x ? (i) => s.x[i] : (i) => s.t0 + i * s.dt; ctx.strokeStyle = colorOf(c, s.color || 'ink'); ctx.fillStyle = ctx.strokeStyle;
+      ctx.globalAlpha = s.alpha ?? 1; ctx.lineWidth = s.width || 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'step') {
+        ctx.beginPath(); let prev = null;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; const X0 = xOf(xs(i)), X1 = xOf(xs(i) + s.dt); if (v == null || v < 0) { prev = null; continue; } const Y = yOf(v); if (prev === null) ctx.moveTo(X0, Y); else ctx.lineTo(X0, Y); ctx.lineTo(X1, Y); prev = v; }
+        ctx.stroke();
+        if (s.emph) { ctx.lineWidth = (s.width || 2) + 3; ctx.strokeStyle = colorOf(c, s.emph.color); ctx.beginPath(); for (let i = 0; i < s.y.length; i++) if (s.y[i] === s.emph.value) { const Y = yOf(s.y[i]); ctx.moveTo(xOf(xs(i)), Y); ctx.lineTo(xOf(xs(i) + s.dt), Y); } ctx.stroke(); }
+      } else if (s.kind === 'dots') {
+        const r = s.r || 3;
+        for (let i = 0; i < s.y.length; i++) { const v = s.y[i]; if (!Number.isFinite(v)) continue; ctx.beginPath(); ctx.arc(xOf(xs(i)), yOf(v), r, 0, TAU); ctx.fill(); }
+      } else if (s.kind === 'ticks') {
+        ctx.lineWidth = s.width || 1; ctx.beginPath(); for (let i = 0; i < s.y.length; i++) { if (!s.y[i]) continue; const X = Math.round(xOf(xs(i))) + 0.5; ctx.moveTo(X, yOf(s.yTop ?? 1)); ctx.lineTo(X, yOf(s.yBot ?? 0)); } ctx.stroke();
+      } else {
+        strokePath(ctx, xs, s.y, xOf, yOf, x0, x1);
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    drawMark(ctx, mk, xOf, yOf, top, bot, x0, x1) {
+      const c = this.col, X = xOf(mk.x), Y = yOf(mk.y); if (!Number.isFinite(X) || !Number.isFinite(Y)) return;
+      ctx.fillStyle = colorOf(c, mk.color || 'ink'); ctx.strokeStyle = c.bg; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      if (mk.text) {
+        ctx.font = '500 13px Inter, system-ui, sans-serif'; const tw = ctx.measureText(mk.text).width; let tx = X + 10, align = 'left';
+        if (tx + tw > x1) { tx = X - 10; align = 'right'; }
+        const ty = Math.min(bot - 8, Math.max(top + 8, Y + (mk.dy ?? 16)));
+        ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, Y + (ty > Y ? 5 : -5)); ctx.lineTo(align === 'left' ? tx - 3 : tx + 3, ty); ctx.stroke();
+        ctx.textAlign = align; ctx.fillStyle = c.ink; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(mk.text, tx, ty); ctx.fillText(mk.text, tx, ty); ctx.font = Theme.font;
+      }
+    }
+    drawHeat(ctx, tr, top, xOf) {
+      const hm = tr.heat, nx = hm.nx, ny = hm.ny; if (!nx || !ny) return;
+      const off = document.createElement('canvas'); off.width = nx; off.height = ny; const octx = off.getContext('2d'), img = octx.createImageData(nx, ny);
+      const lo = hm.vmin, hi = hm.vmax;
+      for (let r = 0; r < ny; r++) for (let i = 0; i < nx; i++) { const v = hm.values[r * nx + i], t = (v - lo) / (hi - lo), col = heatColor(t), p = ((ny - 1 - r) * nx + i) * 4; img.data[p] = col[0]; img.data[p + 1] = col[1]; img.data[p + 2] = col[2]; img.data[p + 3] = col[3]; }
+      octx.putImageData(img, 0, 0);
+      const X0 = xOf(hm.x0), X1 = xOf(hm.x1); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, X0, top, X1 - X0, tr.h);
+      if (hm.coi) {
+        const yOfP = (p) => { const u = (Math.log2(p) - Math.log2(hm.pmin)) / (Math.log2(hm.pmax) - Math.log2(hm.pmin)); return top + tr.h - u * tr.h; };
+        ctx.save(); ctx.beginPath(); ctx.rect(X0, top, X1 - X0, tr.h); ctx.clip(); ctx.beginPath(); ctx.moveTo(X0, top);
+        const step = Math.max(1, Math.floor(hm.coi.length / 400));
+        for (let i = 0; i < hm.coi.length; i += step) ctx.lineTo(xOf(hm.x0 + (i + 0.5) * hm.dx), Math.max(top, yOfP(Math.max(hm.coi[i], hm.pmin * 0.5))));
+        ctx.lineTo(X1, top); ctx.closePath(); ctx.fillStyle = this.col.bg; ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1; ctx.restore();
+      }
+    }
+    timeAt(px) { const g = this.geom; if (!g) return null; return g.t0 + (Math.min(g.x1, Math.max(g.x0, px)) - g.x0) / (g.x1 - g.x0) * (g.t1 - g.t0); }
+    onMove(e) { const [px, py] = this.localXY(e); const g = this.geom; if (!g || px < g.x0 - 6 || px > g.x1 + 6) { this.hover = null; this.drawOverlay(); return; } this.hover = { t: this.timeAt(px), py }; this.drawOverlay(); }
+    onKey(e) {
+      const g = this.geom; if (!g) return; const span = g.t1 - g.t0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const t = this.hover ? this.hover.t : g.t0 + span / 2; this.hover = { t: Math.min(g.t1, Math.max(g.t0, t + (e.key === 'ArrowRight' ? 1 : -1) * span * (e.shiftKey ? 0.1 : 0.01))), py: 40 }; this.drawOverlay(); }
+      else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+      else if (e.key === 'Enter' && this.hover && this.opts.onPick) this.opts.onPick(this.hover.t);
+    }
+    onClick(e) { if (this.opts.onPick && this.hover) this.opts.onPick(this.hover.t); }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      const X = Math.round(g.x0 + (this.hover.t - g.t0) / (g.t1 - g.t0) * (g.x1 - g.x0)) + 0.5, c = this.col;
+      ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, g.tracks[0].top - 2); ctx.lineTo(X, g.tracks[g.tracks.length - 1].bot); ctx.stroke(); ctx.globalAlpha = 1;
+      for (const gt of g.tracks) for (const s of gt.tr.series || []) {
+        if (!s.hoverDot || !gt.yOf) continue; const v = valueAt(s, this.hover.t); if (!Number.isFinite(v)) continue;
+        ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, gt.yOf(v), 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+      const rows = this.opts.tooltip ? this.opts.tooltip(this.hover.t) : [{ head: true, value: this.tLabel(this.hover.t) }];
+      this.showTip(rows, X, this.hover.py);
+    }
+  }
+  function valueAt(s, t) {
+    if (s.x) { let lo = 0, hi = s.x.length - 1; if (hi < 0) return NaN; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.x[m] <= t) lo = m; else hi = m; } return Math.abs(s.x[lo] - t) <= Math.abs(s.x[hi] - t) ? s.y[lo] : s.y[hi]; }
+    const i = Math.round((t - s.t0) / s.dt - (s.kind === 'step' ? 0.5 : 0)); return i >= 0 && i < s.y.length ? s.y[i] : NaN;
+  }
+
+  /* General x/y plot: linear or log axes, lines, points, paths, ellipses, categorical strips. */
+  class XYPlot extends Plot {
+    constructor(host, opts) { super(host, opts); if (opts.height) host.style.height = opts.height + 'px'; }
+    setOptions(o) { this.opts = { ...this.opts, ...o }; if (o.height) this.host.style.height = o.height + 'px'; this.render(); }
+    axisMap(ax, a, b) {
+      if (ax.type === 'log') { const lo = Math.log10(ax.min), hi = Math.log10(ax.max); return (v) => a + (Math.log10(Math.max(v, 1e-300)) - lo) / (hi - lo) * (b - a); }
+      return (v) => a + (v - ax.min) / (ax.max - ax.min) * (b - a);
+    }
+    draw(ctx) {
+      const o = this.opts, c = this.col, W = this.W, H = this.H, narrow = W < 420;
+      const L = o.yLabelWidth ?? (narrow ? 46 : 56), R = o.right ?? (narrow ? 12 : 18), T = o.top ?? 10, B = o.x.hideAxis ? 8 : 40;
+      let x0 = L, x1 = W - R, y0 = H - B, y1 = T; const xa = { ...o.x }, ya = { ...o.y };
+      if (o.equal) {
+        const pxw = x1 - x0, pxh = y0 - y1, ux = (xa.max - xa.min) / pxw, uy = (ya.max - ya.min) / pxh, u = Math.max(ux, uy);
+        const cx = (xa.max + xa.min) / 2, cy = (ya.max + ya.min) / 2; xa.min = cx - u * pxw / 2; xa.max = cx + u * pxw / 2; ya.min = cy - u * pxh / 2; ya.max = cy + u * pxh / 2;
+      }
+      const xOf = xa.type === 'cat' ? (v) => x0 + (v + 0.5) / xa.cats.length * (x1 - x0) : this.axisMap(xa, x0, x1), yOf = this.axisMap(ya, y0, y1);
+      this.geom = { x0, x1, y0, y1, xOf, yOf, xa, ya };
+      ctx.lineWidth = 1; ctx.textBaseline = 'middle';
+      const yt = ya.ticks || (ya.type === 'log' ? logTicks(ya.min, ya.max) : niceTicks(ya.min, ya.max, Math.max(2, Math.floor((y0 - y1) / 56))));
+      ctx.textAlign = 'right';
+      for (const v of yt) { const Y = Math.round(yOf(v)) + 0.5; if (Y < y1 - 1 || Y > y0 + 1) continue; ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((ya.fmt || tickLabel)(v), x0 - 8, Y); }
+      if (!xa.hideAxis) {
+        ctx.textAlign = 'center';
+        if (xa.type === 'cat') xa.cats.forEach((lab, i) => { ctx.fillStyle = c.ink; ctx.fillText(narrow && xa.short ? xa.short[i] : lab, xOf(i), y0 + 14); });
+        else {
+          const xt = xa.ticks || (xa.type === 'log' ? logTicks(xa.min, xa.max) : niceTicks(xa.min, xa.max, Math.max(2, Math.floor((x1 - x0) / (narrow ? 80 : 90)))));
+          let last = -1e9;
+          for (const v of xt) { const X = xOf(v); if (X < x0 - 1 || X > x1 + 1 || X - last < (narrow ? 34 : 40)) continue; last = X; ctx.strokeStyle = c.grid; if (o.xGrid) { ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y1); ctx.lineTo(Math.round(X) + 0.5, y0); ctx.stroke(); } ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, y0); ctx.lineTo(Math.round(X) + 0.5, y0 + 4); ctx.stroke(); ctx.fillStyle = c.muted; ctx.fillText((xa.fmt || tickLabel)(v), X, y0 + 14); }
+        }
+        if (xa.label) { ctx.fillStyle = c.muted; ctx.fillText(xa.label, (x0 + x1) / 2, y0 + 31); }
+        ctx.strokeStyle = c.axis; ctx.beginPath(); ctx.moveTo(x0, Math.round(y0) + 0.5); ctx.lineTo(x1, Math.round(y0) + 0.5); ctx.stroke();
+      }
+      if (ya.label) { ctx.save(); ctx.fillStyle = c.muted; ctx.textAlign = 'left'; ctx.fillText(ya.label, x0 + 4, y1 + 2); ctx.restore(); }
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y1 - 2, x1 - x0, y0 - y1 + 4); ctx.clip();
+      for (const s of o.series) this.drawSeries(ctx, s, xOf, yOf, x0, x1);
+      ctx.restore();
+      const labels = [];
+      for (const s of o.series) {
+        if (!s.label) continue; let lx, ly;
+        if (s.labelAt) { lx = xOf(s.labelAt[0]); ly = yOf(s.labelAt[1]); } else { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i < 0) continue; lx = xOf(s.x[i]); ly = yOf(s.y[i]); }
+        labels.push({ s, lx, ly });
+      }
+      ctx.font = '500 13px Inter, system-ui, sans-serif';
+      labels.sort((a, b) => a.ly - b.ly); let lastY = -1e9;
+      for (const lb of labels) {
+        const tw = ctx.measureText(lb.s.label).width; let tx = lb.lx + 8, al = 'left'; if (tx + tw > W - 2) { tx = lb.lx - 8; al = 'right'; }
+        let ty = Math.max(lb.ly + (lb.s.labelDy || 0), lastY + 16); ty = Math.min(ty, y0 - 4); lastY = ty;
+        ctx.textAlign = al; ctx.lineWidth = 4; ctx.strokeStyle = c.bg; ctx.strokeText(lb.s.label, tx, ty); ctx.fillStyle = c.ink; ctx.fillText(lb.s.label, tx, ty);
+      }
+      ctx.font = Theme.font;
+      for (const a of o.notes || []) { ctx.textAlign = a.align || 'left'; ctx.fillStyle = c[a.color || 'muted']; ctx.fillText(a.text, a.px ?? xOf(a.x), a.py ?? yOf(a.y)); }
+      if (o.empty) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(o.empty, (x0 + x1) / 2, (y0 + y1) / 2); }
+    }
+    drawSeries(ctx, s, xOf, yOf, x0, x1) {
+      const c = this.col, col = colorOf(c, s.color || 'ink'); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s.width || 2; ctx.globalAlpha = s.alpha ?? 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (s.dash) ctx.setLineDash(s.dash);
+      if (s.kind === 'points') {
+        const r = s.r || 4;
+        for (let i = 0; i < s.y.length; i++) { const X = xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; ctx.beginPath(); ctx.arc(X, Y, r, 0, TAU); ctx.fill(); if (s.ring !== false) { ctx.globalAlpha = 1; ctx.strokeStyle = c.bg; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = s.alpha ?? 1; } }
+      } else if (s.kind === 'ellipse') {
+        ctx.beginPath(); for (let k = 0; k <= 96; k++) { const a = TAU * k / 96, ex = s.cx + s.a * Math.cos(a) * Math.cos(s.th) - s.b * Math.sin(a) * Math.sin(s.th), ey = s.cy + s.a * Math.cos(a) * Math.sin(s.th) + s.b * Math.sin(a) * Math.cos(s.th); if (k) ctx.lineTo(xOf(ex), yOf(ey)); else ctx.moveTo(xOf(ex), yOf(ey)); } ctx.stroke();
+      } else if (s.kind === 'segments') {
+        ctx.beginPath(); for (const sg of s.segs) { ctx.moveTo(xOf(sg[0]) + (sg[4] || 0), yOf(sg[1])); ctx.lineTo(xOf(sg[2]) + (sg[5] || 0), yOf(sg[3])); } ctx.stroke();
+      } else if (s.kind === 'band') {
+        ctx.beginPath(); let started = false; for (let i = 0; i < s.x.length; i++) { const X = xOf(s.x[i]), Y = yOf(s.hi[i]); if (!Number.isFinite(Y)) continue; if (started) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); started = true; } }
+        for (let i = s.x.length - 1; i >= 0; i--) { const X = xOf(s.x[i]), Y = yOf(s.lo[i]); if (Number.isFinite(Y)) ctx.lineTo(X, Y); } ctx.closePath(); ctx.fill();
+      } else {
+        strokePath(ctx, (i) => s.x[i], s.y, xOf, yOf, x0, x1);
+        if (s.endDot) { let i = s.y.length - 1; while (i >= 0 && !Number.isFinite(s.y[i])) i--; if (i >= 0) { ctx.beginPath(); ctx.arc(xOf(s.x[i]), yOf(s.y[i]), 4, 0, TAU); ctx.fill(); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.stroke(); } }
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    onMove(e) {
+      const [px, py] = this.localXY(e), g = this.geom, o = this.opts; if (!g || !o.hover) return;
+      if (px < g.x0 - 8 || px > g.x1 + 8 || py < g.y1 - 8 || py > g.y0 + 8) { this.hover = null; this.drawOverlay(); return; }
+      if (o.hover === 'x') {
+        let best = null;
+        for (const s of o.series) { if (!s.hover || !s.x) continue; for (let i = 0; i < s.x.length; i++) { if (!Number.isFinite(s.y[i])) continue; const d = Math.abs(g.xOf(s.x[i]) - px); if (!best || d < best.d) best = { d, xv: s.x[i] }; } }
+        this.hover = best ? { xv: best.xv, px, py } : null;
+      } else {
+        let best = null;
+        for (const s of o.series) { if (!s.hover) continue; for (let i = 0; i < s.y.length; i++) { const X = g.xOf(s.x[i]) + (s.jitter ? s.jitter[i] : 0), Y = g.yOf(s.y[i]); if (!Number.isFinite(X) || !Number.isFinite(Y)) continue; const d = Math.hypot(X - px, Y - py); if (d < 24 && (!best || d < best.d)) best = { d, s, i, X, Y }; } }
+        this.hover = best;
+      }
+      this.drawOverlay();
+    }
+    onClick() { if (this.opts.onPick && this.hover && this.hover.s) this.opts.onPick(this.hover.s, this.hover.i); }
+    onKey(e) {
+      const o = this.opts; if (!o.hover || !this.geom) return;
+      if (e.key === 'Enter' && o.onPick && this.hover && this.hover.s) { o.onPick(this.hover.s, this.hover.i); return; }
+      const pts = []; for (const s of o.series) if (s.hover) for (let i = 0; i < s.y.length; i++) if (Number.isFinite(s.y[i])) pts.push({ s, i });
+      if (!pts.length) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); const g = this.geom;
+        if (o.hover === 'x') { const xs = [...new Set(pts.map((p) => p.s.x[p.i]))].sort((a, b) => a - b); let k = this.hover ? xs.indexOf(this.hover.xv) : -1; k = Math.max(0, Math.min(xs.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); this.hover = { xv: xs[k], px: g.xOf(xs[k]), py: (g.y0 + g.y1) / 2 }; }
+        else { let k = this.hover && this.hover.s ? pts.findIndex((p) => p.s === this.hover.s && p.i === this.hover.i) : -1; k = Math.max(0, Math.min(pts.length - 1, k + (e.key === 'ArrowRight' ? 1 : -1))); const p = pts[k]; this.hover = { s: p.s, i: p.i, X: g.xOf(p.s.x[p.i]) + (p.s.jitter ? p.s.jitter[p.i] : 0), Y: g.yOf(p.s.y[p.i]) }; }
+        this.drawOverlay();
+      } else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+    }
+    drawOverlay() {
+      if (!this.W) return; const ctx = this.octx(), g = this.geom, o = this.opts, c = this.col; if (!this.hover || !g) { this.tip.hidden = true; return; }
+      if (o.hover === 'x') {
+        const X = Math.round(g.xOf(this.hover.xv)) + 0.5; ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(X, g.y1); ctx.lineTo(X, g.y0); ctx.stroke(); ctx.globalAlpha = 1;
+        const rows = [{ head: true, value: (o.xTipFmt || tickLabel)(this.hover.xv) }];
+        for (const s of o.series) { if (!s.hover) continue; const i = s.x.indexOf(this.hover.xv); if (i < 0 || !Number.isFinite(s.y[i])) continue; ctx.fillStyle = colorOf(c, s.color); ctx.strokeStyle = c.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, g.yOf(s.y[i]), 4.5, 0, TAU); ctx.fill(); ctx.stroke(); rows.push({ color: s.color, value: (o.yTipFmt || tickLabel)(s.y[i]), label: s.name || '' }); }
+        this.showTip(rows, X, this.hover.py);
+      } else {
+        const h = this.hover; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.X, h.Y, (h.s.r || 4) + 3, 0, TAU); ctx.stroke();
+        const rows = o.tooltip ? o.tooltip(h.s, h.i) : [{ head: true, value: h.s.name || '' }, { value: tickLabel(h.s.y[h.i]), label: 'value' }];
+        this.showTip(rows, h.X, h.Y);
+      }
+    }
+  }
+
+  return {
+    TAU, isFiniteNum, nanmean, nanstd, finite, quantile, median, mad, sum, solve, lstsq, linreg, pearson,
+    rng, gaussAt, hashIndex, nextPow2, fft, hann, welch, bandPower, periodogram,
+    butter, sosfilt, sosfiltfilt, fillGaps, movingMedian, movingMean, detrendLinear, cwtMorlet,
+    autocorr, xcorr, findPeaks, parabolicPeak, normCdf, mannWhitney, wilcoxon, cohenKappa,
+    parseEDF, parseWFDBHeader, wfdbChannels, parseTable,
+    fmt, fmtSig, fmtP, fmtClock, fmtDur, esc, makeYielder,
+    Theme, heatColor, niceTicks, logTicks, tickLabel, Plot, TrackPlot, XYPlot, valueAt,
+  };
+})();
+
+</script>
+<script>
+/* p2-lib.js: daily-life gait from a lower-back accelerometer (LTMM-style records). Pure functions + simulated data. */
+const P2 = (() => {
+  'use strict';
+  const C = (typeof Core !== 'undefined') ? Core : require('./core.js');
+  const FS = 100;
+
+  /* ---------------- simulation ---------------- */
+  /* Gait parameters for one bout: cadence (steps/min), step-time CV, AR(1) persistence, L/R asymmetry, noise and amplitude */
+  function stepTimes(t0, dur, g, R) {
+    const ts = [t0 + R.u() * 0.3], T = 60 / g.cadence; let e = 0, k = 0;
+    while (ts[ts.length - 1] < t0 + dur) { e = g.phi * e + Math.sqrt(1 - g.phi * g.phi) * R.n(); const d = T * (1 + g.cv * e + (k % 2 ? g.asymT : -g.asymT)); ts.push(ts[ts.length - 1] + Math.max(0.25, d)); k++; }
+    return ts;
+  }
+  function makeWalker(bouts, salt) {
+    /* returns sample(t) for each axis during walking; bouts carry step times and gains */
+    const starts = bouts.map((b) => b.t0);
+    const find = (t) => { let lo = 0, hi = starts.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (starts[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r >= 0 && t < bouts[r].t1 ? bouts[r] : null; };
+    return { find };
+  }
+  function knotNoise(i, salt, knot) { const u = i / knot, k = Math.floor(u), f = u - k, a = C.gaussAt(k, salt), b = C.gaussAt(k + 1, salt), w = f * f * (3 - 2 * f); return a + (b - a) * w; }
+
+  function simulateDays(seed = 5, opt = {}) {
+    const R = C.rng(seed), clock0 = 9 * 3600, dur = opt.hours ? opt.hours * 3600 : 48 * 3600, nSec = dur;
+    const state = new Uint8Array(nSec); /* 0 lying, 1 sitting, 2 standing, 3 active, 4 walking */
+    const segs = [[0, 7, 0], [7, 7.25, 2], [7.25, 8, 1], [8, 12, 2], [12, 13, 1], [13.5, 14.2, 0], [14.2, 18, 2], [18, 20, 1], [20, 23, 1], [23, 24, 0]];
+    for (let s = 0; s < nSec; s++) {
+      const h = ((clock0 + s) / 3600) % 24; let st = 1;
+      for (const [a, b, v] of segs) if (h >= a && h < b) st = v;
+      if (st === 2 && C.gaussAt(Math.floor(s / 240), 77) > 0.4) st = 3;
+      if (st === 2 && C.gaussAt(Math.floor(s / 300), 78) < -0.5) st = 1;
+      state[s] = st;
+    }
+    const rate = (h) => (h >= 7 && h < 12 ? 14 : h >= 14.2 && h < 18 ? 11 : h >= 18 && h < 23 ? 4 : h >= 12 && h < 13.5 ? 5 : h >= 23 || h < 7 ? 0.25 : 3);
+    const bouts = [];
+    const addBout = (t0, d, lab) => {
+      t0 = Math.round(t0); d = Math.round(d); if (t0 < 0 || t0 + d >= nSec) return;
+      for (const b of bouts) if (t0 < b.t1 + 4 && t0 + d > b.t0 - 4) return;
+      const h = ((clock0 + t0) / 3600) % 24, short = d < 20, eve = h >= 18 || h < 7;
+      const g = { cadence: 103 + 4 * R.n() - (short ? 6 : 0) - (eve ? 3 : 0), cv: (short ? 0.05 : 0.028) * (eve ? 1.25 : 1), phi: 0.35, asymT: 0.012 + 0.01 * R.u(), noise: (short ? 0.05 : 0.03) * (eve ? 1.2 : 1), amp: 1 + 0.12 * R.n(), lab };
+      const b = { t0, t1: t0 + d, g }; b.ts = stepTimes(t0, d, g, R); bouts.push(b);
+    };
+    for (let s = 0; s < nSec; s += 60) { const h = ((clock0 + s) / 3600) % 24, lam = rate(h) / 60; if (R.u() < lam) addBout(s + R.u() * 60, Math.min(300, Math.max(9, Math.exp(Math.log(22) + 0.8 * R.n()))), 'free'); }
+    addBout((15 - 9) * 3600, 12 * 60, 'long walk'); addBout((24 + 10.5 - 9) * 3600, 8 * 60, 'long walk'); addBout((24 + 16 - 9) * 3600, 5 * 60, 'long walk');
+    bouts.sort((a, b) => a.t0 - b.t0);
+    for (const b of bouts) for (let s = b.t0; s < b.t1; s++) state[s] = 4;
+    return { clock0, dur, nSec, state, bouts };
+  }
+
+  function providerFromPlan(plan, salt = 11) {
+    const W = makeWalker(plan.bouts, salt), n = plan.dur * FS;
+    const posture = [[0.03, -0.99, 0.02], [0.9, -0.42, 0.03], [0.99, 0.08, 0.02], [0.97, 0.1, 0.03], [1.0, 0.07, 0.0]];
+    const noiseSd = [0.004, 0.006, 0.01, 0.012, 0];
+    function gen(axis, i0, len) {
+      const out = new Float32Array(len);
+      for (let k = 0; k < len; k++) {
+        const i = i0 + k; if (i < 0 || i >= n) { out[k] = NaN; continue; }
+        const s = Math.floor(i / FS), st = plan.state[Math.min(plan.nSec - 1, s)], t = i / FS;
+        let v = posture[st][axis] + noiseSd[st] * C.gaussAt(i * 3 + axis, salt);
+        if (st === 0 && C.gaussAt(Math.floor(s / 50), salt + 9) > 1.6) v = axis === 2 ? 0.96 : axis === 0 ? 0.05 : 0.1;  // side-lying spells
+        if (st === 3) v += 0.07 * knotNoise(i, salt + axis * 31, 22) + 0.03 * knotNoise(i, salt + axis * 57, 7);
+        if (st === 4) {
+          const b = W.find(t);
+          if (b) {
+            let lo = 0, hi = b.ts.length - 2; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (b.ts[m] <= t) lo = m; else hi = m; }
+            const j = b.ts[hi] <= t ? hi : lo, ph = (t - b.ts[j]) / (b.ts[j + 1] - b.ts[j]), side = j % 2 ? 1 : -1, g = b.g, a = g.amp * (1 + 0.12 * C.gaussAt(j, salt + 5));
+            const wv = 0.9 * Math.cos(C.TAU * ph) + 0.28 * Math.cos(2 * C.TAU * ph + 0.8), wap = 0.7 * Math.sin(C.TAU * ph + 0.5) + 0.22 * Math.sin(2 * C.TAU * ph), wml = side * (0.8 * Math.sin(Math.PI * ph) - 0.3) + 0.1 * Math.sin(C.TAU * ph);
+            const asym = 1 + side * 0.08;
+            v += [0.21 * a * asym * wv, 0.17 * a * asym * wap, 0.09 * a * wml][axis] + g.noise * (C.gaussAt(i * 3 + axis, salt + 3) * 0.7 + 0.6 * knotNoise(i, salt + 13 + axis, 9));
+          }
+        }
+        out[k] = v;
+      }
+      return out;
+    }
+    const ch = (axis, label) => ({ label, unit: 'g', fs: FS, n, read: (i0, len) => gen(axis, i0, len) });
+    return { v: ch(0, 'v-acceleration'), ap: ch(1, 'ap-acceleration'), ml: ch(2, 'ml-acceleration') };
+  }
+
+  function makeSimulatedHome(seed = 5) {
+    const plan = simulateDays(seed);
+    return { name: 'Simulated 2-day home recording', simulated: true, fs: FS, n: plan.dur * FS, clock0: plan.clock0, chans: providerFromPlan(plan, seed + 100), group: null, meta: {}, truth: plan };
+  }
+  function makeSimulatedCohort(seed = 21) {
+    const R = C.rng(seed), recs = [];
+    for (let i = 0; i < 38; i++) {
+      const faller = i >= 20, d = 38;
+      const g = { cadence: (faller ? 101 : 105) + 6 * R.n(), cv: (faller ? 0.036 : 0.028) * Math.exp(0.3 * R.n()), phi: faller ? 0.45 : 0.35, asymT: (faller ? 0.017 : 0.011) * Math.exp(0.4 * R.n()), noise: (faller ? 0.042 : 0.034) * Math.exp(0.25 * R.n()), amp: (faller ? 0.93 : 1) * (1 + 0.12 * R.n()) };
+      const b = { t0: 0.5, t1: d - 0.3, g }; b.ts = stepTimes(0.5, d, g, R);
+      const plan = { dur: d, nSec: d, state: new Uint8Array(d).fill(4), bouts: [b] };
+      const id = `${faller ? 'fl' : 'co'}${String(faller ? i - 19 : i + 1).padStart(3, '0')}_base`;
+      recs.push({ name: id, simulated: true, fs: FS, n: d * FS, clock0: null, chans: providerFromPlan(plan, seed * 13 + i), group: faller ? 'FL' : 'CO', meta: { Age: (72 + 6 * R.u()).toFixed(1) } });
+    }
+    return recs;
+  }
+
+  /* ---------------- records from WFDB ---------------- */
+  function recordFromWFDB(hdr, chans) {
+    const by = (re) => chans.find((c) => re.test(c.label));
+    const v = by(/^v[-_ ]?acc|vertical/i) || chans[0], ml = by(/^ml[-_ ]?acc|medio/i) || chans[1], ap = by(/^ap[-_ ]?acc|anter/i) || chans[2];
+    if (!v || !ml || !ap) throw new Error(`${hdr.name} does not have three acceleration channels.`);
+    const g = /^co/i.test(hdr.name) ? 'CO' : /^fl/i.test(hdr.name) ? 'FL' : null;
+    return { name: hdr.name, simulated: false, fs: hdr.fs, n: v.n, clock0: null, chans: { v, ml, ap }, group: g, meta: hdr.meta, units: v.unit };
+  }
+
+  /* ---------------- gait features ---------------- */
+  function demean(x) { const m = C.nanmean(x); return Float64Array.from(x, (v) => (Number.isFinite(v) ? v - m : 0)); }
+  const trigCache = new Map();
+  function trig(N) { let t = trigCache.get(N); if (t) return t; t = { c: new Float64Array(N), s: new Float64Array(N) }; for (let i = 0; i < N; i++) { t.c[i] = Math.cos(C.TAU * i / N); t.s[i] = Math.sin(C.TAU * i / N); } trigCache.set(N, t); return t; }
+  function harmonicRatio(x, N, evenOverOdd) {
+    const out = [], T = trig(N);
+    for (let s = 0; s + N <= x.length; s += N) {
+      let ev = 0, od = 0;
+      for (let k = 1; k <= 20; k++) { let re = 0, im = 0, idx = 0; for (let i = 0; i < N; i++) { re += x[s + i] * T.c[idx]; im -= x[s + i] * T.s[idx]; idx += k; if (idx >= N) idx -= N; } const m = Math.hypot(re, im); if (k % 2) od += m; else ev += m; }
+      if (od > 0 && ev > 0) out.push(evenOverOdd ? ev / od : od / ev);
+    }
+    return C.median(out);
+  }
+  function gaitFeatures(vIn, apIn, mlIn, fs) {
+    const v = demean(vIn), ap = demean(apIn), ml = demean(mlIn), n = v.length, f = {};
+    const P = C.periodogram(v, fs, 4096); let k = -1;
+    for (let i = 0; i < P.f.length; i++) if (P.f[i] >= 0.5 && P.f[i] <= 3 && (k < 0 || P.p[i] > P.p[k])) k = i;
+    let tot = 0; for (let i = 0; i < P.f.length; i++) if (P.f[i] >= 0.5 && P.f[i] <= 3) tot += P.p[i];
+    const kk = C.parabolicPeak(P.p, k), df = P.f[1] - P.f[0]; f.fd = kk * df; f.amp = P.p[k] / tot;
+    let l = k, r = k; while (l > 0 && P.p[l] > P.p[k] / 2) l--; while (r < P.p.length - 1 && P.p[r] > P.p[k] / 2) r++;
+    const il = l + (P.p[k] / 2 - P.p[l]) / (P.p[l + 1] - P.p[l] || 1), ir = r - 1 + (P.p[r - 1] - P.p[k] / 2) / (P.p[r - 1] - P.p[r] || 1);
+    f.width = (ir - il) * df; f.slope = f.amp / f.width;
+    const ac = C.autocorr(v, Math.min(n - 2, Math.round(2.4 * fs)), 1);
+    const guess = f.fd >= 1.2 ? fs / f.fd : fs / (2 * f.fd);
+    const peakIn = (a, b) => { let best = -1; for (let L = Math.max(1, Math.floor(a)); L <= Math.min(ac.length - 2, Math.ceil(b)); L++) if (Number.isFinite(ac[L]) && (best < 0 || ac[L] > ac[best])) best = L; return best; };
+    const L1 = peakIn(guess * 0.7, guess * 1.3), L2 = L1 > 0 ? peakIn(L1 * 1.6, L1 * 2.4) : -1;
+    f.stepReg = L1 > 0 ? ac[L1] : NaN; f.strideReg = L2 > 0 ? ac[L2] : NaN; f.sym = f.stepReg / f.strideReg;
+    const L2r = L2 > 0 ? C.parabolicPeak(ac, L2) : NaN; f.cadence = 120 * fs / L2r; f.strideLag = L2r;
+    if (L2 > 0) { const N = Math.round(L2r); f.hrV = harmonicRatio(v, N, true); f.hrAP = harmonicRatio(ap, N, true); f.hrML = harmonicRatio(ml, N, false); }
+    f.rmsV = Math.sqrt(C.sum(v.map((x) => x * x)) / n); f.rmsAP = Math.sqrt(C.sum(ap.map((x) => x * x)) / n); f.rmsML = Math.sqrt(C.sum(ml.map((x) => x * x)) / n);
+    return f;
+  }
+  /* Step events: peaks of low-passed vertical acceleration spaced near the step period. */
+  function stepEvents(vIn, fs, stepLag) {
+    const v = demean(vIn), y = C.sosfiltfilt(C.butter(4, Math.min(4, 3 * fs / stepLag), fs, 'low'), v, Math.round(fs));
+    const sd = Math.sqrt(C.sum(y.map((a) => a * a)) / y.length), pk = C.findPeaks(y, { minDist: Math.round(0.65 * stepLag), minProm: 0.3 * sd, wlen: Math.round(stepLag) });
+    const t = pk.map((i) => C.parabolicPeak(y, i) / fs), steps = [];
+    for (let i = 1; i < t.length; i++) steps.push(t[i] - t[i - 1]);
+    const med = C.median(steps), ok = steps.map((d) => d > 0.6 * med && d < 1.5 * med);
+    const strides = []; for (let i = 2; i < t.length; i++) strides.push(ok[i - 1] && ok[i - 2] ? t[i] - t[i - 2] : NaN);
+    const goodSteps = steps.filter((d, i) => ok[i]), m = C.nanmean(goodSteps), cv = 100 * C.nanstd(goodSteps) / m;
+    let persist = NaN; const sv = strides.filter(Number.isFinite);
+    if (sv.length >= 20) { const r = C.autocorr(C.detrendLinear(strides.map((x) => (Number.isFinite(x) ? x : C.nanmean(sv)))), 2, 1); persist = r[1]; }
+    return { t, n: t.length, stepCV: cv, meanStep: m, persist, nStrides: sv.length, yLP: y };
+  }
+
+  /* ---------------- daily-life pipeline ---------------- */
+  async function analyzeHome(rec, progress = () => {}) {
+    const yieldNow = C.makeYielder(), fs = rec.fs, nSec = Math.floor(rec.n / fs), chunk = 120;
+    const mv = new Float32Array(nSec), map = new Float32Array(nSec), mml = new Float32Array(nSec), sdm = new Float32Array(nSec);
+    for (let s0 = 0; s0 < nSec; s0 += chunk) {
+      const ns = Math.min(chunk, nSec - s0), len = ns * fs, V = rec.chans.v.read(s0 * fs, len), A = rec.chans.ap.read(s0 * fs, len), M = rec.chans.ml.read(s0 * fs, len);
+      for (let j = 0; j < ns; j++) {
+        let sv = 0, sa = 0, sm = 0, s1 = 0, s2 = 0, c = 0;
+        for (let k = j * fs; k < (j + 1) * fs; k++) { const v = V[k], a = A[k], m = M[k]; if (!(Number.isFinite(v) && Number.isFinite(a) && Number.isFinite(m))) continue; sv += v; sa += a; sm += m; const g = Math.sqrt(v * v + a * a + m * m); s1 += g; s2 += g * g; c++; }
+        const s = s0 + j; if (c > fs / 2) { mv[s] = sv / c; map[s] = sa / c; mml[s] = sm / c; sdm[s] = Math.sqrt(Math.max(0, s2 / c - (s1 / c) ** 2)); } else { mv[s] = NaN; map[s] = NaN; mml[s] = NaN; sdm[s] = NaN; }
+      }
+      if ((s0 / chunk) % 20 === 0) { progress(0.6 * s0 / nSec, 'Scanning posture and movement'); await yieldNow(); }
+    }
+    /* orientation: during clearly moving seconds the vertical axis carries gravity; its sign fixes "upright" */
+    const moving = []; for (let s = 0; s < nSec; s++) if (sdm[s] > 0.05 && Number.isFinite(mv[s])) moving.push(mv[s]);
+    const sign = C.median(moving) < 0 ? -1 : 1;
+    const cls = new Uint8Array(nSec); /* 0 lying, 1 upright still, 2 upright active, 3 walking, 9 no data */
+    for (let s = 0; s < nSec; s++) { const up = sign * mv[s]; if (!Number.isFinite(up)) cls[s] = 9; else if (up < 0.5) cls[s] = 0; else if (sdm[s] < 0.025) cls[s] = 1; else cls[s] = 2; }
+    /* walking: periodic vertical acceleration in a 4-s window (step and stride autocorrelation peaks) */
+    const walk = new Uint8Array(nSec);
+    for (let s = 2; s < nSec - 2; s += 2) {
+      if (cls[s] !== 2 && cls[s + 1] !== 2) continue;
+      if (!(sdm[s] > 0.04 && sdm[s] < 0.9)) continue;
+      const x = rec.chans.v.read((s - 1) * fs, 4 * fs), ac = C.autocorr(x, Math.round(1.7 * fs), Math.round(0.25 * fs));
+      let L1 = -1; for (let L = Math.round(0.27 * fs); L <= Math.round(0.8 * fs); L++) if (Number.isFinite(ac[L]) && ac[L] > ac[L - 1] && ac[L] >= ac[L + 1] && (L1 < 0 || ac[L] > ac[L1])) L1 = L;
+      if (L1 < 0 || ac[L1] < 0.3) continue;
+      let r2 = -1; for (let L = Math.round(1.7 * L1); L <= Math.min(ac.length - 1, Math.round(2.3 * L1)); L++) if (ac[L] > r2) r2 = ac[L];
+      if (r2 >= 0.3) { walk[s] = 1; walk[s + 1] = 1; }
+      if (s % 2000 === 0) { progress(0.6 + 0.15 * s / nSec, 'Finding walking bouts'); await yieldNow(); }
+    }
+    const bouts = [];
+    for (let s = 0; s < nSec;) {
+      if (!walk[s]) { s++; continue; }
+      let e = s, last = s; while (e < nSec && (walk[e] || e - last <= 2)) { if (walk[e]) last = e; e++; }
+      if (last + 1 - s >= 10) bouts.push({ s0: s, s1: last + 1, dur: last + 1 - s });
+      s = last + 1;
+    }
+    for (const b of bouts) for (let s = b.s0; s < b.s1; s++) cls[s] = 3;
+    /* gait features per 10-s window and per bout */
+    const wins = [];
+    for (let bi = 0; bi < bouts.length; bi++) {
+      const b = bouts[bi], len = b.dur * fs, V = rec.chans.v.read(b.s0 * fs, len), A = rec.chans.ap.read(b.s0 * fs, len), M = rec.chans.ml.read(b.s0 * fs, len);
+      const nw = Math.max(1, Math.floor(b.dur / 10)), wf = [];
+      for (let w = 0; w < nw; w++) { const a = w * 10 * fs, z = nw === 1 ? len : a + 10 * fs, f = gaitFeatures(V.subarray(a, z), A.subarray(a, z), M.subarray(a, z), fs); f.bout = bi; f.t = b.s0 + (a / fs) + 5; wf.push(f); wins.push(f); }
+      const med = (k) => C.median(wf.map((f) => f[k]));
+      b.f = {}; for (const k of ['cadence', 'stepReg', 'strideReg', 'sym', 'hrV', 'hrAP', 'hrML', 'fd', 'amp', 'width', 'rmsV']) b.f[k] = med(k);
+      const se = stepEvents(V, fs, Number.isFinite(b.f.cadence) ? 60 * fs / b.f.cadence : 55);
+      b.steps = se.n; b.stepCV = se.stepCV; b.persist = se.persist;
+      if (bi % 25 === 0) { progress(0.75 + 0.2 * bi / Math.max(1, bouts.length), 'Measuring gait in each bout'); await yieldNow(); }
+    }
+    progress(0.97, 'Summaries'); await yieldNow(true);
+    return summarizeHome(rec, { nSec, mv, map, mml, sdm, cls, bouts, wins, sign });
+  }
+
+  function summarizeHome(rec, r) {
+    const { nSec, bouts, wins, cls } = r, days = nSec / 86400, walkSec = C.sum(bouts.map((b) => b.dur));
+    const med = (arr, k) => C.median(arr.map((x) => x[k]));
+    const longW = wins.filter((w) => bouts[w.bout].dur >= 30);
+    r.summary = {
+      days, walkMinPerDay: walkSec / 60 / days, boutsPerDay: bouts.length / days, medBout: C.median(bouts.map((b) => b.dur)), p90Bout: C.quantile(bouts.map((b) => b.dur), 0.9),
+      longShare: C.sum(bouts.filter((b) => b.dur >= 30).map((b) => b.dur)) / walkSec,
+      lyingH: Array.from(cls).filter((c) => c === 0).length / 3600 / days,
+      all: {}, long: {},
+    };
+    for (const k of ['cadence', 'stepReg', 'strideReg', 'sym', 'hrV', 'hrAP', 'hrML', 'amp', 'width']) { r.summary.all[k] = med(wins, k); r.summary.long[k] = med(longW, k); }
+    r.summary.stepCV = C.median(bouts.filter((b) => b.dur >= 20).map((b) => b.stepCV));
+    r.summary.persist = C.median(bouts.map((b) => b.persist));
+    /* hour-of-day profile (clock hours if known, else hours since start) */
+    const hourOf = (s) => Math.floor((((rec.clock0 ?? 0) + s) / 3600) % 24);
+    const hourMin = new Float64Array(24), hourCad = Array.from({ length: 24 }, () => []), hourReg = Array.from({ length: 24 }, () => []);
+    for (const b of bouts) for (let s = b.s0; s < b.s1; s++) hourMin[hourOf(s)] += 1 / 60 / days;
+    for (const w of wins) { hourCad[hourOf(w.t)].push(w.cadence); hourReg[hourOf(w.t)].push(w.stepReg); }
+    r.hourly = Array.from({ length: 24 }, (_, h) => ({ h, min: hourMin[h], cad: C.median(hourCad[h]), reg: C.median(hourReg[h]), n: hourCad[h].length }));
+    /* variability across timescales: SD of step regularity within bouts, between bouts in an hour, between hours in a day, between days */
+    const dayOf = (s) => Math.floor(((rec.clock0 ?? 0) + s) / 86400);
+    const groupSD = (items, key, by) => { const g = new Map(); for (const it of items) { const k = by(it); if (!g.has(k)) g.set(k, []); g.get(k).push(it[key]); } const sds = []; for (const v of g.values()) { const f = v.filter(Number.isFinite); if (f.length >= 3) sds.push(C.nanstd(f)); } return C.median(sds); };
+    const bRows = bouts.map((b) => ({ reg: b.f.stepReg, cad: b.f.cadence, t: b.s0 }));
+    const hRows = []; { const g = new Map(); for (const b of bRows) { const k = dayOf(b.t) * 24 + hourOf(b.t); if (!g.has(k)) g.set(k, []); g.get(k).push(b); } for (const [k, v] of g) hRows.push({ reg: C.median(v.map((x) => x.reg)), cad: C.median(v.map((x) => x.cad)), day: Math.floor(k / 24), n: v.length }); }
+    const dRows = []; { const g = new Map(); for (const h of hRows) { if (!g.has(h.day)) g.set(h.day, []); g.get(h.day).push(h); } for (const v of g.values()) dRows.push({ reg: C.median(v.map((x) => x.reg)), cad: C.median(v.map((x) => x.cad)) }); }
+    r.scales = [
+      { label: 'within a bout', reg: groupSD(wins.map((w) => ({ reg: w.stepReg, b: w.bout })), 'reg', (x) => x.b), cad: groupSD(wins.map((w) => ({ cad: w.cadence, b: w.bout })), 'cad', (x) => x.b) },
+      { label: 'between bouts, same hour', reg: groupSD(bRows, 'reg', (x) => dayOf(x.t) * 24 + hourOf(x.t)), cad: groupSD(bRows, 'cad', (x) => dayOf(x.t) * 24 + hourOf(x.t)) },
+      { label: 'between hours, same day', reg: groupSD(hRows, 'reg', (x) => x.day), cad: groupSD(hRows, 'cad', (x) => x.day) },
+      { label: 'between days', reg: dRows.length >= 2 ? C.nanstd(dRows.map((x) => x.reg)) : NaN, cad: dRows.length >= 2 ? C.nanstd(dRows.map((x) => x.cad)) : NaN },
+    ];
+    /* how much walking is enough: running median of step regularity vs cumulative walking minutes */
+    const ord = wins.filter((w) => Number.isFinite(w.stepReg)).sort((a, b) => a.t - b.t), conv = { x: [], y: [] }; const acc = [];
+    ord.forEach((w, i) => { acc.push(w.stepReg); if (i % 3 === 2 || i === ord.length - 1) { conv.x.push(acc.length * 10 / 60); conv.y.push(C.median(acc)); } });
+    const fin = conv.y[conv.y.length - 1]; let stableAt = NaN;
+    for (let i = conv.y.length - 1; i >= 0; i--) { if (Math.abs(conv.y[i] - fin) > 0.02) { stableAt = conv.x[Math.min(conv.x.length - 1, i + 1)]; break; } if (i === 0) stableAt = conv.x[0]; }
+    r.convergence = { ...conv, final: fin, stableAt };
+    r.rec = rec;
+    return r;
+  }
+
+  /* ---------------- lab walk (short straight walk) ---------------- */
+  function analyzeWalk(rec) {
+    const fs = rec.fs, trim = Math.round(2 * fs), n = rec.n, a = Math.min(trim, Math.floor(n / 4)), z = Math.max(a + fs * 4, n - trim);
+    const V = rec.chans.v.read(a, z - a), A = rec.chans.ap.read(a, z - a), M = rec.chans.ml.read(a, z - a);
+    const f = gaitFeatures(V, A, M, fs), se = stepEvents(V, fs, Number.isFinite(f.cadence) ? 60 * fs / f.cadence : 55);
+    return { name: rec.name, group: rec.group, meta: rec.meta, dur: (z - a) / fs, ...f, steps: se.n, stepCV: se.stepCV, persist: se.persist, nStrides: se.nStrides };
+  }
+  const FEATURES = [
+    { k: 'stepReg', label: 'Step regularity', unit: '', d: 2, help: 'first autocorrelation peak of vertical acceleration' },
+    { k: 'strideReg', label: 'Stride regularity', unit: '', d: 2, help: 'second autocorrelation peak' },
+    { k: 'sym', label: 'Step symmetry', unit: '', d: 2, help: 'step / stride regularity' },
+    { k: 'cadence', label: 'Cadence', unit: 'steps/min', d: 0, help: 'from the stride autocorrelation lag' },
+    { k: 'width', label: 'Dominant-peak width', unit: 'Hz', d: 3, help: 'half-power width of the vertical spectrum peak' },
+    { k: 'amp', label: 'Dominant-peak power share', unit: '', d: 2, help: 'peak power / power in 0.5–3 Hz' },
+    { k: 'hrAP', label: 'Harmonic ratio, AP', unit: '', d: 2, help: 'even / odd stride harmonics' },
+    { k: 'hrV', label: 'Harmonic ratio, vertical', unit: '', d: 2, help: 'even / odd stride harmonics' },
+    { k: 'hrML', label: 'Harmonic ratio, ML', unit: '', d: 2, help: 'odd / even stride harmonics' },
+    { k: 'stepCV', label: 'Step-time CV', unit: '%', d: 1, help: 'from peak-detected steps' },
+    { k: 'persist', label: 'Stride-time persistence', unit: '', d: 2, help: 'lag-1 autocorrelation of stride times' },
+  ];
+  function compareGroups(rows) {
+    return FEATURES.map((F) => {
+      const a = rows.filter((r) => r.group === 'CO').map((r) => r[F.k]), b = rows.filter((r) => r.group === 'FL').map((r) => r[F.k]);
+      const mw = C.mannWhitney(b, a);
+      return { ...F, medCO: C.median(a), medFL: C.median(b), nCO: C.finite(a).length, nFL: C.finite(b).length, p: mw.p, effect: mw.effect };
+    });
+  }
+  function boutCSV(r) {
+    const rows = ['bout,start_s,clock,duration_s,steps,cadence,step_reg,stride_reg,symmetry,hr_v,hr_ap,hr_ml,dom_freq_hz,peak_share,peak_width_hz,step_cv_pct,stride_persistence'];
+    r.bouts.forEach((b, i) => rows.push([i + 1, b.s0, r.rec.clock0 == null ? '' : C.fmtClock(r.rec.clock0 + b.s0), b.dur, b.steps, ...['cadence', 'stepReg', 'strideReg', 'sym', 'hrV', 'hrAP', 'hrML', 'fd', 'amp', 'width'].map((k) => C.fmtSig(b.f[k], 4)), C.fmtSig(b.stepCV, 3), C.fmtSig(b.persist, 3)].join(',')));
+    return rows.join('\n');
+  }
+  return { FS, makeSimulatedHome, makeSimulatedCohort, recordFromWFDB, gaitFeatures, stepEvents, analyzeHome, summarizeHome, analyzeWalk, compareGroups, FEATURES, boutCSV };
+})();
+
+</script>
+<script>
+{
+  const C = Core, $ = (s) => document.querySelector(s);
+  const statusEl = $('#status'), prog = $('#prog'), bar = prog.querySelector('i');
+  const st = { home: null, cohort: null, cohortRows: null, sel: 0, busy: false, walkRec: null };
+  let acto = null, stride = null, boutsPlot = null, convPlot = null; const dotPlots = [];
+  const setStatus = (html, err) => { statusEl.innerHTML = html; statusEl.classList.toggle('err', !!err); };
+  const progress = (f, label) => { prog.classList.add('on'); bar.style.width = `${Math.round(f * 100)}%`; if (label) statusEl.textContent = `${label}…`; };
+  const CLS = ['Lying', 'Upright, still', 'Upright, moving', 'Walking'];
+  const elapsed = (s) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} into the recording`;
+
+  class ActoPlot extends C.Plot {
+    layout() { const r = this.opts.res; if (!r) return { rows: 1 }; const off = r.rec.clock0 ?? 0; return { off, rows: Math.ceil((off + r.nSec) / 86400) }; }
+    resize() { const { rows } = this.layout(); this.host.style.height = `${rows * 44 + 40}px`; }
+    draw(ctx) {
+      const r = this.opts.res, c = this.col, W = this.W; if (!r) { ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ctx.fillText(this.opts.empty || '', W / 2, 30); return; }
+      const { off, rows } = this.layout(), L = W < 520 ? 48 : 60, x0 = L, x1 = W - 12, rowH = 30, gap = 14, top = 6;
+      const xOf = (sec) => x0 + sec / 86400 * (x1 - x0); this.geom = { x0, x1, rowH, gap, top, off, rows };
+      ctx.textBaseline = 'middle';
+      if (!r.runs) { const runs = []; let s = 0; while (s < r.nSec) { const k = r.cls[s]; let e = s; while (e < r.nSec && r.cls[e] === k) e++; runs.push([k, s, e]); s = e; } r.runs = runs; }
+      for (let d = 0; d < rows; d++) {
+        const y = top + d * (rowH + gap); ctx.fillStyle = c.muted; ctx.textAlign = 'right'; ctx.fillText(`Day ${d + 1}`, x0 - 10, y + rowH / 2);
+        ctx.strokeStyle = c.grid; ctx.strokeRect(x0 + 0.5, y + 0.5, x1 - x0 - 1, rowH - 1);
+        const a = d * 86400 - off, b = a + 86400;
+        for (const [k, s, e] of r.runs) {
+          if (e <= a || s >= b || k === 1 || k === 9) continue;
+          const xa = xOf(Math.max(s, a) - a), xb = xOf(Math.min(e, b) - a);
+          if (k === 0) { ctx.fillStyle = c.wash; ctx.fillRect(xa, y, Math.max(0.5, xb - xa), rowH); }
+          else if (k === 2) { ctx.fillStyle = c.axis; ctx.fillRect(xa, y + rowH * 0.62, Math.max(0.6, xb - xa), rowH * 0.38); }
+          else if (k === 3) { ctx.fillStyle = c.s1; ctx.fillRect(xa, y, Math.max(1.2, xb - xa), rowH); }
+        }
+        if (d * 86400 - off < 0 || (d + 1) * 86400 - off > r.nSec) { ctx.fillStyle = c.muted; ctx.textAlign = 'left'; }
+      }
+      const b = r.bouts[st.sel];
+      if (b && st.walkRec === null) { const d = Math.floor((off + b.s0) / 86400), y = top + d * (rowH + gap), xa = xOf(off + b.s0 - d * 86400), xb = xOf(off + b.s1 - d * 86400); ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.strokeRect(xa - 2, y - 2, Math.max(3, xb - xa) + 4, rowH + 4); ctx.lineWidth = 1; }
+      const yb = top + rows * (rowH + gap) + 2, known = r.rec.clock0 != null, step = W < 520 ? 6 : 3;
+      ctx.fillStyle = c.muted; ctx.textAlign = 'center';
+      for (let h = 0; h <= 24; h += step) { const X = xOf(h * 3600); ctx.fillText(known ? `${String(h % 24).padStart(2, '0')}:00` : `${h} h`, Math.min(x1 - 16, Math.max(x0 + 16, X)), yb + 6); }
+    }
+    pick(px, py) {
+      const g = this.geom, r = this.opts.res; if (!g || !r) return null;
+      const d = Math.floor((py - g.top + g.gap / 2) / (g.rowH + g.gap)); if (d < 0 || d >= g.rows || px < g.x0 || px > g.x1) return null;
+      const sec = d * 86400 - g.off + (px - g.x0) / (g.x1 - g.x0) * 86400, tol = 4 / (g.x1 - g.x0) * 86400;
+      let best = -1, bd = Infinity; r.bouts.forEach((b, i) => { const dist = sec < b.s0 ? b.s0 - sec : sec > b.s1 ? sec - b.s1 : 0; if (dist <= tol && dist < bd) { bd = dist; best = i; } });
+      return { d, sec, bout: best };
+    }
+    onMove(e) { const [px, py] = this.localXY(e); this.hover = this.pick(px, py); if (this.hover) { this.hover.px = px; this.hover.py = py; } this.drawOverlay(); }
+    onClick() { if (this.hover && this.hover.bout >= 0) selectBout(this.hover.bout); }
+    onKey(e) {
+      const r = this.opts.res; if (!r || !r.bouts.length) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const i = Math.max(0, Math.min(r.bouts.length - 1, (this.hover && this.hover.bout >= 0 ? this.hover.bout : st.sel) + (e.key === 'ArrowRight' ? 1 : -1))); const b = r.bouts[i], g = this.geom, d = Math.floor((g.off + b.s0) / 86400); this.hover = { bout: i, d, sec: b.s0, px: g.x0 + (g.off + b.s0 - d * 86400) / 86400 * (g.x1 - g.x0), py: g.top + d * (g.rowH + g.gap) + g.rowH / 2 }; this.drawOverlay(); }
+      else if (e.key === 'Enter' && this.hover && this.hover.bout >= 0) selectBout(this.hover.bout);
+      else if (e.key === 'Escape') { this.hover = null; this.drawOverlay(); }
+    }
+    drawOverlay() {
+      if (!this.W) return; this.octx(); const h = this.hover, r = this.opts.res; if (!h || !r) { this.tip.hidden = true; return; }
+      const clock = (s) => (r.rec.clock0 != null ? C.fmtClock(r.rec.clock0 + s) : elapsed(s));
+      if (h.bout >= 0) {
+        const b = r.bouts[h.bout];
+        this.showTip([{ head: true, value: `Bout ${h.bout + 1} at ${clock(b.s0)}` }, { value: `${b.dur} s`, label: `${b.steps} steps` }, { color: 's1', value: C.fmt(b.f.cadence, 0), label: 'steps/min' }, { value: C.fmt(b.f.stepReg, 2), label: 'step regularity' }, { value: C.fmt(b.f.hrAP, 2), label: 'harmonic ratio AP' }], h.px, h.py);
+      } else { const s = Math.max(0, Math.min(r.nSec - 1, Math.floor(h.sec))); this.showTip([{ head: true, value: clock(s) }, { value: r.cls[s] === 9 ? 'No data' : CLS[r.cls[s]], label: '' }], h.px, h.py); }
+    }
+  }
+
+  function selectBout(i) { st.sel = i; st.walkRec = null; if (acto) acto.render(); renderStride(); }
+
+  function renderStride() {
+    let rec, s0, len, title;
+    const maxLen = $('#stride').clientWidth < 520 ? 6 : 12;
+    if (st.walkRec) { rec = st.walkRec; s0 = Math.min(2, rec.n / rec.fs / 4); len = Math.min(maxLen, rec.n / rec.fs - 2 * s0); title = `Lab walk ${rec.name}${rec.group ? ` (${rec.group === 'FL' ? 'faller' : 'non-faller'})` : ''}`; }
+    else if (st.home && st.home.bouts.length) { const b = st.home.bouts[st.sel]; rec = st.home.rec; s0 = b.s0 + (b.dur > 14 ? 1 : 0); len = Math.min(maxLen, b.dur - (b.dur > 14 ? 1 : 0)); const clock = rec.clock0 != null ? C.fmtClock(rec.clock0 + b.s0) : elapsed(b.s0); title = `Bout ${st.sel + 1}: ${clock}, ${b.dur} s, ${C.fmt(b.f.cadence, 0)} steps/min, step regularity ${C.fmt(b.f.stepReg, 2)}`; }
+    else return;
+    const fs = rec.fs, i0 = Math.round(s0 * fs), n = Math.round(len * fs);
+    const dm = (x) => { const m = C.nanmean(x); return Float64Array.from(x, (v) => v - m); };
+    const V = dm(rec.chans.v.read(i0, n)), A = dm(rec.chans.ap.read(i0, n)), M = dm(rec.chans.ml.read(i0, n));
+    const f = P2.gaitFeatures(V, A, M, fs), se = P2.stepEvents(V, fs, Number.isFinite(f.cadence) ? 60 * fs / f.cadence : 55);
+    const lim = Math.max(0.15, ...[V, A, M].map((x) => C.quantile(Array.from(x, Math.abs), 0.995))) * 1.1;
+    const tr = (title2, color, y, extra = []) => ({ title: title2, unit: 'g', h: 84, y: { min: -lim, max: lim, ticks: [-lim * 0.6, 0, lim * 0.6].map((v) => +v.toFixed(2)), fmt: (v) => v.toFixed(2) }, series: [{ kind: 'line', color, width: 1.6, t0: 0, dt: 1 / fs, y, hoverDot: true }, ...extra] });
+    const stepY = se.t.map((t) => V[Math.min(n - 1, Math.round(t * fs))]);
+    const opts = { xUnit: 's', t0: 0, t1: len, clock0: null, tracks: [tr('Vertical', 's1', V, [{ kind: 'dots', color: 'ink', r: 3.5, x: se.t, y: stepY }]), tr('Anteroposterior', 's2', A), tr('Mediolateral', 's3', M)],
+      tooltip: (t) => { const k = Math.max(0, Math.min(n - 1, Math.round(t * fs))); return [{ head: true, value: `${t.toFixed(2)} s` }, { color: 's1', value: V[k].toFixed(3), label: 'vertical' }, { color: 's2', value: A[k].toFixed(3), label: 'AP' }, { color: 's3', value: M[k].toFixed(3), label: 'ML' }]; }, ariaLabel: 'Trunk acceleration of the selected walk with detected steps' };
+    $('#strideTitle').textContent = title;
+    if (!stride) stride = new C.TrackPlot($('#stride'), opts); else stride.setOptions(opts);
+  }
+
+  function renderHome(r) {
+    st.home = r; st.sel = Math.max(0, r.bouts.findIndex((b) => b.dur >= 30)); st.walkRec = null;
+    $('#simTag').hidden = !r.rec.simulated; const days = r.summary.days;
+    $('#actoTitle').textContent = r.rec.simulated ? 'Two days of walking, bout by bout' : `${r.rec.name}: ${days.toFixed(1)} days, ${r.bouts.length} walking bouts`;
+    if (!acto) acto = new ActoPlot($('#acto'), { res: r, ariaLabel: 'Actogram of walking bouts per day' }); else { acto.opts.res = r; acto.hover = null; }
+    acto.resize(); acto.render();
+    renderStride(); renderHomeResults(r);
+  }
+  function renderHomeResults(r) {
+    const S = r.summary, A = S.all, Lg = S.long;
+    const key = [[`${C.fmt(S.walkMinPerDay, 0)} min`, 'walking per day'], [C.fmt(S.boutsPerDay, 0), 'walking bouts per day'], [`${C.fmt(S.medBout, 0)} s`, 'median bout length'], [C.fmt(A.cadence, 0), 'steps per minute'], [C.fmt(A.stepReg, 2), 'step regularity'], [`${C.fmt(S.stepCV, 1)}%`, 'step-time CV, bouts ≥ 20 s']];
+    $('#key').innerHTML = key.map(([v, l]) => `<div><b>${C.esc(v)}</b><span>${C.esc(l)}</span></div>`).join('');
+    const rows = P2.FEATURES.filter((F) => F.k in A).map((F) => [F.label + (F.unit ? ` (${F.unit})` : ''), C.fmt(A[F.k], F.d), C.fmt(Lg[F.k], F.d), F.help]);
+    rows.unshift(['Share of walking in bouts ≥ 30 s', `${C.fmt(100 * S.longShare, 0)}%`, '', 'Meyer et al. found longer bouts more informative'], ['Bout length, 90th percentile', `${C.fmt(S.p90Bout, 0)} s`, '', ''], ['Lying per day', `${C.fmt(S.lyingH, 1)} h`, '', 'gravity on the vertical axis below 0.5 g']);
+    rows.push(['Stride-time persistence', C.fmt(S.persist, 2), '', 'bouts with 20+ strides']);
+    $('#metrics tbody').innerHTML = rows.map(([a, b, c, n]) => `<tr><td>${C.esc(a)}${n ? `<span class="grp">${C.esc(n)}</span>` : ''}</td><td class="v num">${C.esc(b)}</td><td class="v num">${C.esc(c)}</td></tr>`).join('');
+    const bx = r.bouts.map((b) => b.dur), by = r.bouts.map((b) => b.f.stepReg), ymin = Math.max(0, Math.floor((C.quantile(by, 0.02) - 0.05) * 10) / 10);
+    const bo = { height: 240, hover: 'nearest', x: { type: 'log', min: 8, max: Math.max(60, Math.max(...bx) * 1.3), label: 'bout length (s)' }, y: { min: ymin, max: 1 }, series: [{ kind: 'points', color: 's1', r: 4, alpha: 0.75, x: bx, y: by, hover: true }], onPick: (s, i) => selectBout(i),
+      tooltip: (s, i) => { const b = r.bouts[i]; return [{ head: true, value: `Bout ${i + 1}` }, { value: `${b.dur} s`, label: 'length' }, { color: 's1', value: C.fmt(b.f.stepReg, 2), label: 'step regularity' }, { value: C.fmt(b.f.cadence, 0), label: 'steps/min' }]; } };
+    if (!boutsPlot) boutsPlot = new C.XYPlot($('#boutsPlot'), { ...bo, ariaLabel: 'Step regularity versus bout length' }); else boutsPlot.setOptions(bo);
+    const cv = r.convergence, cx = cv.x, cy = cv.y, lo = Math.min(...cy, cv.final - 0.03), hi = Math.max(...cy, cv.final + 0.03);
+    const co = { height: 220, hover: 'x', xTipFmt: (v) => `${v.toFixed(1)} min walked`, yTipFmt: (v) => v.toFixed(3), x: { min: 0, max: cx[cx.length - 1], label: 'cumulative walking (min)' }, y: { min: lo, max: hi },
+      series: [{ kind: 'band', color: 'wash', x: [0, cx[cx.length - 1]], lo: [cv.final - 0.02, cv.final - 0.02], hi: [cv.final + 0.02, cv.final + 0.02] }, { name: 'running median', color: 's1', x: cx, y: cy, hover: true }, ...(Number.isFinite(cv.stableAt) ? [{ kind: 'points', color: 'ink', r: 4.5, x: [cv.stableAt], y: [cy[cx.indexOf(cv.stableAt)] ?? cv.final], label: `settled after ${cv.stableAt.toFixed(0)} min`, labelAt: [cv.stableAt, cv.final], labelDy: -18 }] : [])] };
+    if (!convPlot) convPlot = new C.XYPlot($('#convPlot'), { ...co, ariaLabel: 'Running estimate of step regularity' }); else convPlot.setOptions(co);
+    const mx = Math.max(1, ...r.hourly.map((h) => h.min)), known = r.rec.clock0 != null;
+    $('#hourTitle').textContent = known ? 'Walking by hour of day' : 'Walking by hour since the start';
+    $('#cols').innerHTML = r.hourly.map((h) => `<div tabindex="0" style="height:${(100 * h.min / mx).toFixed(1)}%" title="${known ? String(h.h).padStart(2, '0') + ':00' : 'hour ' + h.h}: ${h.min.toFixed(1)} min/day, cadence ${C.fmt(h.cad, 0)}" aria-label="${known ? String(h.h).padStart(2, '0') + ':00' : 'hour ' + h.h}: ${h.min.toFixed(1)} minutes per day"></div>`).join('');
+    $('#colx').innerHTML = [0, 3, 6, 9, 12, 15, 18, 21].map((h) => `<span>${known ? String(h).padStart(2, '0') + ':00' : h + ' h'}</span>`).join('');
+    const smax = Math.max(0.001, ...r.scales.map((s) => s.reg || 0));
+    $('#scales').innerHTML = r.scales.map((s) => `<div class="scale"><span>${C.esc(s.label)}</span><span class="track"><i style="width:${Number.isFinite(s.reg) ? (100 * s.reg / smax).toFixed(1) : 0}%"></i></span><b>${C.fmt(s.reg, 3)}</b></div><div class="figsub" style="margin:-6px 0 0">${Number.isFinite(s.cad) ? `cadence SD ${C.fmt(s.cad, 1)} steps/min` : 'needs two or more days'}</div>`).join('');
+  }
+
+  function renderCohort(rows, simulated) {
+    st.cohortRows = rows; $('#cohortTag').hidden = !simulated;
+    const nCO = rows.filter((r) => r.group === 'CO').length, nFL = rows.filter((r) => r.group === 'FL').length;
+    $('#cohortSub').textContent = simulated ? `${rows.length} simulated one-minute walks (${nCO} non-fallers, ${nFL} fallers). Load LTMM LabWalks files to replace them.` : `${rows.length} lab walks loaded (${nCO} non-fallers, ${nFL} fallers${rows.length - nCO - nFL ? `, ${rows.length - nCO - nFL} without a co/fl prefix` : ''}).`;
+    const cmp = P2.compareGroups(rows);
+    $('#cmp tbody').innerHTML = cmp.map((c) => `<tr><td>${C.esc(c.label)}${c.unit ? ` (${C.esc(c.unit)})` : ''}</td><td class="num">${C.fmt(c.medCO, c.d)}</td><td class="num">${C.fmt(c.medFL, c.d)}</td><td class="num">${C.fmt(c.effect, 2)}</td><td class="num">${C.fmtP(c.p)}</td></tr>`).join('');
+    const show = ['stepReg', 'hrAP', 'stepCV', 'cadence'];
+    show.forEach((k, j) => {
+      const F = P2.FEATURES.find((f) => f.k === k), host = dotPlots[j] ? dotPlots[j].host : (() => { const fig = document.createElement('figure'); fig.innerHTML = `<p class="fighead"></p><div></div>`; $('#dots').appendChild(fig); return fig.lastChild; })();
+      host.previousSibling.textContent = F.label + (F.unit ? ` (${F.unit})` : '');
+      const vals = rows.map((r) => r[k]).filter(Number.isFinite), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.12 || 1;
+      const mk = (g, xi, col) => { const idx = rows.map((r, i) => (r.group === g && Number.isFinite(r[k]) ? i : -1)).filter((i) => i >= 0); return { kind: 'points', color: col, r: 4.5, alpha: 0.85, hover: true, idx, x: idx.map(() => xi), y: idx.map((i) => rows[i][k]), jitter: idx.map((i, q) => ((C.hashIndex(i, 7 + j) % 1000) / 1000 - 0.5) * 34) }; };
+      const sCO = mk('CO', 0, 's1'), sFL = mk('FL', 1, 's2'), mCO = C.median(sCO.y), mFL = C.median(sFL.y);
+      const o = { height: 230, hover: 'nearest', x: { type: 'cat', cats: ['Non-fallers', 'Fallers'], short: ['CO', 'FL'] }, y: { min: lo - pad, max: hi + pad }, series: [sCO, sFL, { kind: 'segments', color: 'ink', width: 2.5, segs: [[0, mCO, 0, mCO, -30, 30], [1, mFL, 1, mFL, -30, 30]] }],
+        tooltip: (s, i) => { const row = rows[s.idx[i]]; return [{ head: true, value: row.name }, { color: s.color, value: C.fmt(row[k], F.d), label: F.label.toLowerCase() }, { value: row.group === 'FL' ? 'faller' : 'non-faller', label: row.meta && row.meta.Age ? `age ${row.meta.Age}` : '' }]; },
+        onPick: (s, i) => { const rec = st.cohortRecs && st.cohortRecs[s.idx[i]]; if (rec) { st.walkRec = rec; if (acto) acto.render(); renderStride(); $('#stride').scrollIntoView({ behavior: 'smooth', block: 'center' }); } } };
+      if (!dotPlots[j]) dotPlots[j] = new C.XYPlot(host, { ...o, ariaLabel: `${F.label} by group` }); else dotPlots[j].setOptions(o);
+    });
+  }
+
+  async function runHome(rec) {
+    progress(0.02, 'Reading signals');
+    const r = await P2.analyzeHome(rec, progress); renderHome(r); return r;
+  }
+  async function runAll(homeRec, walkRecs, simulated) {
+    if (st.busy) return; st.busy = true; $('#copyHolder').replaceChildren();
+    try {
+      let msg = [];
+      if (homeRec) { const r = await runHome(homeRec); msg.push(homeRec.simulated ? '<b>Simulated two-day recording</b> (synthetic signals built to resemble an LTMM home recording).' : `<b>${C.esc(homeRec.name)}</b>: ${C.fmt(r.summary.days, 1)} days at ${homeRec.fs} Hz, ${r.bouts.length} walking bouts.`); }
+      if (walkRecs && walkRecs.length) { progress(0.98, 'Measuring lab walks'); const rows = walkRecs.map(P2.analyzeWalk); st.cohortRecs = walkRecs; renderCohort(rows, simulated); if (!homeRec) { st.walkRec = walkRecs[0]; renderStride(); } msg.push(simulated ? 'Simulated lab-walk cohort.' : `${walkRecs.length} lab walk${walkRecs.length > 1 ? 's' : ''} measured.`); }
+      setStatus(msg.join(' '));
+    } catch (err) { setStatus(C.esc(err.message || String(err)), true); console.error(err); }
+    finally { st.busy = false; prog.classList.remove('on'); }
+  }
+
+  $('#btnSim').addEventListener('click', () => { $('#btnSim').setAttribute('aria-pressed', 'true'); $('#start').value = ''; runAll(P2.makeSimulatedHome(), P2.makeSimulatedCohort(), true); });
+  $('#start').addEventListener('change', () => {
+    if (!st.home || st.home.rec.simulated) return; const v = $('#start').value; const m = v.match(/^(\d\d):(\d\d)/);
+    st.home.rec.clock0 = m ? (+m[1]) * 3600 + (+m[2]) * 60 : null; st.home.runs = null; P2.summarizeHome(st.home.rec, st.home); renderHome(st.home);
+  });
+  $('#file').addEventListener('change', async (ev) => {
+    const files = [...ev.target.files]; ev.target.value = ''; if (!files.length || st.busy) return;
+    try {
+      progress(0.01, 'Reading files');
+      const heads = files.filter((f) => /\.hea$/i.test(f.name)), dats = new Map();
+      if (!heads.length) throw new Error('Choose each record\'s .hea header together with its .dat file.');
+      const homes = [], walks = [], problems = [];
+      for (const h of heads) {
+        try {
+          const hdr = C.parseWFDBHeader(await h.text(), h.name), need = [...new Set(hdr.signals.map((s) => s.file))], bufs = new Map();
+          for (const fn of need) { const f = files.find((x) => x.name.toLowerCase() === fn.toLowerCase()); if (!f) throw new Error(`${fn} is missing`); bufs.set(fn, await f.arrayBuffer()); }
+          const rec = P2.recordFromWFDB(hdr, C.wfdbChannels(hdr, bufs));
+          if (/^(g|m\/s\^2|m\/s2)$/i.test(rec.units || 'g') === false) problems.push(`${hdr.name}: units ${rec.units}, expected g`);
+          (rec.n / rec.fs > 600 ? homes : walks).push(rec);
+        } catch (e) { problems.push(`${h.name}: ${e.message}`); }
+      }
+      if (!homes.length && !walks.length) throw new Error(problems.join(' '));
+      $('#btnSim').setAttribute('aria-pressed', 'false');
+      await runAll(homes[0] || null, walks, false);
+      if (homes.length > 1) problems.push(`Only ${homes[0].name} was used for the actogram.`);
+      if (problems.length) statusEl.insertAdjacentText('beforeend', ` ${problems.join(' ')}`);
+    } catch (err) { prog.classList.remove('on'); setStatus(C.esc(err.message || String(err)), true); }
+  });
+  $('#btnCopy').addEventListener('click', async () => {
+    if (!st.home) return; const csv = P2.boutCSV(st.home);
+    try { await navigator.clipboard.writeText(csv); $('#btnCopy').textContent = 'Copied'; setTimeout(() => { $('#btnCopy').textContent = 'Copy bout table (CSV)'; }, 1600); }
+    catch (e) { const ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; ta.value = csv; ta.setAttribute('aria-label', 'Bout table as CSV'); $('#copyHolder').replaceChildren(ta); ta.select(); }
+  });
+  acto = new ActoPlot($('#acto'), { res: null, empty: 'Analysing…' }); acto.host.style.height = '130px';
+  runAll(P2.makeSimulatedHome(), P2.makeSimulatedCohort(), true);
+}
+</script>
+</body>
+</html>

@@ -21,17 +21,23 @@ project:
   abbreviations:
     ADC: analog-to-digital converter
     AHRS: attitude and heading reference system
+    AP: anteroposterior
+    BIC: Bayesian information criterion
     BMR: basal metabolic rate
     CBT: core body temperature
     CDF: cumulative distribution function
     CLT: central limit theorem
+    COP: center of pressure
     DEI: daily energy intake
     DFT: discrete Fourier transform
     diff: null
     Diff: null
+    EC: eyes closed
+    EEG: electroencephalogram
     EKF: extended Kalman filter
     EMA: exponential moving average
     ENU: east-north-up
+    EO: eyes open
     FFT: fast Fourier transform
     FLU: forward-left-up
     GLRT: generalized likelihood ratio test
@@ -48,6 +54,7 @@ project:
     MAP: maximum a posteriori
     MEMS: micro-electro-mechanical systems
     Mifflin: null
+    ML: mediolateral
     MMSE: minimum mean squared error
     MSE: mean squared error
     NED: north-east-down
@@ -57,6 +64,7 @@ project:
     PDF: probability density function
     PF: particle filter
     PMF: probability mass function
+    REM: rapid eye movement
     RK4: classical fourth-order Runge–Kutta method
     RMS: root mean square
     RMSE: root-mean-square error
@@ -116,6 +124,9 @@ project:
     - title: "Part VII: Special Topics"
       children:
         - file: nb/ch22_wavelet_transforms.md
+        - file: nb/ch23_balance_under_sensory_conflict.md
+        - file: nb/ch24_gait_in_daily_life.md
+        - file: nb/ch25_sleep_and_core_temperature.md
     - title: "Appendices"
       children:
         - file: nb/appendix_a_formal_logic.md

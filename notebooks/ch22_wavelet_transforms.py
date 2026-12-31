@@ -154,7 +154,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The filters of the main path estimate the value of a signal at each moment. This special-topics chapter asks a different question of a signal: how strong is each of its rhythms, and when? A mouse's core body temperature rises every night and falls every day; it also rises and falls every one to three hours; and in females it changes over the four days of the reproductive cycle. A moving average blurs these rhythms together. A *wavelet transform* separates them. It is a bank of band-pass filters, one for each period, and each filter keeps the part of the signal that oscillates near its period and reports that part's amplitude at every moment. We build the transform from the discrete Fourier transform and prove what its outputs mean. Then we use it to recreate two studies of sex differences in mouse temperature and activity [@smarr2017; @smarr2022]. No other page depends on this one.
+    The filters of the main path estimate the value of a signal at each moment. This special-topics chapter asks a different question of a signal: how strong is each of its rhythms, and when? A mouse's core body temperature rises every night and falls every day; it also rises and falls every one to three hours; and in females it changes over the four days of the reproductive cycle. A moving average blurs these rhythms together. A *wavelet transform* separates them. It is a bank of band-pass filters, one for each period, and each filter keeps the part of the signal that oscillates near its period and reports that part's amplitude at every moment. We build the transform from the discrete Fourier transform and prove what its outputs mean. Then we use it to recreate two studies of sex differences in mouse temperature and activity [@smarr2017; @smarr2022]. The special-topics chapters that follow use its transforms and tests.
 
     /// attention | 🗝️ **Key Idea**
     A wavelet coefficient at period $P$ is the output of a band-pass filter centered on period $P$. Its modulus is the amplitude, at that moment, of the part of the {term}`signal` whose period is near $P$, in the signal's own units.
@@ -2029,6 +2029,16 @@ def _(mo):
     - Summing $\operatorname{Re} W_{P_j}$ over a band of periods, scaled by $2\Delta/C_\Psi$, is a band filter with an exactly computable response, close to $1$ inside wide bands; no band narrower than one wavelet's response can be isolated.
     - On our records, as in @smarr2017, males have larger daily ranges and larger ultradian (1–3 h) amplitudes, every female's ultradian CBT amplitude drops on her estrus days, and the light–dark change of ultradian CBT amplitude is about twice as large in males. As in @smarr2022, females have less total and residual variance, and a weaker circadian modulation of their ultradian amplitude.
     - The mean-day profile is an ideal **comb filter** that keeps exactly the daily harmonics, so the daily-structured fraction of the variance is a precise version of "structured variance".
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    <!-- label: ch22-sec-whats-next -->
+    ## What's Next
+
+    The special-topics chapters that follow apply this chapter's tools to other signals from the body. [Chapter 23](#ch23) uses the rank-sum and sign tests to ask whether closing the eyes costs more on foam than on firm ground, a prediction that the Optimal Gain theorem makes about how the nervous system combines its senses to keep a person standing. [Chapter 24](#ch24) uses the DFT to ask what two classical measures of walking from a trunk accelerometer have in common, and [Chapter 25](#ch25) returns to core body temperature to ask how much of its nightly drop comes from sleep rather than from the daily rhythm, with the wavelet transform applied to what remains.
     """)
 
 
